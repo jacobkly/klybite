@@ -26,18 +26,23 @@ Every formula is public and every number links back to its source.
 | Map | MapLibre with OpenFreeMap tiles |
 
 ```
-backend/    API, ingestion pipeline, migrations
+backend/    API and ingestion pipeline
+supabase/   database migrations
 frontend/   web app (coming soon)
 ```
 
 ## Run it locally
 
-You need Docker.
+You need Docker and Node.
 
 ```sh
 cp .env.example .env
+docker compose up -d db
+npx supabase@3.2.0 db push --remote="postgresql://klybite:klybite@localhost:5433/klybite?sslmode=disable" --yes
 docker compose up --build
 ```
+
+The database listens on port 5433 so it won't clash with a local Postgres.
 
 The API runs at http://localhost:8000. Docs are at http://localhost:8000/docs.
 
@@ -48,6 +53,8 @@ cd backend
 uv sync
 uv run pytest
 ```
+
+Database tests run when `DATABASE_URL` points at a migrated database and skip otherwise.
 
 ## Data
 

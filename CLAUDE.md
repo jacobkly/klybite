@@ -14,8 +14,9 @@ We start with King County, Washington and add jurisdictions one at a time.
 backend/
   klybite/api/      FastAPI read API
   klybite/ingest/   pipeline: fetch, store raw, stage, normalize, rate
-  db/migrations/    plain SQL migrations
   tests/
+supabase/
+  migrations/       plain SQL migrations, applied with the Supabase CLI
 frontend/           Next.js + TypeScript web app (not started)
 docker-compose.yml  local Postgres/PostGIS plus the API
 ```
@@ -23,15 +24,20 @@ docker-compose.yml  local Postgres/PostGIS plus the API
 ## Commands
 
 ```sh
-docker compose up --build          # local db + api on :8000
+docker compose up -d db            # local Postgres/PostGIS on :5433
+npx supabase@3.2.0 db push --remote="postgresql://klybite:klybite@localhost:5433/klybite?sslmode=disable" --yes
+docker compose up --build          # api on :8000
+npx supabase@3.2.0 migration new <name>   # new migration file
 
 cd backend
 uv sync                            # install
-uv run pytest                      # tests
+uv run pytest                      # tests (db tests need DATABASE_URL)
 uv run ruff check . && uv run ruff format .
 ```
 
-CI runs ruff and pytest on every push and pull request. Keep it green.
+CI applies the migrations to a fresh PostGIS, then runs ruff and pytest on every push and pull request. Keep it green.
+
+Migrations are append-only. Never edit one that has been applied anywhere. Write a new one. Every new table gets `created_at`, `updated_at`, an `updated_at` trigger and row level security.
 
 ## Data rules
 
