@@ -3,6 +3,9 @@ docs/
 CLAUDE.local.md
 spikes/
 
+# Design references are other apps' screenshots, kept local
+design/references/
+
 # Agent worktrees
 .claude/worktrees/
 .worktrees/
