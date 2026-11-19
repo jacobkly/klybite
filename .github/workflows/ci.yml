@@ -8,16 +8,37 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
+    services:
+      db:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_USER: klybite
+          POSTGRES_PASSWORD: klybite
+          POSTGRES_DB: klybite
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U klybite"
+          --health-interval 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://klybite:klybite@localhost:5432/klybite
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Apply migrations
+        run: npx --yes supabase@3.2.0 db push --remote="$DATABASE_URL?sslmode=disable" --yes
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.8.0"
           python-version: "3.12"
       - run: uv sync --locked
+        working-directory: backend
       - run: uv run ruff check .
+        working-directory: backend
       - run: uv run ruff format --check .
+        working-directory: backend
       - run: uv run pytest
+        working-directory: backend
