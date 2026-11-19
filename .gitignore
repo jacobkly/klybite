@@ -1,0 +1,42 @@
+# Private planning docs, local agent rules, throwaway spikes
+docs/
+CLAUDE.local.md
+spikes/
+
+# Agent worktrees
+.claude/worktrees/
+.worktrees/
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+out/
+.vercel/
+
+# Local data pulls
+data/
+*.ndjson.gz
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

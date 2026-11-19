@@ -1,0 +1,33 @@
+# Local dev: Postgres with PostGIS plus the API.
+# In production the API points DATABASE_URL at Supabase and the db service isn't used.
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: klybite
+      POSTGRES_PASSWORD: klybite
+      POSTGRES_DB: klybite
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U klybite"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL_DOCKER:-postgresql://klybite:klybite@db:5432/klybite}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

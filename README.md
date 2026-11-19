@@ -1,0 +1,66 @@
+# Klybite
+
+Restaurant health inspections on a map, easy to read and free for everyone.
+
+Health departments already publish every inspection. It's just hard to find, hard to read, and every county grades differently. Klybite collects those public records, cleans them up, and shows them in one simple app.
+
+> Early days. We're starting with King County, Washington and building the data side first.
+
+## What you'll see
+
+- **The official result.** Always shown exactly as the health department published it.
+- **A Klybite rating.** One open, standardized tier (A to D) so places in different counties can be compared.
+- **Plain-language violations.** What the inspector actually found, without the jargon.
+- **Context.** How a place compares to its neighborhood, its chain, and its own history.
+
+Every formula is public and every number links back to its source.
+
+## How it's built
+
+| Part | Stack |
+| --- | --- |
+| Data pipeline | Python, runs daily on GitHub Actions |
+| Database | Postgres with PostGIS |
+| API | FastAPI in Docker |
+| Web app | Next.js and TypeScript, mobile first |
+| Map | MapLibre with OpenFreeMap tiles |
+
+```
+backend/    API, ingestion pipeline, migrations
+frontend/   web app (coming soon)
+```
+
+## Run it locally
+
+You need Docker.
+
+```sh
+cp .env.example .env
+docker compose up --build
+```
+
+The API runs at http://localhost:8000. Docs are at http://localhost:8000/docs.
+
+For backend work without Docker, install [uv](https://docs.astral.sh/uv/) and run:
+
+```sh
+cd backend
+uv sync
+uv run pytest
+```
+
+## Data
+
+Inspection data comes from public health departments and keeps their attribution. King County data is from [data.kingcounty.gov](https://data.kingcounty.gov) and is in the public domain.
+
+Klybite's cleaned and rated data will be free to reuse under CC BY 4.0, with a link back.
+
+Klybite is not affiliated with any health department. Always check the official record if something looks off.
+
+## Contributing
+
+Issues and ideas are welcome. The project is young, so open an issue before starting anything big.
+
+## License
+
+Code is [Apache 2.0](LICENSE).
