@@ -2,6 +2,9 @@
 
 klybite-ingest run us-wa-king-socrata-r878 [--force]
 klybite-ingest run --all
+klybite-ingest geocode
+
+`run` also geocodes new or changed addresses after a successful pull.
 """
 
 from __future__ import annotations
@@ -14,11 +17,18 @@ import sys
 
 import asyncpg
 
+from klybite.ingest.geocode import geocode
 from klybite.ingest.run import ADAPTERS
 
 
 async def _main(args: argparse.Namespace) -> int:
     conn = await asyncpg.connect(os.environ["DATABASE_URL"])
+    if args.cmd == "geocode":
+        try:
+            print(json.dumps({"geocode": await geocode(conn)}, indent=2))
+        finally:
+            await conn.close()
+        return 0
     failed = 0
     try:
         for slug in sorted(ADAPTERS) if args.all else [args.source]:
@@ -32,6 +42,11 @@ async def _main(args: argparse.Namespace) -> int:
                 failed += 1
                 continue
             print(json.dumps({"source": slug, **result}, indent=2, default=str))
+        try:
+            print(json.dumps({"geocode": await geocode(conn)}, indent=2))
+        except Exception as e:  # coordinates can wait for the next run
+            print(json.dumps({"geocode": "failed", "error": str(e)}))
+            failed += 1
     finally:
         await conn.close()
     return 1 if failed else 0
@@ -44,8 +59,9 @@ def main() -> None:
     run.add_argument("source", nargs="?", help="source slug")
     run.add_argument("--all", action="store_true", help="every source with an adapter")
     run.add_argument("--force", action="store_true", help="pull even if the source is unchanged")
+    sub.add_parser("geocode", help="fill in missing coordinates")
     args = p.parse_args()
-    if not args.all and not args.source:
+    if args.cmd == "run" and not args.all and not args.source:
         p.error("give a source slug or --all")
     sys.exit(asyncio.run(_main(args)))
 
