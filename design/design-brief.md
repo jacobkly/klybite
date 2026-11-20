@@ -15,7 +15,9 @@ Status: draft (round 2)
 - Words: **calm, trustworthy, quick, spacious, friendly ("bubbly")**. Personal and fun, not corporate.
 - Never feels like: cluttered or congested, a government website, mass-produced and commercial (Jacob's examples: Yelp and IMDb pages), childish or gamified (Duolingo), loud and colorful.
 - "Bubbly" means soft, rounded and friendly, closer to Airbnb but less commercial. Minimal, not colorful.
-- Style family: **iOS and macOS glassmorphism.** Content sits on solid surfaces. Chrome (nav bar, buttons, search) floats on glass.
+- Style family: **iOS and macOS glassmorphism, used as a highlight.** The core of the app is clean and solid. Glass goes on the parts people touch most and the moments that should feel special: the home screen, the nav bar, search and key actions.
+- **Fast first.** Performance beats effects on phones and computers. Jacob's iPhone 13 already struggles with heavy sites. No glass blurring a live map on mobile.
+- Avoid looking like a typical AI-made website.
 - The main job is the rating. Finding food spots is a side feature, not the headline.
 - Few main features: map, search, a bit more, and preferences later. Each one should be easy to reach and not crowded.
 
@@ -40,12 +42,13 @@ Jacob is browsing 21st.dev (community React and shadcn component gallery) for mo
 
 ## 3. Map
 
-Status: empty
+Status: draft (round 3)
 
 Locked: MapLibre GL JS, OpenFreeMap tiles (Liberty, Positron, Bright, or a custom style on their vector tiles). "© OpenStreetMap" always visible.
 
 - Base style:
-- Light and dark:
+- Light and dark: the map follows the app's mode. Jacob worries that dark basemaps are usually less refined than light ones. Needs a test of OpenFreeMap's dark options against a custom dark style before deciding.
+- Phone home background: a **static map image**, not a live map. Cheaper and faster. Tapping goes to the real map.
 - How busy:
 - Labels:
 
@@ -64,9 +67,17 @@ Data to design for: ~9–12k pins in King County. Tiers A, B, C, D, NEW, UNRATED
 
 ## 5. Rating visuals
 
-Status: empty
+Status: draft (round 3)
 
 Data to design for: Klybite tier, official King County label (Excellent, Good, Okay, Needs To Improve, Not Rated, Rating Not Available), percentile, trend, confidence, override reason. Real case: The Latona is Klybite B, officially Good, percentile 13, improving.
+
+Round 3 notes:
+
+- **The Klybite rating is the hero.** One big, quick signal, and the official rating sits as a quieter line under it (option A).
+- It must look and work the same everywhere: pins, lists, place page and share page.
+- It should be understood by anyone at a glance, and ideally feel unique to Klybite.
+- **Letters**, not words like "Great" or "Fair", and not a score out of 100 (too statistical and commercial). Jacob is open to going down to F. See open questions.
+- Later jurisdictions with pass/fail ratings will need a short explanation next to the rating.
 
 - Klybite tier:
 - Official rating:
@@ -76,13 +87,13 @@ Data to design for: Klybite tier, official King County label (Excellent, Good, O
 
 ## 6. Color
 
-Status: draft (round 1)
+Status: draft (round 3)
 
 - Direction so far: simple. Mostly neutral, with color used as highlights.
 - Palette:
 - Tier colors:
 - Severity colors (critical, minor):
-- Light and dark mode:
+- Light and dark mode: **both**, following the system setting. Dark mode is a very dark gray, not pure black.
 - Contrast targets:
 
 ## 7. Typography
@@ -97,7 +108,7 @@ Locked: free fonts only (Google Fonts or OFL).
 
 ## 8. Motion
 
-Status: draft (round 1)
+Status: draft (round 3)
 
 - Must have: the map feels super smooth. Polish in the small interactions matters (for example hover actions on desktop).
 - How much:
@@ -191,9 +202,9 @@ Status: empty
 ### Open questions
 
 - Before directions: research what makes map and search UIs feel great (hover actions, sheet behavior, map motion) and bring concrete patterns to Jacob. He asked for this.
-- Light or dark by default. Every reference so far except R10 is dark.
-- Home background map: a live map that's dimmed and blurred and comes into focus when you tap into it, or a static picture. Live is nicer, static is lighter on phones.
-- Glass over a live WebGL map can be slow on mid-range phones and hurt text contrast. Needs a check before we commit, plus a solid fallback.
+- Letter scale: A to D (today's engine) or A to F. Going to F changes the rating method, which belongs to the backend, so it goes to the root agent if Jacob picks it.
+- Letter grades can clash with official letter grades in other places (for example New York City posts A, B and C). Klybite's letter needs its own look so nobody mistakes it for an official grade.
+- Where the reference images live. `design/references/` is gitignored (checked), but C: has under 9 GB free. Jacob would rather keep them on another drive.
 - Risk: this glass style is very common right now and can look generic. Klybite's own character should come from the map, pins and rating visuals.
 
 ### Data gaps for the root agent
@@ -212,3 +223,9 @@ Status: empty
 | 2026-11-19 | Bubbly means soft and rounded like Airbnb, not Duolingo. Minimal, not colorful | 1 |
 | 2026-11-19 | Glassmorphism for floating chrome (nav, buttons, search). Solid surfaces for content | 1 |
 | 2026-11-19 | Place-type menu for exploring, no cuisine | 9 |
+| 2026-11-19 | Glass only as a highlight (home, nav, search, key actions). Core UI is clean and solid | 1 |
+| 2026-11-19 | Performance first on every device. No glass over a live map on mobile | 1 |
+| 2026-11-19 | Phone home uses a static map image, not a live map | 3 |
+| 2026-11-19 | Light and dark mode, follow the system. Dark is a very dark gray | 6 |
+| 2026-11-19 | Klybite rating is the hero with the official rating as a quieter line under it | 5 |
+| 2026-11-19 | Klybite rating uses letters, not words or a score out of 100 | 5 |
