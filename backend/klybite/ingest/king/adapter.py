@@ -12,7 +12,12 @@ from collections import defaultdict
 from datetime import date
 from decimal import Decimal
 
-from klybite.ingest.king import INSPECTION_TYPES, RISK_LEVELS, VIOLATION_TYPES
+from klybite.ingest.king import (
+    INSPECTION_TYPES,
+    LEGACY_INSPECTION_RESULTS,
+    RISK_LEVELS,
+    VIOLATION_TYPES,
+)
 from klybite.ingest.staged import StagedEstablishment, StagedInspection, StagedViolation
 
 TYPES = {
@@ -31,6 +36,11 @@ TYPES = {
     "Bed and Breakfast Operation": "lodging",
 }
 RESULTS = {"Satisfactory": "pass", "Unsatisfactory": "fail", "Complete": "not_applicable"}
+# Legacy results are kept as published. Most say the visit wasn't a health outcome.
+RESULTS |= dict.fromkeys(LEGACY_INSPECTION_RESULTS, "not_applicable") | {
+    "In Compliance": "pass",
+    "Not In Compliance": "fail",
+}
 _CODE = re.compile(r"^(\d{3,4})\s*-\s*")
 
 

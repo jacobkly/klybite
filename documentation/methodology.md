@@ -70,11 +70,11 @@ King County posts its own placard (Excellent, Good, Okay, Needs To Improve). We 
 
 - Risk III: average red points over the last 4 routine inspections. Excellent up to 3.75, Good up to 16.25, Okay above.
 - Risk I and II: average over the last 2. Excellent at 0, Good up to 5, Okay above.
-- No age limit on those inspections.
+- No age limit on those inspections. Inspections from 2006 to 2020 come from the county's older dataset (see [data sources](data-sources.md#king-county-history-2006-to-2020)), so places that are rarely inspected can still be checked.
 - Needs To Improve if the place was closed in the last 90 days.
 - Unknown risk can't be reproduced.
 
-Every run compares the reproduced placard with the published one. If agreement falls below **90%**, the run is marked partial, which shows up on `/v1/status` so a maintainer can look before trusting it. On the November 2026 data, 99.0% of 10,453 comparable places matched.
+Every run compares the reproduced placard with the published one. If agreement falls below **90%**, the run is marked partial, which shows up on `/v1/status` so a maintainer can look before trusting it. On the November 2026 data, with history back to 2006, 99.1% of 10,453 comparable places matched.
 
 The Klybite tier is not the placard, on purpose:
 

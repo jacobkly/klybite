@@ -139,7 +139,12 @@ class ColumnDrift:
 
 def diff_columns(expected: dict[str, str], columns: list[dict]) -> ColumnDrift:
     """Compare a dataset's columns.json against the field types an adapter expects."""
-    got = {c["fieldName"]: c["dataTypeName"] for c in columns}
+    # Socrata adds ":@computed_region_*" columns on its own (spatial joins). They aren't source data
+    got = {
+        c["fieldName"]: c["dataTypeName"]
+        for c in columns
+        if not c["fieldName"].startswith(":@computed_region_")
+    }
     return ColumnDrift(
         missing=sorted(f for f in expected if f not in got),
         changed={f: (t, got[f]) for f, t in expected.items() if f in got and got[f] != t},

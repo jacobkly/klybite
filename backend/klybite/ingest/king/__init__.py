@@ -35,8 +35,16 @@ INSPECTION_TYPES = {
     "Routine Inspection/Field Review": "routine",
     "Return Inspection": "follow_up",
     "Educational Inspection": "consultation",
+    "Consultation/Education - Field": "consultation",  # legacy dataset only
 }
 RISK_LEVELS = {"3": "high", "2": "medium", "1": "low"}
 VIOLATION_TYPES = {"RED": "critical", "BLUE": "non_critical"}
 INSPECTION_RESULTS = {"Satisfactory", "Unsatisfactory", "Complete"}
+# Results that only show up in the legacy dataset (2006 to 2020).
+LEGACY_INSPECTION_RESULTS = {
+    "In Compliance", "Not In Compliance", "Incomplete", "Not Accessible", "Not Applicable",
+    "Baseline Data", "Not Ready For Inspection", "Not Confirmed", "Confirmed",
+    "No Longer At Location", "Out of Business", "Needs Assessment", "Not Permitted",
+    "Increased Knowledge",
+}  # fmt: skip
 GRADES = {"Excellent", "Good", "Okay", "Needs To Improve", "Not Rated", "Rating Not Available"}

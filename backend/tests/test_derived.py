@@ -149,6 +149,9 @@ async def test_status(api):
     r = await api.get("/v1/status")
     assert r.status_code == 200 and r.headers["cache-control"] == "no-store"
     body = r.json()
-    (s,) = body["sources"]
+    by_slug = {s["slug"]: s for s in body["sources"]}
+    s = by_slug["us-wa-king-socrata-r878"]
     assert s["jurisdiction"] == "us-wa-king" and s["last_run"]["status"] == "success"
+    # The legacy history hasn't run in this fixture, so it shows as never ingested
+    assert by_slug["us-wa-king-socrata-vbyt"]["last_run"] is None and body["ok"] is False
     assert isinstance(body["ok"], bool)

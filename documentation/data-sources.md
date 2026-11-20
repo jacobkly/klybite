@@ -28,9 +28,28 @@ What to know:
 - Sync is incremental on Socrata's `:updated_at`, so corrections to old rows are picked up.
 - A free Socrata app token raises the rate limit. It's optional. Set `SOCRATA_APP_TOKEN` in `.env`.
 
-Older datasets:
+### King County history, 2006 to 2020
 
-- [`f29f-zza5`](https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/f29f-zza5) and its spatial copy [`vbyt-shxd`](https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspections-spatial-/vbyt-shxd) hold 2006 to November 2025. Both stopped updating when King County moved to its new Permit Center in December 2025. They're planned as a history backfill for inspections before 2021.
+Public Health - Seattle & King County, [Food Establishment Inspections (spatial)](https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspections-spatial-/vbyt-shxd).
+
+| | |
+| --- | --- |
+| Source slug | `us-wa-king-socrata-vbyt` |
+| Dataset | `vbyt-shxd`, 2006 to November 2025, one row per violation |
+| Updates | None. It stopped when King County moved to its new Permit Center in December 2025 |
+| License | Public domain, same terms as the current dataset |
+| Adapter | `backend/klybite/ingest/king/legacy.py` |
+
+It has the same columns as the current dataset, under the county's old business IDs (`PR0089260` instead of `PFE-PR-3147569`). [`f29f-zza5`](https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/f29f-zza5) is the same data without the map column.
+
+How we use it:
+
+- **Only inspections before 2021.** From 2021 on, the current dataset is the live record and wins. A visit that's in both is taken from the current one.
+- **Linking places.** Inspection serial numbers carried over between the systems with a `PFE-` prefix, so an old business is linked to the current place it shares visits with. If it shares none, it's linked to a current place with the same name, street address and ZIP code, as long as exactly one matches. Each link records how it was made.
+- **No new places.** A business that closed before 2021, or can't be linked, isn't added. Its rows are still kept in the raw store as published.
+- **No place details.** Names, addresses and types come from the current dataset. The old data only adds older inspections and an earlier first seen date.
+- **Kept as published.** Old results like `Incomplete` or `Not Accessible` are stored as is and treated as neutral. Violations from 2006 to 2008 have no code in their text, so they get no category.
+- Its `grade` column isn't the placard, so it isn't used.
 
 ## Coordinates
 

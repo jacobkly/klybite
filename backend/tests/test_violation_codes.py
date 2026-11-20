@@ -16,7 +16,10 @@ def test_content_files_are_valid():
     keys = {c.key for c in cat.categories}
     assert len(keys) == 11
     (wa,) = cat.code_sets
-    assert wa.code_set == "us-wa-2024" and wa.sources == ("us-wa-king-socrata-r878",)
+    assert wa.code_set == "us-wa-2024" and wa.sources == (
+        "us-wa-king-socrata-r878",
+        "us-wa-king-socrata-vbyt",
+    )
     assert len(wa.codes) == 53
     assert {c.category for c in wa.codes} == keys  # every category is used
     by_code = {c.code: c for c in wa.codes}

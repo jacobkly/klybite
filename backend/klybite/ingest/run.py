@@ -21,6 +21,7 @@ import asyncpg
 from klybite import chains
 from klybite.ingest import king, raw, violation_codes
 from klybite.ingest.king import adapter as king_adapter
+from klybite.ingest.king import legacy
 from klybite.ingest.normalize import normalize
 from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
 from klybite.ratings.store import rate_jurisdiction
@@ -76,6 +77,81 @@ async def _last_success(conn: asyncpg.Connection, source_id: UUID) -> asyncpg.Re
     )
 
 
+async def _start_run(conn: asyncpg.Connection, source_id: UUID, last) -> UUID:
+    return await conn.fetchval(
+        "insert into source_run (source_id, status, code_version, watermark_from) "
+        "values ($1, 'running', $2, $3) returning id",
+        source_id,
+        code_version(),
+        last["watermark_to"] if last else None,
+    )
+
+
+async def _fail_run(conn, run_id: UUID, e: Exception, counts: dict, quality: dict) -> None:
+    await conn.execute(
+        "update source_run set status = 'failed', finished_at = now(), error = $2, "
+        "counts = $3, quality = $4 where id = $1",
+        run_id,
+        f"{type(e).__name__}: {e}"[:2000],
+        json.dumps(counts),
+        json.dumps(quality, default=str),
+    )
+
+
+async def _finish_run(conn, run_id: UUID, status: str, watermark, counts: dict, quality: dict):
+    await conn.execute(
+        "update source_run set status = $2, finished_at = now(), watermark_to = $3, "
+        "counts = $4, quality = $5 where id = $1",
+        run_id,
+        status,
+        watermark,
+        json.dumps(counts),
+        json.dumps(quality, default=str),
+    )
+    return {"run_id": str(run_id), "status": status, "counts": counts, "quality": quality}
+
+
+async def _mark_success(conn, source_id: UUID, watermark: str | None) -> None:
+    await conn.execute(
+        "update source set last_success_at = now(), "
+        "last_source_data_at = to_timestamp($2::bigint) where id = $1",
+        source_id,
+        int(watermark) if watermark and watermark.isdigit() else None,
+    )
+
+
+def _fetch(client: SocrataClient, dataset_id: str, watermark: str) -> tuple[list[dict], str]:
+    """Every row and the watermark they match. Pulls again once if the source
+    refreshes partway through."""
+    try:
+        rows = client.fetch_all(dataset_id)
+    except SourceChanged:
+        rows = client.fetch_all(dataset_id)
+        watermark = str(client.metadata(dataset_id).get("rowsUpdatedAt"))
+    return rows, watermark
+
+
+def _check_count(client: SocrataClient, dataset_id: str, rows: list, last_rows: int) -> None:
+    expected = client.count(dataset_id)
+    if expected != len(rows):
+        raise RunFailed(f"got {len(rows)} rows, source says {expected}")
+    if last_rows and len(rows) < MIN_ROW_RATIO * last_rows:
+        raise RunFailed(f"row count fell from {last_rows} to {len(rows)}")
+
+
+async def _rate(conn, src, as_of: date, counts: dict, quality: dict) -> str:
+    """Rebuild the jurisdiction's ratings. Returns the run status."""
+    rating_counts, rating_quality = await rate_jurisdiction(
+        conn,
+        jurisdiction_id=src["jurisdiction_id"],
+        rating_system_id=src["native_rating_system_id"],
+        as_of=as_of,
+    )
+    counts |= rating_counts
+    quality["ratings"] = rating_quality
+    return "success" if rating_quality.get("agreement_gate_passed", True) else "partial"
+
+
 def king_quality(rows: list[dict]) -> dict:
     """Values outside the ones we've mapped. Warnings, not failures."""
     unknown: dict[str, Counter] = {
@@ -90,7 +166,7 @@ def king_quality(rows: list[dict]) -> dict:
         "inspection_type": king.INSPECTION_TYPES,
         "risk_category": king.RISK_LEVELS,
         "violation_type": king.VIOLATION_TYPES,
-        "inspection_result": king.INSPECTION_RESULTS,
+        "inspection_result": king_adapter.RESULTS,
         "grade": king.GRADES,
         "classification": king_adapter.TYPES,
     }
@@ -117,16 +193,9 @@ async def run_king(
     last = await _last_success(conn, src["id"])
     last_rows = json.loads(last["counts"])["rows"] if last else 0
 
-    run_id = await conn.fetchval(
-        "insert into source_run (source_id, status, code_version, watermark_from) "
-        "values ($1, 'running', $2, $3) returning id",
-        src["id"],
-        code_version(),
-        last["watermark_to"] if last else None,
-    )
+    run_id = await _start_run(conn, src["id"], last)
     counts: dict = {}
     quality: dict = {}
-    status = "success"
     watermark = None
     try:
         drift = diff_columns(king.EXPECTED_COLUMNS, client.columns(king.DATASET_ID))
@@ -134,24 +203,15 @@ async def run_king(
         if drift.breaking:
             raise RunFailed(f"breaking column drift: {drift}")
 
-        meta = client.metadata(king.DATASET_ID)
-        watermark = str(meta.get("rowsUpdatedAt"))
+        watermark = str(client.metadata(king.DATASET_ID).get("rowsUpdatedAt"))
         unchanged = not force and last is not None and last["watermark_to"] == watermark
 
         async with conn.transaction():
             if unchanged:
                 counts["skipped"] = "source unchanged since the last run"
             else:
-                try:
-                    rows = client.fetch_all(king.DATASET_ID)
-                except SourceChanged:
-                    rows = client.fetch_all(king.DATASET_ID)
-                    watermark = str(client.metadata(king.DATASET_ID).get("rowsUpdatedAt"))
-                expected = client.count(king.DATASET_ID)
-                if expected != len(rows):
-                    raise RunFailed(f"got {len(rows)} rows, source says {expected}")
-                if last and len(rows) < MIN_ROW_RATIO * last_rows:
-                    raise RunFailed(f"row count fell from {last_rows} to {len(rows)}")
+                rows, watermark = _fetch(client, king.DATASET_ID, watermark)
+                _check_count(client, king.DATASET_ID, rows, last_rows)
                 counts["rows"] = len(rows)
                 quality["unknown_values"] = king_quality(rows)
 
@@ -177,50 +237,130 @@ async def run_king(
                     staged=staged,
                     raw_ids=raw_ids,
                 )
-                await conn.execute(
-                    "update source set last_success_at = now(), "
-                    "last_source_data_at = to_timestamp($2::bigint) where id = $1",
-                    src["id"],
-                    int(watermark) if watermark and watermark.isdigit() else None,
-                )
+                await _mark_success(conn, src["id"], watermark)
 
             # Ratings depend on today's date (windows, closures), so they run every time.
-            rating_counts, rating_quality = await rate_jurisdiction(
-                conn,
-                jurisdiction_id=src["jurisdiction_id"],
-                rating_system_id=src["native_rating_system_id"],
-                as_of=as_of,
-            )
-            counts |= rating_counts
+            status = await _rate(conn, src, as_of, counts, quality)
             counts |= await chains.assign(conn, src["jurisdiction_id"])
             quality["violation_codes"] = await violation_codes.load(conn)
-            quality["ratings"] = rating_quality
-            if not rating_quality.get("agreement_gate_passed", True):
-                status = "partial"
             if unchanged:
                 await conn.execute(
                     "update source set last_success_at = now() where id = $1", src["id"]
                 )
     except Exception as e:
-        await conn.execute(
-            "update source_run set status = 'failed', finished_at = now(), error = $2, "
-            "counts = $3, quality = $4 where id = $1",
-            run_id,
-            f"{type(e).__name__}: {e}"[:2000],
-            json.dumps(counts),
-            json.dumps(quality, default=str),
-        )
+        await _fail_run(conn, run_id, e, counts, quality)
         raise
-    await conn.execute(
-        "update source_run set status = $2, finished_at = now(), watermark_to = $3, "
-        "counts = $4, quality = $5 where id = $1",
-        run_id,
-        status,
-        watermark,
-        json.dumps(counts),
-        json.dumps(quality, default=str),
-    )
-    return {"run_id": str(run_id), "status": status, "counts": counts, "quality": quality}
+    return await _finish_run(conn, run_id, status, watermark, counts, quality)
 
 
-ADAPTERS = {king.SOURCE_SLUG: run_king}
+async def run_king_legacy(
+    conn: asyncpg.Connection,
+    *,
+    force: bool = False,
+    client: SocrataClient | None = None,
+    root: Path | None = None,
+    today: date | None = None,
+) -> dict:
+    """History before 2021 from the frozen legacy dataset. See king/legacy.py.
+
+    It only adds inspections to places the current dataset has, so the current
+    source has to have run first.
+    """
+    src = await _source(conn, legacy.SOURCE_SLUG)
+    cur = await _source(conn, king.SOURCE_SLUG)
+    client = client or SocrataClient(king.DOMAIN, app_token=os.environ.get("SOCRATA_APP_TOKEN"))
+    root = root or raw.raw_dir()
+    as_of = today or local_today(src["timezone"])
+    last = await _last_success(conn, src["id"])
+    last_rows = json.loads(last["counts"])["rows"] if last else 0
+
+    run_id = await _start_run(conn, src["id"], last)
+    counts: dict = {}
+    quality: dict = {}
+    status = "success"
+    watermark = None
+    try:
+        if await _last_success(conn, cur["id"]) is None:
+            raise RunFailed(f"run {king.SOURCE_SLUG} first. History attaches to its places")
+        drift = diff_columns(legacy.EXPECTED_COLUMNS, client.columns(legacy.DATASET_ID))
+        quality["column_drift"] = str(drift)
+        if drift.breaking:
+            raise RunFailed(f"breaking column drift: {drift}")
+
+        watermark = str(client.metadata(legacy.DATASET_ID).get("rowsUpdatedAt"))
+        unchanged = not force and last is not None and last["watermark_to"] == watermark
+
+        async with conn.transaction():
+            if unchanged:
+                # The dataset is frozen, so this is every run after the first.
+                counts["skipped"] = "source unchanged since the last run"
+                await conn.execute(
+                    "update source set last_success_at = now() where id = $1", src["id"]
+                )
+            else:
+                rows, watermark = _fetch(client, legacy.DATASET_ID, watermark)
+                _check_count(client, legacy.DATASET_ID, rows, last_rows)
+                counts["rows"] = len(rows)
+                rows = [r for r in rows if legacy.usable(r)]
+                counts["rows_unusable"] = counts["rows"] - len(rows)
+
+                ids = legacy.record_ids(rows)
+                raw_ids, counts["raw_new"] = await raw.store(
+                    conn,
+                    root=root,
+                    source_id=src["id"],
+                    source_slug=src["slug"],
+                    run_id=run_id,
+                    run_date=as_of.isoformat(),
+                    records=list(zip(ids, rows, strict=True)),
+                )
+                counts |= await legacy.crosswalk(
+                    conn,
+                    rows,
+                    legacy_source_id=src["id"],
+                    current_source_id=cur["id"],
+                    jurisdiction_id=src["jurisdiction_id"],
+                )
+
+                # From the cutover on, and for any visit the current dataset also has,
+                # the current dataset wins.
+                in_current = {
+                    r["source_inspection_id"]
+                    for r in await conn.fetch(
+                        "select source_inspection_id from inspection where source_id = $1",
+                        cur["id"],
+                    )
+                }
+                keep = [
+                    (rid, legacy.adapt(r))
+                    for rid, r in zip(ids, rows, strict=True)
+                    if date.fromisoformat(r["inspection_date"][:10]) < legacy.CUTOVER
+                    and legacy.SERIAL_PREFIX + r["inspection_serial_num"] not in in_current
+                ]
+                counts["rows_before_cutover"] = len(keep)
+                quality["unknown_values"] = king_quality([r for _, r in keep])
+                staged = king_adapter.parse([r for _, r in keep], [rid for rid, _ in keep])
+                counts |= await normalize(
+                    conn,
+                    source_id=src["id"],
+                    jurisdiction_id=src["jurisdiction_id"],
+                    jurisdiction_slug=src["jurisdiction_slug"],
+                    rating_system_id=None,  # this dataset's grade isn't the placard
+                    as_of=as_of,
+                    staged=staged,
+                    raw_ids=raw_ids,
+                    link_only=True,
+                )
+                await _mark_success(conn, src["id"], watermark)
+
+                # Older inspections can change the reproduced placard.
+                status = await _rate(conn, cur, as_of, counts, quality)
+                quality["violation_codes"] = await violation_codes.load(conn)
+    except Exception as e:
+        await _fail_run(conn, run_id, e, counts, quality)
+        raise
+    return await _finish_run(conn, run_id, status, watermark, counts, quality)
+
+
+# Order matters for `run --all`: the legacy history attaches to the current source's places.
+ADAPTERS = {king.SOURCE_SLUG: run_king, legacy.SOURCE_SLUG: run_king_legacy}

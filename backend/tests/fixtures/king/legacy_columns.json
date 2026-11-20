@@ -1,0 +1,170 @@
+[
+ {
+  "fieldName": "name",
+  "name": "name",
+  "dataTypeName": "text",
+  "position": 1
+ },
+ {
+  "fieldName": "program_identifier",
+  "name": "program_identifier",
+  "dataTypeName": "text",
+  "position": 2
+ },
+ {
+  "fieldName": "inspection_date",
+  "name": "inspection_date",
+  "dataTypeName": "calendar_date",
+  "position": 3
+ },
+ {
+  "fieldName": "description",
+  "name": "description",
+  "dataTypeName": "text",
+  "position": 4
+ },
+ {
+  "fieldName": "address",
+  "name": "address",
+  "dataTypeName": "text",
+  "position": 5
+ },
+ {
+  "fieldName": "city",
+  "name": "city",
+  "dataTypeName": "text",
+  "position": 6
+ },
+ {
+  "fieldName": "zip_code",
+  "name": "zip_code",
+  "dataTypeName": "text",
+  "position": 7
+ },
+ {
+  "fieldName": "phone",
+  "name": "phone",
+  "dataTypeName": "text",
+  "position": 8
+ },
+ {
+  "fieldName": "longitude",
+  "name": "longitude",
+  "dataTypeName": "number",
+  "position": 9
+ },
+ {
+  "fieldName": "latitude",
+  "name": "latitude",
+  "dataTypeName": "number",
+  "position": 10
+ },
+ {
+  "fieldName": "inspection_business_name",
+  "name": "inspection_business_name",
+  "dataTypeName": "text",
+  "position": 11
+ },
+ {
+  "fieldName": "inspection_type",
+  "name": "inspection_type",
+  "dataTypeName": "text",
+  "position": 12
+ },
+ {
+  "fieldName": "inspection_score",
+  "name": "inspection_score",
+  "dataTypeName": "number",
+  "position": 13
+ },
+ {
+  "fieldName": "inspection_result",
+  "name": "inspection_result",
+  "dataTypeName": "text",
+  "position": 14
+ },
+ {
+  "fieldName": "inspection_closed_business",
+  "name": "inspection_closed_business",
+  "dataTypeName": "checkbox",
+  "position": 15
+ },
+ {
+  "fieldName": "violation_type",
+  "name": "violation_type",
+  "dataTypeName": "text",
+  "position": 16
+ },
+ {
+  "fieldName": "violation_description",
+  "name": "violation_description",
+  "dataTypeName": "text",
+  "position": 17
+ },
+ {
+  "fieldName": "violation_points",
+  "name": "violation_points",
+  "dataTypeName": "number",
+  "position": 18
+ },
+ {
+  "fieldName": "business_id",
+  "name": "business_id",
+  "dataTypeName": "text",
+  "position": 19
+ },
+ {
+  "fieldName": "inspection_serial_num",
+  "name": "inspection_serial_num",
+  "dataTypeName": "text",
+  "position": 20
+ },
+ {
+  "fieldName": "violation_record_id",
+  "name": "violation_record_id",
+  "dataTypeName": "text",
+  "position": 21
+ },
+ {
+  "fieldName": "grade",
+  "name": "grade",
+  "dataTypeName": "number",
+  "position": 22
+ },
+ {
+  "fieldName": "location_point",
+  "name": "Establishment Location (Point)",
+  "dataTypeName": "point",
+  "position": 23
+ },
+ {
+  "fieldName": ":@computed_region_ujgi_eduq",
+  "name": "City Kc Area",
+  "dataTypeName": "number",
+  "position": 24
+ },
+ {
+  "fieldName": ":@computed_region_f7wi_3he5",
+  "name": "King County Council Districts (Geo Data)",
+  "dataTypeName": "number",
+  "position": 25
+ },
+ {
+  "fieldName": ":@computed_region_pg2z_4vz6",
+  "name": "Zip Codes",
+  "dataTypeName": "number",
+  "position": 26
+ },
+ {
+  "fieldName": ":@computed_region_6hpt_4ha3",
+  "name": "2017 Census Tracts WA State",
+  "dataTypeName": "number",
+  "position": 27
+ },
+ {
+  "fieldName": ":@computed_region_bbb8_e7ty",
+  "name": "CDC Social Vulnerability Index (CDCSVI)",
+  "dataTypeName": "number",
+  "position": 28
+ }
+]

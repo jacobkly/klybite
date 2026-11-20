@@ -13,7 +13,7 @@ Food Establishment Inspection Data from Public Health - Seattle & King County. C
 | Coverage | Jan 4, 2021 to the day before the last refresh |
 | Size | 112,173 rows, 75,628 inspections, 12,415 businesses |
 
-Older history (2006 to Nov 2025, with coordinates) lives in the frozen legacy dataset `vbyt-shxd` and comes in a later adapter.
+Older history (2006 to Nov 2025, with coordinates) lives in the frozen legacy dataset `vbyt-shxd`. See the end of this file and `legacy.py`.
 
 ## Shape
 
@@ -99,7 +99,38 @@ Missing fields are left out of the JSON row, not sent as null.
 | `mobile_food_unit.json` | MEDITERRANEAN MIX | Food truck, risk 2 |
 | `null_risk.json` | WIRED CHICK'S ESPRESSO | No risk category, yet published as Excellent |
 | `columns.json` | | The schema, for the drift test |
+| `legacy.json` | the same six | Every legacy row for those businesses, 2006 to 2025 |
+| `legacy_columns.json` | | The legacy schema |
 
 ## Drift check
 
 `klybite.ingest.socrata.diff_columns` compares `columns.json` with `EXPECTED_COLUMNS` in `klybite/ingest/king/__init__.py`. A missing or retyped column stops the run. A new column is logged. `tests/test_king_schema.py` runs it against the fixture always, and against the live API with `KLYBITE_LIVE=1`.
+
+# King County legacy: vbyt-shxd
+
+Recorded Nov 19, 2026: 278,425 rows, 2006-01-02 to 2025-11-26. Frozen since December 2025.
+
+## Differences from r878-4sxa
+
+| Field | Legacy | Current |
+| --- | --- | --- |
+| `business_id` | `PR0089260` | `PFE-PR-3147569` |
+| `inspection_serial_num` | `DA1471233` | `PFE-DA1471233`, for visits in both |
+| `inspection_closed_business` | checkbox (true or false) | `Yes` or `No` text |
+| `grade` | number 1 to 4, not the placard | the placard |
+| `description` | `Seating 13-50 - Risk Category III` | split into `seating_range` and `risk_category` |
+| `violation_record_id` | the county's own id, like `IV0539539` | none |
+| also | `phone`, `latitude`, `longitude`, `location_point`, `inspection_business_name` | `classification`, `parcel_number` |
+
+Socrata leaves null fields out of a row, so a row with no violation has no `violation_record_id` key at all.
+
+## Values
+
+- `inspection_type`: `Routine Inspection/Field Review` 231,882, `Consultation/Education - Field` 39,087, `Return Inspection` 7,037, and 419 junk rows with no type, date or serial. The junk rows are dropped.
+- `inspection_result` before 2021 adds `Incomplete`, `Not Accessible`, `Not Applicable`, `Baseline Data`, `Not Ready For Inspection` and a handful of rarer ones. All neutral, except `In Compliance` (pass) and `Not In Compliance` (fail).
+- Violation text from 2006 to 2008 (13,099 rows) has no code prefix, so `native_code` is empty. From 2009 on it uses the same 4-digit Washington codes as the current dataset.
+
+## Keys
+
+- **Violation:** `serial:violation_record_id`, or `serial:none` for a row with no violation, with a counter for repeats.
+- **Place:** linked through shared serials (11,087 of 12,455 businesses), then by exact name, street address and ZIP code. The rest are skipped.

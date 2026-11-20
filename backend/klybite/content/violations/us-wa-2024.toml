@@ -9,7 +9,7 @@
 # Loaded by `klybite-ingest violation-codes` and by every `run`.
 
 code_set = "us-wa-2024"
-sources = ["us-wa-king-socrata-r878"]
+sources = ["us-wa-king-socrata-r878", "us-wa-king-socrata-vbyt"]
 
 [[code]]
 code = "0100"

@@ -89,3 +89,12 @@ def test_live_columns_match_expected():
     r.raise_for_status()
     drift = socrata.diff_columns(king.EXPECTED_COLUMNS, socrata.trim_columns(r.json()))
     assert str(drift) == "no drift"
+
+
+def test_socrata_computed_region_columns_are_ignored():
+    columns = [
+        {"fieldName": "name", "dataTypeName": "text"},
+        {"fieldName": ":@computed_region_6hpt_4ha3", "dataTypeName": "number"},
+    ]
+    drift = socrata.diff_columns({"name": "text"}, columns)
+    assert drift.added == []

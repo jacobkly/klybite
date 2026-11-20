@@ -61,7 +61,7 @@ async def _main(args: argparse.Namespace) -> int:
         return 0
     failed = 0
     try:
-        for slug in sorted(ADAPTERS) if args.all else [args.source]:
+        for slug in list(ADAPTERS) if args.all else [args.source]:
             if slug not in ADAPTERS:
                 print(f"no adapter for {slug}. Known: {', '.join(sorted(ADAPTERS))}")
                 return 2

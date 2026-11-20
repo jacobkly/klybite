@@ -6,6 +6,11 @@ nothing. Establishments and inspections are never deleted. Violations of an
 inspection that's in this pull are replaced to match the source exactly, since a
 corrected violation shows up under a new key.
 
+With `link_only`, the source can only add inspections to places that are already
+linked to it. Unlinked businesses are skipped and place details are left alone,
+apart from widening the first and last seen dates. The legacy King County history
+uses this.
+
 Runs inside the caller's transaction.
 """
 
@@ -55,6 +60,40 @@ _VIOL_COLS = """
 """
 
 
+_UPDATE_EST = """
+    update establishment e set
+      name = s.name, name_normalized = s.name_normalized, display_name = s.display_name,
+      address_line1 = s.address_line1, locality = s.locality, region = s.region,
+      postal_code = s.postal_code, country_code = s.country_code,
+      establishment_type = s.establishment_type, native_type = s.native_type,
+      risk_level = s.risk_level, native_risk_category = s.native_risk_category,
+      native_attributes = s.native_attributes,
+      first_seen_at = least(e.first_seen_at, s.first_seen),
+      last_seen_at = greatest(e.last_seen_at, s.last_seen)
+    from stg_est s
+    where e.id = s.establishment_id and s.public_id is null
+      and (e.name, e.name_normalized, e.display_name, e.address_line1, e.locality,
+           e.region, e.postal_code, e.country_code, e.establishment_type, e.native_type,
+           e.risk_level, e.native_risk_category, e.native_attributes,
+           least(e.first_seen_at, s.first_seen), greatest(e.last_seen_at, s.last_seen))
+      is distinct from
+          (s.name, s.name_normalized, s.display_name, s.address_line1, s.locality,
+           s.region, s.postal_code, s.country_code, s.establishment_type, s.native_type,
+           s.risk_level, s.native_risk_category, s.native_attributes,
+           e.first_seen_at, e.last_seen_at)
+"""
+# Only the seen dates, for a source that adds history but doesn't own the details.
+_SEEN_ONLY = """
+update establishment e set
+  first_seen_at = least(e.first_seen_at, s.first_seen),
+  last_seen_at = greatest(e.last_seen_at, s.last_seen)
+from stg_est s
+where e.id = s.establishment_id
+  and (least(e.first_seen_at, s.first_seen), greatest(e.last_seen_at, s.last_seen))
+  is distinct from (e.first_seen_at, e.last_seen_at)
+"""
+
+
 async def _temp(conn: asyncpg.Connection, name: str, cols: str, records: list[tuple]) -> None:
     await conn.execute(f"drop table if exists {name}")
     await conn.execute(f"create temp table {name} ({cols}) on commit drop")
@@ -72,6 +111,7 @@ async def normalize(
     as_of: date,
     staged: list[StagedEstablishment],
     raw_ids: dict[str, int],
+    link_only: bool = False,
 ) -> dict[str, int]:
     links = {
         r["source_business_id"]: r["establishment_id"]
@@ -89,9 +129,13 @@ async def normalize(
     }
 
     est_rows, insp_rows, viol_rows = [], [], []
+    skipped = 0
     for e in staged:
         eid = links.get(e.source_business_id)
         pid = None
+        if eid is None and link_only:
+            skipped += 1
+            continue
         if eid is None:
             eid = uuid.uuid4()
             pid = public_id(jurisdiction_slug, e.source_business_id, taken)
@@ -128,6 +172,8 @@ async def normalize(
     await _temp(conn, "stg_insp", _INSP_COLS, insp_rows)
     await _temp(conn, "stg_viol", _VIOL_COLS, viol_rows)
     counts: dict[str, int] = {}
+    if link_only:
+        counts["establishments_skipped"] = skipped
 
     counts["establishments_new"] = _n(
         await conn.execute(
@@ -156,30 +202,7 @@ async def normalize(
         source_id,
     )
     counts["establishments_updated"] = _n(
-        await conn.execute(
-            """
-            update establishment e set
-              name = s.name, name_normalized = s.name_normalized, display_name = s.display_name,
-              address_line1 = s.address_line1, locality = s.locality, region = s.region,
-              postal_code = s.postal_code, country_code = s.country_code,
-              establishment_type = s.establishment_type, native_type = s.native_type,
-              risk_level = s.risk_level, native_risk_category = s.native_risk_category,
-              native_attributes = s.native_attributes,
-              first_seen_at = least(e.first_seen_at, s.first_seen),
-              last_seen_at = greatest(e.last_seen_at, s.last_seen)
-            from stg_est s
-            where e.id = s.establishment_id and s.public_id is null
-              and (e.name, e.name_normalized, e.display_name, e.address_line1, e.locality,
-                   e.region, e.postal_code, e.country_code, e.establishment_type, e.native_type,
-                   e.risk_level, e.native_risk_category, e.native_attributes,
-                   least(e.first_seen_at, s.first_seen), greatest(e.last_seen_at, s.last_seen))
-              is distinct from
-                  (s.name, s.name_normalized, s.display_name, s.address_line1, s.locality,
-                   s.region, s.postal_code, s.country_code, s.establishment_type, s.native_type,
-                   s.risk_level, s.native_risk_category, s.native_attributes,
-                   e.first_seen_at, e.last_seen_at)
-            """
-        )
+        await conn.execute(_SEEN_ONLY if link_only else _UPDATE_EST)
     )
 
     rows = await conn.fetch(
