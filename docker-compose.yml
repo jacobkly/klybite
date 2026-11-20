@@ -1,5 +1,5 @@
 # Local dev: Postgres with PostGIS plus the API.
-# In production the API points DATABASE_URL at Supabase and the db service isn't used.
+# Production runs this same stack on the home server. Postgres is never exposed publicly.
 services:
   db:
     image: postgis/postgis:17-3.5
