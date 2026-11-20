@@ -23,7 +23,7 @@ Status: draft (round 2)
 
 ## 2. References
 
-Status: draft (round 7)
+Status: draft (round 8)
 
 Jacob is browsing 21st.dev (community React and shadcn component gallery) for more. Image files live in `design/references/` in the main checkout (gitignored). Each one is logged here so the notes survive.
 
@@ -35,7 +35,7 @@ Jacob is browsing 21st.dev (community React and shadcn component gallery) for mo
 | R4 | Supabase dashboard (shadcn/ui) | Clean, minimal UI. Jacob notes shadcn itself may not apply here | (to dig into) |
 | R5 | YouTube | Spacious, simple | (to dig into) |
 | R6 | Yelp, Restaurants mega menu (`yelp-category-menu.png`) | A grid of categories, each with a simple line icon and a short label. Ratings and search on Yelp are decent | Yelp pages overall feel congested and mass-produced. Klybite has no cuisine data, so categories would have to come from place type and feeds instead |
-| R7 | Dark agency hero (`dark-agency-hero.png`) | Near-black page, big tight sans headline, white solid pill button next to a dark ghost pill, dark rounded cards with hairline borders, small pill tags | Jacob may have meant this one as unrelated. Confirm |
+| R7 | Dark agency hero (`dark-agency-hero.png`) | Near-black page, big tight sans headline, white solid pill button next to a dark ghost pill, dark rounded cards with hairline borders, small pill tags | Round 8: Jacob isn't sure if this was the unrelated one. Treat it as a weak reference and don't lean on it |
 | R8 | Glass finance dashboard (`glass-finance-dashboard.webp`) | **The glassmorphism look he means.** Frosted dark panels over a blurred photo, big clear numbers, line icons in rounded squares, roomy rows, floating pill tab bar at the bottom | Reads a bit "AI-ish" and the content is wrong for us. Wants the look, made minimal for Klybite |
 | R9 | Clean sign-in (`clean-sign-in.webp`) | "Just clean UI." Big light headline, generous space, thin outlined rounded inputs, very little on screen | (none given) |
 | R10 | Glass pill nav (`glass-pill-nav.png`) | Floating light pill nav, line icon plus label, active item is its own glass bubble with a soft iridescent edge | (none given) |
@@ -56,7 +56,7 @@ Locked: MapLibre GL JS, OpenFreeMap tiles (Liberty, Positron, Bright, or a custo
 
 ## 4. Pins and clusters
 
-Status: draft (round 7)
+Status: draft (round 8)
 
 Data to design for: ~9–12k pins in King County. Tiers A, B, C, D, NEW, UNRATED. 74% of rated places are A. Stacked addresses (Lumen Field has 88 permits). Closure flag. Food trucks often have no pin.
 
@@ -67,11 +67,11 @@ Data to design for: ~9–12k pins in King County. Tiers A, B, C, D, NEW, UNRATED
 - Stacked pins at one address: same as an unsplittable cluster. Tap opens the list of every permit there (Lumen Field's 88).
 - **Selected state (proposed):** the pin grows a little (about 1.2x), gets a white ring and a soft shadow, and moves to the top of the stack. Other pins stay as they are. On phone the map pans so the pin sits above the sheet.
 - **Closed recently (round 7, proposed look):** the strongest warning on the map. Jacob: "this is like something really bad." A distinct marker that's never small or calm: a dark red badge with a closed mark, always drawn on top of other pins and never hidden inside a cluster count without a hint. Uses flag `1` from the pin row. Permanently closed places (flag `2`) stay hidden by default.
-- **Old inspection on pins:** open. See the age flag in section 5. The pin row doesn't carry a last inspection date today, so showing it on pins would need a data change (section 14).
+- **Old inspection on pins: no (round 8).** The age flag lives on cards and the place page only. Pins stay clean.
 
 ## 5. Rating visuals
 
-Status: draft (round 7)
+Status: draft (round 8)
 
 Data to design for: Klybite tier, official King County label (Excellent, Good, Okay, Needs To Improve, Not Rated, Rating Not Available), percentile, trend, confidence, override reason. Real case: The Latona is Klybite B, officially Good, percentile 13, improving.
 
@@ -94,15 +94,15 @@ Proposed details:
 - **Trend:** a small arrow plus a word: "Improving", "Steady", "Slipping". Hidden for not_enough_data. Never color alone.
 - **Confidence:** a small line on the place page: "Based on 3 inspections in the last 2 years." No meter or stars.
 - **Override reason:** a recent closure gets the closure banner (section 12). Repeat follow-ups get a short note: "Needed several follow-up visits recently."
-- **NEW (round 7, open):** Jacob would rather show the rating Klybite has and flag that it's old, with an orange flag saying how long it's been. The agent's concern: NEW means the engine didn't have enough recent routine inspections to compute a tier, so there's no Klybite letter to show. Inventing one would go against "hide, don't guess" and would be a rating-method change in the backend. Proposed instead: NEW shows a neutral "Not enough recent inspections" badge, the official rating, the latest inspection result, and the orange age flag. Final call in round 8.
-- **Age flag (round 7, proposed):** an orange flag with plain time: "Last inspected 1 year 6 months ago". It can show on any place, not only NEW, once the last inspection is older than a threshold (12 months suggested, Jacob to confirm). Jacob's reasoning: if King County's rating rests on old inspections, that's worth a warning, and it's part of why Klybite has its own rating.
+- **NEW (round 8):** a neutral badge, not a letter, plus the official rating, the latest inspection result and the age flag when it applies. No made-up tier ("hide, don't guess"). Jacob's must-have: **it has to be clear that NEW is about inspections, not about the place being new.** So the badge never says just "New" in the UI. It says "Not enough recent inspections", and the place page adds how long King County has had it on record when the data allows ("On King County's records since 2014"). King County's data has no opening date, so the earliest inspection on record is the closest thing. It needs a small data addition (section 14). Without it, the line is simply left out.
+- **Age flag (round 8):** an orange flag with plain time: "Last inspected 1 year 6 months ago". Shows on any place, not only NEW, once the last inspection is **more than 12 months old**. **Cards and the place page only, not on map pins.** Jacob's reasoning: if King County's rating rests on old inspections, that's worth a warning, and it's part of why Klybite has its own rating.
 
 ## 6. Color
 
-Status: draft (round 7)
+Status: draft (round 8)
 
 - Direction so far: simple. Mostly neutral, with color used as highlights.
-- **Palette (proposed):** a light neutral background (pure white or a warm off-white like R12, Jacob to pick), near-black text, two or three grays, one accent color for links and the active nav item. The accent gets chosen in the directions. Glass surfaces are a white tint with blur on desktop and home only.
+- **Palette (proposed):** a **pure white** background (round 8, not the warm off-white from R12), near-black text, two or three grays, one accent color for links and the active nav item. The accent gets chosen in the directions. Glass surfaces are a white tint with blur on desktop and home only.
 - Tier colors: **muted, calm tones** that fit the glass look, or mostly monochrome where only C and D get a warm warning color. Jacob wants to see both before choosing, so the directions should show them side by side.
 - **Warning colors (proposed):** orange for "old inspection" (a caution, not a danger), a deep red for closures (the strongest signal in the app). Neither is reused for anything decorative.
 - **Severity colors (proposed):** critical violations use a muted red with a filled icon and the word "Critical". Minor ones use a muted blue with an outline icon and the word "Minor". The red and blue nod to King County's own red and blue points.
@@ -194,14 +194,14 @@ Summary:
 
 ## 10. States
 
-Status: proposed (round 7)
+Status: proposed (round 8)
 
 - **Loading:** gray skeleton shapes in the same layout as the real content. No spinners on content. The map shows the basemap first and pins fade in when the snapshot lands.
 - **Empty results:** a short line and one way forward. "No places match these filters." with a "Clear filters" button. Search: "Nothing found for 'latona'. Try a street or a ZIP code."
 - **Errors:** offline shows a small banner and keeps whatever is already loaded. A missing place (404) gets a friendly page with search. Too many requests (429) says "Klybite is busy right now. Try again in a minute." and retries quietly.
 - **No location:** the map starts on Seattle (47.6062, -122.3321). Distances are hidden and search ranks by relevance. A small "Use my location" button stays available. Location never leaves the phone.
 - **Stale data:** a calm banner, not an error. Uses `stale` from `/v1/jurisdictions`. Copy in section 12.
-- **Place with no rating (NEW, Not Rated):** neutral badge with "Not enough recent inspections", the official rating, the latest inspection result and the age flag. See section 5, final call in round 8.
+- **Place with no rating (NEW, Not Rated):** neutral badge with "Not enough recent inspections", the official rating, the latest inspection result, the age flag if it's over 12 months, and "On King County's records since" when available. See section 5.
 - **Place with no pin:** food trucks and places without coordinates (Tan Dinh Deli has none) show in search and lists with a small "No map location" note. Their page swaps the mini map for the address or "Mobile food truck".
 - **Closed recently:** the closure banner sits at the top of the place page, above everything else. Lists and cards show a red "Closed" tag.
 
@@ -221,13 +221,13 @@ Jacob accepted these defaults in round 7.
 
 ## 12. Copy tone
 
-Status: draft (round 7)
+Status: draft (round 8)
 
 Locked: plain, friendly, human. Short sentences. No em dashes or semicolons in app text. Never oversell a rating. Always point to the official record.
 
 Example strings (round 7):
 
-- **NEW:** "Not enough recent inspections for a Klybite rating yet." Then: "Last inspected May 21, 2025. Officially Okay." (Tsui Sushi Bar)
+- **NEW:** "Not enough recent inspections for a Klybite rating yet." Then: "Last inspected May 21, 2025. Officially Okay." (Tsui Sushi Bar). One tap explains: "This doesn't mean the place is new. King County hasn't done enough routine inspections here lately for us to rate it." With the data: "On King County's records since 2014."
 - **Age flag:** "Last inspected 1 year 6 months ago." Short form for cards: "1.5 years since last inspection."
 - **Ratings disagree (two options, Jacob decides later):**
   - Short: "Klybite looks at more than one inspection, so the ratings can differ."
@@ -250,10 +250,6 @@ Status: draft (round 6)
 
 ### Open questions
 
-- **NEW handling** (round 8): neutral "Not enough recent inspections" badge plus latest result plus age flag (agent's recommendation), or ask the backend for a provisional tier (a rating-method change that goes against "hide, don't guess").
-- **Age flag threshold and placement** (round 8): 12 months suggested. Cards and place page only, or on pins too (needs a data change).
-- **Light background** (round 8): pure white or a warm off-white like R12.
-- **R7** (round 8): confirm whether the dark agency hero was the unrelated one.
 - Ratings-differ copy: short or specific. Jacob decides later, both get mocked.
 - Tier colors: muted vs monochrome with warm warnings. Decide by seeing both in the directions.
 - Cluster "has a C or D inside" hint: tried in the directions.
@@ -265,11 +261,12 @@ Status: draft (round 6)
 
 ### Data gaps for the root agent
 
-All still candidates. Confirm with Jacob before sending.
+Confirmed by Jacob in round 8. He hands these to the root agent.
 
 - **Local context around a place.** The contract has the 5 nearest places and ZIP-level stats. To show "this place is an A but most places within a few blocks are C or D", a tier mix within a fixed radius (for example 500 m) would read better than a ZIP average.
 - **Violation category.** The PRD schema has `violation_code.category`, but the contract's violations don't expose it. A category (for example temperature, handwashing, pests) would let the UI group violations and show a short human-written blurb before AI explanations exist.
-- **Inspection age on pins.** Only if Jacob wants the age flag on the map. The pin row has no last inspection date. A new flag bit (for example "last inspection older than 12 months") would cover it without growing the snapshot much.
+- **On record since.** The earliest inspection date on file for each place (for example `first_inspection_date` on PlaceSummary or the place response). Used to say "On King County's records since 2014" so NEW doesn't read as a brand new place. The inspections endpoint is paged, so the frontend can't cheaply find this itself. King County's data has no opening date, and the legacy dataset starts in 2006, so this is "earliest on record", not "opened".
+- Not needed: inspection age on pins. Jacob chose cards and place page only, and `last_inspection_date` is already on PlaceSummary.
 
 ### Decisions log
 
@@ -311,6 +308,11 @@ All still candidates. Confirm with Jacob before sending.
 | 2026-11-19 | Violations without plain English show code, severity and points, not just "coming soon" | 12 |
 | 2026-11-19 | Accessibility defaults accepted (AA, sentence labels, 44 px targets, text scaling, keyboard) | 11 |
 | 2026-11-19 | Both ratings-differ copy options get mocked. Jacob picks later | 12 |
+| 2026-11-19 | NEW gets a neutral badge, no made-up tier, and copy that says it's about inspections, not a new place | 5, 12 |
+| 2026-11-19 | Age flag after 12 months, on cards and the place page only, not on pins | 4, 5 |
+| 2026-11-19 | Pure white background, not warm off-white | 6 |
+| 2026-11-19 | Data gaps (local context, violation category, on record since) go to the root agent via Jacob | 14 |
+| 2026-11-19 | R7 is a weak reference, not leaned on | 2 |
 
 ---
 
