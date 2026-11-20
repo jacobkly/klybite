@@ -1,0 +1,122 @@
+[
+ {
+  "fieldName": "name",
+  "name": "Name",
+  "dataTypeName": "text",
+  "position": 1
+ },
+ {
+  "fieldName": "program_identifier",
+  "name": "Program Identifier",
+  "dataTypeName": "text",
+  "position": 2
+ },
+ {
+  "fieldName": "inspection_date",
+  "name": "Inspection Date",
+  "dataTypeName": "calendar_date",
+  "position": 3
+ },
+ {
+  "fieldName": "classification",
+  "name": "Classification",
+  "dataTypeName": "text",
+  "position": 4
+ },
+ {
+  "fieldName": "address",
+  "name": "Address",
+  "dataTypeName": "text",
+  "position": 5
+ },
+ {
+  "fieldName": "city",
+  "name": "City",
+  "dataTypeName": "text",
+  "position": 6
+ },
+ {
+  "fieldName": "zip_code",
+  "name": "Zip Code",
+  "dataTypeName": "text",
+  "position": 7
+ },
+ {
+  "fieldName": "inspection_type",
+  "name": "Inspection Type",
+  "dataTypeName": "text",
+  "position": 10
+ },
+ {
+  "fieldName": "inspection_score",
+  "name": "Inspection Score",
+  "dataTypeName": "number",
+  "position": 11
+ },
+ {
+  "fieldName": "inspection_result",
+  "name": "Inspection Result",
+  "dataTypeName": "text",
+  "position": 12
+ },
+ {
+  "fieldName": "inspection_closed_business",
+  "name": "Inspection Closed Business",
+  "dataTypeName": "text",
+  "position": 13
+ },
+ {
+  "fieldName": "seating_range",
+  "name": "Seating Range",
+  "dataTypeName": "text",
+  "position": 14
+ },
+ {
+  "fieldName": "risk_category",
+  "name": "Risk Category",
+  "dataTypeName": "text",
+  "position": 15
+ },
+ {
+  "fieldName": "violation_type",
+  "name": "Violation Type",
+  "dataTypeName": "text",
+  "position": 16
+ },
+ {
+  "fieldName": "violation_description",
+  "name": "Violation Description",
+  "dataTypeName": "text",
+  "position": 17
+ },
+ {
+  "fieldName": "violation_points",
+  "name": "Violation Points",
+  "dataTypeName": "number",
+  "position": 18
+ },
+ {
+  "fieldName": "grade",
+  "name": "Grade",
+  "dataTypeName": "text",
+  "position": 19
+ },
+ {
+  "fieldName": "parcel_number",
+  "name": "Parcel Number",
+  "dataTypeName": "text",
+  "position": 20
+ },
+ {
+  "fieldName": "business_id",
+  "name": "Business_ID",
+  "dataTypeName": "text",
+  "position": 21
+ },
+ {
+  "fieldName": "inspection_serial_num",
+  "name": "Inspection_Serial_Num",
+  "dataTypeName": "text",
+  "position": 22
+ }
+]

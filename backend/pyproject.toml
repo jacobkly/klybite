@@ -34,3 +34,4 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["live: hits a real source API, runs only with KLYBITE_LIVE=1"]
