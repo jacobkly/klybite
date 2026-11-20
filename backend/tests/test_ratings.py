@@ -157,3 +157,36 @@ def test_percentiles_with_ties():
         {a: Decimal(0), b: Decimal(0), c: Decimal("3.33"), d: Decimal("16.25")}
     )
     assert got == {a: 100, b: 100, c: 50, d: 25}
+
+
+# --- Trend ---------------------------------------------------------------------
+
+
+def _trend(history):
+    p = params()
+    current = kly_wa.rate(history, "medium", AS_OF, p)
+    return kly_wa.trend(history, "medium", current, AS_OF, p)
+
+
+def test_trend_improving_compares_with_a_year_ago():
+    history = [
+        ins("2024-12-01", 40),
+        ins("2025-06-01", 40),
+        ins("2026-03-01", 0),
+        ins("2026-09-01", 0),
+    ]
+    then, past, direction = _trend(history)
+    assert then == date(2025, 11, 19)
+    assert past.tier == "D" and direction == "improving"
+
+
+def test_trend_declining_and_steady():
+    worse = [ins("2025-01-01"), ins("2025-06-01"), ins("2026-03-01", 30), ins("2026-09-01", 30)]
+    assert _trend(worse)[2] == "declining"
+    same = [ins("2025-01-01", 5), ins("2025-06-01"), ins("2026-03-01", 5), ins("2026-09-01")]
+    assert _trend(same)[2] == "steady"
+
+
+def test_trend_needs_a_rating_a_year_ago():
+    _, past, direction = _trend([ins("2026-03-01"), ins("2026-09-01")])
+    assert past.tier == "NEW" and direction == "not_enough_data"

@@ -101,6 +101,7 @@ async def test_full_run_then_rerun_changes_nothing(db, tmp_path):
     assert c["published_ratings_new"] == 6
     assert c["klybite_ratings_written"] == 6
     assert c["reproduced_ratings_written"] == 5
+    assert c["trends_written"] == 6
 
     q = first["quality"]["ratings"]
     assert q["published_agreement"] == 1.0
@@ -115,6 +116,7 @@ async def test_full_run_then_rerun_changes_nothing(db, tmp_path):
     assert second["counts"]["skipped"]
     assert second["counts"]["klybite_ratings_written"] == 0
     assert second["counts"]["reproduced_ratings_written"] == 0
+    assert second["counts"]["trends_written"] == 0
 
     # Forced full pull of the same data: still no changes anywhere
     third = await run_king(db, client=fake_client(rows), root=tmp_path, today=TODAY, force=True)
@@ -124,6 +126,7 @@ async def test_full_run_then_rerun_changes_nothing(db, tmp_path):
         "establishments_new", "establishments_updated", "inspections_new",
         "inspections_updated", "violations_new", "violations_updated", "violations_removed",
         "published_ratings_new", "klybite_ratings_written", "reproduced_ratings_written",
+        "trends_written",
     ):  # fmt: skip
         assert c3[k] == 0, k
     assert await db.fetchval("select max(updated_at) from establishment") == stamp

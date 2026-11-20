@@ -107,6 +107,29 @@ async def write_klybite(
     return int(status.rsplit(" ", 1)[-1])
 
 
+async def write_trends(conn: asyncpg.Connection, method: str, trends: dict[UUID, tuple]) -> int:
+    """trends: establishment_id -> (compared_to, past_tier, past_metric, direction).
+    A row changes only when the past tier, metric or direction changes."""
+    status = await conn.execute(
+        """
+        insert into klybite_trend (establishment_id, method_version, compared_to, past_tier,
+          past_metric, direction)
+        select eid, $1, d, t, m, dir
+        from unnest($2::uuid[], $3::date[], $4::text[], $5::numeric[], $6::text[])
+          as r (eid, d, t, m, dir)
+        on conflict (establishment_id, method_version) do update set
+          compared_to = excluded.compared_to, past_tier = excluded.past_tier,
+          past_metric = excluded.past_metric, direction = excluded.direction
+        where (klybite_trend.past_tier, klybite_trend.past_metric, klybite_trend.direction)
+          is distinct from (excluded.past_tier, excluded.past_metric, excluded.direction)
+        """,
+        method,
+        list(trends),
+        *[[v[i] for v in trends.values()] for i in range(4)],
+    )
+    return int(status.rsplit(" ", 1)[-1])
+
+
 async def write_reproduced(
     conn: asyncpg.Connection, rating_system_id: UUID, as_of: date, values: dict[UUID, tuple]
 ) -> int:
@@ -168,6 +191,11 @@ async def rate_jurisdiction(
         for eid, t in tiers.items()
     }
     counts = {"klybite_ratings_written": await write_klybite(conn, method, as_of, results)}
+    trends = {}
+    for eid, t in tiers.items():
+        then, past, direction = kly_wa.trend(histories.get(eid, []), risk[eid], t, as_of, params)
+        trends[eid] = (then, past.tier, past.metric, direction)
+    counts["trends_written"] = await write_trends(conn, method, trends)
     tier_counts: dict[str, int] = defaultdict(int)
     for t in tiers.values():
         tier_counts[t.tier] += 1

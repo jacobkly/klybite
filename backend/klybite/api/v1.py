@@ -23,7 +23,6 @@ METHOD = kly_wa.VERSION
 SEVERITY = {"critical": "critical", "non_critical": "minor", "unknown": "unknown"}
 INSPECTION_TYPE = {"consultation": "educational"}
 STATUS = {"active": "open", "closed_permanently": "closed", "unknown": "unknown"}
-TREND_POINTS = 5  # avg red points change that counts as improving or declining
 CACHE = "public, max-age=300, stale-while-revalidate=86400"
 _CODE_PREFIX = re.compile(r"^\d{3,4}\s*-\s*")
 _params: dict[str, kly_wa.Params] = {}
@@ -400,7 +399,7 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
             "as_of": r["k_as_of"],
         }
         p = await _params_for(conn, METHOD)
-        trend = _trend(history, r["risk_level"], r["k_as_of"], p, r["metric"])
+        trend = _trend(history, r["risk_level"], r["k_as_of"], p)
 
     loc = data["location"]
     official = next((s["attribution_url"] for s in sources if s["attribution_url"]), None)
@@ -433,22 +432,11 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
     return {"data": data, "meta": _meta(sources)}
 
 
-def _trend(history: list[Insp], risk: str, as_of: date, p: kly_wa.Params, metric) -> dict:
+def _trend(history: list[Insp], risk: str, as_of: date, p: kly_wa.Params) -> dict:
     """Current average vs 12 months ago, plus the tier after each routine inspection in
     the last 3 years."""
-    then = kly_wa.months_ago(as_of, 12)
-    past = kly_wa.rate(history, risk, then, p)
-    if metric is None or past.metric is None:
-        direction = "not_enough_data"
-    else:
-        diff = metric - past.metric
-        direction = (
-            "improving"
-            if diff <= -TREND_POINTS
-            else "declining"
-            if diff >= TREND_POINTS
-            else "steady"
-        )
+    current = kly_wa.rate(history, risk, as_of, p)
+    then, _, direction = kly_wa.trend(history, risk, current, as_of, p)
     start = kly_wa.months_ago(as_of, 36)
     days = sorted({i.date for i in routine(history) if start <= i.date < as_of} | {as_of})
     points = []

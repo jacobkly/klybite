@@ -25,6 +25,8 @@ from klybite.ratings import Insp, routine
 
 VERSION = "kly-wa-v1"
 TIER_ORDER = ["A", "B", "C", "D"]
+TREND_MONTHS = 12
+TREND_POINTS = 5  # change in avg red points that counts as improving or declining
 
 
 @dataclass(frozen=True)
@@ -93,6 +95,23 @@ def rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
     known = risk_level in ("high", "medium", "low")
     confidence = "high" if len(used) == n and known else "medium"
     return Tier(tier, metric, [i.id for i in used], confidence, override)
+
+
+def trend(
+    history: list[Insp], risk_level: str, current: Tier, as_of: date, p: Params
+) -> tuple[date, Tier, str]:
+    """The tier 12 months before as_of, and whether the place is improving, steady or
+    declining. Compares the average red points now and then."""
+    then = months_ago(as_of, TREND_MONTHS)
+    past = rate(history, risk_level, then, p)
+    if current.metric is None or past.metric is None:
+        return then, past, "not_enough_data"
+    diff = current.metric - past.metric
+    if diff <= -TREND_POINTS:
+        return then, past, "improving"
+    if diff >= TREND_POINTS:
+        return then, past, "declining"
+    return then, past, "steady"
 
 
 def percentiles(metrics: dict[UUID, Decimal]) -> dict[UUID, int]:
