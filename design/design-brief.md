@@ -54,12 +54,14 @@ Locked: MapLibre GL JS, OpenFreeMap tiles (Liberty, Positron, Bright, or a custo
 
 ## 4. Pins and clusters
 
-Status: empty
+Status: draft (round 4)
 
 Data to design for: ~9–12k pins in King County. Tiers A, B, C, D, NEW, UNRATED. 74% of rated places are A. Stacked addresses (Lumen Field has 88 permits). Closure flag. Food trucks often have no pin.
 
+- **Hierarchy by tier (round 4, option B).** A pins are small and calm. B, C and D are bigger and stand out, so the map shows the places worth a second look. A must still look good, not dull.
+- Recommended on top of that: plain dots when zoomed far out, letters appear as you zoom in (keeps it light and fast).
 - Shape and size:
-- Tier encoding (never color alone):
+- Tier encoding (never color alone): the letter is always available. Size adds a second signal.
 - Clusters:
 - Stacked pins at one address:
 - Selected state:
@@ -76,8 +78,10 @@ Round 3 notes:
 - **The Klybite rating is the hero.** One big, quick signal, and the official rating sits as a quieter line under it (option A).
 - It must look and work the same everywhere: pins, lists, place page and share page.
 - It should be understood by anyone at a glance, and ideally feel unique to Klybite.
-- **Letters**, not words like "Great" or "Fair", and not a score out of 100 (too statistical and commercial). Jacob is open to going down to F. See open questions.
+- **Letters**, not words like "Great" or "Fair", and not a score out of 100 (too statistical and commercial).
 - Later jurisdictions with pass/fail ratings will need a short explanation next to the rating.
+- **A to D confirmed (round 4)**, plus NEW and UNRATED. Matches the engine. No F.
+- The letter gets its own Klybite look so nobody mistakes it for an official letter grade (NYC and others post their own).
 
 - Klybite tier:
 - Official rating:
@@ -87,11 +91,11 @@ Round 3 notes:
 
 ## 6. Color
 
-Status: draft (round 3)
+Status: draft (round 4)
 
 - Direction so far: simple. Mostly neutral, with color used as highlights.
 - Palette:
-- Tier colors:
+- Tier colors: **muted, calm tones** that fit the glass look, or mostly monochrome where only C and D get a warm warning color. Jacob wants to see both before choosing, so the directions should show them side by side.
 - Severity colors (critical, minor):
 - Light and dark mode: **both**, following the system setting. Dark mode is a very dark gray, not pure black.
 - Contrast targets:
@@ -202,10 +206,12 @@ Status: empty
 ### Open questions
 
 - Before directions: research what makes map and search UIs feel great (hover actions, sheet behavior, map motion) and bring concrete patterns to Jacob. He asked for this.
-- Letter scale: A to D (today's engine) or A to F. Going to F changes the rating method, which belongs to the backend, so it goes to the root agent if Jacob picks it.
-- Letter grades can clash with official letter grades in other places (for example New York City posts A, B and C). Klybite's letter needs its own look so nobody mistakes it for an official grade.
-- Where the reference images live. `design/references/` is gitignored (checked), but C: has under 9 GB free. Jacob would rather keep them on another drive.
+- Tier colors: muted vs monochrome with warm warnings. Decide by seeing both in the directions.
 - Risk: this glass style is very common right now and can look generic. Klybite's own character should come from the map, pins and rating visuals.
+
+### Parked ideas (not designed for)
+
+- **Combine inspection ratings with user review stars** (Jacob, round 4). For example, 5 stars plus an A means a great pick. Parked because review data is a non-government source. It breaks the project's government-data-only default and its license terms are a problem: Google and Yelp terms generally forbid storing or mixing their data. It also crosses the PRD non-goal of no user reviews. It would need Jacob's explicit approval and a license check, and it's a backend question first. No design work until then.
 
 ### Data gaps for the root agent
 
@@ -229,3 +235,8 @@ Status: empty
 | 2026-11-19 | Light and dark mode, follow the system. Dark is a very dark gray | 6 |
 | 2026-11-19 | Klybite rating is the hero with the official rating as a quieter line under it | 5 |
 | 2026-11-19 | Klybite rating uses letters, not words or a score out of 100 | 5 |
+| 2026-11-19 | Reference images stay in `design/references/` on C: (small, gitignored) | 2 |
+| 2026-11-19 | Scale is A to D plus NEW and UNRATED. No F | 5 |
+| 2026-11-19 | Pins: A small and calm, B to D bigger and more visible | 4 |
+| 2026-11-19 | Tier colors are calm. Muted vs monochrome-with-warnings decided by seeing both | 6 |
+| 2026-11-19 | Review-star blending parked pending approval and a license check | 14 |
