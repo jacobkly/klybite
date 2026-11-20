@@ -34,6 +34,13 @@ Edit `.env`:
 
 Never commit `.env`.
 
+The ingest job runs as an unprivileged user with uid 10001. Give it the data folders:
+
+```sh
+mkdir -p data/raw data/export
+sudo chown -R 10001 data/raw data/export
+```
+
 Start the database, apply the migrations and start the API:
 
 ```sh

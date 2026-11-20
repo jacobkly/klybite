@@ -15,8 +15,9 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY klybite ./klybite
 RUN uv sync --locked --no-dev
 
-RUN useradd --system --no-create-home app \
-    && mkdir -p /data/raw && chown app /data/raw
+# Fixed uid so the host's data folders can be given to it (see documentation/self-hosting.md)
+RUN useradd --system --uid 10001 --no-create-home app \
+    && mkdir -p /data/raw /data/export && chown app /data/raw /data/export
 ENV KLYBITE_RAW_DIR=/data/raw
 USER app
 
