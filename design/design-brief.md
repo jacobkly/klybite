@@ -62,8 +62,8 @@ Data to design for: ~9–12k pins in King County. Tiers A, B, C, D, NEW, UNRATED
 - Recommended on top of that: plain dots when zoomed far out, letters appear as you zoom in (keeps it light and fast).
 - Shape and size:
 - Tier encoding (never color alone): the letter is always available. Size adds a second signal.
-- Clusters:
-- Stacked pins at one address:
+- Clusters (round 5): tapping a cluster zooms the map in until its places split apart. If they can't split (same address), it opens a list instead: a sheet on phone, a side panel on desktop. The list can show as rows or cards. Default look is a neutral bubble with a count. A "has a C or D inside" hint gets tried in the directions, not decided yet.
+- Stacked pins at one address: same as an unsplittable cluster. Tap opens the list of every permit there (Lumen Field's 88).
 - Selected state:
 - Closed recently:
 
@@ -102,11 +102,11 @@ Status: draft (round 4)
 
 ## 7. Typography
 
-Status: empty
+Status: draft (round 5)
 
 Locked: free fonts only (Google Fonts or OFL).
 
-- Feel:
+- Feel: **clean and neutral, close to Apple's system font** (round 5). The friendliness comes from shape, space and copy, not from a rounded or quirky typeface. Jacob's other apps are bubbly, and he wants this one cleaner.
 - Typefaces:
 - Scale:
 
@@ -153,6 +153,12 @@ Round 2 notes:
 - A place-type menu (Restaurants, Food trucks, Bakeries, Markets, plus feeds like Recently inspected) is welcome as a way to go out and explore. No cuisine.
 - Navigation is a floating glass pill bar (R8, R10).
 
+Round 5 notes:
+
+- **Phone, tap a pin:** a sheet slides up about 70% of the way with the place. Swipe it the rest of the way up for the full place page. No small card on phone. The map should move so the pin stays visible above the sheet.
+- **Desktop, click a pin:** a small floating card next to the pin. Where the full place opens from there is still open (side panel or full page).
+- **Tap a cluster:** zoom in to split it. A list opens instead when it can't split (see section 4).
+
 - Where search lives:
 - Where filters live:
 - Place view, sheet or full page:
@@ -195,11 +201,11 @@ Example strings (to fill):
 
 ## 13. Brand
 
-Status: empty
+Status: draft (round 5)
 
 - Name treatment:
 - Logo and icon:
-- Tie to Klyvi and the "Kly" family:
+- Tie to Klyvi and the "Kly" family: **none**. Separate apps, nothing shared. Klyvi has no logo or colors to borrow. Klybite stands on its own.
 
 ## 14. Open questions and decisions log
 
@@ -240,3 +246,8 @@ Status: empty
 | 2026-11-19 | Pins: A small and calm, B to D bigger and more visible | 4 |
 | 2026-11-19 | Tier colors are calm. Muted vs monochrome-with-warnings decided by seeing both | 6 |
 | 2026-11-19 | Review-star blending parked pending approval and a license check | 14 |
+| 2026-11-19 | Phone pin tap opens a 70% sheet, swipe up for the full page. No small card on phone | 9 |
+| 2026-11-19 | Desktop pin click shows a small floating card | 9 |
+| 2026-11-19 | Cluster tap zooms to split. Unsplittable stacks open a list (sheet on phone, panel on desktop) | 4 |
+| 2026-11-19 | Type is clean and neutral, close to Apple's system font | 7 |
+| 2026-11-19 | No visual tie to Klyvi | 13 |
