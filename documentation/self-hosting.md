@@ -2,7 +2,7 @@
 
 Klybite runs on one machine with Docker. The production setup is a home server with the same `docker-compose.yml` used for local development, the API published through a Cloudflare Tunnel, and the ingest job on a daily timer. It costs nothing beyond the machine.
 
-There are no backups on purpose. Everything can be rebuilt from the public sources with a fresh ingest.
+There are no backups on purpose. The inspection data can be rebuilt from the public sources with a fresh ingest. User accounts are the one exception (see [accounts](#accounts-and-email)).
 
 ## What runs
 
@@ -31,6 +31,12 @@ Edit `.env`:
 | `KLYBITE_RAW_HOST_DIR` | no | Where raw source pages are kept. Default `./data/raw` |
 | `KLYBITE_EXPORT_HOST_DIR` | no | Where export zips are written. Default `./data/export` |
 | `KLYBITE_CODE_VERSION` | no | Recorded on every run, for example the git commit |
+| `RESEND_API_KEY` | for accounts | Sends sign-up and password reset emails. Without it they're printed to the API log |
+| `KLYBITE_MAIL_FROM` | for accounts | The sender, an address on a domain verified in Resend |
+| `KLYBITE_WEB_URL` | for accounts | The web app's address. Email links point here |
+| `KLYBITE_WEB_ORIGINS` | no | Sites allowed to call `/v1/auth`, comma separated. Defaults to `KLYBITE_WEB_URL` |
+| `KLYBITE_COOKIE_DOMAIN` | no | Shares the sign-in cookie between the web app and the API, for example `.example.org` |
+| `KLYBITE_COOKIE_SECURE` | no | Set to `false` only for local development over plain http |
 
 Never commit `.env`.
 
@@ -113,6 +119,14 @@ docker compose up -d api
 ```
 
 Apply migrations before starting the new API. Migrations are append-only, so this is safe to run every time.
+
+## Accounts and email
+
+Accounts live in the same Postgres as everything else. Passwords are hashed with argon2id, and sign-in uses an httpOnly cookie. Only hashes of session and email tokens are stored.
+
+Emails go through [Resend](https://resend.com). Verify a sending domain there, create an API key just for Klybite and set `RESEND_API_KEY` and `KLYBITE_MAIL_FROM`. The free plan sends 100 emails a day and 3,000 a month across the whole Resend account. Klybite limits each account to one email a minute and 5 a day per kind, so one person can't use up the quota.
+
+Unlike the inspection data, accounts can't be rebuilt from public sources. `docker compose down -v` deletes them.
 
 ## Monitoring
 

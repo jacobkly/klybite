@@ -8,9 +8,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
+from starlette.types import ASGIApp, Receive, Scope, Send
 
 from klybite import __version__
-from klybite.api import areas, chains, derived, v1, violations
+from klybite.api import areas, auth, chains, derived, v1, violations
 from klybite.api.db import open_pool
 
 
@@ -34,9 +35,33 @@ app = FastAPI(
     ),
     lifespan=lifespan,
 )
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
+
+
+class Cors:
+    """Public data can be read from any site. Account routes use a cookie, so only the
+    Klybite web app (KLYBITE_WEB_ORIGINS) may call them with credentials."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.public = CORSMiddleware(app, allow_origins=["*"], allow_methods=["GET"])
+        self.account = CORSMiddleware(
+            app,
+            allow_origins=auth.web_origins(),
+            allow_methods=["GET", "POST"],
+            allow_headers=["content-type"],
+            allow_credentials=True,
+        )
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope["path"].startswith(auth.router.prefix):
+            await self.account(scope, receive, send)
+        else:
+            await self.public(scope, receive, send)
+
+
+app.add_middleware(Cors)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.include_router(v1.router)
+app.include_router(auth.router)
 app.include_router(derived.router)
 app.include_router(chains.router)
 app.include_router(areas.router)
