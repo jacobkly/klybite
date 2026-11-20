@@ -1,0 +1,542 @@
+# Washington State inspection report items, the 4-digit set used on King County
+# reports. Official text, severity and default points are copied exactly as published
+# in King County's inspection data. Each item's category, title and explanation are
+# written by Klybite.
+#
+# Text drafted with a model has status = "llm_draft". A maintainer reviews it and
+# changes the status to "approved". Only approved text is served as final.
+#
+# Loaded by `klybite-ingest violation-codes` and by every `run`.
+
+code_set = "us-wa-2024"
+sources = ["us-wa-king-socrata-r878"]
+
+[[code]]
+code = "0100"
+severity = "critical"
+points = 5
+category = "training"
+official = "PIC present, demonstrates knowledge and performs duties to maintain AMC; certified manager on staff unless exempt"
+title = "Person in charge and certified manager"
+explanation = "Someone on shift has to know food safety and make sure it happens. Most places also need a certified food protection manager on staff."
+status = "llm_draft"
+
+[[code]]
+code = "0200"
+severity = "critical"
+points = 5
+category = "training"
+official = "Food Worker Cards current for all food workers; new food workers trained"
+title = "Food worker cards"
+explanation = "Everyone who handles food needs a current Washington food worker card. New staff need food safety training."
+status = "llm_draft"
+
+[[code]]
+code = "0300"
+severity = "critical"
+points = 25
+category = "staff_hygiene"
+official = "Proper ill worker and conditional employee practices; no ill workers present; proper reporting of illness"
+title = "Sick workers"
+explanation = "Workers with certain illnesses have to stay home or away from food, and some illnesses must be reported. Sick workers can spread illness through food."
+status = "llm_draft"
+
+[[code]]
+code = "0400"
+severity = "critical"
+points = 25
+category = "staff_hygiene"
+official = "Hands washed as required"
+title = "Handwashing"
+explanation = "Staff didn't wash their hands when they needed to, such as after using the restroom or handling raw meat."
+status = "llm_draft"
+
+[[code]]
+code = "0500"
+severity = "critical"
+points = 25
+category = "staff_hygiene"
+official = "Proper barriers used to prevent bare hand contact with ready-to-eat foods"
+title = "Bare hands on ready-to-eat food"
+explanation = "Staff touched food that won't be cooked again without gloves, tongs or another barrier."
+status = "llm_draft"
+
+[[code]]
+code = "0600"
+severity = "critical"
+points = 10
+category = "staff_hygiene"
+official = "Adequate handwashing facilities"
+title = "Handwashing sinks"
+explanation = "Handwashing sinks need to be easy to reach, stocked with soap and paper towels, and used only for handwashing."
+status = "llm_draft"
+
+[[code]]
+code = "0700"
+severity = "critical"
+points = 15
+category = "food_source"
+official = "Food obtained from approved source"
+title = "Approved food sources"
+explanation = "All food has to come from a licensed or approved supplier."
+status = "llm_draft"
+
+[[code]]
+code = "0800"
+severity = "critical"
+points = 15
+category = "food_source"
+official = "Water supply, ice from approved source"
+title = "Water and ice source"
+explanation = "Water and ice must come from a safe, approved supply."
+status = "llm_draft"
+
+[[code]]
+code = "0900"
+severity = "critical"
+points = 10
+category = "food_source"
+official = "Proper washing of fruits and vegetables"
+title = "Washing fruits and vegetables"
+explanation = "Raw fruits and vegetables need to be washed before they're cut, cooked or served."
+status = "llm_draft"
+
+[[code]]
+code = "1000"
+severity = "critical"
+points = 10
+category = "food_source"
+official = "Food in good condition, safe and unadulterated; approved additives"
+title = "Food condition"
+explanation = "Food has to be in good condition and safe to eat, without spoilage, damage or unapproved additives."
+status = "llm_draft"
+
+[[code]]
+code = "1100"
+severity = "critical"
+points = 10
+category = "food_source"
+official = "Proper disposition of returned, unsafe, or contaminated food; proper date marking procedures for food at high risk for Listeria"
+title = "Unsafe food and date marking"
+explanation = "Food that is returned, spoiled or contaminated has to be thrown out. Some ready-to-eat foods need dates so they're used in time."
+status = "llm_draft"
+
+[[code]]
+code = "1200"
+severity = "critical"
+points = 5
+category = "food_source"
+official = "Proper shellstock ID; wild mushroom ID; parasite destruction procedures for fish"
+title = "Shellfish, wild mushrooms and raw fish"
+explanation = "Shellfish need their supplier tags kept, wild mushrooms need to be identified by an expert, and fish served raw needs to be treated to kill parasites."
+status = "llm_draft"
+
+[[code]]
+code = "1300"
+severity = "critical"
+points = 15
+category = "contamination"
+official = "Food contact surfaces cleaned and sanitized; no cross contamination"
+title = "Clean surfaces and cross contamination"
+explanation = "Surfaces that touch food weren't cleaned and sanitized, or germs could spread from one food or surface to another."
+status = "llm_draft"
+
+[[code]]
+code = "1400"
+severity = "critical"
+points = 5
+category = "contamination"
+official = "Raw meats below and away from ready-to-eat food; species separated"
+title = "Raw meat storage"
+explanation = "Raw meat should be stored below and away from ready-to-eat food, and different kinds of raw meat kept apart."
+status = "llm_draft"
+
+[[code]]
+code = "1500"
+severity = "critical"
+points = 5
+category = "contamination"
+official = "Proper preparation of raw shell eggs"
+title = "Raw eggs"
+explanation = "Raw shell eggs need to be handled and cooked in ways that lower the risk of salmonella."
+status = "llm_draft"
+
+[[code]]
+code = "1600"
+severity = "critical"
+points = 25
+category = "temperature"
+official = "Proper cooling procedure"
+title = "Cooling"
+explanation = "Cooked food has to be cooled quickly enough to stop germs from growing."
+status = "llm_draft"
+
+[[code]]
+code = "1710"
+severity = "critical"
+points = 25
+category = "temperature"
+official = "Proper hot holding temperatures; less than 130 degrees Fahrenheit (F) (54 degrees Celsius (C))"
+title = "Hot holding below 130°F"
+explanation = "Hot food was kept below 130°F. Hot food needs to stay at 135°F or above."
+status = "llm_draft"
+
+[[code]]
+code = "1720"
+severity = "critical"
+points = 5
+category = "temperature"
+official = "Proper hot holding temperatures; between 130 to 134 degrees Fahrenheit (F) (54 to 56 degrees Celsius (C))"
+title = "Hot holding between 130°F and 134°F"
+explanation = "Hot food was a little too cool, between 130°F and 134°F. It needs to stay at 135°F or above."
+status = "llm_draft"
+
+[[code]]
+code = "1800"
+severity = "critical"
+points = 25
+category = "temperature"
+official = "Proper cooking time and temperature; proper use of noncontinuous cooking"
+title = "Cooking temperatures"
+explanation = "Food has to be cooked to a temperature that kills germs, and food partly cooked ahead needs extra steps."
+status = "llm_draft"
+
+[[code]]
+code = "1900"
+severity = "critical"
+points = 25
+category = "temperature"
+official = "No room temperature storage; proper use of time as a control, procedures available"
+title = "Food left at room temperature"
+explanation = "Food that needs to be kept hot or cold was left at room temperature, or time limits used instead weren't followed."
+status = "llm_draft"
+
+[[code]]
+code = "2000"
+severity = "critical"
+points = 15
+category = "temperature"
+official = "Proper reheating procedures for hot holding"
+title = "Reheating"
+explanation = "Food reheated to be kept hot has to get hot enough, fast enough."
+status = "llm_draft"
+
+[[code]]
+code = "2110"
+severity = "critical"
+points = 10
+category = "temperature"
+official = "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))"
+title = "Cold holding above 45°F"
+explanation = "Cold food was warmer than 45°F. Cold food needs to stay at 41°F or below."
+status = "llm_draft"
+
+[[code]]
+code = "2120"
+severity = "critical"
+points = 5
+category = "temperature"
+official = "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))"
+title = "Cold holding between 42°F and 45°F"
+explanation = "Cold food was a little too warm, between 42°F and 45°F. It needs to stay at 41°F or below."
+status = "llm_draft"
+
+[[code]]
+code = "2200"
+severity = "critical"
+points = 5
+category = "temperature"
+official = "Accurate thermometer provided and used to evaluate temperature of TCS foods"
+title = "Food thermometers"
+explanation = "Staff need an accurate thermometer and need to use it to check food temperatures."
+status = "llm_draft"
+
+[[code]]
+code = "2300"
+severity = "critical"
+points = 5
+category = "permits"
+official = "Proper consumer advisory posted for raw or undercooked foods"
+title = "Raw food menu warning"
+explanation = "Menus that offer raw or undercooked food, like rare burgers or oysters, need to warn customers about the risk."
+status = "llm_draft"
+
+[[code]]
+code = "2400"
+severity = "critical"
+points = 10
+category = "food_source"
+official = "Pasteurized foods used as required; prohibited foods not offered"
+title = "Pasteurized foods"
+explanation = "Some foods have to be pasteurized, especially for places that serve groups at higher risk. Some foods can't be served to those groups at all."
+status = "llm_draft"
+
+[[code]]
+code = "2500"
+severity = "critical"
+points = 10
+category = "chemicals"
+official = "Toxic substances properly identified, stored, used"
+title = "Chemicals"
+explanation = "Cleaners and other chemicals need to be labeled, stored away from food and used the right way."
+status = "llm_draft"
+
+[[code]]
+code = "2600"
+severity = "critical"
+points = 10
+category = "permits"
+official = "Compliance with valid permit; operating and risk control plans, and required written procedures"
+title = "Permit and required plans"
+explanation = "The place has to follow its permit and any plans or written procedures the health department requires."
+status = "llm_draft"
+
+[[code]]
+code = "2700"
+severity = "critical"
+points = 10
+category = "permits"
+official = "Compliance with variance; specialized processes; HACCP plan"
+title = "Special processes and food safety plans"
+explanation = "Special methods like curing, smoking or vacuum packing need approval and a written food safety plan."
+status = "llm_draft"
+
+[[code]]
+code = "2800"
+severity = "non_critical"
+points = 5
+category = "temperature"
+official = "Food received at proper temperature"
+title = "Delivery temperatures"
+explanation = "Food that needs to be kept cold or hot must arrive at a safe temperature."
+status = "llm_draft"
+
+[[code]]
+code = "2900"
+severity = "non_critical"
+points = 5
+category = "temperature"
+official = "Adequate equipment for temperature control"
+title = "Hot and cold holding equipment"
+explanation = "There has to be enough fridge, freezer and hot holding space to keep food at safe temperatures."
+status = "llm_draft"
+
+[[code]]
+code = "3000"
+severity = "non_critical"
+points = 3
+category = "temperature"
+official = "Proper thawing methods used"
+title = "Thawing"
+explanation = "Frozen food has to be thawed safely, like in the fridge or under cold running water."
+status = "llm_draft"
+
+[[code]]
+code = "3100"
+severity = "non_critical"
+points = 5
+category = "contamination"
+official = "Food properly labeled; proper date marking"
+title = "Food labels and dates"
+explanation = "Food needs to be labeled, and some food needs dates so staff know when to use or toss it."
+status = "llm_draft"
+
+[[code]]
+code = "3200"
+severity = "non_critical"
+points = 5
+category = "pests"
+official = "Insects, rodents, animals not present; entrance controlled"
+title = "Pests"
+explanation = "There were signs of insects, rodents or animals, or openings that could let them in."
+status = "llm_draft"
+
+[[code]]
+code = "3300"
+severity = "non_critical"
+points = 5
+category = "contamination"
+official = "Potential food contamination prevented during delivery, preparation, storage, display"
+title = "Protecting food from contamination"
+explanation = "Food needs to be covered and protected while it's delivered, prepared, stored and displayed."
+status = "llm_draft"
+
+[[code]]
+code = "3400"
+severity = "non_critical"
+points = 5
+category = "cleaning"
+official = "Wiping cloths properly used, stored; sanitizer concentration"
+title = "Wiping cloths and sanitizer"
+explanation = "Wiping cloths need to be stored in sanitizer, and the sanitizer needs to be at the right strength."
+status = "llm_draft"
+
+[[code]]
+code = "3500"
+severity = "non_critical"
+points = 3
+category = "staff_hygiene"
+official = "Employee cleanliness and hygiene"
+title = "Staff cleanliness"
+explanation = "Staff need clean clothes, hair restraints and good personal hygiene."
+status = "llm_draft"
+
+[[code]]
+code = "3600"
+severity = "non_critical"
+points = 3
+category = "staff_hygiene"
+official = "Proper eating, tasting, drinking, or tobacco use"
+title = "Eating, drinking and smoking"
+explanation = "Staff ate, drank, tasted food or used tobacco where they shouldn't."
+status = "llm_draft"
+
+[[code]]
+code = "3700"
+severity = "non_critical"
+points = 3
+category = "equipment"
+official = "In-use utensils properly stored"
+title = "Utensils in use"
+explanation = "Utensils being used, like scoops and tongs, need to be stored so they stay clean."
+status = "llm_draft"
+
+[[code]]
+code = "3800"
+severity = "non_critical"
+points = 3
+category = "equipment"
+official = "Utensils, equipment, linens properly stored, used, handled"
+title = "Storing utensils, equipment and linens"
+explanation = "Clean utensils, equipment and linens need to be stored and handled so they stay clean."
+status = "llm_draft"
+
+[[code]]
+code = "3900"
+severity = "non_critical"
+points = 3
+category = "equipment"
+official = "Single-use and single-service articles properly stored, used"
+title = "Single-use items"
+explanation = "Single-use items like cups, gloves and to-go containers need to be stored properly and used only once."
+status = "llm_draft"
+
+[[code]]
+code = "4000"
+severity = "non_critical"
+points = 5
+category = "equipment"
+official = "Food and nonfood surfaces properly used and constructed; cleanable"
+title = "Surfaces and equipment"
+explanation = "Equipment and surfaces need to be made of the right materials, in good repair and easy to clean."
+status = "llm_draft"
+
+[[code]]
+code = "4100"
+severity = "non_critical"
+points = 5
+category = "cleaning"
+official = "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used"
+title = "Dishwashing"
+explanation = "Dishwashing sinks or machines need to work properly, use sanitizer at the right strength, and have test strips to check it."
+status = "llm_draft"
+
+[[code]]
+code = "4200"
+severity = "non_critical"
+points = 5
+category = "cleaning"
+official = "Food-contact surfaces maintained, cleaned, sanitized"
+title = "Cleaning food-contact surfaces"
+explanation = "Surfaces that touch food, like cutting boards and slicers, need to be kept clean and sanitized."
+status = "llm_draft"
+
+[[code]]
+code = "4300"
+severity = "non_critical"
+points = 3
+category = "cleaning"
+official = "Nonfood-contact surfaces maintained and clean"
+title = "Cleaning other surfaces"
+explanation = "Surfaces that don't touch food, like shelves and equipment outsides, need to be kept clean."
+status = "llm_draft"
+
+[[code]]
+code = "4400"
+severity = "non_critical"
+points = 5
+category = "facilities"
+official = "Plumbing properly sized, installed, and maintained; proper backflow devices, indirect drains, no cross-connections"
+title = "Plumbing"
+explanation = "Plumbing has to be installed and maintained so dirty water can't flow back into clean water."
+status = "llm_draft"
+
+[[code]]
+code = "4500"
+severity = "non_critical"
+points = 5
+category = "facilities"
+official = "Sewage, wastewater properly disposed"
+title = "Sewage and wastewater"
+explanation = "Sewage and wastewater have to be disposed of properly."
+status = "llm_draft"
+
+[[code]]
+code = "4600"
+severity = "non_critical"
+points = 3
+category = "facilities"
+official = "Toilet facilities properly constructed, supplied, cleaned"
+title = "Restrooms"
+explanation = "Restrooms need to be built right, kept clean and stocked."
+status = "llm_draft"
+
+[[code]]
+code = "4700"
+severity = "non_critical"
+points = 3
+category = "facilities"
+official = "Garbage, refuse properly disposed; facilities maintained"
+title = "Garbage"
+explanation = "Garbage needs to be disposed of properly, and bins and dumpster areas kept in good shape."
+status = "llm_draft"
+
+[[code]]
+code = "4800"
+severity = "non_critical"
+points = 2
+category = "facilities"
+official = "Physical facilities properly installed, maintained, cleaned; unnecessary persons excluded from establishment"
+title = "Building upkeep"
+explanation = "Floors, walls, ceilings and the rest of the building need to be clean and in good repair. People who don't need to be in the kitchen should stay out."
+status = "llm_draft"
+
+[[code]]
+code = "4900"
+severity = "non_critical"
+points = 2
+category = "facilities"
+official = "Adequate ventilation; lighting; designated areas used"
+title = "Ventilation and lighting"
+explanation = "There needs to be enough ventilation and light, and areas used only for what they're meant for."
+status = "llm_draft"
+
+[[code]]
+code = "5000"
+severity = "non_critical"
+points = 2
+category = "permits"
+official = "Posting of permit; mobile establishment name easily visible"
+title = "Posted permit"
+explanation = "The food permit has to be posted, and food trucks need their name easy to see."
+status = "llm_draft"
+
+[[code]]
+code = "5100"
+severity = "non_critical"
+points = 0
+category = "permits"
+official = "Food safety rating placard is not posted or visible"
+title = "Food safety rating sign"
+explanation = "The food safety rating sign wasn't posted where customers can see it."
+status = "llm_draft"

@@ -244,9 +244,11 @@ async def area(
     common = await conn.fetch(
         f"""
         select v.native_code, v.severity, count(distinct v.inspection_id) as n,
-          mode() within group (order by v.original_text) as text
+          mode() within group (order by v.original_text) as text,
+          min(c.category) as category
         from violation v
         join inspection i on i.id = v.inspection_id
+        left join violation_code c on c.id = v.violation_code_id
         where i.establishment_id in ({area_ids}) and i.inspection_type = 'routine'
           and i.score is not null
           and i.inspection_date >= (now() at time zone $2)::date - interval '24 months'
@@ -278,6 +280,7 @@ async def area(
             "common_violations": [
                 {
                     "code": v["native_code"],
+                    "category": v["category"],
                     "severity": SEVERITY[v["severity"]],
                     "text": _CODE_PREFIX.sub("", v["text"], count=1),
                     "share_of_inspections": round(v["n"] / routine_24m, 3) if routine_24m else 0,

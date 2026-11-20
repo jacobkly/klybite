@@ -545,8 +545,9 @@ async def inspections(
     for v in await conn.fetch(
         """
         select v.inspection_id, v.native_code, v.severity, v.points, v.original_text,
-          t.plain_title, t.plain_explanation
+          c.code_set, c.category, t.plain_title, t.plain_explanation
         from violation v
+        left join violation_code c on c.id = v.violation_code_id
         left join violation_code_text t on t.violation_code_id = v.violation_code_id
           and t.locale = 'en-US' and t.review_status = 'approved'
         where v.inspection_id = any($1::uuid[])
@@ -564,6 +565,8 @@ async def inspections(
         viols[v["inspection_id"]].append(
             {
                 "code": v["native_code"],
+                "code_set": v["code_set"],
+                "category": v["category"],
                 "severity": SEVERITY[v["severity"]],
                 "points": _num(v["points"]),
                 "original_text": text,

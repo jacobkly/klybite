@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from klybite import __version__
-from klybite.api import areas, chains, derived, v1
+from klybite.api import areas, chains, derived, v1, violations
 from klybite.api.db import open_pool
 
 
@@ -40,6 +40,7 @@ app.include_router(v1.router)
 app.include_router(derived.router)
 app.include_router(chains.router)
 app.include_router(areas.router)
+app.include_router(violations.router)
 
 
 def problem(status: int, detail: str | None, **extra) -> JSONResponse:

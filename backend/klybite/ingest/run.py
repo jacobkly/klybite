@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 import asyncpg
 
 from klybite import chains
-from klybite.ingest import king, raw
+from klybite.ingest import king, raw, violation_codes
 from klybite.ingest.king import adapter as king_adapter
 from klybite.ingest.normalize import normalize
 from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
@@ -193,6 +193,7 @@ async def run_king(
             )
             counts |= rating_counts
             counts |= await chains.assign(conn, src["jurisdiction_id"])
+            quality["violation_codes"] = await violation_codes.load(conn)
             quality["ratings"] = rating_quality
             if not rating_quality.get("agreement_gate_passed", True):
                 status = "partial"

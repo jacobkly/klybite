@@ -1,0 +1,74 @@
+# Klybite's groups for official inspection report items. Every code set maps each of
+# its codes to one of these keys.
+#
+# Labels and blurbs are written by Klybite, not a health department. Text drafted
+# with a model has status = "llm_draft". A maintainer reviews it and changes the
+# status to "approved". Only approved text is served as final.
+#
+# Loaded by `klybite-ingest violation-codes` and by every `run`.
+
+[[category]]
+key = "training"
+label = "Food safety training"
+blurb = "Someone in charge who knows food safety, and staff with current food worker cards."
+status = "llm_draft"
+
+[[category]]
+key = "staff_hygiene"
+label = "Handwashing and staff health"
+blurb = "Washing hands, keeping bare hands off ready-to-eat food, and keeping sick workers home."
+status = "llm_draft"
+
+[[category]]
+key = "food_source"
+label = "Safe food sources"
+blurb = "Food and water from approved suppliers, in good condition, with unsafe food thrown out."
+status = "llm_draft"
+
+[[category]]
+key = "temperature"
+label = "Food temperatures"
+blurb = "Cooking, cooling, reheating and holding food at temperatures that stop germs from growing."
+status = "llm_draft"
+
+[[category]]
+key = "contamination"
+label = "Keeping food protected"
+blurb = "Keeping raw meat away from ready-to-eat food and protecting food during storage and prep."
+status = "llm_draft"
+
+[[category]]
+key = "cleaning"
+label = "Cleaning and sanitizing"
+blurb = "Clean surfaces, working dishwashing and sanitizer at the right strength."
+status = "llm_draft"
+
+[[category]]
+key = "equipment"
+label = "Utensils and equipment"
+blurb = "Utensils, equipment and single-use items stored and handled the right way."
+status = "llm_draft"
+
+[[category]]
+key = "pests"
+label = "Pests"
+blurb = "No insects, rodents or animals inside, and doors and openings that keep them out."
+status = "llm_draft"
+
+[[category]]
+key = "chemicals"
+label = "Chemicals"
+blurb = "Cleaners and other chemicals labeled and stored away from food."
+status = "llm_draft"
+
+[[category]]
+key = "facilities"
+label = "Plumbing and facilities"
+blurb = "Plumbing, restrooms, garbage, lighting and the building itself kept in good shape."
+status = "llm_draft"
+
+[[category]]
+key = "permits"
+label = "Permits and paperwork"
+blurb = "Valid permits, required plans and procedures, and the notices that must be posted."
+status = "llm_draft"

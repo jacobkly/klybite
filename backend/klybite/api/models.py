@@ -173,6 +173,10 @@ class PlainText(BaseModel):
 
 class Violation(BaseModel):
     code: str | None
+    code_set: str | None = Field(description="Which official code list the code is from.")
+    category: str | None = Field(
+        description="Klybite's group for the code, a key from /v1/violation-codes."
+    )
     severity: Literal["critical", "minor", "unknown"]
     points: float | None
     original_text: str = Field(description="Official text, with the leading code removed.")
@@ -284,6 +288,7 @@ class SimilarEnvelope(BaseModel):
 
 class AreaViolation(BaseModel):
     code: str | None
+    category: str | None = Field(description="A key from /v1/violation-codes.")
     severity: Literal["critical", "minor", "unknown"]
     text: str = Field(description="Official text, with the leading code removed.")
     share_of_inspections: float = Field(
@@ -544,3 +549,39 @@ class GridCollection(BaseModel):
     type: Literal["FeatureCollection"]
     features: list[GridFeature]
     meta: GridMeta
+
+
+class ViolationCategory(BaseModel):
+    key: str
+    label: str | None = Field(description="Null until approved, unless drafts were asked for.")
+    blurb: str | None
+    status: Literal["approved", "draft"]
+
+
+class CodeText(BaseModel):
+    title: str | None
+    explanation: str | None
+    status: Literal["approved", "draft"] = Field(
+        description="Drafts are written with a model and not yet reviewed. Don't show them "
+        "as final."
+    )
+
+
+class ViolationCode(BaseModel):
+    code_set: str
+    code: str
+    severity: Literal["critical", "minor", "unknown"]
+    default_points: float | None
+    category: str | None
+    official_text: str | None = Field(description="Exactly as the health department wrote it.")
+    plain: CodeText | None = Field(description="Klybite's plain-language version.")
+
+
+class ViolationCatalog(BaseModel):
+    categories: list[ViolationCategory]
+    codes: list[ViolationCode]
+
+
+class ViolationCatalogEnvelope(BaseModel):
+    data: ViolationCatalog
+    meta: Meta
