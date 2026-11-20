@@ -57,6 +57,10 @@ class PlaceSummary(BaseModel):
     type: str | None
     klybite: KlybiteBrief
     native: NativeBrief
+    first_inspection_date: date | None = Field(
+        description="On record since. The earliest inspection Klybite has, which can be "
+        "later than the day the place opened."
+    )
     last_inspection_date: date | None
     distance_m: int | None = None
 

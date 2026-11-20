@@ -23,6 +23,13 @@ async def test_place_detail(api, db):
     assert d["trend"]["direction"] in {"improving", "steady", "declining", "not_enough_data"}
     assert d["trend"]["history"][-1]["tier"] == "D"
     assert d["counts"]["closures"] >= 1
+    first, last = await db.fetchrow(
+        "select min(i.inspection_date), max(i.inspection_date) from inspection i "
+        "join establishment e on e.id = i.establishment_id where e.public_id = $1",
+        p,
+    )
+    assert d["first_inspection_date"] == first.isoformat()
+    assert d["last_inspection_date"] == last.isoformat()
     assert d["address"]["city"] == d["address"]["city"].title()
     # No coordinates yet, so no directions links
     assert d["location"] is None and d["links"]["google_maps"] is None

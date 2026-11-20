@@ -34,7 +34,8 @@ def _select(extra: str = "") -> str:
       e.postal_code, st_y(e.geom::geometry) as lat, st_x(e.geom::geometry) as lng,
       e.geocode_source,
       e.establishment_type, e.risk_level, e.native_attributes, e.status, e.phone,
-      e.jurisdiction_id, (e.last_seen_at at time zone 'UTC')::date as last_inspection_date,
+      e.jurisdiction_id, (e.first_seen_at at time zone 'UTC')::date as first_inspection_date,
+      (e.last_seen_at at time zone 'UTC')::date as last_inspection_date,
       k.tier, k.metric, k.percentile, k.confidence, k.override_reason, k.as_of as k_as_of,
       cardinality(k.inspections_used) as k_used, n.value as native_label,
       n.value_rank as native_rank, n.as_of as native_as_of, n.rating_system_id
@@ -88,6 +89,7 @@ def summary(r: asyncpg.Record) -> dict:
         "type": r["establishment_type"],
         "klybite": {"tier": r["tier"], "percentile": _int(r["percentile"])},
         "native": {"label": r["native_label"], "rank": r["native_rank"]},
+        "first_inspection_date": r["first_inspection_date"],
         "last_inspection_date": r["last_inspection_date"],
     }
     if "distance_m" in r.keys():
