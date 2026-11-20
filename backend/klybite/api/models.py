@@ -271,8 +271,14 @@ class AreaViolation(BaseModel):
 
 
 class AreaStats(BaseModel):
-    kind: Literal["city", "zip"]
+    kind: Literal["city", "zip", "neighborhood", "cdp", "county"]
     key: str
+    name: str
+    basis: Literal["boundary", "address"] = Field(
+        description="boundary: places whose pin is inside the area's outline. address: "
+        "places whose address has this city or ZIP code."
+    )
+    has_boundary: bool = Field(description="An outline is at /v1/areas/{kind}/{key}/boundary.")
     places: int = Field(description="Places not permanently closed.")
     rated: int
     tier_counts: dict[str, int]
@@ -419,3 +425,101 @@ class Problem(BaseModel):
     title: str
     status: int
     detail: str | None = None
+
+
+# --- areas and map layers --------------------------------------------------------------
+
+AreaKind = Literal["city", "neighborhood", "cdp", "zip", "county"]
+_KIND = (
+    "city: an incorporated city. cdp: a census designated place, a named unincorporated "
+    "community like White Center. zip: a ZIP code (Census ZCTA outline). neighborhood: "
+    "a city's own neighborhood map. county: the whole jurisdiction."
+)
+
+
+class LatLng(BaseModel):
+    lat: float
+    lng: float
+
+
+class AreaRef(BaseModel):
+    kind: AreaKind = Field(description=_KIND)
+    key: str = Field(description="Use with /v1/areas/{kind}/{key}.", examples=["federal-way"])
+    name: str
+    district: str | None = Field(description="A neighborhood's larger district, if any.")
+    jurisdiction: str
+    bbox: list[float] = Field(description="[west, south, east, north] to zoom to.")
+    center: LatLng = Field(description="A point inside the area, for a label.")
+
+
+class AreaRefListEnvelope(BaseModel):
+    data: list[AreaRef]
+    meta: Meta
+
+
+class TierCounts(BaseModel):
+    A: int
+    B: int
+    C: int
+    D: int
+    NEW: int
+    UNRATED: int
+
+
+class BoundaryProperties(BaseModel):
+    kind: AreaKind
+    key: str
+    name: str
+    district: str | None
+    jurisdiction: str
+    source: str = Field(description="census-tiger or a city GIS office, like seattle-gis.")
+    source_url: str
+    source_id: str = Field(description="Census GEOID, or the source's own name.")
+    vintage: str
+    places: int
+    rated: int
+    avg_metric: float | None = Field(description="Null with fewer than three rated places.")
+    tier_counts: TierCounts
+
+
+class Geometry(BaseModel):
+    type: Literal["Polygon", "MultiPolygon"]
+    coordinates: list
+
+
+class BoundaryFeature(BaseModel):
+    type: Literal["Feature"]
+    id: str = Field(examples=["city:federal-way"])
+    bbox: list[float]
+    geometry: Geometry
+    properties: BoundaryProperties
+    meta: Meta | None = None
+
+
+class BoundaryCollection(BaseModel):
+    type: Literal["FeatureCollection"]
+    features: list[BoundaryFeature]
+    meta: Meta
+
+
+class GridProperties(BaseModel):
+    places: int
+    rated: int
+    avg_metric: float | None = Field(description="Null with fewer than three rated places.")
+    tier_counts: TierCounts
+
+
+class GridFeature(BaseModel):
+    type: Literal["Feature"]
+    geometry: Geometry
+    properties: GridProperties
+
+
+class GridMeta(Meta):
+    cell_m: int
+
+
+class GridCollection(BaseModel):
+    type: Literal["FeatureCollection"]
+    features: list[GridFeature]
+    meta: GridMeta

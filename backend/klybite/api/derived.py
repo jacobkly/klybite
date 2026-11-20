@@ -141,24 +141,36 @@ async def similar(pid: str, conn: Conn, response: Response, limit: Limit = 5) ->
 
 @router.get("/areas/{kind}/{key}", response_model=m.AreaEnvelope, tags=["areas"])
 async def area(
-    kind: Literal["city", "zip", "neighborhood"],
+    kind: Literal["city", "zip", "neighborhood", "cdp", "county"],
     key: Annotated[str, Path(max_length=60)],
     conn: Conn,
     response: Response,
 ) -> dict:
-    """Stats for a city or ZIP code: tier mix, average red points against the whole
-    jurisdiction, top rated places and the most common violations.
+    """Stats for an area: tier mix, average red points against the whole jurisdiction,
+    top rated places and the most common violations.
 
-    Cities match the address city, so `seattle`, `Seattle` and `federal-way` all work.
-    Neighborhoods aren't available yet."""
-    if kind == "neighborhood":
-        raise HTTPException(404, "Neighborhoods aren't available yet")
+    Cities, CDPs and neighborhoods count the places inside their outline. A city with
+    no outline loaded falls back to the city in the address. ZIP codes always use the
+    address. `seattle`, `Seattle` and `federal-way` all work as keys."""
+    from klybite.api import areas  # imports this module
+
+    b = await areas.find(conn, kind, key)
     if kind == "zip":
-        col, value = "left(e.postal_code, 5)", key.strip()[:5]
+        basis, value = "address", key.strip()[:5]
+        cond = "left(e.postal_code, 5) = ${}"
+    elif b is not None:
+        basis, value = "boundary", b["id"]
+        if kind == "county":
+            cond = "e.jurisdiction_id = (select jurisdiction_id from area_boundary where id = ${})"
+        else:
+            cond = "st_covers((select geom from area_boundary where id = ${}), e.geom::geometry)"
+    elif kind == "city":
+        basis, value = "address", key.replace("-", " ").strip().upper()
+        cond = "upper(e.locality) = ${}"
     else:
-        col, value = "upper(e.locality)", key.replace("-", " ").strip().upper()
-    where = f"{col} = $2"  # the area value is always $2, $1 is the method version
-    area_ids = f"select e.id from establishment e where {col} = $1"
+        raise HTTPException(404, f"No {kind} {key}")
+    where = cond.format(2)  # the area value is always $2, $1 is the method version
+    area_ids = f"select e.id from establishment e where {cond.format(1)}"
     stats = await conn.fetchrow(
         f"""
         select count(*) filter (where {OPEN}) as places,
@@ -251,7 +263,10 @@ async def area(
     return {
         "data": {
             "kind": kind,
-            "key": value if kind == "zip" else _city(value),
+            "key": value if kind == "zip" else b["key"] if b else areas.slug(value),
+            "name": b["name"] if b else value if kind == "zip" else _city(value),
+            "basis": basis,
+            "has_boundary": b is not None,
             "places": stats["places"],
             "rated": stats["rated"],
             "tier_counts": tier_counts,

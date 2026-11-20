@@ -4,6 +4,7 @@ klybite-ingest run us-wa-king-socrata-r878 [--force]
 klybite-ingest run --all
 klybite-ingest geocode
 klybite-ingest export [us-wa-king]
+klybite-ingest boundaries us-wa-king
 
 `run` also geocodes new or changed addresses after a successful pull, then rebuilds
 the bulk exports.
@@ -20,6 +21,7 @@ import sys
 import asyncpg
 
 from klybite import export
+from klybite.ingest import boundaries
 from klybite.ingest.geocode import geocode
 from klybite.ingest.run import ADAPTERS
 
@@ -29,6 +31,14 @@ async def _main(args: argparse.Namespace) -> int:
     if args.cmd == "geocode":
         try:
             print(json.dumps({"geocode": await geocode(conn)}, indent=2))
+        finally:
+            await conn.close()
+        return 0
+    if args.cmd == "boundaries":
+        try:
+            print(
+                json.dumps({"boundaries": await boundaries.load(conn, args.jurisdiction)}, indent=2)
+            )
         finally:
             await conn.close()
         return 0
@@ -78,6 +88,8 @@ def main() -> None:
     run.add_argument("--all", action="store_true", help="every source with an adapter")
     run.add_argument("--force", action="store_true", help="pull even if the source is unchanged")
     sub.add_parser("geocode", help="fill in missing coordinates")
+    bnd = sub.add_parser("boundaries", help="load county, city, ZIP and neighborhood outlines")
+    bnd.add_argument("jurisdiction", choices=sorted(boundaries.JURISDICTIONS))
     exp = sub.add_parser("export", help="rebuild the bulk export zips")
     exp.add_argument("jurisdiction", nargs="?", help="jurisdiction slug, default all")
     args = p.parse_args()

@@ -94,12 +94,14 @@ async def test_area_zip(api, mapped):
 
 async def test_area_city_and_misses(api):
     a = (await api.get("/v1/areas/city/lake-forest-park")).json()["data"]
-    assert (a["key"], a["places"]) == ("Lake Forest Park", 1)
+    assert (a["key"], a["name"], a["places"]) == ("lake-forest-park", "Lake Forest Park", 1)
+    assert (a["basis"], a["has_boundary"]) == ("address", False)  # no outlines loaded
     assert (await api.get("/v1/areas/zip/99999")).status_code == 404
     hood = await api.get("/v1/areas/neighborhood/wallingford")
     assert hood.status_code == 404
     assert hood.headers["content-type"] == "application/problem+json"
-    assert (await api.get("/v1/areas/county/king")).status_code == 422
+    assert (await api.get("/v1/areas/county/king")).status_code == 404
+    assert (await api.get("/v1/areas/state/wa")).status_code == 422
 
 
 async def test_feeds(api):
