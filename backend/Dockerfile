@@ -15,7 +15,9 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY klybite ./klybite
 RUN uv sync --locked --no-dev
 
-RUN useradd --system --no-create-home app
+RUN useradd --system --no-create-home app \
+    && mkdir -p /data/raw && chown app /data/raw
+ENV KLYBITE_RAW_DIR=/data/raw
 USER app
 
 EXPOSE 8000

@@ -30,5 +30,25 @@ services:
       db:
         condition: service_healthy
 
+  # One ingest pass, then exit. Run with: docker compose run --rm ingest
+  # Scheduled daily on the home server (cron or a systemd timer).
+  ingest:
+    build: ./backend
+    profiles: [ingest]
+    command: ["klybite-ingest", "run", "--all"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL_DOCKER:-postgresql://klybite:klybite@db:5432/klybite}
+      KLYBITE_RAW_DIR: /data/raw
+      KLYBITE_CODE_VERSION: ${KLYBITE_CODE_VERSION:-dev}
+    volumes:
+      # Raw pages as fetched. Rebuildable from the source, so no backups.
+      - ${KLYBITE_RAW_HOST_DIR:-./data/raw}:/data/raw
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
