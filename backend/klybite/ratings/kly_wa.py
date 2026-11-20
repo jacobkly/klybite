@@ -1,0 +1,109 @@
+"""Klybite tier, method kly-wa-v1. The parameters live in the rating_method row,
+the rule lives here and in the methodology doc.
+
+- Take scored routine inspections from the last 24 months, newest first.
+- Fewer than 2 gives NEW.
+- Use the newest N (by risk: high 4, medium 2, low 2, unknown 3). The metric is
+  their average red (critical) points.
+- A up to 5, B up to 15, C up to 35, D above.
+- Closed in the last 90 days forces D (recent_closure).
+- Two or more follow-ups within 90 days after a counted inspection caps at C
+  (repeat_followups).
+- Confidence is high when we had all N inspections and know the risk level,
+  medium otherwise.
+"""
+
+from __future__ import annotations
+
+import bisect
+from dataclasses import dataclass
+from datetime import date, timedelta
+from decimal import ROUND_HALF_UP, Decimal
+from uuid import UUID
+
+from klybite.ratings import Insp, routine
+
+VERSION = "kly-wa-v1"
+TIER_ORDER = ["A", "B", "C", "D"]
+
+
+@dataclass(frozen=True)
+class Params:
+    window_months: int
+    min_routine_inspections: int
+    inspections_by_risk: dict[str, int]
+    tier_max_metric: dict[str, float]
+    closure_days: int
+    closure_tier: str
+    followup_window_days: int
+    followup_min_count: int
+    followup_cap_tier: str
+
+    @classmethod
+    def from_json(cls, p: dict) -> Params:
+        return cls(**{k: p[k] for k in cls.__dataclass_fields__})
+
+
+@dataclass(frozen=True)
+class Tier:
+    tier: str
+    metric: Decimal | None
+    used: list[UUID]
+    confidence: str
+    override_reason: str | None
+
+
+def _months_ago(d: date, months: int) -> date:
+    y, m = divmod(d.year * 12 + d.month - 1 - months, 12)
+    m += 1
+    for day in (d.day, 30, 29, 28):
+        try:
+            return date(y, m, day)
+        except ValueError:
+            continue
+    raise AssertionError
+
+
+def rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
+    history = [i for i in history if i.date <= as_of]
+    start = _months_ago(as_of, p.window_months)
+    recent = [i for i in routine(history) if i.date >= start]
+    n = p.inspections_by_risk.get(risk_level, p.inspections_by_risk["unknown"])
+    if len(recent) < p.min_routine_inspections:
+        return Tier("NEW", None, [i.id for i in recent], "low", None)
+
+    used = recent[:n]
+    metric = sum((i.red_points or 0 for i in used), Decimal(0)) / len(used)
+    metric = metric.quantize(Decimal("0.01"), ROUND_HALF_UP)
+    tier = next((t for t in TIER_ORDER[:-1] if metric <= Decimal(str(p.tier_max_metric[t]))), "D")
+
+    override = None
+    closed_since = as_of - timedelta(days=p.closure_days)
+    if any(i.closed and i.date >= closed_since for i in history):
+        tier, override = p.closure_tier, "recent_closure"
+    else:
+        followups = [i.date for i in history if i.type == "follow_up"]
+        window = timedelta(days=p.followup_window_days)
+        for u in used:
+            if sum(u.date < f <= u.date + window for f in followups) >= p.followup_min_count:
+                if TIER_ORDER.index(tier) < TIER_ORDER.index(p.followup_cap_tier):
+                    tier, override = p.followup_cap_tier, "repeat_followups"
+                break
+
+    known = risk_level in ("high", "medium", "low")
+    confidence = "high" if len(used) == n and known else "medium"
+    return Tier(tier, metric, [i.id for i in used], confidence, override)
+
+
+def percentiles(metrics: dict[UUID, Decimal]) -> dict[UUID, int]:
+    """Share of rated places whose metric is greater than or equal to this one, 0 to 100.
+
+    Place vs place on the same 24 month average. 100 means nobody did better.
+    """
+    values = sorted(metrics.values())
+    total = len(values)
+    out = {}
+    for k, m in metrics.items():
+        at_least = total - bisect.bisect_left(values, m)
+        out[k] = int((Decimal(100 * at_least) / total).quantize(Decimal(1), ROUND_HALF_UP))
+    return out
