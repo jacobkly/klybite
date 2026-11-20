@@ -97,7 +97,7 @@ Status: draft (round 4)
 - Palette:
 - Tier colors: **muted, calm tones** that fit the glass look, or mostly monochrome where only C and D get a warm warning color. Jacob wants to see both before choosing, so the directions should show them side by side.
 - Severity colors (critical, minor):
-- Light and dark mode: **both**, following the system setting. Dark mode is a very dark gray, not pure black.
+- Light and dark mode: **light first (round 6).** White is the main theme and ships first. Dark mode comes later as a very dark gray, not pure black, and will follow the system setting. Theme tokens get defined for both now so adding dark later is cheap.
 - Contrast targets:
 
 ## 7. Typography
@@ -112,10 +112,10 @@ Locked: free fonts only (Google Fonts or OFL).
 
 ## 8. Motion
 
-Status: draft (round 3)
+Status: draft (round 6)
 
 - Must have: the map feels super smooth. Polish in the small interactions matters (for example hover actions on desktop).
-- How much:
+- How much: **light, iOS-like (round 6).** Sheets have a soft spring, a pin grows a little when selected, and clusters ease apart when they split. Nothing that costs frame rate on a phone.
 - Where (pins, sheets, clusters, transitions):
 - Reduced motion:
 
@@ -156,7 +156,14 @@ Round 2 notes:
 Round 5 notes:
 
 - **Phone, tap a pin:** a sheet slides up about 70% of the way with the place. Swipe it the rest of the way up for the full place page. No small card on phone. The map should move so the pin stays visible above the sheet.
-- **Desktop, click a pin:** a small floating card next to the pin. Where the full place opens from there is still open (side panel or full page).
+- **Desktop, click a pin:** a small floating card next to the pin.
+
+Round 6 notes:
+
+- **There is always a full place page.** It's rich: lots of data, laid out nicely, no useless dead space but nothing cramped.
+- **Split view on big screens.** When the window is wide enough (a 1080p monitor and up), the place opens as a split: map on one half, the place page (condensed) on the other. Controls let you go to place only, map only, or back to split. On smaller windows it just opens the full place page.
+- **Location context matters on the place page.** If a place is rated A but everything around it is C and D, that's worth seeing. It could be a good place in a rough area, or it could be suspicious. The nearby and area blocks should make that story easy to read.
+- The bottom of the place page shows food near that place.
 - **Tap a cluster:** zoom in to split it. A list opens instead when it can't split (see section 4).
 
 - Where search lives:
@@ -203,8 +210,8 @@ Example strings (to fill):
 
 Status: draft (round 5)
 
-- Name treatment:
-- Logo and icon:
+- Name treatment: **wordmark only for now (round 6).** "Klybite" set nicely in type. It should look different from Klyvi's treatment.
+- Logo and icon: Jacob will design the logo and icon himself later. Not part of this discovery.
 - Tie to Klyvi and the "Kly" family: **none**. Separate apps, nothing shared. Klyvi has no logo or colors to borrow. Klybite stands on its own.
 
 ## 14. Open questions and decisions log
@@ -221,7 +228,7 @@ Status: draft (round 5)
 
 ### Data gaps for the root agent
 
-- None yet.
+- **Local context around a place (candidate).** The contract has the 5 nearest places and ZIP-level stats. To show "this place is an A but most places within a few blocks are C or D", a tier mix within a fixed radius (for example 500 m) would read better than a ZIP average. Confirm with Jacob before sending.
 
 ### Decisions log
 
@@ -251,3 +258,8 @@ Status: draft (round 5)
 | 2026-11-19 | Cluster tap zooms to split. Unsplittable stacks open a list (sheet on phone, panel on desktop) | 4 |
 | 2026-11-19 | Type is clean and neutral, close to Apple's system font | 7 |
 | 2026-11-19 | No visual tie to Klyvi | 13 |
+| 2026-11-19 | Desktop always has a full place page. Wide screens get a split view with map-only, place-only and split controls | 9 |
+| 2026-11-19 | Place page shows local context (how the place compares to what's around it) | 9 |
+| 2026-11-19 | Light theme first, dark mode later | 6 |
+| 2026-11-19 | Motion is light and iOS-like | 8 |
+| 2026-11-19 | Wordmark only for now. Jacob designs the logo later | 13 |
