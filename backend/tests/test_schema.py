@@ -7,6 +7,8 @@ from pathlib import Path
 import asyncpg
 import pytest
 
+from klybite.ingest import king
+
 MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "supabase" / "migrations"
 
 pytestmark = pytest.mark.anyio
@@ -67,12 +69,21 @@ async def test_king_county_reference_data(db):
 
     labels = json.loads(row["labels"])
     # Values must match the source's Grade column exactly.
+    assert {lb["value"] for lb in labels} == king.GRADES
     assert [(lb["value"], lb["rank"]) for lb in labels] == [
         ("Excellent", 1),
         ("Good", 2),
         ("Okay", 3),
         ("Needs To Improve", 4),
+        ("Not Rated", None),
+        ("Rating Not Available", None),
     ]
+    source = await db.fetchrow(
+        "select terms_url, attribution_url, robots_note, capabilities from source "
+        "where slug = 'us-wa-king-socrata-r878'"
+    )
+    assert source["terms_url"] and source["attribution_url"] and source["robots_note"]
+    assert json.loads(source["capabilities"])["incremental"] is False
     method = await db.fetchval(
         "select applies_to_rating_systems from rating_method where version = 'kly-wa-v1'"
     )
