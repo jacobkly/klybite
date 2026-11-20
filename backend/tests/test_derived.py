@@ -1,0 +1,134 @@
+"""Derived endpoints against the King fixtures: nearby, similar, areas, feeds, facets."""
+
+import pytest
+from conftest import pid
+
+pytestmark = pytest.mark.anyio
+
+OLD_FIFTH = "PFE-PR-3126712"  # A, 0 red points, 98115
+ZOUAVE = "PFE-PR-3126713"  # NEW, 98115, no coordinates here
+SEVEN_ELEVEN = "PFE-PR-3126716"  # A, 3.33
+SCOOTERS = "PFE-PR-3126760"  # D
+MED_MIX = "PFE-PR-3130890"  # food truck, B
+WIRED = "PFE-PR-3131885"  # A, 0, Lake Forest Park
+
+# Degrees north of one starting point. 0.0009 degrees of latitude is about 100 m.
+PLACES = {OLD_FIFTH: 0.0, MED_MIX: 0.00045, SCOOTERS: 0.0009, SEVEN_ELEVEN: 0.0045, WIRED: 0.027}
+
+
+@pytest.fixture
+async def mapped(api, db):
+    ids = {}
+    for bid, dlat in PLACES.items():
+        ids[bid] = await pid(db, bid)
+        await db.execute(
+            "update establishment set geom = st_setsrid(st_makepoint(-122.3, $1), 4326) "
+            "where public_id = $2",
+            47.6 + dlat,
+            ids[bid],
+        )
+    ids[ZOUAVE] = await pid(db, ZOUAVE)
+    return ids
+
+
+def ids_of(items):
+    return [x["id"] for x in items]
+
+
+async def test_nearby_sorted_by_distance(api, mapped):
+    r = await api.get(f"/v1/places/{mapped[SCOOTERS]}/nearby", params={"limit": 5})
+    assert r.status_code == 200
+    data = r.json()["data"]
+    order = [MED_MIX, OLD_FIFTH, SEVEN_ELEVEN, WIRED]
+    assert ids_of(data) == [mapped[b] for b in order]
+    dists = [x["distance_m"] for x in data]
+    assert dists == sorted(dists) and 40 <= dists[0] <= 60
+
+    only = await api.get(
+        f"/v1/places/{mapped[SCOOTERS]}/nearby", params={"type": "restaurant", "limit": 2}
+    )
+    assert ids_of(only.json()["data"]) == [mapped[OLD_FIFTH], mapped[SEVEN_ELEVEN]]
+
+
+async def test_nearby_without_a_location_is_empty(api, mapped):
+    r = await api.get(f"/v1/places/{mapped[ZOUAVE]}/nearby")
+    assert r.status_code == 200 and r.json()["data"] == []
+
+
+async def test_nearby_skips_permanently_closed(api, mapped, db):
+    await db.execute(
+        "update establishment set status = 'closed_permanently' where public_id = $1",
+        mapped[MED_MIX],
+    )
+    r = await api.get(f"/v1/places/{mapped[SCOOTERS]}/nearby", params={"limit": 1})
+    assert ids_of(r.json()["data"]) == [mapped[OLD_FIFTH]]
+
+
+async def test_similar_same_type_and_better(api, mapped):
+    d = (await api.get(f"/v1/places/{mapped[SCOOTERS]}/similar")).json()["data"]
+    # Same type within 1.5 km: the food truck and the place 3 km away are left out
+    assert ids_of(d["same_type_nearby"]) == [mapped[OLD_FIFTH], mapped[SEVEN_ELEVEN]]
+    # Better than D, best first
+    assert ids_of(d["better_nearby"]) == [mapped[OLD_FIFTH], mapped[SEVEN_ELEVEN]]
+
+    # An A place compares on red points
+    d = (await api.get(f"/v1/places/{mapped[SEVEN_ELEVEN]}/similar")).json()["data"]
+    assert ids_of(d["better_nearby"]) == [mapped[OLD_FIFTH]]
+    d = (await api.get(f"/v1/places/{mapped[OLD_FIFTH]}/similar")).json()["data"]
+    assert d["better_nearby"] == []
+
+
+async def test_area_zip(api, mapped):
+    r = await api.get("/v1/areas/zip/98115")
+    assert r.status_code == 200
+    a = r.json()["data"]
+    assert (a["kind"], a["key"], a["places"], a["rated"]) == ("zip", "98115", 2, 1)
+    assert a["tier_counts"] == {"A": 1, "B": 0, "C": 0, "D": 0, "NEW": 1}
+    assert a["avg_metric"] == 0.0
+    assert a["jurisdiction_avg_metric"] is not None
+    assert ids_of(a["top_rated"]) == [mapped[OLD_FIFTH]]
+    for v in a["common_violations"]:
+        assert 0 < v["share_of_inspections"] <= 1
+        assert not v["text"][:1].isdigit()  # code prefix removed
+
+
+async def test_area_city_and_misses(api):
+    a = (await api.get("/v1/areas/city/lake-forest-park")).json()["data"]
+    assert (a["key"], a["places"]) == ("Lake Forest Park", 1)
+    assert (await api.get("/v1/areas/zip/99999")).status_code == 404
+    hood = await api.get("/v1/areas/neighborhood/wallingford")
+    assert hood.status_code == 404
+    assert hood.headers["content-type"] == "application/problem+json"
+    assert (await api.get("/v1/areas/county/king")).status_code == 422
+
+
+async def test_feeds(api):
+    r = await api.get("/v1/feeds", params={"jurisdiction": "us-wa-king"})
+    assert r.status_code == 200
+    d = r.json()["data"]
+    rank = {"A": 1, "B": 2, "C": 3, "D": 4}
+    assert d["biggest_improvements"], "fixtures have one place that went from B to A"
+    for x in d["biggest_improvements"]:
+        assert rank[x["klybite"]["tier"]] < rank[x["was"]["tier"]]
+        assert x["was"]["as_of"] == "2025-11-19"
+    assert d["counts"]["improved_to_a_or_b_12m"] == 0  # nobody went from C or D to A or B
+    for x in d["recent_closures"]:
+        assert x["closed_on"]
+    assert (await api.get("/v1/feeds", params={"jurisdiction": "nope"})).status_code == 404
+
+
+async def test_facets(api):
+    d = (await api.get("/v1/facets", params={"jurisdiction": "us-wa-king"})).json()["data"]
+    assert d["tier"] == {"A": 3, "B": 1, "D": 1, "NEW": 1}
+    assert sum(d["type"].values()) == 6 and d["type"]["food_truck"] == 1
+    assert d["city_top"] == {"Seattle": 5, "Lake Forest Park": 1}
+    assert sum(d["native"].values()) == 6
+
+
+async def test_status(api):
+    r = await api.get("/v1/status")
+    assert r.status_code == 200 and r.headers["cache-control"] == "no-store"
+    body = r.json()
+    (s,) = body["sources"]
+    assert s["jurisdiction"] == "us-wa-king" and s["last_run"]["status"] == "success"
+    assert isinstance(body["ok"], bool)

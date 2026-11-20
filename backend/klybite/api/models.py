@@ -244,6 +244,111 @@ class Pins(BaseModel):
     attribution: str
 
 
+class Similar(BaseModel):
+    same_type_nearby: list[PlaceSummary] = Field(
+        description="Same type of place within 1.5 km, closest first."
+    )
+    better_nearby: list[PlaceSummary] = Field(
+        description="Same type within 1.5 km with a better Klybite tier, best first. For an "
+        "A place, A places with fewer red points. For a place that isn't rated yet, A places."
+    )
+
+
+class SimilarEnvelope(BaseModel):
+    data: Similar
+    meta: Meta
+
+
+class AreaViolation(BaseModel):
+    code: str | None
+    severity: Literal["critical", "minor", "unknown"]
+    text: str = Field(description="Official text, with the leading code removed.")
+    share_of_inspections: float = Field(
+        description="Share of routine inspections in the last 24 months that found it."
+    )
+
+
+class AreaStats(BaseModel):
+    kind: Literal["city", "zip"]
+    key: str
+    places: int = Field(description="Places not permanently closed.")
+    rated: int
+    tier_counts: dict[str, int]
+    avg_metric: float | None = Field(description="Average red points of rated places.")
+    jurisdiction_avg_metric: float | None
+    routine_inspections_24m: int
+    closures_12m: int
+    top_rated: list[PlaceSummary]
+    common_violations: list[AreaViolation]
+
+
+class AreaEnvelope(BaseModel):
+    data: AreaStats
+    meta: Meta
+
+
+class Was(BaseModel):
+    tier: Tier
+    as_of: date
+
+
+class ClosureSummary(PlaceSummary):
+    closed_on: date
+
+
+class ImprovedSummary(PlaceSummary):
+    was: Was
+
+
+class FeedCounts(BaseModel):
+    closures_30d: int
+    improved_to_a_or_b_12m: int
+
+
+class Feeds(BaseModel):
+    recently_inspected: list[PlaceSummary]
+    recent_closures: list[ClosureSummary]
+    biggest_improvements: list[ImprovedSummary]
+    counts: FeedCounts
+
+
+class FeedsEnvelope(BaseModel):
+    data: Feeds
+    meta: Meta
+
+
+class Facets(BaseModel):
+    tier: dict[str, int]
+    native: dict[str, int]
+    type: dict[str, int]
+    inspected_within: dict[str, int]
+    recent_closure: int
+    city_top: dict[str, int]
+
+
+class FacetsEnvelope(BaseModel):
+    data: Facets
+    meta: Meta
+
+
+class LastRun(BaseModel):
+    status: Literal["running", "success", "partial", "failed"]
+    started_at: datetime
+    finished_at: datetime | None
+    error: str | None
+
+
+class SourceStatus(SourceInfo):
+    jurisdiction: str
+    last_run: LastRun | None
+
+
+class Status(BaseModel):
+    ok: bool = Field(description="False when any source is stale or its last run failed.")
+    checked_at: datetime
+    sources: list[SourceStatus]
+
+
 class Problem(BaseModel):
     type: str = "about:blank"
     title: str
