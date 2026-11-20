@@ -1,0 +1,545 @@
+"""Read endpoints, v1. Shapes follow docs/frontend-data-contract.md."""
+
+from __future__ import annotations
+
+import base64
+import json
+import re
+from datetime import UTC, date, datetime
+from typing import Annotated
+from uuid import UUID
+
+import asyncpg
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
+
+from klybite.api import models as m
+from klybite.api.db import get_conn
+from klybite.ingest.text import display_name, normalize_name
+from klybite.ratings import Insp, kly_wa, routine
+
+router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"model": m.Problem}})
+Conn = Annotated[asyncpg.Connection, Depends(get_conn)]
+METHOD = kly_wa.VERSION
+SEVERITY = {"critical": "critical", "non_critical": "minor", "unknown": "unknown"}
+INSPECTION_TYPE = {"consultation": "educational"}
+STATUS = {"active": "open", "closed_permanently": "closed", "unknown": "unknown"}
+TREND_POINTS = 5  # avg red points change that counts as improving or declining
+CACHE = "public, max-age=300, stale-while-revalidate=86400"
+_CODE_PREFIX = re.compile(r"^\d{3,4}\s*-\s*")
+_params: dict[str, kly_wa.Params] = {}
+
+
+def _select(extra: str = "") -> str:
+    return f"""
+    select {extra} e.id, e.public_id, e.name, e.display_name, e.address_line1, e.locality,
+      e.postal_code, st_y(e.geom::geometry) as lat, st_x(e.geom::geometry) as lng,
+      e.establishment_type, e.risk_level, e.native_attributes, e.status, e.phone,
+      e.jurisdiction_id, (e.last_seen_at at time zone 'UTC')::date as last_inspection_date,
+      k.tier, k.metric, k.percentile, k.confidence, k.override_reason, k.as_of as k_as_of,
+      cardinality(k.inspections_used) as k_used, n.value as native_label,
+      n.value_rank as native_rank, n.as_of as native_as_of, n.rating_system_id
+    from establishment e
+    left join klybite_rating k
+      on k.establishment_id = e.id and k.is_current and k.method_version = $1
+    left join lateral (
+      select value, value_rank, as_of, rating_system_id from native_rating
+      where establishment_id = e.id and origin = 'published'
+      order by as_of desc limit 1
+    ) n on true
+    """
+
+
+def _num(v) -> float | None:
+    return None if v is None else float(v)
+
+
+def _int(v) -> int | None:
+    return None if v is None else int(round(v))
+
+
+def _city(s: str | None) -> str | None:
+    return display_name(s) if s else None
+
+
+def summary(r: asyncpg.Record) -> dict:
+    loc = None
+    if r["lat"] is not None:
+        loc = {"lat": round(r["lat"], 6), "lng": round(r["lng"], 6)}
+    out = {
+        "id": r["public_id"],
+        "name": r["name"],
+        "display_name": r["display_name"],
+        "address": {
+            "line1": r["address_line1"],
+            "city": _city(r["locality"]),
+            "zip": r["postal_code"],
+        },
+        "location": loc,
+        "type": r["establishment_type"],
+        "klybite": {"tier": r["tier"], "percentile": _int(r["percentile"])},
+        "native": {"label": r["native_label"], "rank": r["native_rank"]},
+        "last_inspection_date": r["last_inspection_date"],
+    }
+    if "distance_m" in r.keys():
+        out["distance_m"] = _int(r["distance_m"])
+    return out
+
+
+async def _sources(conn: asyncpg.Connection, jurisdiction_id: UUID | None = None) -> list[dict]:
+    rows = await conn.fetch(
+        """
+        select s.slug, s.attribution_text, coalesce(s.terms_url, s.base_url) as url,
+          s.attribution_url, s.last_success_at, s.last_source_data_at, s.jurisdiction_id,
+          case
+            when s.last_success_at is null then 'never_ingested'
+            when s.last_success_at < now() - interval '2 days' then 'ingest_behind'
+            when s.last_source_data_at < now() - s.expected_update_interval
+              then 'source_not_updating'
+          end as stale_reason
+        from source s
+        where s.active and ($1::uuid is null or s.jurisdiction_id = $1)
+        order by s.slug
+        """,
+        jurisdiction_id,
+    )
+    return [dict(r) for r in rows]
+
+
+def _source_info(s: dict) -> dict:
+    keys = ("slug", "attribution_text", "url", "last_success_at", "last_source_data_at")
+    return {
+        **{k: s[k] for k in keys},
+        "stale": s["stale_reason"] is not None,
+        "stale_reason": s["stale_reason"],
+    }
+
+
+def _meta(sources: list[dict]) -> dict:
+    return {
+        "generated_at": datetime.now(UTC),
+        "method_version": METHOD,
+        "attribution": " / ".join(dict.fromkeys(s["attribution_text"] for s in sources)),
+    }
+
+
+async def _params_for(conn: asyncpg.Connection, version: str) -> kly_wa.Params:
+    if version not in _params:
+        raw = await conn.fetchval("select params from rating_method where version = $1", version)
+        _params[version] = kly_wa.Params.from_json(json.loads(raw))
+    return _params[version]
+
+
+async def _place_row(conn: asyncpg.Connection, pid: str) -> asyncpg.Record:
+    row = await conn.fetchrow(
+        _select()
+        + """
+        where e.public_id = $2
+           or e.id = (select establishment_id from establishment_alias where public_id = $2)
+        """,
+        METHOD,
+        pid,
+    )
+    if row is None:
+        raise HTTPException(404, f"No place with id {pid}")
+    return row
+
+
+# --- jurisdictions -----------------------------------------------------------------
+
+
+@router.get("/jurisdictions", response_model=m.JurisdictionList, tags=["jurisdictions"])
+async def jurisdictions(conn: Conn, response: Response) -> dict:
+    """Every jurisdiction we cover, with its official rating system, how strict its
+    inspections look, and how fresh each source is."""
+    sources = await _sources(conn)
+    out = []
+    for j in await conn.fetch("select * from jurisdiction order by slug"):
+        js = [s for s in sources if s["jurisdiction_id"] == j["id"]]
+        rs = await conn.fetchrow(
+            """
+            select rs.code, rs.kind, rs.labels, rs.source_url from rating_system rs
+            join source s on s.native_rating_system_id = rs.id
+            where s.jurisdiction_id = $1 and s.active order by s.slug limit 1
+            """,
+            j["id"],
+        )
+        stats = await conn.fetchrow(
+            """
+            select count(*) as places,
+              count(*) filter (where k.tier in ('A', 'B', 'C', 'D')) as rated
+            from establishment e
+            left join klybite_rating k
+              on k.establishment_id = e.id and k.is_current and k.method_version = $2
+            where e.jurisdiction_id = $1
+            """,
+            j["id"],
+            METHOD,
+        )
+        strict = await conn.fetchrow(
+            """
+            select count(*) as n, avg(v.n) as avg_v, avg(v.crit) as avg_c,
+              avg(i.red_points) as avg_red, avg((i.red_points = 0)::int) as zero_red
+            from inspection i
+            join establishment e on e.id = i.establishment_id
+            left join lateral (
+              select count(*) as n, count(*) filter (where severity = 'critical') as crit
+              from violation where inspection_id = i.id
+            ) v on true
+            where e.jurisdiction_id = $1 and i.inspection_type = 'routine'
+              and i.score is not null
+              and i.inspection_date >= (now() at time zone $2)::date - interval '24 months'
+            """,
+            j["id"],
+            j["timezone"],
+        )
+        out.append(
+            {
+                "slug": j["slug"],
+                "name": j["name"],
+                "country_code": j["country_code"],
+                "timezone": j["timezone"],
+                "rating_system": rs
+                and {
+                    "code": rs["code"],
+                    "kind": rs["kind"],
+                    "labels": json.loads(rs["labels"]),
+                    "source_url": rs["source_url"],
+                },
+                "places": stats["places"],
+                "rated_places": stats["rated"],
+                "strictness": {
+                    "window": "24 months",
+                    "routine_inspections": strict["n"],
+                    "avg_violations": _round(strict["avg_v"], 2),
+                    "avg_critical_violations": _round(strict["avg_c"], 2),
+                    "avg_red_points": _round(strict["avg_red"], 2),
+                    "share_zero_red": _round(strict["zero_red"], 3),
+                },
+                "sources": [_source_info(s) for s in js],
+            }
+        )
+    response.headers["Cache-Control"] = CACHE
+    return {"data": out, "meta": _meta(sources)}
+
+
+def _round(v, n: int) -> float | None:
+    return None if v is None else round(float(v), n)
+
+
+# --- pins ----------------------------------------------------------------------------
+
+
+@router.get("/pins/{jurisdiction}", response_model=m.Pins, tags=["map"])
+async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
+    """Every place with coordinates, as compact rows for the map.
+
+    `flags` is a bitmask: 1 = closed by the health department in the last 90 days,
+    2 = permanently closed. `native_rank` is 0 when the official label has no rank.
+    """
+    j = await conn.fetchrow("select id, timezone from jurisdiction where slug = $1", jurisdiction)
+    if j is None:
+        raise HTTPException(404, f"No jurisdiction {jurisdiction}")
+    rows = await conn.fetch(
+        """
+        select e.public_id, round(st_y(e.geom::geometry)::numeric, 5)::float8 as lat,
+          round(st_x(e.geom::geometry)::numeric, 5)::float8 as lng,
+          coalesce(k.tier, 'UNRATED') as tier, coalesce(n.value_rank, 0) as native_rank,
+          (case when exists (
+             select 1 from inspection i where i.establishment_id = e.id and i.closed_business
+               and i.inspection_date >= (now() at time zone $3)::date - 90)
+           then 1 else 0 end)
+          | (case when e.status = 'closed_permanently' then 2 else 0 end) as flags,
+          e.establishment_type
+        from establishment e
+        left join klybite_rating k
+          on k.establishment_id = e.id and k.is_current and k.method_version = $1
+        left join lateral (
+          select value_rank from native_rating
+          where establishment_id = e.id and origin = 'published'
+          order by as_of desc limit 1
+        ) n on true
+        where e.jurisdiction_id = $2 and e.geom is not null
+        order by e.public_id
+        """,
+        METHOD,
+        j["id"],
+        j["timezone"],
+    )
+    sources = await _sources(conn, j["id"])
+    response.headers["Cache-Control"] = CACHE
+    return {
+        "fields": ["id", "lat", "lng", "tier", "native_rank", "flags", "type"],
+        "rows": [list(r.values()) for r in rows],
+        "count": len(rows),
+        "generated_at": datetime.now(UTC),
+        "method_version": METHOD,
+        "attribution": _meta(sources)["attribution"],
+    }
+
+
+# --- search --------------------------------------------------------------------------
+
+
+@router.get("/search", response_model=m.SearchEnvelope, tags=["places"])
+async def search(
+    conn: Conn,
+    response: Response,
+    q: Annotated[str, Query(min_length=1, max_length=100)],
+    lat: Annotated[float | None, Query(ge=-90, le=90)] = None,
+    lng: Annotated[float | None, Query(ge=-180, le=180)] = None,
+    limit: Annotated[int, Query(ge=1, le=50)] = 20,
+) -> dict:
+    """Search names and street addresses. Sorted by match, then distance when you send
+    `lat` and `lng`."""
+    if (lat is None) != (lng is None):
+        raise HTTPException(422, "Send both lat and lng, or neither")
+    nq = normalize_name(q)
+    rows = []
+    if nq:
+        rows = await conn.fetch(
+            _select(
+                """
+                case when $3::float8 is null or e.geom is null then null
+                  else st_distance(e.geom, st_setsrid(st_makepoint($4, $3), 4326)::geography)
+                end as distance_m,
+                """
+            )
+            + """
+            where e.name_normalized like '%' || $2 || '%'
+               or e.name_normalized % $2
+               or regexp_replace(lower(coalesce(e.address_line1, '')), '[^a-z0-9]+', ' ', 'g')
+                  like '%' || $2 || '%'
+            order by (e.name_normalized like $2 || '%') desc,
+              round(similarity(e.name_normalized, $2)::numeric, 1) desc,
+              distance_m nulls last, e.name_normalized, e.public_id
+            limit $5
+            """,
+            METHOD,
+            nq,
+            lat,
+            lng,
+            limit,
+        )
+    response.headers["Cache-Control"] = CACHE
+    return {"data": [summary(r) for r in rows], "meta": _meta(await _sources(conn)), "query": q}
+
+
+# --- places --------------------------------------------------------------------------
+
+
+@router.get("/places/{pid}/summary", response_model=m.SummaryEnvelope, tags=["places"])
+async def place_summary(pid: str, conn: Conn, response: Response) -> dict:
+    """The short version of a place, for map pin previews and lists."""
+    row = await _place_row(conn, pid)
+    response.headers["Cache-Control"] = CACHE
+    return {"data": summary(row), "meta": _meta(await _sources(conn, row["jurisdiction_id"]))}
+
+
+@router.get("/places/{pid}", response_model=m.PlaceEnvelope, tags=["places"])
+async def place(pid: str, conn: Conn, response: Response) -> dict:
+    """Everything about one place: both ratings, how they were worked out, the trend,
+    and where the data came from. Inspections are paged separately."""
+    r = await _place_row(conn, pid)
+    sources = await _sources(conn, r["jurisdiction_id"])
+    history = [
+        Insp(*x)
+        for x in await conn.fetch(
+            "select id, inspection_date, inspection_type, score, red_points, "
+            "coalesce(closed_business, false) from inspection where establishment_id = $1",
+            r["id"],
+        )
+    ]
+    data = summary(r)
+    attrs = json.loads(r["native_attributes"] or "{}")
+
+    native = None
+    if r["native_label"] is not None:
+        rs = await conn.fetchrow(
+            "select code, labels from rating_system where id = $1", r["rating_system_id"]
+        )
+        labels = {lb["value"]: lb for lb in json.loads(rs["labels"])}
+        reproduced = await conn.fetchval(
+            "select value from native_rating where establishment_id = $1 "
+            "and rating_system_id = $2 and origin = 'reproduced' order by as_of desc limit 1",
+            r["id"],
+            r["rating_system_id"],
+        )
+        native = {
+            "system": rs["code"],
+            "value": r["native_label"],
+            "label": labels.get(r["native_label"], {}).get("label", r["native_label"]),
+            "rank": r["native_rank"],
+            "origin": "published",
+            "as_of": r["native_as_of"],
+            "reproduced": reproduced,
+        }
+
+    klybite = trend = None
+    if r["tier"] is not None:
+        klybite = {
+            "tier": r["tier"],
+            "metric": _num(r["metric"]),
+            "metric_label": "avg red points",
+            "inspections_used": r["k_used"] or 0,
+            "confidence": r["confidence"],
+            "override_reason": r["override_reason"],
+            "percentile": _int(r["percentile"]),
+            "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+            "method_version": METHOD,
+            "as_of": r["k_as_of"],
+        }
+        p = await _params_for(conn, METHOD)
+        trend = _trend(history, r["risk_level"], r["k_as_of"], p, r["metric"])
+
+    loc = data["location"]
+    official = next((s["attribution_url"] for s in sources if s["attribution_url"]), None)
+    data |= {
+        "risk_level": r["risk_level"],
+        "seating": attrs.get("seating_range"),
+        "status": STATUS.get(r["status"], "unknown"),
+        "phone": r["phone"],
+        "native_rating": native,
+        "klybite_rating": klybite,
+        "trend": trend,
+        "counts": {
+            "inspections": len(history),
+            "routine": sum(i.type == "routine" for i in history),
+            "closures": sum(i.closed for i in history),
+        },
+        "chain": None,
+        "area": {"zip": r["postal_code"], "city": _city(r["locality"])},
+        "source": _source_info(sources[0]) if sources else None,
+        "links": {
+            "share": f"https://klybite.com/r/{r['public_id']}",
+            "google_maps": loc
+            and f"https://www.google.com/maps/dir/?api=1&destination={loc['lat']:.6f},{loc['lng']:.6f}",
+            "apple_maps": loc
+            and f"https://maps.apple.com/directions?destination={loc['lat']:.6f},{loc['lng']:.6f}",
+            "official": official,
+        },
+    }
+    response.headers["Cache-Control"] = CACHE
+    return {"data": data, "meta": _meta(sources)}
+
+
+def _trend(history: list[Insp], risk: str, as_of: date, p: kly_wa.Params, metric) -> dict:
+    """Current average vs 12 months ago, plus the tier after each routine inspection in
+    the last 3 years."""
+    then = kly_wa.months_ago(as_of, 12)
+    past = kly_wa.rate(history, risk, then, p)
+    if metric is None or past.metric is None:
+        direction = "not_enough_data"
+    else:
+        diff = metric - past.metric
+        direction = (
+            "improving"
+            if diff <= -TREND_POINTS
+            else "declining"
+            if diff >= TREND_POINTS
+            else "steady"
+        )
+    start = kly_wa.months_ago(as_of, 36)
+    days = sorted({i.date for i in routine(history) if start <= i.date < as_of} | {as_of})
+    points = []
+    for d in days:
+        t = kly_wa.rate(history, risk, d, p)
+        points.append({"as_of": d, "tier": t.tier, "metric": _num(t.metric)})
+    return {"direction": direction, "compared_to": then, "history": points}
+
+
+def _encode_cursor(d: date, sid: str) -> str:
+    raw = json.dumps({"d": d.isoformat(), "i": sid}, separators=(",", ":"))
+    return base64.urlsafe_b64encode(raw.encode()).decode().rstrip("=")
+
+
+def _decode_cursor(cursor: str) -> tuple[date, str]:
+    try:
+        raw = json.loads(base64.urlsafe_b64decode(cursor + "=" * (-len(cursor) % 4)))
+        return date.fromisoformat(raw["d"]), str(raw["i"])
+    except (ValueError, KeyError, TypeError) as e:
+        raise HTTPException(422, "Bad cursor") from e
+
+
+@router.get("/places/{pid}/inspections", response_model=m.InspectionPage, tags=["places"])
+async def inspections(
+    pid: str,
+    conn: Conn,
+    response: Response,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    cursor: str | None = None,
+) -> dict:
+    """Inspections newest first, each with its violations. Pass `next_cursor` back as
+    `cursor` for the next page."""
+    r = await _place_row(conn, pid)
+    args: list = [r["id"], limit + 1]
+    where = ""
+    if cursor:
+        args += list(_decode_cursor(cursor))
+        where = "and (inspection_date, source_inspection_id) < ($3, $4)"
+    rows = await conn.fetch(
+        f"""
+        select id, source_inspection_id, inspection_date, inspection_type,
+          native_inspection_type, score, red_points, blue_points, result_normalized,
+          native_result, closed_business
+        from inspection where establishment_id = $1 {where}
+        order by inspection_date desc, source_inspection_id desc
+        limit $2
+        """,
+        *args,
+    )
+    more = len(rows) > limit
+    rows = rows[:limit]
+    viols: dict[UUID, list[dict]] = {i["id"]: [] for i in rows}
+    for v in await conn.fetch(
+        """
+        select v.inspection_id, v.native_code, v.severity, v.points, v.original_text,
+          t.plain_title, t.plain_explanation
+        from violation v
+        left join violation_code_text t on t.violation_code_id = v.violation_code_id
+          and t.locale = 'en-US' and t.review_status = 'approved'
+        where v.inspection_id = any($1::uuid[])
+        order by (v.severity = 'critical') desc, v.points desc nulls last, v.native_code,
+          v.source_violation_id
+        """,
+        list(viols),
+    ):
+        text = v["original_text"]
+        if v["native_code"]:
+            text = _CODE_PREFIX.sub("", text, count=1)
+        plain = None
+        if v["plain_title"] or v["plain_explanation"]:
+            plain = {"title": v["plain_title"], "explanation": v["plain_explanation"]}
+        viols[v["inspection_id"]].append(
+            {
+                "code": v["native_code"],
+                "severity": SEVERITY[v["severity"]],
+                "points": _num(v["points"]),
+                "original_text": text,
+                "plain": plain,
+            }
+        )
+    data = [
+        {
+            "id": i["source_inspection_id"],
+            "date": i["inspection_date"],
+            "type": INSPECTION_TYPE.get(i["inspection_type"], i["inspection_type"]),
+            "native_type": i["native_inspection_type"],
+            "score": _num(i["score"]),
+            "red_points": _num(i["red_points"]),
+            "blue_points": _num(i["blue_points"]),
+            "result": i["result_normalized"],
+            "native_result": i["native_result"],
+            "closed_business": i["closed_business"],
+            "violations": viols[i["id"]],
+        }
+        for i in rows
+    ]
+    nxt = None
+    if more:
+        nxt = _encode_cursor(rows[-1]["inspection_date"], rows[-1]["source_inspection_id"])
+    response.headers["Cache-Control"] = CACHE
+    return {
+        "data": data,
+        "next_cursor": nxt,
+        "meta": _meta(await _sources(conn, r["jurisdiction_id"])),
+    }

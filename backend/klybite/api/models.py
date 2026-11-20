@@ -1,0 +1,246 @@
+"""Response shapes. These drive the OpenAPI docs, so field docs here are user facing.
+
+See docs/frontend-data-contract.md for the reasoning behind each shape.
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+Tier = Literal["A", "B", "C", "D", "NEW", "UNRATED"]
+
+
+class Meta(BaseModel):
+    generated_at: datetime
+    method_version: str
+    attribution: str = Field(description="Show this wherever the data is shown.")
+
+
+class Address(BaseModel):
+    line1: str | None
+    city: str | None
+    zip: str | None
+
+
+class Location(BaseModel):
+    lat: float
+    lng: float
+
+
+class KlybiteBrief(BaseModel):
+    tier: Tier | None
+    percentile: int | None = Field(
+        description="Did as well as or better than this share of rated places in the "
+        "same jurisdiction. Null when the tier is NEW or UNRATED."
+    )
+
+
+class NativeBrief(BaseModel):
+    label: str | None = Field(description="The official rating, exactly as published.")
+    rank: int | None = Field(description="1 is best. Null when the label isn't ranked.")
+
+
+class PlaceSummary(BaseModel):
+    id: str
+    name: str = Field(description="As published by the source. Often ALL CAPS.")
+    display_name: str | None = Field(description="Friendlier casing. Best effort.")
+    address: Address
+    location: Location | None
+    type: str | None
+    klybite: KlybiteBrief
+    native: NativeBrief
+    last_inspection_date: date | None
+    distance_m: int | None = None
+
+
+class NativeRating(BaseModel):
+    system: str
+    value: str
+    label: str
+    rank: int | None
+    origin: Literal["published"]
+    as_of: date
+    reproduced: str | None = Field(
+        None,
+        description="What Klybite gets when it applies the official formula to the "
+        "inspections. A data check only. The published value always wins.",
+    )
+
+
+class KlybiteRating(BaseModel):
+    tier: Tier
+    metric: float | None
+    metric_label: str
+    inspections_used: int
+    confidence: Literal["high", "medium", "low"]
+    override_reason: Literal["recent_closure", "repeat_followups"] | None
+    percentile: int | None
+    percentile_scope: str
+    method_version: str
+    as_of: date
+
+
+class TrendPoint(BaseModel):
+    as_of: date
+    tier: Tier
+    metric: float | None
+
+
+class Trend(BaseModel):
+    direction: Literal["improving", "steady", "declining", "not_enough_data"]
+    compared_to: date
+    history: list[TrendPoint]
+
+
+class Counts(BaseModel):
+    inspections: int
+    routine: int
+    closures: int
+
+
+class SourceInfo(BaseModel):
+    slug: str
+    attribution_text: str
+    url: str | None
+    last_success_at: datetime | None
+    last_source_data_at: datetime | None
+    stale: bool
+    stale_reason: str | None = None
+
+
+class Links(BaseModel):
+    share: str
+    google_maps: str | None
+    apple_maps: str | None
+    official: str | None
+
+
+class Area(BaseModel):
+    zip: str | None
+    city: str | None
+
+
+class Place(PlaceSummary):
+    risk_level: Literal["high", "medium", "low", "unknown"]
+    seating: str | None
+    status: Literal["open", "closed", "unknown"]
+    phone: str | None
+    native_rating: NativeRating | None
+    klybite_rating: KlybiteRating | None
+    trend: Trend | None
+    counts: Counts
+    chain: None = Field(None, description="Coming later.")
+    area: Area
+    source: SourceInfo
+    links: Links
+
+
+class PlainText(BaseModel):
+    title: str | None
+    explanation: str | None
+
+
+class Violation(BaseModel):
+    code: str | None
+    severity: Literal["critical", "minor", "unknown"]
+    points: float | None
+    original_text: str = Field(description="Official text, with the leading code removed.")
+    plain: PlainText | None = Field(description="Null until a maintainer approves it.")
+
+
+class Inspection(BaseModel):
+    id: str
+    date: date
+    type: Literal["routine", "follow_up", "complaint", "pre_opening", "educational", "other"]
+    native_type: str | None
+    score: float | None
+    red_points: float | None
+    blue_points: float | None
+    result: Literal["pass", "conditional", "fail", "closed", "not_applicable", "unknown"] | None
+    native_result: str | None
+    closed_business: bool | None
+    violations: list[Violation]
+
+
+class RatingLabel(BaseModel):
+    value: str
+    label: str
+    rank: int | None
+    description: str | None = None
+
+
+class RatingSystem(BaseModel):
+    code: str
+    kind: str
+    labels: list[RatingLabel]
+    source_url: str | None
+
+
+class Strictness(BaseModel):
+    window: str
+    routine_inspections: int
+    avg_violations: float | None
+    avg_critical_violations: float | None
+    avg_red_points: float | None
+    share_zero_red: float | None
+
+
+class Jurisdiction(BaseModel):
+    slug: str
+    name: str
+    country_code: str
+    timezone: str
+    rating_system: RatingSystem | None
+    places: int
+    rated_places: int
+    strictness: Strictness
+    sources: list[SourceInfo]
+
+
+class PlaceEnvelope(BaseModel):
+    data: Place
+    meta: Meta
+
+
+class SummaryEnvelope(BaseModel):
+    data: PlaceSummary
+    meta: Meta
+
+
+class SummaryListEnvelope(BaseModel):
+    data: list[PlaceSummary]
+    meta: Meta
+
+
+class SearchEnvelope(SummaryListEnvelope):
+    query: str
+
+
+class InspectionPage(BaseModel):
+    data: list[Inspection]
+    next_cursor: str | None
+    meta: Meta
+
+
+class JurisdictionList(BaseModel):
+    data: list[Jurisdiction]
+    meta: Meta
+
+
+class Pins(BaseModel):
+    fields: list[str]
+    rows: list[list] = Field(description="[id, lat, lng, tier, native_rank, flags, type]")
+    count: int
+    generated_at: datetime
+    method_version: str
+    attribution: str
+
+
+class Problem(BaseModel):
+    type: str = "about:blank"
+    title: str
+    status: int
+    detail: str | None = None

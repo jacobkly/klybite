@@ -53,7 +53,7 @@ class Tier:
     override_reason: str | None
 
 
-def _months_ago(d: date, months: int) -> date:
+def months_ago(d: date, months: int) -> date:
     y, m = divmod(d.year * 12 + d.month - 1 - months, 12)
     m += 1
     for day in (d.day, 30, 29, 28):
@@ -66,7 +66,7 @@ def _months_ago(d: date, months: int) -> date:
 
 def rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
     history = [i for i in history if i.date <= as_of]
-    start = _months_ago(as_of, p.window_months)
+    start = months_ago(as_of, p.window_months)
     recent = [i for i in routine(history) if i.date >= start]
     n = p.inspections_by_risk.get(risk_level, p.inspections_by_risk["unknown"])
     if len(recent) < p.min_routine_inspections:
