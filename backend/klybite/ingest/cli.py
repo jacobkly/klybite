@@ -3,8 +3,10 @@
 klybite-ingest run us-wa-king-socrata-r878 [--force]
 klybite-ingest run --all
 klybite-ingest geocode
+klybite-ingest export [us-wa-king]
 
-`run` also geocodes new or changed addresses after a successful pull.
+`run` also geocodes new or changed addresses after a successful pull, then rebuilds
+the bulk exports.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ import sys
 
 import asyncpg
 
+from klybite import export
 from klybite.ingest.geocode import geocode
 from klybite.ingest.run import ADAPTERS
 
@@ -26,6 +29,16 @@ async def _main(args: argparse.Namespace) -> int:
     if args.cmd == "geocode":
         try:
             print(json.dumps({"geocode": await geocode(conn)}, indent=2))
+        finally:
+            await conn.close()
+        return 0
+    if args.cmd == "export":
+        try:
+            if args.jurisdiction:
+                done = [await export.build(conn, args.jurisdiction)]
+            else:
+                done = await export.build_all(conn)
+            print(json.dumps({"export": done}, indent=2))
         finally:
             await conn.close()
         return 0
@@ -47,6 +60,11 @@ async def _main(args: argparse.Namespace) -> int:
         except Exception as e:  # coordinates can wait for the next run
             print(json.dumps({"geocode": "failed", "error": str(e)}))
             failed += 1
+        try:
+            print(json.dumps({"export": await export.build_all(conn)}, indent=2))
+        except Exception as e:  # the old export stays in place
+            print(json.dumps({"export": "failed", "error": str(e)}))
+            failed += 1
     finally:
         await conn.close()
     return 1 if failed else 0
@@ -60,6 +78,8 @@ def main() -> None:
     run.add_argument("--all", action="store_true", help="every source with an adapter")
     run.add_argument("--force", action="store_true", help="pull even if the source is unchanged")
     sub.add_parser("geocode", help="fill in missing coordinates")
+    exp = sub.add_parser("export", help="rebuild the bulk export zips")
+    exp.add_argument("jurisdiction", nargs="?", help="jurisdiction slug, default all")
     args = p.parse_args()
     if args.cmd == "run" and not args.all and not args.source:
         p.error("give a source slug or --all")

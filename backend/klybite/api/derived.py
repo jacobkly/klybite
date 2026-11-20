@@ -1,4 +1,5 @@
-"""Derived read endpoints: nearby, similar, areas, feeds, facets and source status.
+"""Derived read endpoints: nearby, similar, areas, feeds, facets, source status and the
+bulk export.
 
 Shapes follow docs/frontend-data-contract.md. Everything here is computed from the
 same tables as the core endpoints, so it never disagrees with a place page.
@@ -11,7 +12,9 @@ from datetime import UTC, datetime
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Path, Query, Response
+from fastapi.responses import FileResponse
 
+from klybite import export
 from klybite.api import models as m
 from klybite.api.v1 import (
     _CODE_PREFIX,
@@ -451,3 +454,32 @@ async def status(conn: Conn, response: Response) -> dict:
     ok = all(not x["stale"] and (x["last_run"] or {}).get("status") != "failed" for x in out)
     response.headers["Cache-Control"] = "no-store"
     return {"ok": ok, "checked_at": datetime.now(UTC), "sources": out}
+
+
+# --- bulk export -------------------------------------------------------------------------
+
+
+@router.get(
+    "/export/{file}",
+    response_class=FileResponse,
+    tags=["export"],
+    responses={200: {"content": {"application/zip": {}}, "description": "The export zip"}},
+)
+async def bulk_export(
+    file: Annotated[str, Path(pattern=r"^[a-z0-9-]+\.zip$", examples=["us-wa-king.zip"])],
+) -> FileResponse:
+    """Every place, inspection and violation for one jurisdiction as LIVES-style CSVs.
+
+    Rebuilt after each ingest. Coordinates are only ones anyone may reuse (source or
+    U.S. Census), so a few places have none. See the README inside.
+    """
+    path = export.export_dir() / file
+    if not path.is_file():
+        raise HTTPException(404, "There's no export for that jurisdiction yet")
+    return FileResponse(
+        path,
+        media_type="application/zip",
+        filename=file,
+        # Already compressed. The identity encoding tells the gzip middleware to skip it.
+        headers={"Cache-Control": "public, max-age=3600", "Content-Encoding": "identity"},
+    )

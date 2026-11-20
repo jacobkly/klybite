@@ -14,7 +14,9 @@ touched. Food trucks have no fixed location and are never mapped.
 
 King County GIS data may be copied and shared but not sold (see
 https://kingcounty.gov/en/dept/kcit/data-information-services/gis-center/about/terms-conditions-copyrights).
-`geocode_source` keeps the provider so exports can respect that.
+`geocode_source` keeps the provider so exports can respect that. Census is also asked
+about every place King County placed, so the bulk export has a public domain
+coordinate to use instead.
 """
 
 from __future__ import annotations
@@ -38,6 +40,8 @@ USER_AGENT = "klybite-ingest (open restaurant inspection data)"
 NOT_MAPPED = ("food_truck",)
 NO_MATCH_RETRY_DAYS = 90  # ask again about places nobody could find
 KEEP = ("source", "manual")  # geocode_source values this module never overwrites
+RESALE_LIMITED = ("kc_address_point", "kc_parcel")  # fine to show, not to resell
+OPEN_PROVIDER = "census"  # public domain, so the bulk export uses it instead
 
 
 @dataclass(frozen=True)
@@ -307,6 +311,31 @@ async def _store(conn: asyncpg.Connection, provider: str, rows: list[tuple[str, 
     )
 
 
+async def _ask(
+    conn: asyncpg.Connection, prov: Provider, places: list[Place]
+) -> tuple[dict[UUID, Hit], int]:
+    """The provider's coordinates for each place it can find, from the cache where
+    possible. Also returns how many addresses had to be looked up."""
+    want = {p.id: (p, k) for p in places if (k := prov.key(p))}
+    hits = await _cached(conn, {k[0] for _, k in want.values()})
+    todo: dict[str, tuple[str, Place]] = {}
+    for p, (key, label) in want.values():
+        if key not in hits:
+            todo.setdefault(key, (label, p))
+    for chunk in _chunks(list(todo.items()), prov.batch):
+        got = prov.lookup([(k, p) for k, (_, p) in chunk])
+        new = [(k, label, got.get(k, Hit(None, None, "no_match"))) for k, (label, _) in chunk]
+        await _store(conn, prov.name, new)
+        hits.update({k: h for k, _, h in new})
+        log.info("%s: %d looked up", prov.name, len(chunk))
+    found = {}
+    for pid, (_, (key, _)) in want.items():
+        h = hits.get(key)
+        if h and h.lat is not None:
+            found[pid] = h
+    return found, len(todo)
+
+
 async def geocode(
     conn: asyncpg.Connection,
     jurisdiction_id: UUID | None = None,
@@ -340,24 +369,17 @@ async def geocode(
     resolved: dict[UUID, tuple[str, Hit]] = {}
     asked: dict[str, int] = {}
     for prov in providers:
-        want = {p.id: (p, prov.key(p)) for p in places if p.id not in resolved}
-        want = {i: (p, k) for i, (p, k) in want.items() if k}
-        hits = await _cached(conn, {k[0] for _, k in want.values()})
-        todo: dict[str, tuple[str, Place]] = {}
-        for p, (key, label) in want.values():
-            if key not in hits:
-                todo.setdefault(key, (label, p))
-        asked[prov.name] = len(todo)
-        for chunk in _chunks(list(todo.items()), prov.batch):
-            got = prov.lookup([(k, p) for k, (_, p) in chunk])
-            new = [(k, label, got.get(k, Hit(None, None, "no_match"))) for k, (label, _) in chunk]
-            await _store(conn, prov.name, new)
-            hits.update({k: h for k, _, h in new})
-            log.info("%s: %d looked up", prov.name, len(chunk))
-        for pid, (_, (key, _)) in want.items():
-            h = hits.get(key)
-            if h and h.lat is not None:
-                resolved[pid] = (prov.name, h)
+        found, asked[prov.name] = await _ask(
+            conn, prov, [p for p in places if p.id not in resolved]
+        )
+        resolved.update({pid: (prov.name, h) for pid, h in found.items()})
+
+    # The bulk export can't carry King County GIS coordinates, so also ask the open
+    # provider about places King County placed. Cached like every other answer.
+    open_prov = next((p for p in providers if p.name == OPEN_PROVIDER), None)
+    if open_prov:
+        limited = [p for p in places if resolved.get(p.id, ("",))[0] in RESALE_LIMITED]
+        _, asked[f"{OPEN_PROVIDER}_for_export"] = await _ask(conn, open_prov, limited)
 
     # Write where the answer differs from what the place has now.
     upd: list[tuple] = []
