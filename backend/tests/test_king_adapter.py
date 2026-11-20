@@ -139,6 +139,7 @@ def test_violation_code(desc, code):
         ("PHO, THE", "The Pho"),
         ("Already Mixed Case", "Already Mixed Case"),
         ("BAR OF THE NORTH", "Bar of the North"),
+        ("DICK'S DRIVE IN", "Dick's Drive In"),
     ],
 )
 def test_display_name(raw, shown):

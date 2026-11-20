@@ -34,16 +34,16 @@ def normalize_name(name: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", s)).strip()
 
 
-def _word(w: str, first: bool) -> str:
+def _word(w: str, first: bool, last: bool = False) -> str:
     if not w:
         return w
     if "-" in w and any(c.isdigit() for c in w):
         # "7-ELEVEN" -> "7-Eleven", "#2360-14360A" stays as is
-        return "-".join(_word(p, first) for p in w.split("-"))
+        return "-".join(_word(p, first, last) for p in w.split("-"))
     if any(c.isdigit() for c in w) or w.upper() in _KEEP_UPPER:
         return w.upper()
     lw = w.lower()
-    if not first and lw in _SMALL:
+    if not first and not last and lw in _SMALL:
         return lw
     # Capitalize each part split by - / ( . so "TERIYAKI-HOUSE" becomes "Teriyaki-House".
     out = re.sub(r"(^|[-/(.])([a-z])", lambda m: m.group(1) + m.group(2).upper(), lw)
@@ -65,4 +65,4 @@ def display_name(name: str) -> str:
     if s != s.upper():
         return s  # already mixed case, trust it
     words = s.split(" ")
-    return " ".join(_word(w, i == 0) for i, w in enumerate(words))
+    return " ".join(_word(w, i == 0, i == len(words) - 1) for i, w in enumerate(words))
