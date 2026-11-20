@@ -1,10 +1,33 @@
 # Discovery plan: from agreed brief to frontend handoff
 
-Status: proposed (2026-11-19)
+Status: agreed (2026-11-19). Phase 0 is done. Paused before Phase 1 until the backend is more concrete.
+
+## Where things stand
+
+- **The brief is agreed and locked** (2026-11-19). Every section is marked agreed.
+- **Paused on purpose.** Jacob wants the directions built once the backend and data are more concrete, so the mockups use real API responses instead of examples that may change.
+- **Waiting on the root agent:** the three data gaps in brief section 14 (local context, violation category, on record since). Jacob hands them over.
+
+### When to resume
+
+Start Phase 1 when most of these are true:
+
+- The read API serves real responses for a place, nearby, search, pins, a chain, an area and the feeds.
+- `display_name` (cleaned names) exists, or it's clear it won't for a while.
+- The root agent has said yes, no or later to each data gap.
+- Jacob says go.
+
+### How to resume (for whoever picks this up)
+
+1. Work in your own worktree on a `design/` branch, as `CLAUDE.local.md` says.
+2. Read `design/design-brief.md` in full. It's the source of truth. Then this plan, then the latest `docs/frontend-data-contract.md` from the main checkout.
+3. Diff the contract against what the brief assumes (fields named in sections 4, 5, 9, 10 and 14). Tell Jacob about anything that changed before designing.
+4. Start at Task 1. Pull mock data from the live API if it's running, otherwise from the contract's examples.
+5. After each brief edit, run `python design/render-review.py` so `design/design-brief.html` stays readable for Jacob.
 
 ## Overview
 
-The interview rounds are done and the brief is filled in. This plan covers what's left of the design phase: sign-off, 2 or 3 contrasting directions, refining one, mockups for every screen, the theme spec and the handoff for the frontend build agent. No production code. Everything visual is throwaway static HTML and CSS in `design/directions/`.
+The interview rounds are done and the brief is agreed. This plan covers what's left of the design phase: sign-off, 2 or 3 contrasting directions, refining one, mockups for every screen, the theme spec and the handoff for the frontend build agent. No production code. Everything visual is throwaway static HTML and CSS in `design/directions/`.
 
 ## Decisions behind the plan
 
@@ -12,7 +35,8 @@ The interview rounds are done and the brief is filled in. This plan covers what'
 - **Live map in the mockups.** MapLibre and OpenFreeMap tiles loaded from a CDN, so pins, clusters and motion can be judged for real. The phone home uses a static map screenshot, as the brief says.
 - **Same three screens per direction first.** Map, pin preview and place page, on phone and desktop. That's the minimum the handoff asks for, and it keeps each direction cheap enough to throw away.
 - **Tier color variants inside each direction.** A toggle on each mockup switches between muted tier colors and monochrome with warm C and D warnings, so that open question gets settled by looking.
-- **Directions differ on real axes.** How much glass, how loud the tiers are, and how the place page hero works. Not three shades of one idea. The actual directions get written after sign-off.
+- **Directions differ on real axes.** How much glass, how loud the tiers are, and how the place page hero works. Not three shades of one idea. The actual directions get written when Phase 1 starts.
+- **Every place mockup has the Directions button** (brief section 9, round 9), with the iPhone "Open in" sheet shown at least once.
 - **Check on a real phone.** Mockups get served on the home network (`python -m http.server`) so Jacob can open them on his iPhone 13 and feel the speed.
 
 ## Task list
@@ -25,13 +49,13 @@ The interview rounds are done and the brief is filled in. This plan covers what'
 
 **Acceptance criteria:**
 
-- [ ] Every section in `design/design-brief.md` says "agreed"
-- [ ] Every note from the review is either applied or logged as an open question
+- [x] Every section in `design/design-brief.md` says "agreed"
+- [x] Every note from the review is either applied or logged as an open question (the directions button was added in round 9)
 
 **Verification:**
 
-- [ ] `grep "^Status:" design/design-brief.md` shows only "agreed"
-- [ ] Manual check: the HTML page is regenerated and matches
+- [x] `grep "^Status:" design/design-brief.md` shows only "agreed"
+- [x] Manual check: the HTML page is regenerated and matches
 
 **Dependencies:** None
 
@@ -41,7 +65,7 @@ The interview rounds are done and the brief is filled in. This plan covers what'
 
 ### Checkpoint: brief agreed
 
-- [ ] Jacob says the brief is agreed in chat
+- [x] Jacob says the brief is agreed in chat (2026-11-19)
 
 ### Phase 1: Directions
 

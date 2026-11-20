@@ -115,6 +115,7 @@ th { background: var(--surface); font-weight: 600; color: var(--text-2); white-s
 tr:last-child td { border-bottom: 0; }
 td:first-child { font-weight: 550; }
 .box { display: inline-block; width: 15px; height: 15px; border: 1.5px solid var(--text-3); border-radius: 4px; margin-right: 8px; vertical-align: -2px; }
+.box.done { background: var(--agreed); border-color: var(--agreed); color: #fff; font-size: 11px; line-height: 12px; text-align: center; font-weight: 700; }
 li.check { list-style: none; margin-left: -22px; }
 .review {
   margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); display: grid; gap: 10px;
@@ -163,11 +164,12 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
   <main>
 <article class="doc" id="panel-brief" role="tabpanel" data-doc="brief"><h1 id="klybite-design-brief">Klybite design brief</h1>
 <p>Living document. Single source of truth for the visual design. Updated after every discovery round with Jacob.</p>
+<p><strong>Agreed and locked by Jacob on 2026-11-19.</strong> Visual directions start once the backend and data are more concrete. Changes from here go in the decisions log.</p>
 <p>Status key: <strong>empty</strong> (not discussed yet), <strong>draft</strong> (discussed, not signed off), <strong>proposed</strong> (agent default filled in, Jacob hasn't reacted yet), <strong>agreed</strong> (Jacob signed off).</p>
 <p>Already locked before discovery (not reopened unless Jacob does): web first on Next.js, mobile first then tablet, desktop and ultrawide, MapLibre GL JS with OpenFreeMap tiles, both ratings always shown with the official one a tap or less away, free fonts and services only, no screens that need cuisine, photos, hours, prices or menus.</p>
 <hr />
 <h2 id="1-feel">1. Feel</h2>
-<p>Status: draft (round 2)</p>
+<p>Status: agreed (2026-11-19)</p>
 <ul>
 <li>Words: <strong>calm, trustworthy, quick, spacious, friendly ("bubbly")</strong>. Personal and fun, not corporate.</li>
 <li>Never feels like: cluttered or congested, a government website, mass-produced and commercial (Jacob's examples: Yelp and IMDb pages), childish or gamified (Duolingo), loud and colorful.</li>
@@ -179,7 +181,7 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <li>Few main features: map, search, a bit more, and preferences later. Each one should be easy to reach and not crowded.</li>
 </ul>
 <h2 id="2-references">2. References</h2>
-<p>Status: draft (round 8)</p>
+<p>Status: agreed (2026-11-19)</p>
 <p>Jacob is browsing 21st.dev (community React and shadcn component gallery) for more. Image files live in <code>design/references/</code> in the main checkout (gitignored). Each one is logged here so the notes survive.</p>
 <table>
 <thead>
@@ -266,30 +268,30 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 </tbody>
 </table>
 <h2 id="3-map">3. Map</h2>
-<p>Status: draft (round 7)</p>
+<p>Status: agreed (2026-11-19)</p>
 <p>Locked: MapLibre GL JS, OpenFreeMap tiles (Liberty, Positron, Bright, or a custom style on their vector tiles). "© OpenStreetMap" always visible.</p>
 <ul>
-<li><strong>Base style (round 7, option C):</strong> mostly quiet, with soft tints. Proposed: a custom style on OpenFreeMap vector tiles, started from Positron's calm grays, with a soft green for parks and a soft blue for water. Roads are light, not loud.</li>
+<li><strong>Base style (round 7, option C):</strong> mostly quiet, with soft tints. A custom style on OpenFreeMap vector tiles, started from Positron's calm grays, with a soft green for parks and a soft blue for water. Roads are light, not loud.</li>
 <li>Light and dark: the map follows the app's mode. Jacob worries that dark basemaps are usually less refined than light ones. Light ships first, so a custom dark map style gets tested when dark mode is built.</li>
 <li>Phone home background: a <strong>static map image</strong>, not a live map. Cheaper and faster. Tapping goes to the real map.</li>
-<li><strong>How busy (proposed):</strong> no POI icons or business labels from the basemap at all. OpenStreetMap's own restaurant icons would fight with our pins. No building outlines below street level zoom. Pins are the only "things" on the map.</li>
-<li><strong>Labels (proposed):</strong> neighborhood and city names when zoomed out. Street names appear from about street level zoom. Major road names stay muted gray. Labels always sit under the pins.</li>
+<li><strong>How busy:</strong> no POI icons or business labels from the basemap at all. OpenStreetMap's own restaurant icons would fight with our pins. No building outlines below street level zoom. Pins are the only "things" on the map.</li>
+<li><strong>Labels:</strong> neighborhood and city names when zoomed out. Street names appear from about street level zoom. Major road names stay muted gray. Labels always sit under the pins.</li>
 </ul>
 <h2 id="4-pins-and-clusters">4. Pins and clusters</h2>
-<p>Status: draft (round 8)</p>
+<p>Status: agreed (2026-11-19)</p>
 <p>Data to design for: ~9–12k pins in King County. Tiers A, B, C, D, NEW, UNRATED. 74% of rated places are A. Stacked addresses (Lumen Field has 88 permits). Closure flag. Food trucks often have no pin.</p>
 <ul>
 <li><strong>Hierarchy by tier (round 4, option B).</strong> A pins are small and calm. B, C and D are bigger and stand out, so the map shows the places worth a second look. A must still look good, not dull.</li>
-<li><strong>Shape and size (proposed):</strong> plain dots when zoomed far out (A about 8 px, B to D about 12 px). From about neighborhood zoom the dots become letter badges (A about 22 px, B to D about 28 px) in the same Klybite shape as the rating badge everywhere else. NEW and UNRATED are small hollow neutral dots, quieter than A. The exact shape (circle, rounded square, squircle) gets tried in the directions.</li>
+<li><strong>Shape and size:</strong> plain dots when zoomed far out (A about 8 px, B to D about 12 px). From about neighborhood zoom the dots become letter badges (A about 22 px, B to D about 28 px) in the same Klybite shape as the rating badge everywhere else. NEW and UNRATED are small hollow neutral dots, quieter than A. The exact shape (circle, rounded square, squircle) gets tried in the directions.</li>
 <li>Tier encoding (never color alone): the letter is always there once zoomed in. Size adds a second signal. Zoomed-out dots rely on size plus color, and the letter is one tap away.</li>
 <li>Clusters (round 5): tapping a cluster zooms the map in until its places split apart. If they can't split (same address), it opens a list instead: a sheet on phone, a side panel on desktop. The list can show as rows or cards. Default look is a neutral bubble with a count. A "has a C or D inside" hint gets tried in the directions, not decided yet.</li>
 <li>Stacked pins at one address: same as an unsplittable cluster. Tap opens the list of every permit there (Lumen Field's 88).</li>
-<li><strong>Selected state (proposed):</strong> the pin grows a little (about 1.2x), gets a white ring and a soft shadow, and moves to the top of the stack. Other pins stay as they are. On phone the map pans so the pin sits above the sheet.</li>
-<li><strong>Closed recently (round 7, proposed look):</strong> the strongest warning on the map. Jacob: "this is like something really bad." A distinct marker that's never small or calm: a dark red badge with a closed mark, always drawn on top of other pins and never hidden inside a cluster count without a hint. Uses flag <code>1</code> from the pin row. Permanently closed places (flag <code>2</code>) stay hidden by default.</li>
+<li><strong>Selected state:</strong> the pin grows a little (about 1.2x), gets a white ring and a soft shadow, and moves to the top of the stack. Other pins stay as they are. On phone the map pans so the pin sits above the sheet.</li>
+<li><strong>Closed recently (round 7):</strong> the strongest warning on the map. Jacob: "this is like something really bad." A distinct marker that's never small or calm: a dark red badge with a closed mark, always drawn on top of other pins and never hidden inside a cluster count without a hint. Uses flag <code>1</code> from the pin row. Permanently closed places (flag <code>2</code>) stay hidden by default.</li>
 <li><strong>Old inspection on pins: no (round 8).</strong> The age flag lives on cards and the place page only. Pins stay clean.</li>
 </ul>
 <h2 id="5-rating-visuals">5. Rating visuals</h2>
-<p>Status: draft (round 8)</p>
+<p>Status: agreed (2026-11-19)</p>
 <p>Data to design for: Klybite tier, official King County label (Excellent, Good, Okay, Needs To Improve, Not Rated, Rating Not Available), percentile, trend, confidence, override reason. Real case: The Latona is Klybite B, officially Good, percentile 13, improving.</p>
 <p>Round 3 notes:</p>
 <ul>
@@ -301,7 +303,7 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <li><strong>A to D confirmed (round 4)</strong>, plus NEW and UNRATED. Matches the engine. No F.</li>
 <li>The letter gets its own Klybite look so nobody mistakes it for an official letter grade (NYC and others post their own).</li>
 </ul>
-<p>Proposed details:</p>
+<p>Details:</p>
 <ul>
 <li><strong>Klybite tier:</strong> one badge component in four sizes (pin, list row, card, place-page hero). The letter sits in the Klybite shape with the tier color. A small "Klybite" label sits next to it on cards and pages so it's always clear whose rating it is. On the place page the hero can borrow R11: a giant faded letter behind the name.</li>
 <li><strong>Official rating:</strong> a quieter text line under the badge, using King County's own words exactly: "Officially Good · King County". Never restyled into a letter. A small King County style face icon is out (it's their mark, not ours). Tap or hover opens the official record link.</li>
@@ -314,30 +316,30 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <li><strong>Age flag (round 8):</strong> an orange flag with plain time: "Last inspected 1 year 6 months ago". Shows on any place, not only NEW, once the last inspection is <strong>more than 12 months old</strong>. <strong>Cards and the place page only, not on map pins.</strong> Jacob's reasoning: if King County's rating rests on old inspections, that's worth a warning, and it's part of why Klybite has its own rating.</li>
 </ul>
 <h2 id="6-color">6. Color</h2>
-<p>Status: draft (round 8)</p>
+<p>Status: agreed (2026-11-19)</p>
 <ul>
 <li>Direction so far: simple. Mostly neutral, with color used as highlights.</li>
-<li><strong>Palette (proposed):</strong> a <strong>pure white</strong> background (round 8, not the warm off-white from R12), near-black text, two or three grays, one accent color for links and the active nav item. The accent gets chosen in the directions. Glass surfaces are a white tint with blur on desktop and home only.</li>
+<li><strong>Palette:</strong> a <strong>pure white</strong> background (round 8, not the warm off-white from R12), near-black text, two or three grays, one accent color for links and the active nav item. The accent gets chosen in the directions. Glass surfaces are a white tint with blur on desktop and home only.</li>
 <li>Tier colors: <strong>muted, calm tones</strong> that fit the glass look, or mostly monochrome where only C and D get a warm warning color. Jacob wants to see both before choosing, so the directions should show them side by side.</li>
-<li><strong>Warning colors (proposed):</strong> orange for "old inspection" (a caution, not a danger), a deep red for closures (the strongest signal in the app). Neither is reused for anything decorative.</li>
-<li><strong>Severity colors (proposed):</strong> critical violations use a muted red with a filled icon and the word "Critical". Minor ones use a muted blue with an outline icon and the word "Minor". The red and blue nod to King County's own red and blue points.</li>
+<li><strong>Warning colors:</strong> orange for "old inspection" (a caution, not a danger), a deep red for closures (the strongest signal in the app). Neither is reused for anything decorative.</li>
+<li><strong>Severity colors:</strong> critical violations use a muted red with a filled icon and the word "Critical". Minor ones use a muted blue with an outline icon and the word "Minor". The red and blue nod to King County's own red and blue points.</li>
 <li>Light and dark mode: <strong>light first (round 6).</strong> White is the main theme and ships first. Dark mode comes later as a very dark gray, not pure black, and will follow the system setting. Theme tokens get defined for both now so adding dark later is cheap.</li>
-<li><strong>Contrast targets (proposed):</strong> WCAG AA. Text at least 4.5:1, large text and icons at least 3:1. Pins need at least 3:1 against every map tint, which the white ring helps with.</li>
+<li><strong>Contrast targets:</strong> WCAG AA. Text at least 4.5:1, large text and icons at least 3:1. Pins need at least 3:1 against every map tint, which the white ring helps with.</li>
 </ul>
 <h2 id="7-typography">7. Typography</h2>
-<p>Status: draft (round 7)</p>
+<p>Status: agreed (2026-11-19)</p>
 <p>Locked: free fonts only (Google Fonts or OFL).</p>
 <ul>
 <li>Feel: <strong>clean and neutral, close to Apple's system font</strong> (round 5). The friendliness comes from shape, space and copy, not from a rounded or quirky typeface. Jacob's other apps are bubbly, and he wants this one cleaner.</li>
-<li><strong>Typefaces (proposed):</strong> Inter (OFL), self-hosted as one variable file. It's close to Apple's San Francisco, looks the same on iPhone, Android and Windows, and has tabular numbers for dates and counts. The fallback is the system stack. The directions can also show the pure system stack (SF on Apple, Segoe on Windows) since it costs nothing to load. The wordmark may use a different free display face, tried in the directions.</li>
-<li><strong>Scale (proposed, phone first, iOS-like):</strong> 12 caption, 13 footnote, 15 secondary, 17 body, 20 section title, 24 page title, 32 place name, 44 and up for the hero tier letter. Desktop bumps titles one step. Weights: 400 body, 500 labels, 600 titles, 700 tier letters.</li>
+<li><strong>Typefaces:</strong> Inter (OFL), self-hosted as one variable file. It's close to Apple's San Francisco, looks the same on iPhone, Android and Windows, and has tabular numbers for dates and counts. The fallback is the system stack. The directions can also show the pure system stack (SF on Apple, Segoe on Windows) since it costs nothing to load. The wordmark may use a different free display face, tried in the directions.</li>
+<li><strong>Scale (phone first, iOS-like):</strong> 12 caption, 13 footnote, 15 secondary, 17 body, 20 section title, 24 page title, 32 place name, 44 and up for the hero tier letter. Desktop bumps titles one step. Weights: 400 body, 500 labels, 600 titles, 700 tier letters.</li>
 </ul>
 <h2 id="8-motion">8. Motion</h2>
-<p>Status: draft (round 7)</p>
+<p>Status: agreed (2026-11-19)</p>
 <ul>
 <li>Must have: the map feels super smooth. Polish in the small interactions matters (for example hover actions on desktop).</li>
 <li>How much: <strong>light, iOS-like (round 6).</strong> Sheets have a soft spring, a pin grows a little when selected, and clusters ease apart when they split. Nothing that costs frame rate on a phone.</li>
-<li><strong>Where (proposed durations):</strong><ul>
+<li><strong>Where (durations):</strong><ul>
 <li>Sheets: spring, settles in about 350 ms. Snap points at peek, 70% and full.</li>
 <li>Pin select: grow and ring, 150 ms.</li>
 <li>Cluster split: map zoom about 500 ms, pins fade in over 200 ms.</li>
@@ -347,11 +349,11 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <li>Only transform and opacity animate. No animated blur.</li>
 </ul>
 </li>
-<li><strong>Reduced motion (proposed):</strong> springs become a quick fade, the map jumps instead of flying, and nothing moves on its own.</li>
+<li><strong>Reduced motion:</strong> springs become a quick fade, the map jumps instead of flying, and nothing moves on its own.</li>
 </ul>
 <h2 id="9-layouts-per-screen">9. Layouts per screen</h2>
-<p>Status: proposed (round 7)</p>
-<p>Screens from the data contract. Each needs phone, tablet, desktop and ultrawide. Agent defaults from the rounds so far, for Jacob to react to in the directions.</p>
+<p>Status: agreed (2026-11-19)</p>
+<p>Screens from the data contract. Each needs phone, tablet, desktop and ultrawide. Agreed as the starting layout. The directions can still adjust details.</p>
 <table>
 <thead>
 <tr>
@@ -479,6 +481,18 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <ul>
 <li><strong>Filters.</strong> Phone: a filter button next to search opens a sheet with counts. Desktop depends on how many filters there are. Jacob wants a lot of them, and the backend decides what's possible. Default: a few top chips plus a "More filters" panel, so the bar never gets crowded.</li>
 </ul>
+<p>Round 9 notes (sign-off):</p>
+<ul>
+<li><strong>Directions button.</strong> Once someone sees the inspection is fine, they should be one tap from getting there. A "Directions" button hands off to the user's own maps app. No maps inside Klybite. The contract already gives <code>links.apple_maps</code> and <code>links.google_maps</code> on every place.<ul>
+<li><strong>Where it shows:</strong> the phone place sheet at 70% (visible without scrolling), the full place page in an action row under the rating (Directions, Share, Official record), the desktop hover card, and the share page.</li>
+<li><strong>iPhone:</strong> tap opens a small sheet with Apple Maps and Google Maps, since plenty of iPhone users use Google Maps. The choice is remembered on the device only.</li>
+<li><strong>Android:</strong> goes straight to Google Maps, which lets the phone pick the user's maps app.</li>
+<li><strong>Desktop:</strong> opens Google Maps in a new tab. Macs also get Apple Maps as an option in a small menu.</li>
+<li><strong>No location for the place:</strong> food trucks and places without coordinates (Tan Dinh Deli) don't show the button. The address stays visible and copyable.</li>
+<li>Straight-line distance shows next to it when the user shares their location. No travel times in the MVP (PRD).</li>
+</ul>
+</li>
+</ul>
 <p>Summary:</p>
 <ul>
 <li><strong>Where search lives:</strong> the center of the phone home, a floating bar on the live map, top left on desktop.</li>
@@ -486,7 +500,7 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <li><strong>Place view, sheet or full page:</strong> phone uses a 70% sheet that becomes the full page. Desktop uses a hover card, then the full page, or a split view on wide screens.</li>
 </ul>
 <h2 id="10-states">10. States</h2>
-<p>Status: proposed (round 8)</p>
+<p>Status: agreed (2026-11-19)</p>
 <ul>
 <li><strong>Loading:</strong> gray skeleton shapes in the same layout as the real content. No spinners on content. The map shows the basemap first and pins fade in when the snapshot lands.</li>
 <li><strong>Empty results:</strong> a short line and one way forward. "No places match these filters." with a "Clear filters" button. Search: "Nothing found for 'latona'. Try a street or a ZIP code."</li>
@@ -498,7 +512,7 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <li><strong>Closed recently:</strong> the closure banner sits at the top of the place page, above everything else. Lists and cards show a red "Closed" tag.</li>
 </ul>
 <h2 id="11-accessibility">11. Accessibility</h2>
-<p>Status: draft (round 7)</p>
+<p>Status: agreed (2026-11-19)</p>
 <p>Jacob accepted these defaults in round 7.</p>
 <ul>
 <li><strong>Contrast:</strong> WCAG AA in light and dark. Text 4.5:1, large text and icons 3:1, pins 3:1 against the map.</li>
@@ -510,7 +524,7 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <li><strong>Reduced motion</strong> is respected (section 8).</li>
 </ul>
 <h2 id="12-copy-tone">12. Copy tone</h2>
-<p>Status: draft (round 8)</p>
+<p>Status: agreed (2026-11-19)</p>
 <p>Locked: plain, friendly, human. Short sentences. No em dashes or semicolons in app text. Never oversell a rating. Always point to the official record.</p>
 <p>Example strings (round 7):</p>
 <ul>
@@ -526,15 +540,17 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <li><strong>Plain English not approved yet (round 7):</strong> show what the code tells us instead of "coming soon". The official violation text, the code, critical or minor, and the points: "Critical · 25 points · Code 1200". A short note: "A plain-language explanation is on the way." If the data gains a violation category, a one-line human-written blurb per category can sit there too (section 14).</li>
 <li><strong>Repeat follow-ups:</strong> "Needed several follow-up visits recently."</li>
 <li><strong>Official record link:</strong> "See the official record on King County's site."</li>
+<li><strong>Directions:</strong> button label "Directions". iPhone sheet title "Open in", with "Apple Maps" and "Google Maps".</li>
 </ul>
 <h2 id="13-brand">13. Brand</h2>
-<p>Status: draft (round 6)</p>
+<p>Status: agreed (2026-11-19)</p>
 <ul>
 <li>Name treatment: <strong>wordmark only for now (round 6).</strong> "Klybite" set nicely in type. It should look different from Klyvi's treatment.</li>
 <li>Logo and icon: Jacob will design the logo and icon himself later. Not part of this discovery.</li>
 <li>Tie to Klyvi and the "Kly" family: <strong>none</strong>. Separate apps, nothing shared. Klyvi has no logo or colors to borrow. Klybite stands on its own.</li>
 </ul>
 <h2 id="14-open-questions-and-decisions-log">14. Open questions and decisions log</h2>
+<p>Status: agreed (2026-11-19)</p>
 <h3 id="open-questions">Open questions</h3>
 <ul>
 <li>Ratings-differ copy: short or specific. Jacob decides later, both get mocked.</li>
@@ -769,6 +785,16 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <td>R7 is a weak reference, not leaned on</td>
 <td>2</td>
 </tr>
+<tr>
+<td>2026-11-19</td>
+<td>Directions button hands off to Apple Maps or Google Maps on phone and desktop</td>
+<td>9, 12</td>
+</tr>
+<tr>
+<td>2026-11-19</td>
+<td>Brief agreed and locked. Directions wait until the backend and data are more concrete</td>
+<td>all</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -785,16 +811,39 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <li><strong>One primary action per view (iOS).</strong> Each screen has one obvious next step. The rest stays quieter.</li>
 </ul></article>
 <article class="doc" id="panel-plan" role="tabpanel" data-doc="plan" hidden><h1 id="discovery-plan-from-agreed-brief-to-frontend-handoff">Discovery plan: from agreed brief to frontend handoff</h1>
-<p>Status: proposed (2026-11-19)</p>
+<p>Status: agreed (2026-11-19). Phase 0 is done. Paused before Phase 1 until the backend is more concrete.</p>
+<h2 id="where-things-stand">Where things stand</h2>
+<ul>
+<li><strong>The brief is agreed and locked</strong> (2026-11-19). Every section is marked agreed.</li>
+<li><strong>Paused on purpose.</strong> Jacob wants the directions built once the backend and data are more concrete, so the mockups use real API responses instead of examples that may change.</li>
+<li><strong>Waiting on the root agent:</strong> the three data gaps in brief section 14 (local context, violation category, on record since). Jacob hands them over.</li>
+</ul>
+<h3 id="when-to-resume">When to resume</h3>
+<p>Start Phase 1 when most of these are true:</p>
+<ul>
+<li>The read API serves real responses for a place, nearby, search, pins, a chain, an area and the feeds.</li>
+<li><code>display_name</code> (cleaned names) exists, or it's clear it won't for a while.</li>
+<li>The root agent has said yes, no or later to each data gap.</li>
+<li>Jacob says go.</li>
+</ul>
+<h3 id="how-to-resume-for-whoever-picks-this-up">How to resume (for whoever picks this up)</h3>
+<ol>
+<li>Work in your own worktree on a <code>design/</code> branch, as <code>CLAUDE.local.md</code> says.</li>
+<li>Read <code>design/design-brief.md</code> in full. It's the source of truth. Then this plan, then the latest <code>docs/frontend-data-contract.md</code> from the main checkout.</li>
+<li>Diff the contract against what the brief assumes (fields named in sections 4, 5, 9, 10 and 14). Tell Jacob about anything that changed before designing.</li>
+<li>Start at Task 1. Pull mock data from the live API if it's running, otherwise from the contract's examples.</li>
+<li>After each brief edit, run <code>python design/render-review.py</code> so <code>design/design-brief.html</code> stays readable for Jacob.</li>
+</ol>
 <h2 id="overview">Overview</h2>
-<p>The interview rounds are done and the brief is filled in. This plan covers what's left of the design phase: sign-off, 2 or 3 contrasting directions, refining one, mockups for every screen, the theme spec and the handoff for the frontend build agent. No production code. Everything visual is throwaway static HTML and CSS in <code>design/directions/</code>.</p>
+<p>The interview rounds are done and the brief is agreed. This plan covers what's left of the design phase: sign-off, 2 or 3 contrasting directions, refining one, mockups for every screen, the theme spec and the handoff for the frontend build agent. No production code. Everything visual is throwaway static HTML and CSS in <code>design/directions/</code>.</p>
 <h2 id="decisions-behind-the-plan">Decisions behind the plan</h2>
 <ul>
 <li><strong>One shared data file for every mockup.</strong> Real examples from the contract (The Latona, its nearby and similar places, Starbucks, ZIP 98115, the feeds, Tsui Sushi Bar as NEW, HMART as a closure, Tan Dinh Deli with no pin). Every direction uses the same data, so Jacob compares design, not content.</li>
 <li><strong>Live map in the mockups.</strong> MapLibre and OpenFreeMap tiles loaded from a CDN, so pins, clusters and motion can be judged for real. The phone home uses a static map screenshot, as the brief says.</li>
 <li><strong>Same three screens per direction first.</strong> Map, pin preview and place page, on phone and desktop. That's the minimum the handoff asks for, and it keeps each direction cheap enough to throw away.</li>
 <li><strong>Tier color variants inside each direction.</strong> A toggle on each mockup switches between muted tier colors and monochrome with warm C and D warnings, so that open question gets settled by looking.</li>
-<li><strong>Directions differ on real axes.</strong> How much glass, how loud the tiers are, and how the place page hero works. Not three shades of one idea. The actual directions get written after sign-off.</li>
+<li><strong>Directions differ on real axes.</strong> How much glass, how loud the tiers are, and how the place page hero works. Not three shades of one idea. The actual directions get written when Phase 1 starts.</li>
+<li><strong>Every place mockup has the Directions button</strong> (brief section 9, round 9), with the iPhone "Open in" sheet shown at least once.</li>
 <li><strong>Check on a real phone.</strong> Mockups get served on the home network (<code>python -m http.server</code>) so Jacob can open them on his iPhone 13 and feel the speed.</li>
 </ul>
 <h2 id="task-list">Task list</h2>
@@ -803,20 +852,20 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
 <p><strong>Description:</strong> Jacob reads the brief in <code>design/design-brief.html</code>, marks each section as good or leaves a note, and sends the feedback back. The agent applies changes and marks sections agreed.</p>
 <p><strong>Acceptance criteria:</strong></p>
 <ul>
-<li>[ ] Every section in <code>design/design-brief.md</code> says "agreed"</li>
-<li>[ ] Every note from the review is either applied or logged as an open question</li>
+<li>[x] Every section in <code>design/design-brief.md</code> says "agreed"</li>
+<li>[x] Every note from the review is either applied or logged as an open question (the directions button was added in round 9)</li>
 </ul>
 <p><strong>Verification:</strong></p>
 <ul>
-<li>[ ] <code>grep "^Status:" design/design-brief.md</code> shows only "agreed"</li>
-<li>[ ] Manual check: the HTML page is regenerated and matches</li>
+<li>[x] <code>grep "^Status:" design/design-brief.md</code> shows only "agreed"</li>
+<li>[x] Manual check: the HTML page is regenerated and matches</li>
 </ul>
 <p><strong>Dependencies:</strong> None</p>
 <p><strong>Files likely touched:</strong> <code>design/design-brief.md</code>, <code>design/design-brief.html</code></p>
 <p><strong>Estimated scope:</strong> Small</p>
 <h3 id="checkpoint-brief-agreed">Checkpoint: brief agreed</h3>
 <ul>
-<li>[ ] Jacob says the brief is agreed in chat</li>
+<li>[x] Jacob says the brief is agreed in chat (2026-11-19)</li>
 </ul>
 <h3 id="phase-1-directions">Phase 1: Directions</h3>
 <h4 id="task-1-shared-mock-data-and-mockup-shell">Task 1: Shared mock data and mockup shell</h4>
@@ -1014,8 +1063,10 @@ dialog button.primary { background: var(--text); color: var(--bg); border-color:
     doc.querySelectorAll("li").forEach(li => {
       const first = li.firstChild;
       if (first && first.nodeType === 3 && /^\[[ x]\]\s/.test(first.textContent)) {
+        const done = first.textContent[1] === "x";
         first.textContent = first.textContent.replace(/^\[[ x]\]\s/, "");
-        const b = document.createElement("span"); b.className = "box"; b.setAttribute("aria-hidden", "true");
+        const b = document.createElement("span"); b.className = "box" + (done ? " done" : ""); b.setAttribute("aria-hidden", "true");
+        if (done) b.textContent = "✓";
         li.prepend(b); li.classList.add("check");
       }
     });

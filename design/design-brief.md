@@ -2,6 +2,8 @@
 
 Living document. Single source of truth for the visual design. Updated after every discovery round with Jacob.
 
+**Agreed and locked by Jacob on 2026-11-19.** Visual directions start once the backend and data are more concrete. Changes from here go in the decisions log.
+
 Status key: **empty** (not discussed yet), **draft** (discussed, not signed off), **proposed** (agent default filled in, Jacob hasn't reacted yet), **agreed** (Jacob signed off).
 
 Already locked before discovery (not reopened unless Jacob does): web first on Next.js, mobile first then tablet, desktop and ultrawide, MapLibre GL JS with OpenFreeMap tiles, both ratings always shown with the official one a tap or less away, free fonts and services only, no screens that need cuisine, photos, hours, prices or menus.
@@ -10,7 +12,7 @@ Already locked before discovery (not reopened unless Jacob does): web first on N
 
 ## 1. Feel
 
-Status: draft (round 2)
+Status: agreed (2026-11-19)
 
 - Words: **calm, trustworthy, quick, spacious, friendly ("bubbly")**. Personal and fun, not corporate.
 - Never feels like: cluttered or congested, a government website, mass-produced and commercial (Jacob's examples: Yelp and IMDb pages), childish or gamified (Duolingo), loud and colorful.
@@ -23,7 +25,7 @@ Status: draft (round 2)
 
 ## 2. References
 
-Status: draft (round 8)
+Status: agreed (2026-11-19)
 
 Jacob is browsing 21st.dev (community React and shadcn component gallery) for more. Image files live in `design/references/` in the main checkout (gitignored). Each one is logged here so the notes survive.
 
@@ -44,34 +46,34 @@ Jacob is browsing 21st.dev (community React and shadcn component gallery) for mo
 
 ## 3. Map
 
-Status: draft (round 7)
+Status: agreed (2026-11-19)
 
 Locked: MapLibre GL JS, OpenFreeMap tiles (Liberty, Positron, Bright, or a custom style on their vector tiles). "© OpenStreetMap" always visible.
 
-- **Base style (round 7, option C):** mostly quiet, with soft tints. Proposed: a custom style on OpenFreeMap vector tiles, started from Positron's calm grays, with a soft green for parks and a soft blue for water. Roads are light, not loud.
+- **Base style (round 7, option C):** mostly quiet, with soft tints. A custom style on OpenFreeMap vector tiles, started from Positron's calm grays, with a soft green for parks and a soft blue for water. Roads are light, not loud.
 - Light and dark: the map follows the app's mode. Jacob worries that dark basemaps are usually less refined than light ones. Light ships first, so a custom dark map style gets tested when dark mode is built.
 - Phone home background: a **static map image**, not a live map. Cheaper and faster. Tapping goes to the real map.
-- **How busy (proposed):** no POI icons or business labels from the basemap at all. OpenStreetMap's own restaurant icons would fight with our pins. No building outlines below street level zoom. Pins are the only "things" on the map.
-- **Labels (proposed):** neighborhood and city names when zoomed out. Street names appear from about street level zoom. Major road names stay muted gray. Labels always sit under the pins.
+- **How busy:** no POI icons or business labels from the basemap at all. OpenStreetMap's own restaurant icons would fight with our pins. No building outlines below street level zoom. Pins are the only "things" on the map.
+- **Labels:** neighborhood and city names when zoomed out. Street names appear from about street level zoom. Major road names stay muted gray. Labels always sit under the pins.
 
 ## 4. Pins and clusters
 
-Status: draft (round 8)
+Status: agreed (2026-11-19)
 
 Data to design for: ~9–12k pins in King County. Tiers A, B, C, D, NEW, UNRATED. 74% of rated places are A. Stacked addresses (Lumen Field has 88 permits). Closure flag. Food trucks often have no pin.
 
 - **Hierarchy by tier (round 4, option B).** A pins are small and calm. B, C and D are bigger and stand out, so the map shows the places worth a second look. A must still look good, not dull.
-- **Shape and size (proposed):** plain dots when zoomed far out (A about 8 px, B to D about 12 px). From about neighborhood zoom the dots become letter badges (A about 22 px, B to D about 28 px) in the same Klybite shape as the rating badge everywhere else. NEW and UNRATED are small hollow neutral dots, quieter than A. The exact shape (circle, rounded square, squircle) gets tried in the directions.
+- **Shape and size:** plain dots when zoomed far out (A about 8 px, B to D about 12 px). From about neighborhood zoom the dots become letter badges (A about 22 px, B to D about 28 px) in the same Klybite shape as the rating badge everywhere else. NEW and UNRATED are small hollow neutral dots, quieter than A. The exact shape (circle, rounded square, squircle) gets tried in the directions.
 - Tier encoding (never color alone): the letter is always there once zoomed in. Size adds a second signal. Zoomed-out dots rely on size plus color, and the letter is one tap away.
 - Clusters (round 5): tapping a cluster zooms the map in until its places split apart. If they can't split (same address), it opens a list instead: a sheet on phone, a side panel on desktop. The list can show as rows or cards. Default look is a neutral bubble with a count. A "has a C or D inside" hint gets tried in the directions, not decided yet.
 - Stacked pins at one address: same as an unsplittable cluster. Tap opens the list of every permit there (Lumen Field's 88).
-- **Selected state (proposed):** the pin grows a little (about 1.2x), gets a white ring and a soft shadow, and moves to the top of the stack. Other pins stay as they are. On phone the map pans so the pin sits above the sheet.
-- **Closed recently (round 7, proposed look):** the strongest warning on the map. Jacob: "this is like something really bad." A distinct marker that's never small or calm: a dark red badge with a closed mark, always drawn on top of other pins and never hidden inside a cluster count without a hint. Uses flag `1` from the pin row. Permanently closed places (flag `2`) stay hidden by default.
+- **Selected state:** the pin grows a little (about 1.2x), gets a white ring and a soft shadow, and moves to the top of the stack. Other pins stay as they are. On phone the map pans so the pin sits above the sheet.
+- **Closed recently (round 7):** the strongest warning on the map. Jacob: "this is like something really bad." A distinct marker that's never small or calm: a dark red badge with a closed mark, always drawn on top of other pins and never hidden inside a cluster count without a hint. Uses flag `1` from the pin row. Permanently closed places (flag `2`) stay hidden by default.
 - **Old inspection on pins: no (round 8).** The age flag lives on cards and the place page only. Pins stay clean.
 
 ## 5. Rating visuals
 
-Status: draft (round 8)
+Status: agreed (2026-11-19)
 
 Data to design for: Klybite tier, official King County label (Excellent, Good, Okay, Needs To Improve, Not Rated, Rating Not Available), percentile, trend, confidence, override reason. Real case: The Latona is Klybite B, officially Good, percentile 13, improving.
 
@@ -85,7 +87,7 @@ Round 3 notes:
 - **A to D confirmed (round 4)**, plus NEW and UNRATED. Matches the engine. No F.
 - The letter gets its own Klybite look so nobody mistakes it for an official letter grade (NYC and others post their own).
 
-Proposed details:
+Details:
 
 - **Klybite tier:** one badge component in four sizes (pin, list row, card, place-page hero). The letter sits in the Klybite shape with the tier color. A small "Klybite" label sits next to it on cards and pages so it's always clear whose rating it is. On the place page the hero can borrow R11: a giant faded letter behind the name.
 - **Official rating:** a quieter text line under the badge, using King County's own words exactly: "Officially Good · King County". Never restyled into a letter. A small King County style face icon is out (it's their mark, not ours). Tap or hover opens the official record link.
@@ -99,33 +101,33 @@ Proposed details:
 
 ## 6. Color
 
-Status: draft (round 8)
+Status: agreed (2026-11-19)
 
 - Direction so far: simple. Mostly neutral, with color used as highlights.
-- **Palette (proposed):** a **pure white** background (round 8, not the warm off-white from R12), near-black text, two or three grays, one accent color for links and the active nav item. The accent gets chosen in the directions. Glass surfaces are a white tint with blur on desktop and home only.
+- **Palette:** a **pure white** background (round 8, not the warm off-white from R12), near-black text, two or three grays, one accent color for links and the active nav item. The accent gets chosen in the directions. Glass surfaces are a white tint with blur on desktop and home only.
 - Tier colors: **muted, calm tones** that fit the glass look, or mostly monochrome where only C and D get a warm warning color. Jacob wants to see both before choosing, so the directions should show them side by side.
-- **Warning colors (proposed):** orange for "old inspection" (a caution, not a danger), a deep red for closures (the strongest signal in the app). Neither is reused for anything decorative.
-- **Severity colors (proposed):** critical violations use a muted red with a filled icon and the word "Critical". Minor ones use a muted blue with an outline icon and the word "Minor". The red and blue nod to King County's own red and blue points.
+- **Warning colors:** orange for "old inspection" (a caution, not a danger), a deep red for closures (the strongest signal in the app). Neither is reused for anything decorative.
+- **Severity colors:** critical violations use a muted red with a filled icon and the word "Critical". Minor ones use a muted blue with an outline icon and the word "Minor". The red and blue nod to King County's own red and blue points.
 - Light and dark mode: **light first (round 6).** White is the main theme and ships first. Dark mode comes later as a very dark gray, not pure black, and will follow the system setting. Theme tokens get defined for both now so adding dark later is cheap.
-- **Contrast targets (proposed):** WCAG AA. Text at least 4.5:1, large text and icons at least 3:1. Pins need at least 3:1 against every map tint, which the white ring helps with.
+- **Contrast targets:** WCAG AA. Text at least 4.5:1, large text and icons at least 3:1. Pins need at least 3:1 against every map tint, which the white ring helps with.
 
 ## 7. Typography
 
-Status: draft (round 7)
+Status: agreed (2026-11-19)
 
 Locked: free fonts only (Google Fonts or OFL).
 
 - Feel: **clean and neutral, close to Apple's system font** (round 5). The friendliness comes from shape, space and copy, not from a rounded or quirky typeface. Jacob's other apps are bubbly, and he wants this one cleaner.
-- **Typefaces (proposed):** Inter (OFL), self-hosted as one variable file. It's close to Apple's San Francisco, looks the same on iPhone, Android and Windows, and has tabular numbers for dates and counts. The fallback is the system stack. The directions can also show the pure system stack (SF on Apple, Segoe on Windows) since it costs nothing to load. The wordmark may use a different free display face, tried in the directions.
-- **Scale (proposed, phone first, iOS-like):** 12 caption, 13 footnote, 15 secondary, 17 body, 20 section title, 24 page title, 32 place name, 44 and up for the hero tier letter. Desktop bumps titles one step. Weights: 400 body, 500 labels, 600 titles, 700 tier letters.
+- **Typefaces:** Inter (OFL), self-hosted as one variable file. It's close to Apple's San Francisco, looks the same on iPhone, Android and Windows, and has tabular numbers for dates and counts. The fallback is the system stack. The directions can also show the pure system stack (SF on Apple, Segoe on Windows) since it costs nothing to load. The wordmark may use a different free display face, tried in the directions.
+- **Scale (phone first, iOS-like):** 12 caption, 13 footnote, 15 secondary, 17 body, 20 section title, 24 page title, 32 place name, 44 and up for the hero tier letter. Desktop bumps titles one step. Weights: 400 body, 500 labels, 600 titles, 700 tier letters.
 
 ## 8. Motion
 
-Status: draft (round 7)
+Status: agreed (2026-11-19)
 
 - Must have: the map feels super smooth. Polish in the small interactions matters (for example hover actions on desktop).
 - How much: **light, iOS-like (round 6).** Sheets have a soft spring, a pin grows a little when selected, and clusters ease apart when they split. Nothing that costs frame rate on a phone.
-- **Where (proposed durations):**
+- **Where (durations):**
   - Sheets: spring, settles in about 350 ms. Snap points at peek, 70% and full.
   - Pin select: grow and ring, 150 ms.
   - Cluster split: map zoom about 500 ms, pins fade in over 200 ms.
@@ -133,13 +135,13 @@ Status: draft (round 7)
   - List to pin hover link on desktop: the matching pin lifts instantly, no animation needed.
   - Page and view switches (split, map only, place only): 250 ms slide or cross-fade.
   - Only transform and opacity animate. No animated blur.
-- **Reduced motion (proposed):** springs become a quick fade, the map jumps instead of flying, and nothing moves on its own.
+- **Reduced motion:** springs become a quick fade, the map jumps instead of flying, and nothing moves on its own.
 
 ## 9. Layouts per screen
 
-Status: proposed (round 7)
+Status: agreed (2026-11-19)
 
-Screens from the data contract. Each needs phone, tablet, desktop and ultrawide. Agent defaults from the rounds so far, for Jacob to react to in the directions.
+Screens from the data contract. Each needs phone, tablet, desktop and ultrawide. Agreed as the starting layout. The directions can still adjust details.
 
 | Screen | Phone | Tablet | Desktop | Ultrawide |
 | --- | --- | --- | --- | --- |
@@ -186,6 +188,16 @@ Round 7 notes:
 
 - **Filters.** Phone: a filter button next to search opens a sheet with counts. Desktop depends on how many filters there are. Jacob wants a lot of them, and the backend decides what's possible. Default: a few top chips plus a "More filters" panel, so the bar never gets crowded.
 
+Round 9 notes (sign-off):
+
+- **Directions button.** Once someone sees the inspection is fine, they should be one tap from getting there. A "Directions" button hands off to the user's own maps app. No maps inside Klybite. The contract already gives `links.apple_maps` and `links.google_maps` on every place.
+  - **Where it shows:** the phone place sheet at 70% (visible without scrolling), the full place page in an action row under the rating (Directions, Share, Official record), the desktop hover card, and the share page.
+  - **iPhone:** tap opens a small sheet with Apple Maps and Google Maps, since plenty of iPhone users use Google Maps. The choice is remembered on the device only.
+  - **Android:** goes straight to Google Maps, which lets the phone pick the user's maps app.
+  - **Desktop:** opens Google Maps in a new tab. Macs also get Apple Maps as an option in a small menu.
+  - **No location for the place:** food trucks and places without coordinates (Tan Dinh Deli) don't show the button. The address stays visible and copyable.
+  - Straight-line distance shows next to it when the user shares their location. No travel times in the MVP (PRD).
+
 Summary:
 
 - **Where search lives:** the center of the phone home, a floating bar on the live map, top left on desktop.
@@ -194,7 +206,7 @@ Summary:
 
 ## 10. States
 
-Status: proposed (round 8)
+Status: agreed (2026-11-19)
 
 - **Loading:** gray skeleton shapes in the same layout as the real content. No spinners on content. The map shows the basemap first and pins fade in when the snapshot lands.
 - **Empty results:** a short line and one way forward. "No places match these filters." with a "Clear filters" button. Search: "Nothing found for 'latona'. Try a street or a ZIP code."
@@ -207,7 +219,7 @@ Status: proposed (round 8)
 
 ## 11. Accessibility
 
-Status: draft (round 7)
+Status: agreed (2026-11-19)
 
 Jacob accepted these defaults in round 7.
 
@@ -221,7 +233,7 @@ Jacob accepted these defaults in round 7.
 
 ## 12. Copy tone
 
-Status: draft (round 8)
+Status: agreed (2026-11-19)
 
 Locked: plain, friendly, human. Short sentences. No em dashes or semicolons in app text. Never oversell a rating. Always point to the official record.
 
@@ -237,16 +249,19 @@ Example strings (round 7):
 - **Plain English not approved yet (round 7):** show what the code tells us instead of "coming soon". The official violation text, the code, critical or minor, and the points: "Critical · 25 points · Code 1200". A short note: "A plain-language explanation is on the way." If the data gains a violation category, a one-line human-written blurb per category can sit there too (section 14).
 - **Repeat follow-ups:** "Needed several follow-up visits recently."
 - **Official record link:** "See the official record on King County's site."
+- **Directions:** button label "Directions". iPhone sheet title "Open in", with "Apple Maps" and "Google Maps".
 
 ## 13. Brand
 
-Status: draft (round 6)
+Status: agreed (2026-11-19)
 
 - Name treatment: **wordmark only for now (round 6).** "Klybite" set nicely in type. It should look different from Klyvi's treatment.
 - Logo and icon: Jacob will design the logo and icon himself later. Not part of this discovery.
 - Tie to Klyvi and the "Kly" family: **none**. Separate apps, nothing shared. Klyvi has no logo or colors to borrow. Klybite stands on its own.
 
 ## 14. Open questions and decisions log
+
+Status: agreed (2026-11-19)
 
 ### Open questions
 
@@ -313,6 +328,8 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-11-19 | Pure white background, not warm off-white | 6 |
 | 2026-11-19 | Data gaps (local context, violation category, on record since) go to the root agent via Jacob | 14 |
 | 2026-11-19 | R7 is a weak reference, not leaned on | 2 |
+| 2026-11-19 | Directions button hands off to Apple Maps or Google Maps on phone and desktop | 9, 12 |
+| 2026-11-19 | Brief agreed and locked. Directions wait until the backend and data are more concrete | all |
 
 ---
 
