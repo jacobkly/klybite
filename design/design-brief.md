@@ -10,18 +10,20 @@ Already locked before discovery (not reopened unless Jacob does): web first on N
 
 ## 1. Feel
 
-Status: draft (round 1)
+Status: draft (round 2)
 
 - Words: **calm, trustworthy, quick, spacious, friendly ("bubbly")**. Personal and fun, not corporate.
-- Never feels like: cluttered or congested, a government website, mass-produced and commercial (Jacob's examples: Yelp and IMDb pages).
+- Never feels like: cluttered or congested, a government website, mass-produced and commercial (Jacob's examples: Yelp and IMDb pages), childish or gamified (Duolingo), loud and colorful.
+- "Bubbly" means soft, rounded and friendly, closer to Airbnb but less commercial. Minimal, not colorful.
+- Style family: **iOS and macOS glassmorphism.** Content sits on solid surfaces. Chrome (nav bar, buttons, search) floats on glass.
 - The main job is the rating. Finding food spots is a side feature, not the headline.
 - Few main features: map, search, a bit more, and preferences later. Each one should be easy to reach and not crowded.
 
 ## 2. References
 
-Status: draft (round 1)
+Status: draft (round 2)
 
-Image files live in `design/references/` in the main checkout (gitignored). Each one is logged here so the notes survive.
+Jacob is browsing 21st.dev (community React and shadcn component gallery) for more. Image files live in `design/references/` in the main checkout (gitignored). Each one is logged here so the notes survive.
 
 | # | Reference | What Jacob likes | What he'd change |
 | --- | --- | --- | --- |
@@ -31,6 +33,10 @@ Image files live in `design/references/` in the main checkout (gitignored). Each
 | R4 | Supabase dashboard (shadcn/ui) | Clean, minimal UI. Jacob notes shadcn itself may not apply here | (to dig into) |
 | R5 | YouTube | Spacious, simple | (to dig into) |
 | R6 | Yelp, Restaurants mega menu (`yelp-category-menu.png`) | A grid of categories, each with a simple line icon and a short label. Ratings and search on Yelp are decent | Yelp pages overall feel congested and mass-produced. Klybite has no cuisine data, so categories would have to come from place type and feeds instead |
+| R7 | Dark agency hero (`dark-agency-hero.png`) | Near-black page, big tight sans headline, white solid pill button next to a dark ghost pill, dark rounded cards with hairline borders, small pill tags | Jacob may have meant this one as unrelated. Confirm |
+| R8 | Glass finance dashboard (`glass-finance-dashboard.webp`) | **The glassmorphism look he means.** Frosted dark panels over a blurred photo, big clear numbers, line icons in rounded squares, roomy rows, floating pill tab bar at the bottom | Reads a bit "AI-ish" and the content is wrong for us. Wants the look, made minimal for Klybite |
+| R9 | Clean sign-in (`clean-sign-in.webp`) | "Just clean UI." Big light headline, generous space, thin outlined rounded inputs, very little on screen | (none given) |
+| R10 | Glass pill nav (`glass-pill-nav.png`) | Floating light pill nav, line icon plus label, active item is its own glass bubble with a soft iridescent edge | (none given) |
 
 ## 3. Map
 
@@ -125,6 +131,13 @@ Round 1 notes:
 - On a phone, assume they're nearby, so rank by distance. On a desktop, assume they're planning ahead, so search is more general.
 - Discovery (finding good food spots) is a secondary use.
 
+Round 2 notes:
+
+- **Phone home is search first (option B).** A big search box in the middle, some options under it, a map in the background that isn't directly usable, and one tap to go to the real map and look around.
+- Not the Apple Maps style half-sheet. Too much on a phone.
+- A place-type menu (Restaurants, Food trucks, Bakeries, Markets, plus feeds like Recently inspected) is welcome as a way to go out and explore. No cuisine.
+- Navigation is a floating glass pill bar (R8, R10).
+
 - Where search lives:
 - Where filters live:
 - Place view, sheet or full page:
@@ -178,7 +191,10 @@ Status: empty
 ### Open questions
 
 - Before directions: research what makes map and search UIs feel great (hover actions, sheet behavior, map motion) and bring concrete patterns to Jacob. He asked for this.
-- How far "bubbly" goes, and where the glass look is used.
+- Light or dark by default. Every reference so far except R10 is dark.
+- Home background map: a live map that's dimmed and blurred and comes into focus when you tap into it, or a static picture. Live is nicer, static is lighter on phones.
+- Glass over a live WebGL map can be slow on mid-range phones and hurt text contrast. Needs a check before we commit, plus a solid fallback.
+- Risk: this glass style is very common right now and can look generic. Klybite's own character should come from the map, pins and rating visuals.
 
 ### Data gaps for the root agent
 
@@ -192,3 +208,7 @@ Status: empty
 | 2026-11-19 | Search is the primary entry point and is location-aware on phones | 9 |
 | 2026-11-19 | The rating is the main job. Discovery is secondary | 1 |
 | 2026-11-19 | Color stays simple, mostly neutral with highlights | 6 |
+| 2026-11-19 | Phone home is search first with the map behind it and one tap to the full map | 9 |
+| 2026-11-19 | Bubbly means soft and rounded like Airbnb, not Duolingo. Minimal, not colorful | 1 |
+| 2026-11-19 | Glassmorphism for floating chrome (nav, buttons, search). Solid surfaces for content | 1 |
+| 2026-11-19 | Place-type menu for exploring, no cuisine | 9 |
