@@ -1,0 +1,54 @@
+"""Command line entry point.
+
+klybite-ingest run us-wa-king-socrata-r878 [--force]
+klybite-ingest run --all
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+import sys
+
+import asyncpg
+
+from klybite.ingest.run import ADAPTERS
+
+
+async def _main(args: argparse.Namespace) -> int:
+    conn = await asyncpg.connect(os.environ["DATABASE_URL"])
+    failed = 0
+    try:
+        for slug in sorted(ADAPTERS) if args.all else [args.source]:
+            if slug not in ADAPTERS:
+                print(f"no adapter for {slug}. Known: {', '.join(sorted(ADAPTERS))}")
+                return 2
+            try:
+                result = await ADAPTERS[slug](conn, force=args.force)
+            except Exception as e:  # logged in source_run already
+                print(json.dumps({"source": slug, "status": "failed", "error": str(e)}))
+                failed += 1
+                continue
+            print(json.dumps({"source": slug, **result}, indent=2, default=str))
+    finally:
+        await conn.close()
+    return 1 if failed else 0
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(prog="klybite-ingest")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    run = sub.add_parser("run", help="pull a source and rebuild its ratings")
+    run.add_argument("source", nargs="?", help="source slug")
+    run.add_argument("--all", action="store_true", help="every source with an adapter")
+    run.add_argument("--force", action="store_true", help="pull even if the source is unchanged")
+    args = p.parse_args()
+    if not args.all and not args.source:
+        p.error("give a source slug or --all")
+    sys.exit(asyncio.run(_main(args)))
+
+
+if __name__ == "__main__":
+    main()
