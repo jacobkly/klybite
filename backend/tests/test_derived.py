@@ -3,6 +3,8 @@
 import pytest
 from conftest import pid
 
+from klybite.api import v1
+
 pytestmark = pytest.mark.anyio
 
 OLD_FIFTH = "PFE-PR-3126712"  # A, 0 red points, 98115
@@ -48,6 +50,22 @@ async def test_nearby_sorted_by_distance(api, mapped):
         f"/v1/places/{mapped[SCOOTERS]}/nearby", params={"type": "restaurant", "limit": 2}
     )
     assert ids_of(only.json()["data"]) == [mapped[OLD_FIFTH], mapped[SEVEN_ELEVEN]]
+
+
+async def test_local_context_counts_tiers_within_500_m(api, mapped, monkeypatch):
+    ctx = (await api.get(f"/v1/places/{mapped[SCOOTERS]}")).json()["data"]["local_context"]
+    # Med Mix 50 m, Old Fifth 100 m and 7-Eleven 400 m away. Wired is 2.9 km away.
+    assert ctx["radius_m"] == 500 and ctx["places"] == 3 and ctx["rated"] == 3
+    assert ctx["tier_counts"] == {"A": 2, "B": 1, "C": 0, "D": 0, "NEW": 0, "UNRATED": 0}
+    assert ctx["enough_data"] is False and ctx["avg_metric"] is None
+
+    monkeypatch.setattr(v1, "LOCAL_MIN_RATED", 3)
+    ctx = (await api.get(f"/v1/places/{mapped[SCOOTERS]}")).json()["data"]["local_context"]
+    assert ctx["enough_data"] is True
+    assert ctx["avg_metric"] is not None
+
+    alone = (await api.get(f"/v1/places/{mapped[ZOUAVE]}")).json()["data"]
+    assert alone["local_context"] is None
 
 
 async def test_nearby_without_a_location_is_empty(api, mapped):

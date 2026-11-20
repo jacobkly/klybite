@@ -132,6 +132,20 @@ class Area(BaseModel):
     city: str | None
 
 
+class LocalContext(BaseModel):
+    radius_m: int = Field(description="How far around the place we looked, in meters.")
+    places: int = Field(description="Open places in that circle, not counting this one.")
+    rated: int = Field(description="How many of them have an A to D tier.")
+    avg_metric: float | None = Field(
+        description="Their average red points. Null when fewer than 5 are rated."
+    )
+    tier_counts: TierCounts
+    enough_data: bool = Field(
+        description="True when at least 5 nearby places are rated. Below that, a "
+        "comparison with the neighbors says very little."
+    )
+
+
 class Place(PlaceSummary):
     risk_level: Literal["high", "medium", "low", "unknown"]
     seating: str | None
@@ -145,6 +159,9 @@ class Place(PlaceSummary):
         None, description="The chain this place is part of in its jurisdiction, if any."
     )
     area: Area
+    local_context: LocalContext | None = Field(
+        description="The tier mix of the places around this one. Null without a map location."
+    )
     source: SourceInfo
     links: Links
 

@@ -347,6 +347,54 @@ async def place_summary(pid: str, conn: Conn, response: Response) -> dict:
     return {"data": summary(row), "meta": _meta(await _sources(conn, row["jurisdiction_id"]))}
 
 
+LOCAL_RADIUS_M = 500
+LOCAL_MIN_RATED = 5
+
+
+async def _local_context(conn: asyncpg.Connection, r: asyncpg.Record) -> dict | None:
+    """The tier mix of open places within LOCAL_RADIUS_M, so a page can say "A, but most
+    places around it are C or D"."""
+    if r["lat"] is None:
+        return None
+    s = await conn.fetchrow(
+        """
+        select count(*) as places,
+          count(*) filter (where k.tier in ('A', 'B', 'C', 'D')) as rated,
+          avg(k.metric) filter (where k.tier in ('A', 'B', 'C', 'D')) as avg_metric,
+          count(*) filter (where k.tier = 'A') as a, count(*) filter (where k.tier = 'B') as b,
+          count(*) filter (where k.tier = 'C') as c, count(*) filter (where k.tier = 'D') as d,
+          count(*) filter (where k.tier = 'NEW') as new,
+          count(*) filter (where k.tier is null or k.tier = 'UNRATED') as unrated
+        from establishment e
+        left join klybite_rating k
+          on k.establishment_id = e.id and k.is_current and k.method_version = $1
+        where e.geom is not null and e.id <> $4 and e.status <> 'closed_permanently'
+          and st_dwithin(e.geom, st_setsrid(st_makepoint($3, $2), 4326)::geography, $5)
+        """,
+        METHOD,
+        r["lat"],
+        r["lng"],
+        r["id"],
+        LOCAL_RADIUS_M,
+    )
+    enough = s["rated"] >= LOCAL_MIN_RATED
+    return {
+        "radius_m": LOCAL_RADIUS_M,
+        "places": s["places"],
+        "rated": s["rated"],
+        "avg_metric": _round(s["avg_metric"], 2) if enough else None,
+        "tier_counts": {
+            "A": s["a"],
+            "B": s["b"],
+            "C": s["c"],
+            "D": s["d"],
+            "NEW": s["new"],
+            "UNRATED": s["unrated"],
+        },  # fmt: skip
+        "enough_data": enough,
+    }
+
+
 @router.get("/places/{pid}", response_model=m.PlaceEnvelope, tags=["places"])
 async def place(pid: str, conn: Conn, response: Response) -> dict:
     """Everything about one place: both ratings, how they were worked out, the trend,
@@ -422,6 +470,7 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
         },
         "chain": await chains.brief(conn, r["id"]),
         "area": {"zip": r["postal_code"], "city": _city(r["locality"])},
+        "local_context": await _local_context(conn, r),
         "source": _source_info(sources[0]) if sources else None,
         "links": {
             "share": f"https://klybite.com/r/{r['public_id']}",
