@@ -10,19 +10,27 @@ Already locked before discovery (not reopened unless Jacob does): web first on N
 
 ## 1. Feel
 
-Status: empty
+Status: draft (round 1)
 
-- Words:
-- Never feels like:
+- Words: **calm, trustworthy, quick, spacious, friendly ("bubbly")**. Personal and fun, not corporate.
+- Never feels like: cluttered or congested, a government website, mass-produced and commercial (Jacob's examples: Yelp and IMDb pages).
+- The main job is the rating. Finding food spots is a side feature, not the headline.
+- Few main features: map, search, a bit more, and preferences later. Each one should be easy to reach and not crowded.
 
 ## 2. References
 
-Status: empty
+Status: draft (round 1)
 
 Image files live in `design/references/` in the main checkout (gitignored). Each one is logged here so the notes survive.
 
 | # | Reference | What Jacob likes | What he'd change |
 | --- | --- | --- | --- |
+| R1 | iOS look in general | Windowed surfaces, rounded corners, transparency, the glassy look | (to dig into) |
+| R2 | Airbnb | How they do it overall. Clean, spacious, friendly | (to dig into) |
+| R3 | Redfin | How search and the map work together | (to dig into) |
+| R4 | Supabase dashboard (shadcn/ui) | Clean, minimal UI. Jacob notes shadcn itself may not apply here | (to dig into) |
+| R5 | YouTube | Spacious, simple | (to dig into) |
+| R6 | Yelp, Restaurants mega menu (`yelp-category-menu.png`) | A grid of categories, each with a simple line icon and a short label. Ratings and search on Yelp are decent | Yelp pages overall feel congested and mass-produced. Klybite has no cuisine data, so categories would have to come from place type and feeds instead |
 
 ## 3. Map
 
@@ -62,8 +70,9 @@ Data to design for: Klybite tier, official King County label (Excellent, Good, O
 
 ## 6. Color
 
-Status: empty
+Status: draft (round 1)
 
+- Direction so far: simple. Mostly neutral, with color used as highlights.
 - Palette:
 - Tier colors:
 - Severity colors (critical, minor):
@@ -82,8 +91,9 @@ Locked: free fonts only (Google Fonts or OFL).
 
 ## 8. Motion
 
-Status: empty
+Status: draft (round 1)
 
+- Must have: the map feels super smooth. Polish in the small interactions matters (for example hover actions on desktop).
 - How much:
 - Where (pins, sheets, clusters, transitions):
 - Reduced motion:
@@ -108,6 +118,12 @@ Screens from the data contract. Each needs phone, tablet, desktop and ultrawide.
 | S10 About, methodology, sources | | | | |
 | S11 Report a problem | | | | |
 | S12 Share page | | | | |
+
+Round 1 notes:
+
+- **Search first.** The first thing most people do is search for the place they're looking at. Search should use their location when it has it.
+- On a phone, assume they're nearby, so rank by distance. On a desktop, assume they're planning ahead, so search is more general.
+- Discovery (finding good food spots) is a secondary use.
 
 - Where search lives:
 - Where filters live:
@@ -161,13 +177,18 @@ Status: empty
 
 ### Open questions
 
--
+- Before directions: research what makes map and search UIs feel great (hover actions, sheet behavior, map motion) and bring concrete patterns to Jacob. He asked for this.
+- How far "bubbly" goes, and where the glass look is used.
 
 ### Data gaps for the root agent
 
--
+- None yet.
 
 ### Decisions log
 
 | Date | Decision | Section |
 | --- | --- | --- |
+| 2026-11-19 | Feel words: calm, trustworthy, quick, spacious, friendly. Never cluttered, governmental or mass-produced | 1 |
+| 2026-11-19 | Search is the primary entry point and is location-aware on phones | 9 |
+| 2026-11-19 | The rating is the main job. Discovery is secondary | 1 |
+| 2026-11-19 | Color stays simple, mostly neutral with highlights | 6 |
