@@ -348,7 +348,9 @@ async def place_summary(pid: str, conn: Conn, response: Response) -> dict:
 @router.get("/places/{pid}", response_model=m.PlaceEnvelope, tags=["places"])
 async def place(pid: str, conn: Conn, response: Response) -> dict:
     """Everything about one place: both ratings, how they were worked out, the trend,
-    and where the data came from. Inspections are paged separately."""
+    its chain, and where the data came from. Inspections are paged separately."""
+    from klybite.api import chains  # imports this module
+
     r = await _place_row(conn, pid)
     sources = await _sources(conn, r["jurisdiction_id"])
     history = [
@@ -416,7 +418,7 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
             "routine": sum(i.type == "routine" for i in history),
             "closures": sum(i.closed for i in history),
         },
-        "chain": None,
+        "chain": await chains.brief(conn, r["id"]),
         "area": {"zip": r["postal_code"], "city": _city(r["locality"])},
         "source": _source_info(sources[0]) if sources else None,
         "links": {

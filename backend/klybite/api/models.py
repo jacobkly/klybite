@@ -137,7 +137,9 @@ class Place(PlaceSummary):
     klybite_rating: KlybiteRating | None
     trend: Trend | None
     counts: Counts
-    chain: None = Field(None, description="Coming later.")
+    chain: ChainBrief | None = Field(
+        None, description="The chain this place is part of in its jurisdiction, if any."
+    )
     area: Area
     source: SourceInfo
     links: Links
@@ -347,6 +349,69 @@ class Status(BaseModel):
     ok: bool = Field(description="False when any source is stale or its last run failed.")
     checked_at: datetime
     sources: list[SourceStatus]
+
+
+ChainMatch = Literal["curated", "name"]
+_MATCH = (
+    "How locations were grouped. curated: a hand-made list of brand names. name: places "
+    "that share a name at three or more addresses."
+)
+
+
+class ChainBrief(BaseModel):
+    id: str
+    name: str
+    locations: int = Field(description="Open locations in this jurisdiction.")
+    rated_locations: int
+    rank: int | None = Field(
+        description="Where this location stands among the chain's rated locations. 1 is "
+        "best. Null when it isn't rated."
+    )
+    avg_metric: float | None = Field(description="Average red points of rated locations.")
+
+
+class ChainSummary(BaseModel):
+    id: str = Field(description="Slug. Unique within a jurisdiction.")
+    name: str
+    match: ChainMatch = Field(description=_MATCH)
+    jurisdiction: str
+    locations: int = Field(description="Open locations in this jurisdiction.")
+    rated_locations: int
+    tier_counts: dict[str, int]
+    avg_metric: float | None = Field(description="Average red points of rated locations.")
+
+
+class Chain(ChainSummary):
+    chain_percentile: int | None = Field(
+        description="Did as well as or better than this share of chains in the same "
+        "jurisdiction, by average red points. Null under 3 rated locations."
+    )
+    other_jurisdictions: list[str] = Field(
+        description="Other jurisdictions with a chain of the same id."
+    )
+    best: list[PlaceSummary]
+    worst: list[PlaceSummary]
+
+
+class ChainPlace(PlaceSummary):
+    metric: float | None = Field(description="Average red points behind the tier.")
+    rank: int | None = Field(description="1 is the chain's best rated location.")
+
+
+class ChainListEnvelope(BaseModel):
+    data: list[ChainSummary]
+    meta: Meta
+
+
+class ChainEnvelope(BaseModel):
+    data: Chain
+    meta: Meta
+
+
+class ChainPlacesEnvelope(BaseModel):
+    data: list[ChainPlace]
+    total: int
+    meta: Meta
 
 
 class Problem(BaseModel):
