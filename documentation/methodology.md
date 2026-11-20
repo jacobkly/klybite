@@ -1,0 +1,127 @@
+# Methodology
+
+How Klybite turns public inspection records into the ratings and numbers you see. Every rule here is also in code, and the code is the final word. If this page and the code ever disagree, that's a bug. Please open an issue.
+
+## The official result comes first
+
+Klybite never changes a health department's result. Every inspection keeps its official score, result and grade exactly as published, and every page shows them next to anything Klybite works out. When we reproduce an official grade from the raw inspections, it's only a check on our data. It never replaces the published grade.
+
+## Klybite tier (method `kly-wa-v1`)
+
+The tier is one letter, A to D, so places can be compared on one scale. Code: `backend/klybite/ratings/kly_wa.py`. The parameters are also stored in the `rating_method` row, so every stored rating points at the exact method that made it.
+
+### Which inspections count
+
+1. Take the place's **routine** inspections with a score from the **last 24 months**. Follow-ups, complaints and consultations don't count toward the average.
+2. If there are **fewer than 2**, the place is **NEW**. Not enough to say.
+3. Otherwise take the newest few, based on the place's risk level from the health department:
+
+| Risk level | King County name | Inspections used |
+| --- | --- | --- |
+| High | Risk III (scratch cooking) | 4 |
+| Medium | Risk II (assembly) | 2 |
+| Low | Risk I (grab and go) | 2 |
+| Unknown | none published | 3 |
+
+### The metric
+
+The metric is the **average red (critical) points** over those inspections. Red items are the ones most likely to make someone sick. Blue (minor) items don't count toward the tier, but they're always shown on the place page.
+
+| Tier | Average red points |
+| --- | --- |
+| A | 0 to 5 |
+| B | over 5, up to 15 |
+| C | over 15, up to 35 |
+| D | over 35 |
+
+### Overrides
+
+- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`).
+- **Repeat follow-ups.** If a counted inspection was followed by **2 or more follow-up inspections within 90 days**, the tier is capped at **C** (`repeat_followups`). Needing several return visits to fix a problem is a signal on its own.
+
+The override that applied is stored with the rating and returned by the API.
+
+### Confidence
+
+**High** when we had all the inspections the risk level asks for and we know the risk level. **Medium** otherwise. For example, a high risk place with only 3 routine inspections in 24 months is rated on 3 and marked medium.
+
+### Trend
+
+We rate the place again as of 12 months ago and compare the two averages.
+
+- Average red points down by 5 or more: **improving**
+- Up by 5 or more: **declining**
+- Otherwise: **steady**
+- No rating then or now: **not enough data**
+
+### Percentile
+
+Among all rated places in the same jurisdiction, the percentile is the share whose average is the same or worse than this place's, from 0 to 100. Higher is better. 100 means nobody did better. NEW places get no percentile.
+
+Ties share a percentile. Since many places have 0 red points, all of them get the same top percentile.
+
+### Traceability
+
+Each stored rating lists the inspection IDs it used, the method version, the metric, the override and the confidence. Re-running the pipeline on the same data gives the same ratings.
+
+## How the tier compares to King County's placard
+
+King County posts its own placard (Excellent, Good, Okay, Needs To Improve). We show it exactly as published. We also reproduce it from the inspections to check our data (`backend/klybite/ratings/king_placard.py`):
+
+- Risk III: average red points over the last 4 routine inspections. Excellent up to 3.75, Good up to 16.25, Okay above.
+- Risk I and II: average over the last 2. Excellent at 0, Good up to 5, Okay above.
+- No age limit on those inspections.
+- Needs To Improve if the place was closed in the last 90 days.
+- Unknown risk can't be reproduced.
+
+Every run compares the reproduced placard with the published one. If agreement falls below **90%**, the run is marked partial, which shows up on `/v1/status` so a maintainer can look before trusting it. On the November 2026 data, 99.0% of 10,453 comparable places matched.
+
+The Klybite tier is not the placard, on purpose:
+
+- It uses fixed cutoffs for every risk level, so a high risk kitchen and a coffee stand are on one scale.
+- It only looks at the last 24 months. King County's placard has no age limit, so a place inspected rarely can carry an old placard. Klybite marks it NEW or rates it on fewer inspections instead.
+- It adds the repeat follow-up cap.
+
+So a place can be "Excellent" on the county's placard and "B" on Klybite. Both are shown, and the place page links to the official record.
+
+## Derived numbers
+
+These help explain a rating. None of them change it.
+
+- **Nearby.** The closest open places with a location, by straight line distance.
+- **Similar.** Places of the same establishment type within 1.5 km, and those that rate better.
+- **Local mix.** Tier counts for open places within 500 m. The average is only shown with at least 5 rated places nearby.
+- **Chains.** Places are grouped by brand from their names. Store numbers and filler like "inc" or "store" are dropped, so "SAFEWAY INC #494" and "Safeway Store 1966" are both "safeway". A brand needs 3 or more addresses (2 for a short curated list of known brands). Chains are per jurisdiction. The chain average and each location's percentile within the chain need at least 3 rated locations.
+- **Areas.** Cities, census places and neighborhoods count places whose pin is inside the outline. ZIP codes use the ZIP in the address, since a census ZIP outline only approximates a ZIP code. A city with no outline falls back to the city in the address. Each area says which basis it used. An area's average is hidden with fewer than 3 rated places.
+- **Common violations.** The most frequent violations in an area over the last 24 months, grouped into categories.
+- **Strictness profile.** Per jurisdiction, over routine inspections in the last 24 months: average violations, average critical violations, average red points and the share with zero red points. Departments inspect and score differently, and this shows how.
+
+## Violations and plain language
+
+Each violation keeps the inspector's text and the official code text exactly as published. On top of that, Klybite maps each code to one of 11 categories (training, staff hygiene, food sources, temperature and so on) and writes a short plain-language title and explanation.
+
+That text is written by Klybite, not the health department. Text drafted with a model is stored as a draft (`llm_draft`). A maintainer reviews it and marks it approved. The API only serves approved text by default, and always says whether text is approved or a draft.
+
+The content lives in `backend/klybite/content/violations/`. To approve an item, change its `status` to `"approved"` and run `klybite-ingest violation-codes`, or wait for the next daily run.
+
+## Coordinates
+
+If the source has coordinates we use them. Otherwise we geocode the address with free government services, in this order:
+
+1. King County address points. The point for that house number, so the pin sits on the building.
+2. U.S. Census batch geocoder. Interpolated along the street.
+3. King County parcel centroid. The middle of the parcel.
+
+Food trucks have no fixed location and are never put on the map. Every answer is cached, so a re-run only asks about new or changed addresses.
+
+## Hide, don't guess
+
+If something is missing we show nothing rather than filling it in. A place with no usable inspections is NEW. An area with too few rated places shows no average. A violation code we don't know yet still shows its official text, just without a category.
+
+## Changing the method
+
+Any change to the rules or cutoffs is a new method version (for example `kly-wa-v2`). Old ratings keep the version that made them, and this page gets a changelog entry.
+
+### Changelog
+
+- `kly-wa-v1` (November 2026): first version.

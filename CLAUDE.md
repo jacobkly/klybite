@@ -18,6 +18,7 @@ backend/
 supabase/
   migrations/       plain SQL migrations, applied with the Supabase CLI
 frontend/           Next.js + TypeScript web app (not started)
+documentation/      public docs: methodology, data sources, adding a jurisdiction, self-hosting
 docker-compose.yml  local Postgres/PostGIS plus the API
 ```
 

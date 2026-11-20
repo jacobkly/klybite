@@ -13,13 +13,13 @@ Health departments already publish every inspection. It's just hard to find, har
 - **Plain-language violations.** What the inspector actually found, without the jargon.
 - **Context.** How a place compares to its neighborhood, its chain, and its own history.
 
-Every formula is public and every number links back to its source.
+Every formula is public and every number links back to its source. See the [methodology](documentation/methodology.md).
 
 ## How it's built
 
 | Part | Stack |
 | --- | --- |
-| Data pipeline | Python, runs daily on GitHub Actions |
+| Data pipeline | Python, runs daily on a self-hosted server |
 | Database | Postgres with PostGIS |
 | API | FastAPI in Docker |
 | Web app | Next.js and TypeScript, mobile first |
@@ -29,6 +29,7 @@ Every formula is public and every number links back to its source.
 backend/    API and ingestion pipeline
 supabase/   database migrations
 frontend/   web app (coming soon)
+documentation/   methodology, data sources and guides
 ```
 
 ## Run it locally
@@ -60,7 +61,9 @@ Database tests run when `DATABASE_URL` points at a migrated database and skip ot
 
 Inspection data comes from public health departments and keeps their attribution. King County data is from [data.kingcounty.gov](https://data.kingcounty.gov) and is in the public domain.
 
-Klybite's cleaned and rated data will be free to reuse under CC BY 4.0, with a link back.
+Klybite's cleaned and rated data is free to reuse under CC BY 4.0, with a link back. The [data sources](documentation/data-sources.md) page lists every source and its terms.
+
+To run your own copy, see [self-hosting](documentation/self-hosting.md). To add a county, see [adding a jurisdiction](documentation/adding-a-jurisdiction.md).
 
 Klybite is not affiliated with any health department. Always check the official record if something looks off.
 
