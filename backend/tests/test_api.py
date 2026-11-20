@@ -140,7 +140,9 @@ async def test_search_distance(api, db):
         p,
     )
     r = await api.get("/v1/search", params={"q": "scooters", "lat": 47.6, "lng": -122.3})
-    assert r.json()["data"][0]["distance_m"] == 0
+    hit = r.json()["data"][0]
+    assert hit["distance_m"] == 0
+    assert hit["location"] == {"lat": 47.6, "lng": -122.3, "source": None}
 
 
 async def test_pins(api, db):
@@ -158,6 +160,7 @@ async def test_pins(api, db):
     row = body["rows"][0]
     assert row[:5] == [p, 47.61235, -122.31235, "D", 4]
     assert row[5] & 2 == 0  # not permanently closed
+    assert "Public Health" in body["attribution"] and "Census" in body["attribution"]
     assert (await api.get("/v1/pins/us-xx-nowhere")).status_code == 404
 
 

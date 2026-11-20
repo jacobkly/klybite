@@ -33,6 +33,7 @@ def _select(extra: str = "") -> str:
     return f"""
     select {extra} e.id, e.public_id, e.name, e.display_name, e.address_line1, e.locality,
       e.postal_code, st_y(e.geom::geometry) as lat, st_x(e.geom::geometry) as lng,
+      e.geocode_source,
       e.establishment_type, e.risk_level, e.native_attributes, e.status, e.phone,
       e.jurisdiction_id, (e.last_seen_at at time zone 'UTC')::date as last_inspection_date,
       k.tier, k.metric, k.percentile, k.confidence, k.override_reason, k.as_of as k_as_of,
@@ -57,6 +58,12 @@ def _int(v) -> int | None:
     return None if v is None else int(round(v))
 
 
+# Where map coordinates come from. Shown next to the inspection source's credit.
+LOCATION_CREDIT = (
+    "Locations from King County GIS address points and parcels and the U.S. Census Bureau geocoder."
+)
+
+
 def _city(s: str | None) -> str | None:
     return display_name(s) if s else None
 
@@ -64,7 +71,11 @@ def _city(s: str | None) -> str | None:
 def summary(r: asyncpg.Record) -> dict:
     loc = None
     if r["lat"] is not None:
-        loc = {"lat": round(r["lat"], 6), "lng": round(r["lng"], 6)}
+        loc = {
+            "lat": round(r["lat"], 6),
+            "lng": round(r["lng"], 6),
+            "source": r["geocode_source"],
+        }
     out = {
         "id": r["public_id"],
         "name": r["name"],
@@ -273,7 +284,7 @@ async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
         "count": len(rows),
         "generated_at": datetime.now(UTC),
         "method_version": METHOD,
-        "attribution": _meta(sources)["attribution"],
+        "attribution": f"{_meta(sources)['attribution']} {LOCATION_CREDIT}",
     }
 
 

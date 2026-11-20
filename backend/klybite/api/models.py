@@ -28,6 +28,11 @@ class Address(BaseModel):
 class Location(BaseModel):
     lat: float
     lng: float
+    source: str | None = Field(
+        None,
+        description="Where the coordinates came from: kc_address_point, kc_parcel, census, "
+        "source (the health department) or manual.",
+    )
 
 
 class KlybiteBrief(BaseModel):
