@@ -8,7 +8,7 @@ Settings (environment):
   KLYBITE_WEB_URL        web app base URL, used in email links (default http://localhost:3000)
   KLYBITE_WEB_ORIGINS    comma list of sites allowed to call these routes (default the web URL)
   KLYBITE_COOKIE_SECURE  "false" only for local http development (default true)
-  KLYBITE_COOKIE_DOMAIN  for example ".klybite.org" to share the cookie across subdomains
+  KLYBITE_COOKIE_DOMAIN  for example ".klybite.com" to share the cookie across subdomains
 """
 
 from __future__ import annotations
