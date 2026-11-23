@@ -27,6 +27,7 @@ Edit `.env`:
 | --- | --- | --- |
 | `DATABASE_URL` | yes | Postgres from the host, used by the migration command and local tools |
 | `SOCRATA_APP_TOKEN` | no | Raises Socrata rate limits. Free from your profile at data.kingcounty.gov (Developer settings) |
+| `DATABASE_URL_DOCKER` | no | The same database as the containers see it. Set it when you change the database password |
 | `KLYBITE_DB_PORT` | no | Host port for Postgres. Set it to `127.0.0.1:5433` on a server so only the machine itself can reach it |
 | `KLYBITE_RAW_HOST_DIR` | no | Where raw source pages are kept. Default `./data/raw` |
 | `KLYBITE_EXPORT_HOST_DIR` | no | Where export zips are written. Default `./data/export` |
@@ -107,7 +108,29 @@ Runs are idempotent, so a missed or doubled run does no harm.
 
 A [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) publishes the API without opening ports on your router. Install `cloudflared`, create a tunnel and route a hostname to `http://localhost:8000`. The free plan is enough.
 
-API responses send `Cache-Control: public, max-age=300, stale-while-revalidate=86400`, so Cloudflare can cache them in front of the server.
+## Caching
+
+The data changes about once a day, so most requests never need to reach Postgres.
+
+- **In the API.** Public responses are kept in memory (up to 64 MB) and are fresh for 5 minutes. For an hour after that the old copy is served right away while one request refreshes it, so after an ingest a page can be out of date for its first visitor. Restarting the API clears it. The `X-Klybite-Cache` header says `hit`, `stale` or `miss`.
+- **In browsers and at Cloudflare.** Responses send `Cache-Control: public, max-age=300, stale-while-revalidate=86400` and an `ETag`. When the data hasn't changed, a repeat request gets an empty `304`.
+
+Account routes and `/v1/status` are never cached.
+
+Cloudflare [doesn't cache JSON by default](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/). Without a rule, every request still goes over your home connection. Add one [Cache Rule](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/):
+
+1. Match this expression, with your own hostname:
+
+   ```
+   http.host eq "api.example.org"
+   and starts_with(http.request.uri.path, "/v1/")
+   and not starts_with(http.request.uri.path, "/v1/auth")
+   and http.request.uri.path ne "/v1/status"
+   ```
+
+2. Set it to eligible for cache, with an edge TTL that follows the origin's `Cache-Control` header.
+
+To check it, request `/v1/violation-codes` twice. The second response should say `cf-cache-status: HIT`. `DYNAMIC` means the rule isn't matching.
 
 ## Updating
 

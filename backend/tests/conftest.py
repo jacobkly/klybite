@@ -10,6 +10,14 @@ def anyio_backend() -> str:
     return "asyncio"
 
 
+@pytest.fixture(autouse=True)
+def no_response_cache(monkeypatch):
+    """Tests change data between requests. test_cache.py turns the cache back on."""
+    from klybite.api import cache
+
+    monkeypatch.setattr(cache, "TTL", 0)
+
+
 @pytest.fixture
 async def db():
     """A connection to a migrated database, inside a transaction that is rolled back.

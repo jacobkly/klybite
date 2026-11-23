@@ -7,11 +7,13 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
+from starlette.datastructures import Headers, MutableHeaders
 from starlette.exceptions import HTTPException
-from starlette.types import ASGIApp, Receive, Scope, Send
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from klybite import __version__
 from klybite.api import areas, auth, chains, derived, v1, violations
+from klybite.api.cache import ResponseCache
 from klybite.api.db import open_pool
 
 
@@ -39,10 +41,14 @@ app = FastAPI(
 
 class Cors:
     """Public data can be read from any site. Account routes use a cookie, so only the
-    Klybite web app (KLYBITE_WEB_ORIGINS) may call them with credentials."""
+    Klybite web app (KLYBITE_WEB_ORIGINS) may call them with credentials.
+
+    Public responses always carry the same header, whether or not the request had an Origin.
+    A shared cache like Cloudflare keeps one copy for everyone, so it can't depend on that."""
 
     def __init__(self, app: ASGIApp) -> None:
-        self.public = CORSMiddleware(app, allow_origins=["*"], allow_methods=["GET"])
+        self.app = app
+        self.preflight = CORSMiddleware(app, allow_origins=["*"], allow_methods=["GET"])
         self.account = CORSMiddleware(
             app,
             allow_origins=auth.web_origins(),
@@ -54,12 +60,24 @@ class Cors:
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] == "http" and scope["path"].startswith(auth.router.prefix):
             await self.account(scope, receive, send)
-        else:
-            await self.public(scope, receive, send)
+            return
+        if scope["type"] == "http" and scope["method"] == "OPTIONS":
+            if "access-control-request-method" in Headers(scope=scope):
+                await self.preflight(scope, receive, send)
+                return
+
+        async def send_public(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                MutableHeaders(scope=message)["Access-Control-Allow-Origin"] = "*"
+            await send(message)
+
+        await self.app(scope, receive, send_public)
 
 
-app.add_middleware(Cors)
+# Added inside out: a request passes Cors, then gzip, then the cache.
+app.add_middleware(ResponseCache)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+app.add_middleware(Cors)
 app.include_router(v1.router)
 app.include_router(auth.router)
 app.include_router(derived.router)
