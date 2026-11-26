@@ -139,6 +139,29 @@ export const ACTIONS = {
   report: "Report a problem",
 } as const;
 
+export const MAP = {
+  title: "Map of food safety ratings in King County",
+  loading: "Loading places",
+  failed: "The map couldn't load. Check your connection and try again.",
+  retry: "Try again",
+  close: "Close",
+  selected: "Selected place",
+  details: "See full details",
+  missing: "Details for this place aren't available right now.",
+  showMore: "Show more",
+  /** Short credit on the map. The full source list is on the About page. */
+  credit: "Inspections: Public Health - Seattle & King County",
+} as const;
+
+export function lastInspectedLine(date: string | null | undefined): string | null {
+  const d = formatDate(date);
+  return d ? `Last inspected ${d}` : null;
+}
+
+export function stackTitle(count: number): string {
+  return `${count} places at this spot`;
+}
+
 export const SEVERITY = {
   critical: "Critical",
   minor: "Minor",

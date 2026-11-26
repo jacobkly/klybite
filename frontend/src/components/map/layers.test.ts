@@ -1,0 +1,92 @@
+import { describe, expect, it } from "vitest";
+import { buildMapData } from "@/lib/map-data";
+import {
+  BADGE_ZOOM,
+  CLOSED_IMAGE,
+  CLOSED_SELECTED_IMAGE,
+  DOT_RADIUS,
+  LAYER,
+  SOURCE,
+  imageName,
+  pinImages,
+  pinLayers,
+  selectedFeature,
+  sources,
+} from "./layers";
+
+describe("pin layers", () => {
+  const layers = pinLayers();
+  const ids = layers.map((l) => l.id);
+
+  it("draws closures above every other pin and the selection above all", () => {
+    expect(ids.indexOf(LAYER.closures)).toBeGreaterThan(ids.indexOf(LAYER.badges));
+    expect(ids.indexOf(LAYER.closures)).toBeGreaterThan(ids.indexOf(LAYER.dots));
+    expect(ids.indexOf(LAYER.closures)).toBeGreaterThan(ids.indexOf(LAYER.clusters));
+    expect(ids.at(-1)).toBe(LAYER.selected);
+  });
+
+  it("shows dots far out and letter badges from neighborhood zoom", () => {
+    const dots = layers.find((l) => l.id === LAYER.dots);
+    const badges = layers.find((l) => l.id === LAYER.badges);
+    expect(dots?.maxzoom).toBe(BADGE_ZOOM);
+    expect(badges?.minzoom).toBe(BADGE_ZOOM);
+    expect(DOT_RADIUS.A! * 2).toBe(8);
+    expect(DOT_RADIUS.D! * 2).toBe(12);
+    expect(DOT_RADIUS.NEW).toBeLessThan(DOT_RADIUS.A!);
+  });
+
+  it("shows closures at every zoom", () => {
+    const closures = layers.find((l) => l.id === LAYER.closures);
+    expect(closures?.minzoom).toBeUndefined();
+    expect(closures?.maxzoom).toBeUndefined();
+    expect(closures && "source" in closures && closures.source).toBe(SOURCE.closures);
+  });
+});
+
+describe("pin sources", () => {
+  const data = buildMapData([
+    { id: "a", lat: 1, lng: 1, tier: "A", nativeRank: 1, type: null, recentlyClosed: false },
+    { id: "x", lat: 2, lng: 2, tier: "D", nativeRank: 4, type: null, recentlyClosed: true },
+  ]);
+  const s = sources(data, "King County");
+
+  it("clusters places but never closures", () => {
+    expect(s[SOURCE.places]?.cluster).toBe(true);
+    expect(s[SOURCE.closures]?.cluster).toBeFalsy();
+  });
+
+  it("credits the data source on the map", () => {
+    expect(s[SOURCE.places]?.attribution).toBe("King County");
+  });
+});
+
+describe("pin images", () => {
+  const images = Object.fromEntries(pinImages().map((i) => [i.name, i]));
+
+  it("sizes badges like the brief: A calm, B to D bigger, NEW and UNRATED small", () => {
+    expect(images[imageName("A")]?.size).toBe(22);
+    for (const t of ["B", "C", "D"]) expect(images[imageName(t)]?.size).toBe(28);
+    expect(images[imageName("NEW")]?.size).toBeLessThan(22);
+    expect(images[imageName("UNRATED")]?.kind).toBe("hollow");
+  });
+
+  it("never makes a closure small", () => {
+    expect(images[CLOSED_IMAGE]?.size).toBeGreaterThanOrEqual(28);
+    expect(images[CLOSED_IMAGE]?.kind).toBe("closed");
+  });
+
+  it("grows the selected pin about 1.2 times", () => {
+    expect(images[imageName("A", true)]?.size).toBe(26);
+    expect(images[imageName("D", true)]?.size).toBe(34);
+    expect(images[CLOSED_SELECTED_IMAGE]?.size).toBe(36);
+  });
+
+  it("picks the selected image for a pin", () => {
+    const pin = { id: "a", lat: 1, lng: 2, tier: "B", recentlyClosed: false };
+    expect(selectedFeature(pin).features[0]?.properties.image).toBe("kly-sel-B");
+    expect(selectedFeature({ ...pin, recentlyClosed: true }).features[0]?.properties.image).toBe(
+      CLOSED_SELECTED_IMAGE,
+    );
+    expect(selectedFeature(pin).features[0]?.geometry.coordinates).toEqual([2, 1]);
+  });
+});

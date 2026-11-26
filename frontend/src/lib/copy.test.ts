@@ -104,6 +104,12 @@ describe("copy", () => {
     ).toBe("Azteca. Not enough recent inspections for a Klybite rating.");
   });
 
+  it("has the map's small lines", () => {
+    expect(copy.lastInspectedLine("2026-11-18")).toBe("Last inspected Nov 18, 2026");
+    expect(copy.lastInspectedLine(null)).toBeNull();
+    expect(copy.stackTitle(88)).toBe("88 places at this spot");
+  });
+
   it("never uses an em dash or a semicolon", () => {
     const outputs: string[] = [];
     const visit = (value: unknown) => {
@@ -124,6 +130,8 @@ describe("copy", () => {
       copy.searchEmpty("latona"),
       copy.tierName("UNRATED"),
       copy.tierName("A"),
+      copy.lastInspectedLine("2026-11-18") ?? "",
+      copy.stackTitle(3),
     );
     expect(outputs.length).toBeGreaterThan(20);
     for (const text of outputs) {

@@ -8,7 +8,7 @@ import { ClosedTag } from "../rating/Closure";
 import { TierBadge } from "../rating/TierBadge";
 import styles from "./PlaceRow.module.css";
 
-export type RowPlace = PlaceSummary & { closed_on?: string | null };
+export type RowPlace = PlaceSummary & { closed_on?: string | null; recently_closed?: boolean };
 
 /** One place in a list. The whole row is the link, and it reads as one sentence. */
 export function PlaceRow({ place, now }: { place: RowPlace; now?: Date }) {

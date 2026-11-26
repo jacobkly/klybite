@@ -84,7 +84,7 @@ Ticked as each task lands.
 - [x] F4 Rating components
 - [x] F5 Place page
 - [x] F6 Directions
-- [ ] F7 Map
+- [x] F7 Map
 - [ ] F8 Phone home and sheet
 - [ ] F9 Search and filters
 - [ ] F10 Share page

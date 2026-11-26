@@ -36,7 +36,9 @@ export function ratingFromPlace(place: Place): RatingInput {
   };
 }
 
-export function ratingFromSummary(row: PlaceSummary & { closed_on?: string | null }): RatingInput {
+export function ratingFromSummary(
+  row: PlaceSummary & { closed_on?: string | null; recently_closed?: boolean },
+): RatingInput {
   return {
     tier: row.klybite.tier as Tier,
     percentile: row.klybite.percentile ?? null,
@@ -48,7 +50,8 @@ export function ratingFromSummary(row: PlaceSummary & { closed_on?: string | nul
     inspectionsUsed: 0,
     trend: null,
     overrideReason: null,
-    recentlyClosed: Boolean(row.closed_on),
+    // Feeds carry the closure date. On the map the pin's closure flag says it instead.
+    recentlyClosed: Boolean(row.closed_on) || Boolean(row.recently_closed),
     officialUrl: null,
   };
 }
