@@ -4,8 +4,8 @@
   z-index: var(--z-nav);
   border-bottom: 1px solid var(--glass-border);
   background: var(--glass-bg);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   padding-top: env(safe-area-inset-top);
 }
 
