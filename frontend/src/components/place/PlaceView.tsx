@@ -20,34 +20,30 @@ import {
   seatingLabel,
   typeLabel,
 } from "@/lib/format";
+import { mapsLinks } from "@/lib/directions";
 import { ratingFromPlace, tierSpans } from "@/lib/place";
 import type { PlaceBundle } from "@/lib/place-data";
 import type { Tier } from "@/lib/types";
+import { Directions } from "../actions/Directions";
+import { ShareButton } from "../actions/ShareButton";
+import actions from "../actions/actions.module.css";
 import { ExternalIcon, FlagIcon, InfoIcon, PinIcon } from "../icons";
 import { ClosureBanner } from "../rating/Closure";
 import { Rating } from "../rating/Rating";
 import { TierBadge } from "../rating/TierBadge";
 import { History } from "./History";
 import { PlaceRow } from "./PlaceRow";
-import { ShareButton } from "./ShareButton";
 import { TierMix } from "./TierMix";
 import styles from "./place.module.css";
 
 /**
  * The full place page (S5). Closure first, then who and where, then the rating and what to do
- * next, then the evidence. `directions` is a slot so the platform-aware button can drop in.
+ * next, then the evidence.
  */
-export function PlaceView({
-  bundle,
-  now,
-  directions,
-}: {
-  bundle: PlaceBundle;
-  now?: Date;
-  directions?: ReactNode;
-}) {
+export function PlaceView({ bundle, now }: { bundle: PlaceBundle; now?: Date }) {
   const { place, inspections, nearby, similar, area, closedOn, attribution } = bundle;
   const rating = ratingFromPlace(place);
+  const maps = mapsLinks(place);
   const name = displayName(place);
   const nearbyIds = new Set(nearby.map((p) => p.id));
   const better = (similar?.better_nearby ?? []).slice(0, 3);
@@ -75,16 +71,16 @@ export function PlaceView({
             <Rating rating={rating} variant="hero" now={now} />
           </section>
 
-          <div role="group" aria-label="Actions" className={styles.actions}>
-            {directions}
+          <div role="group" aria-label="Actions" className={actions.actions}>
+            {maps && <Directions links={maps} />}
             <ShareButton url={new URL(`/r/${place.id}`, SITE_URL).toString()} title={name} />
             {place.links.official && (
-              <a href={place.links.official} target="_blank" rel="noopener noreferrer" className={styles.action}>
+              <a href={place.links.official} target="_blank" rel="noopener noreferrer" className={actions.action}>
                 <ExternalIcon />
                 {ACTIONS.official}
               </a>
             )}
-            <Link href={`/p/${place.id}/report`} className={styles.action}>
+            <Link href={`/p/${place.id}/report`} className={actions.action}>
               <FlagIcon />
               {ACTIONS.report}
             </Link>

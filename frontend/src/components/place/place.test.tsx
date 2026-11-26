@@ -10,7 +10,7 @@ import type { InspectionPage, SummaryListEnvelope } from "@/lib/types";
 import { History } from "./History";
 import { PlaceRow } from "./PlaceRow";
 import { PlaceView } from "./PlaceView";
-import { ShareButton } from "./ShareButton";
+import { ShareButton } from "../actions/ShareButton";
 
 const NOW = new Date("2026-11-25T12:00:00Z");
 const api = createApi(sampleTransport);
@@ -76,10 +76,15 @@ describe("PlaceView", () => {
     expect(screen.getByText("Mobile food truck")).toBeInTheDocument();
   });
 
-  it("has the action row with share, the official record and report", async () => {
+  it("has the action row with directions, share, the official record and report", async () => {
     const b = await bundle(IDS.a);
     render(<PlaceView bundle={b} now={NOW} />);
     const actions = screen.getByRole("group", { name: "Actions" });
+    expect(actions.firstElementChild).toHaveAccessibleName("Directions");
+    expect(within(actions).getByRole("link", { name: "Directions" })).toHaveAttribute(
+      "href",
+      b.place.links.google_maps,
+    );
     expect(within(actions).getByRole("button", { name: "Share" })).toBeInTheDocument();
     expect(within(actions).getByRole("link", { name: /Official record/ })).toHaveAttribute(
       "href",
@@ -89,6 +94,16 @@ describe("PlaceView", () => {
       "href",
       `/p/${IDS.a}/report`,
     );
+  });
+
+  it("has no directions for a place without a location", async () => {
+    for (const id of [IDS.noLocation, IDS.truck]) {
+      const b = await bundle(id);
+      const { unmount } = render(<PlaceView bundle={b} now={NOW} />);
+      const actions = screen.getByRole("group", { name: "Actions" });
+      expect(within(actions).queryByText("Directions")).not.toBeInTheDocument();
+      unmount();
+    }
   });
 
   it("shows the tier mix within 500 m, with numbers and letters", async () => {

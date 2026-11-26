@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ACTIONS } from "@/lib/copy";
 import { ShareIcon } from "../icons";
-import styles from "./place.module.css";
+import styles from "./actions.module.css";
 
 /** Uses the phone's share sheet when there is one, else copies the link. */
 export function ShareButton({ url, title }: { url: string; title: string }) {
@@ -28,7 +28,7 @@ export function ShareButton({ url, title }: { url: string; title: string }) {
   }
 
   return (
-    <span className={styles.shareWrap}>
+    <span className={styles.wrap}>
       <button type="button" className={styles.action} onClick={share}>
         <ShareIcon />
         {ACTIONS.share}

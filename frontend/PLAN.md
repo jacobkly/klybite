@@ -47,7 +47,7 @@ Each task is a vertical slice with tests and its own commit.
 | F8 | Phone: search-first home over a static map, place sheet at 70% and full | Manual check at 390 px |
 | F9 | Search S3 and filters S4 with counts | Search and filter logic tests |
 | F10 | Share page S12 with Open Graph tags | Metadata test |
-| F11 | Chain S7, area S8, feeds S9, about S10, report S11 (links to King County until corrections exist) | Each renders from samples |
+| F11 | Chain S7, area S8, feeds S9, about S10 (with a "forget my maps app" control for the iPhone Directions choice), report S11 (links to King County until corrections exist) | Each renders from samples |
 | F12 | States and big screens: stale banner, offline, 429, skeletons, split view, tablet and ultrawide | Manual check at four widths |
 
 ## Routes and endpoints
@@ -83,7 +83,7 @@ Ticked as each task lands.
 - [x] F3 Theme and formatting
 - [x] F4 Rating components
 - [x] F5 Place page
-- [ ] F6 Directions
+- [x] F6 Directions
 - [ ] F7 Map
 - [ ] F8 Phone home and sheet
 - [ ] F9 Search and filters

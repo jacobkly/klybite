@@ -129,6 +129,10 @@ export const DIRECTIONS = {
 } as const;
 
 export const ACTIONS = {
+  directions: "Directions",
+  openIn: "Open in",
+  moreMaps: "More map apps",
+  cancel: "Cancel",
   share: "Share",
   copied: "Link copied",
   official: "Official record",
