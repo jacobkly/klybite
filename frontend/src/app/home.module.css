@@ -279,3 +279,24 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+
+/*
+ * A desktop gets the live map (HomeSwitch). Until the script runs it sees the map's frame
+ * instead of a flash of the phone home. Without scripts the phone home stays, and still works.
+ */
+.desktopWait {
+  display: none;
+}
+
+@media (min-width: 64rem) and (scripting: enabled) {
+  .home {
+    display: none;
+  }
+
+  .desktopWait {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+  }
+}

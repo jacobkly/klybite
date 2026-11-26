@@ -101,6 +101,18 @@ export function parseFilters(params: ParamSource, dims: readonly Dim[]): Filters
   };
 }
 
+export type MapParams = { initialId: string | null; initialFilters: Filters; openFilters: boolean };
+
+/** What the map opens on: the place in `p`, the map's filters, and the sheet if `filters=open`. */
+export function mapParams(params: ParamSource): MapParams {
+  const ids = all(params, "p");
+  return {
+    initialId: ids.length === 1 ? ids[0] : null,
+    initialFilters: parseFilters(params, MAP_DIMS),
+    openFilters: all(params, "filters").includes("open"),
+  };
+}
+
 /** A copy of the params with the filters swapped in. Everything else, like `p` or `q`, stays. */
 export function writeFilters(params: URLSearchParams, f: Filters): URLSearchParams {
   const out = new URLSearchParams(params);

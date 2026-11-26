@@ -4,6 +4,21 @@ import { afterEach } from "vitest";
 
 afterEach(() => cleanup());
 
+// jsdom has no matchMedia. Nothing matches by default, and tests that care swap it out.
+if (typeof window !== "undefined" && !window.matchMedia) {
+  window.matchMedia = (query: string) =>
+    ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      dispatchEvent: () => false,
+    }) as MediaQueryList;
+}
+
 // jsdom has <dialog> but not its methods. Enough to test open and close.
 if (typeof HTMLDialogElement !== "undefined" && !HTMLDialogElement.prototype.showModal) {
   Object.defineProperty(HTMLDialogElement.prototype, "open", {

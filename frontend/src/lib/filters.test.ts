@@ -10,6 +10,7 @@ import {
   factsFromPin,
   factsFromSummary,
   filterQuery,
+  mapParams,
   matches,
   optionsIn,
   parseFilters,
@@ -53,6 +54,33 @@ describe("parseFilters", () => {
     const params = new URLSearchParams("closed=1&within=6m&tier=A");
     expect(parseFilters(params, MAP_DIMS)).toEqual({ ...NO_FILTERS, tier: ["A"], closed: true });
     expect(parseFilters(params, SEARCH_DIMS)).toEqual({ ...NO_FILTERS, tier: ["A"], within: "6m" });
+  });
+});
+
+describe("mapParams", () => {
+  it("reads the place, the map filters and the open sheet from a URL", () => {
+    const params = new URLSearchParams("p=k7gvt5uz&tier=A&type=bakery&within=6m&filters=open");
+    expect(mapParams(params)).toEqual({
+      initialId: "k7gvt5uz",
+      initialFilters: { ...NO_FILTERS, tier: ["A"], type: ["bakery"] },
+      openFilters: true,
+    });
+  });
+
+  it("reads the same from the server's params object", () => {
+    expect(mapParams({ p: ["one", "two"], closed: "1" })).toEqual({
+      initialId: null,
+      initialFilters: { ...NO_FILTERS, closed: true },
+      openFilters: false,
+    });
+  });
+
+  it("starts empty with nothing in the URL", () => {
+    expect(mapParams(new URLSearchParams())).toEqual({
+      initialId: null,
+      initialFilters: NO_FILTERS,
+      openFilters: false,
+    });
   });
 });
 

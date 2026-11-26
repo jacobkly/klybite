@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/SiteHeader";
-import { InfoIcon } from "@/components/icons";
+import { MapShell } from "@/components/map/MapShell";
 import { MapView } from "@/components/map/MapView";
 import { api } from "@/lib/api-server";
 import { JURISDICTION } from "@/lib/config";
-import { MAP, STALE_BANNER } from "@/lib/copy";
-import { MAP_DIMS, parseFilters } from "@/lib/filters";
+import { MAP } from "@/lib/copy";
+import { mapParams } from "@/lib/filters";
 import { isStale, loadJurisdiction, officialLabels } from "@/lib/jurisdiction";
-import styles from "./map-page.module.css";
 
 export const metadata: Metadata = {
   title: "Map",
@@ -23,23 +21,8 @@ export default async function MapPage({ searchParams }: { searchParams: Promise<
   const here = await loadJurisdiction(api, JURISDICTION);
 
   return (
-    <div className={styles.shell}>
-      <SiteHeader />
-      <main id="main" className={styles.main}>
-        <h1 className="visually-hidden">{MAP.title}</h1>
-        {isStale(here) && (
-          <p role="status" className={styles.stale}>
-            <InfoIcon size={16} />
-            {STALE_BANNER}
-          </p>
-        )}
-        <MapView
-          initialId={typeof params.p === "string" ? params.p : null}
-          initialFilters={parseFilters(params, MAP_DIMS)}
-          openFilters={params.filters === "open"}
-          officialLabels={officialLabels(here)}
-        />
-      </main>
-    </div>
+    <MapShell title={MAP.title} stale={isStale(here)}>
+      <MapView {...mapParams(params)} officialLabels={officialLabels(here)} />
+    </MapShell>
   );
 }

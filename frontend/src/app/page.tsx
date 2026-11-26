@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { PillNav } from "@/components/PillNav";
+import { SiteHeader } from "@/components/SiteHeader";
+import { HomeSwitch } from "@/components/home/HomeSwitch";
+import { MapPlaceholder } from "@/components/map/MapShell";
 import {
   BasketIcon,
   BreadIcon,
@@ -32,8 +35,22 @@ const MENU: Entry[] = [
 /**
  * Search first, over a picture of the map. The picture is a still image, so the page
  * stays light and fast. Tapping it, or the button, opens the live map.
+ * A desktop gets the live map itself instead (see HomeSwitch).
  */
 export default function HomePage() {
+  return (
+    <HomeSwitch>
+      <PhoneHome />
+      {/* What a desktop sees until the script swaps the map in. The phone home is hidden there. */}
+      <div className={styles.desktopWait} inert aria-hidden="true">
+        <SiteHeader />
+        <MapPlaceholder />
+      </div>
+    </HomeSwitch>
+  );
+}
+
+function PhoneHome() {
   return (
     <div className={styles.home}>
       {/* The button below is the way in for keyboards and screen readers. This is the tap anywhere. */}
