@@ -1,6 +1,6 @@
 // Data for the list pages: chains, areas and feeds.
 import { ApiError, type Api } from "./api";
-import type { Chain, ChainPlace } from "./types";
+import type { AreaKind, AreaStats, Chain, ChainPlace } from "./types";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -24,6 +24,27 @@ export function pageRange(
   if (total <= 0 || from > total) return null;
   const to = Math.min(page * size, total);
   return { from, to, prev: page > 1 ? page - 1 : null, next: to < total ? page + 1 : null };
+}
+
+// Areas (S8)
+
+const AREA_KIND_LIST: AreaKind[] = ["city", "zip", "neighborhood", "cdp", "county"];
+
+export function isAreaKind(kind: string): kind is AreaKind {
+  return AREA_KIND_LIST.includes(kind as AreaKind);
+}
+
+export type AreaBundle = { area: AreaStats; attribution: string };
+
+/** Loads an area's stats. Null when the API doesn't know it. */
+export async function loadArea(api: Api, kind: AreaKind, key: string): Promise<AreaBundle | null> {
+  try {
+    const env = await api.area(kind, key);
+    return { area: env.data, attribution: env.meta.attribution };
+  } catch (err) {
+    if (err instanceof ApiError && (err.status === 404 || err.status === 422)) return null;
+    throw err;
+  }
 }
 
 // Chains (S7)

@@ -51,4 +51,4 @@ export type ViolationCatalogEnvelope = Schemas["ViolationCatalogEnvelope"];
 
 /** Klybite's own tiers, plus the two states that aren't a grade. */
 export type Tier = "A" | "B" | "C" | "D" | "NEW" | "UNRATED";
-export type AreaKind = "city" | "zip" | "neighborhood";
+export type AreaKind = "city" | "zip" | "neighborhood" | "cdp" | "county";

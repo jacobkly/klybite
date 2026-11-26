@@ -1,5 +1,5 @@
 import { createApi, type Transport } from "./api";
-import { CHAIN_PAGE_SIZE, chainHref, chainQuery, loadChain, pageRange } from "./lists";
+import { CHAIN_PAGE_SIZE, chainHref, chainQuery, isAreaKind, loadArea, loadChain, pageRange } from "./lists";
 import { sampleTransport } from "./samples-fs";
 
 const api = createApi(sampleTransport);
@@ -50,6 +50,27 @@ describe("pageRange", () => {
   it("is null past the end or when there's nothing", () => {
     expect(pageRange(4, 100, 291)).toBeNull();
     expect(pageRange(1, 100, 0)).toBeNull();
+  });
+});
+
+describe("isAreaKind", () => {
+  it("knows the five kinds", () => {
+    for (const k of ["city", "zip", "neighborhood", "cdp", "county"]) expect(isAreaKind(k)).toBe(true);
+    expect(isAreaKind("state")).toBe(false);
+  });
+});
+
+describe("loadArea", () => {
+  it("loads a city, a ZIP and a neighborhood", async () => {
+    expect((await loadArea(api, "city", "seattle"))?.area.name).toBe("Seattle");
+    expect((await loadArea(api, "zip", "98101"))?.area.places).toBe(454);
+    const n = await loadArea(api, "neighborhood", "central-business-district");
+    expect(n?.area.name).toBe("Central Business District");
+    expect(n?.attribution).toMatch(/King County/);
+  });
+
+  it("is null for an area that doesn't exist", async () => {
+    expect(await loadArea(api, "city", "atlantis")).toBeNull();
   });
 });
 

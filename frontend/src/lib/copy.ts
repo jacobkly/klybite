@@ -162,6 +162,33 @@ export function showingLine(from: number, to: number, total: number): string {
   return `Showing ${from.toLocaleString("en-US")} to ${to.toLocaleString("en-US")} of ${total.toLocaleString("en-US")}`;
 }
 
+export const AREA = {
+  summary: "How places here rate",
+  top: "Top rated here",
+  violations: "Most common violations",
+  violationsNote: "In the health department's own words.",
+  byBoundary: "Counts the places inside the area's boundary.",
+  byAddress: "Counts places by the city or ZIP in their address.",
+  avgHere: "Average here:",
+  routine: "Routine inspections in the last 2 years:",
+  closures: "Closures in the last 12 months:",
+} as const;
+
+/** "ZIP 98101" for a ZIP, the plain name for everything else. */
+export function areaTitle(kind: string, name: string): string {
+  return kind === "zip" ? `ZIP ${name}` : name;
+}
+
+export function areaLead(places: number, rated: number): string {
+  const n = places.toLocaleString("en-US");
+  return `${n} ${places === 1 ? "place" : "places"}. ${rated.toLocaleString("en-US")} rated.`;
+}
+
+export function violationShare(share: number): string {
+  const pct = Math.round(share * 100);
+  return pct < 1 ? "Cited in less than 1% of inspections" : `Cited in ${pct}% of inspections`;
+}
+
 export const PAGER = { label: "Pages", prev: "Previous", next: "Next", first: "Go to the first page" } as const;
 
 export const ACTIONS = {

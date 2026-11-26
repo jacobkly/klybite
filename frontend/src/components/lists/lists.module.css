@@ -61,10 +61,6 @@
   min-width: 0;
 }
 
-.main {
-  gap: var(--space-3);
-}
-
 @media (min-width: 48rem) {
   .layout {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);

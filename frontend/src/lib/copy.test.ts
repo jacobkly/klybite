@@ -129,6 +129,14 @@ describe("copy", () => {
     expect(copy.showingLine(1, 100, 1291)).toBe("Showing 1 to 100 of 1,291");
   });
 
+  it("sums up an area", () => {
+    expect(copy.areaTitle("zip", "98101")).toBe("ZIP 98101");
+    expect(copy.areaTitle("city", "Seattle")).toBe("Seattle");
+    expect(copy.areaLead(4902, 4223)).toBe("4,902 places. 4,223 rated.");
+    expect(copy.violationShare(0.078)).toBe("Cited in 8% of inspections");
+    expect(copy.violationShare(0.004)).toBe("Cited in less than 1% of inspections");
+  });
+
   it("never uses an em dash or a semicolon", () => {
     const outputs: string[] = [];
     const visit = (value: unknown) => {
@@ -154,6 +162,8 @@ describe("copy", () => {
       copy.chainLead(291, 284),
       copy.chainPercentileLine(50) ?? "",
       copy.showingLine(1, 100, 291),
+      copy.areaLead(4902, 4223),
+      copy.violationShare(0.078),
       copy.showPlaces(0),
       copy.showPlaces(7553),
       copy.activeFilters(2),

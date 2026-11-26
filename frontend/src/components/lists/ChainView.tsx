@@ -53,37 +53,39 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
           )}
         </div>
 
-        <Block title={CHAIN.all} className={styles.main}>
-          <nav aria-label={CHAIN.sortLabel} className={styles.tabs}>
-            {CHAIN_SORTS.map((sort) => (
-              <Link
-                key={sort}
-                href={chainHref(chain.id, { sort, page: 1 })}
-                className={styles.tab}
-                aria-current={sort === query.sort ? "true" : undefined}
-              >
-                {CHAIN.sorts[sort]}
-              </Link>
-            ))}
-          </nav>
+        <div className={styles.main}>
+          <Block title={CHAIN.all}>
+            <nav aria-label={CHAIN.sortLabel} className={styles.tabs}>
+              {CHAIN_SORTS.map((sort) => (
+                <Link
+                  key={sort}
+                  href={chainHref(chain.id, { sort, page: 1 })}
+                  className={styles.tab}
+                  aria-current={sort === query.sort ? "true" : undefined}
+                >
+                  {CHAIN.sorts[sort]}
+                </Link>
+              ))}
+            </nav>
 
-          {places === null ? (
-            <p className={place.muted}>{CHAIN.listFailed}</p>
-          ) : range ? (
-            <>
-              <p className={styles.count}>{showingLine(range.from, range.to, total)}</p>
-              <Rows places={places} now={now} />
-              <Pager
-                prev={range.prev ? chainHref(chain.id, { sort: query.sort, page: range.prev }) : null}
-                next={range.next ? chainHref(chain.id, { sort: query.sort, page: range.next }) : null}
-              />
-            </>
-          ) : (
-            <p className={place.muted}>
-              {CHAIN.pastEnd} <Link href={chainHref(chain.id, { sort: query.sort, page: 1 })}>{PAGER.first}</Link>
-            </p>
-          )}
-        </Block>
+            {places === null ? (
+              <p className={place.muted}>{CHAIN.listFailed}</p>
+            ) : range ? (
+              <>
+                <p className={styles.count}>{showingLine(range.from, range.to, total)}</p>
+                <Rows places={places} now={now} />
+                <Pager
+                  prev={range.prev ? chainHref(chain.id, { sort: query.sort, page: range.prev }) : null}
+                  next={range.next ? chainHref(chain.id, { sort: query.sort, page: range.next }) : null}
+                />
+              </>
+            ) : (
+              <p className={place.muted}>
+                {CHAIN.pastEnd} <Link href={chainHref(chain.id, { sort: query.sort, page: 1 })}>{PAGER.first}</Link>
+              </p>
+            )}
+          </Block>
+        </div>
       </div>
 
       <ListFooter attribution={attribution} />
