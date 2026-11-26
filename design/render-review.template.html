@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klybite Design Review</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --surface-2: #eef0f3;
+  --text: #16181d;
+  --text-2: #5b616e;
+  --text-3: #8a909c;
+  --line: #e4e7ec;
+  --accent: #2f6fed;
+  --accent-soft: #e9f0fe;
+  --draft: #9a5b00;
+  --draft-bg: #fff3df;
+  --proposed: #2856b8;
+  --proposed-bg: #e9f0fe;
+  --agreed: #18794e;
+  --agreed-bg: #e3f6ec;
+  --empty: #5b616e;
+  --empty-bg: #eef0f3;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111214; --surface: #1a1c1f; --surface-2: #222428; --text: #eceef1; --text-2: #a4a9b3; --text-3: #7b818c;
+    --line: #2c2f34; --accent: #7aa5ff; --accent-soft: #1d2a45; --draft: #f2b25c; --draft-bg: #3a2a12;
+    --proposed: #9bb8ff; --proposed-bg: #1d2a45; --agreed: #6fd3a1; --agreed-bg: #14321f; --empty: #a4a9b3; --empty-bg: #222428;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111214; --surface: #1a1c1f; --surface-2: #222428; --text: #eceef1; --text-2: #a4a9b3; --text-3: #7b818c;
+  --line: #2c2f34; --accent: #7aa5ff; --accent-soft: #1d2a45; --draft: #f2b25c; --draft-bg: #3a2a12;
+  --proposed: #9bb8ff; --proposed-bg: #1d2a45; --agreed: #6fd3a1; --agreed-bg: #14321f; --empty: #a4a9b3; --empty-bg: #222428;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.bar { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 16px; }
+.wordmark { font-weight: 700; letter-spacing: -.02em; font-size: 19px; }
+.wordmark { white-space: nowrap; }
+.wordmark span { color: var(--text-3); font-weight: 500; margin-left: 6px; font-size: 15px; letter-spacing: 0; }
+@media (max-width: 420px) { .wordmark span { display: none; } }
+[role="tablist"] { margin-left: auto; display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 999px; }
+[role="tab"] {
+  border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; white-space: nowrap;
+}
+[role="tab"][aria-selected="true"] { background: var(--bg); color: var(--text); box-shadow: var(--shadow); }
+.layout { max-width: 1240px; margin: 0 auto; padding: 0 16px 120px; display: grid; grid-template-columns: 1fr; gap: 40px; }
+nav.toc { display: none; }
+@media (min-width: 1100px) {
+  .layout { grid-template-columns: 250px minmax(0, 1fr); }
+  nav.toc { display: block; position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; padding: 24px 0; }
+}
+nav.toc a {
+  display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; color: var(--text-2);
+  text-decoration: none; font-size: 14px; line-height: 1.35;
+}
+nav.toc a:hover { background: var(--surface); color: var(--text); }
+nav.toc a.sub { padding-left: 28px; font-size: 13px; }
+nav.toc .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--empty); }
+nav.toc .dot.draft { background: var(--draft); } nav.toc .dot.proposed { background: var(--proposed); } nav.toc .dot.agreed { background: var(--agreed); }
+nav.toc .tick { margin-left: auto; color: var(--agreed); font-weight: 700; visibility: hidden; }
+nav.toc a.done .tick { visibility: visible; }
+.doc { max-width: 780px; padding-top: 32px; min-width: 0; }
+.doc h1 { font-size: 34px; line-height: 1.15; letter-spacing: -.025em; margin: 8px 0 12px; }
+.doc h2 { font-size: 24px; letter-spacing: -.015em; margin: 0 0 10px; line-height: 1.25; }
+.doc h3 { font-size: 18px; margin: 28px 0 8px; }
+.doc h4 { font-size: 16px; margin: 24px 0 6px; }
+.doc p, .doc li { color: var(--text); }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li { margin: 4px 0; }
+.doc li::marker { color: var(--text-3); }
+.doc a { color: var(--accent); }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+.doc code { font: 13.5px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; }
+.doc pre { background: var(--surface); padding: 14px 16px; border-radius: 12px; overflow-x: auto; }
+.doc pre code { background: none; padding: 0; }
+.doc strong { font-weight: 650; }
+.lead { color: var(--text-2); }
+section.sec {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 24px 20px; margin: 24px 0; background: var(--bg);
+}
+@media (max-width: 600px) { section.sec { padding: 18px 16px 16px; margin: 16px -4px; } .doc h1 { font-size: 28px; } }
+section.sec > h2 + .chip, .chip { margin-bottom: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 3px 10px;
+  border-radius: 999px; background: var(--empty-bg); color: var(--empty);
+}
+.chip.draft { background: var(--draft-bg); color: var(--draft); }
+.chip.proposed { background: var(--proposed-bg); color: var(--proposed); }
+.chip.agreed { background: var(--agreed-bg); color: var(--agreed); }
+.table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--surface); font-weight: 600; color: var(--text-2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 550; }
+.box { display: inline-block; width: 15px; height: 15px; border: 1.5px solid var(--text-3); border-radius: 4px; margin-right: 8px; vertical-align: -2px; }
+.box.done { background: var(--agreed); border-color: var(--agreed); color: #fff; font-size: 11px; line-height: 12px; text-align: center; font-weight: 700; }
+li.check { list-style: none; margin-left: -22px; }
+.review {
+  margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); display: grid; gap: 10px;
+}
+.review label.ok { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; cursor: pointer; min-height: 44px; }
+.review input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--agreed); }
+.review textarea {
+  width: 100%; min-height: 44px; resize: vertical; font: inherit; font-size: 15px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+}
+.review textarea:focus, button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dock {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20; width: min(560px, calc(100% - 32px));
+  display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.dock .count { font-size: 14px; color: var(--text-2); }
+.dock .count b { color: var(--text); }
+.dock button {
+  margin-left: auto; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font: inherit; font-weight: 600;
+  font-size: 14px; padding: 10px 18px; min-height: 44px; cursor: pointer;
+}
+dialog { border: 1px solid var(--line); border-radius: 18px; padding: 20px; width: min(640px, calc(100% - 32px)); background: var(--bg); color: var(--text); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(0,0,0,.3); }
+dialog textarea { width: 100%; height: 300px; font: 13.5px/1.5 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); color: var(--text); }
+dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+dialog button { border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 600; min-height: 44px; cursor: pointer; }
+dialog button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.foot { color: var(--text-3); font-size: 13px; margin-top: 40px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="wordmark">Klybite<span>Design review</span></div>
+    <div role="tablist" aria-label="Documents">
+{{TABS}}
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="Sections"></nav>
+  <main>
+{{PANELS}}
+    <p class="foot">Generated {{DATE}} from design-brief.md and discovery-plan.md. The markdown files are the source of truth. Your ticks and notes are saved in this browser only.</p>
+  </main>
+</div>
+<div class="dock" role="region" aria-label="Review progress">
+  <span class="count"><b id="n-done">0</b> of <b id="n-total">0</b> sections reviewed</span>
+  <button type="button" id="copy">Copy feedback</button>
+</div>
+<dialog id="out" aria-label="Your feedback">
+  <p style="margin-top:0"><strong>Your feedback.</strong> It's copied. Paste it into the chat. If the copy didn't work, select the text below.</p>
+  <textarea id="out-text" readonly></textarea>
+  <div class="row"><button type="button" id="close">Close</button><button type="button" class="primary" id="recopy">Copy again</button></div>
+</dialog>
+<script>
+(() => {
+  const KEY = "klybite-design-review-v1";
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  const docs = [...document.querySelectorAll(".doc")];
+
+  docs.forEach(doc => {
+    // Tables scroll on small screens.
+    doc.querySelectorAll("table").forEach(t => {
+      const w = document.createElement("div"); w.className = "table-wrap"; t.replaceWith(w); w.appendChild(t);
+    });
+    // Markdown task boxes.
+    doc.querySelectorAll("li").forEach(li => {
+      const first = li.firstChild;
+      if (first && first.nodeType === 3 && /^\[[ x]\]\s/.test(first.textContent)) {
+        const done = first.textContent[1] === "x";
+        first.textContent = first.textContent.replace(/^\[[ x]\]\s/, "");
+        const b = document.createElement("span"); b.className = "box" + (done ? " done" : ""); b.setAttribute("aria-hidden", "true");
+        if (done) b.textContent = "✓";
+        li.prepend(b); li.classList.add("check");
+      }
+    });
+    // Status lines become chips.
+    doc.querySelectorAll("p").forEach(p => {
+      const m = p.textContent.match(/^Status:\s*(\w+)(.*)$/);
+      if (!m) return;
+      const chip = document.createElement("span");
+      chip.className = "chip " + m[1].toLowerCase();
+      chip.textContent = m[1][0].toUpperCase() + m[1].slice(1) + m[2];
+      p.replaceWith(chip);
+    });
+    // Group each h2 and what follows into a card.
+    let sec = null;
+    [...doc.childNodes].forEach(node => {
+      if (node.nodeName === "H2") {
+        sec = document.createElement("section"); sec.className = "sec"; sec.id = "s-" + doc.dataset.doc + "-" + node.id;
+        node.before(sec);
+      }
+      if (sec) sec.appendChild(node);
+    });
+    doc.querySelectorAll("section.sec").forEach(s => {
+      const h = s.querySelector("h2");
+      const key = doc.dataset.doc + ":" + h.textContent.trim();
+      const st = state[key] || (state[key] = { ok: false, note: "" });
+      const r = document.createElement("div"); r.className = "review";
+      r.innerHTML = '<label class="ok"><input type="checkbox"> Looks good</label>' +
+        '<textarea rows="1" placeholder="Anything to change here? (optional)" aria-label="Notes for ' + h.textContent.trim().replace(/"/g, "") + '"></textarea>';
+      const cb = r.querySelector("input"), ta = r.querySelector("textarea");
+      cb.checked = st.ok; ta.value = st.note;
+      cb.addEventListener("change", () => { st.ok = cb.checked; save(); refresh(); });
+      ta.addEventListener("input", () => { st.note = ta.value; save(); refresh(); });
+      s.appendChild(r);
+      s.dataset.key = key;
+    });
+  });
+
+  const nav = document.querySelector("nav.toc");
+  const buildToc = doc => {
+    nav.innerHTML = "";
+    doc.querySelectorAll("section.sec").forEach(s => {
+      const h = s.querySelector("h2"), chip = s.querySelector(".chip");
+      const a = document.createElement("a"); a.href = "#" + s.id; a.dataset.key = s.dataset.key;
+      const status = chip ? chip.className.replace("chip", "").trim() : "";
+      a.innerHTML = '<span class="dot ' + status + '"></span><span></span><span class="tick" aria-hidden="true">✓</span>';
+      a.children[1].textContent = h.textContent;
+      nav.appendChild(a);
+      s.querySelectorAll("h3").forEach(h3 => {
+        if (!h3.id) return;
+        const sub = document.createElement("a"); sub.href = "#" + h3.id; sub.className = "sub"; sub.textContent = h3.textContent;
+        nav.appendChild(sub);
+      });
+    });
+    refresh();
+  };
+
+  const isDone = st => st && (st.ok || st.note.trim());
+  function refresh() {
+    const keys = [...document.querySelectorAll("section.sec")].map(s => s.dataset.key);
+    document.getElementById("n-total").textContent = keys.length;
+    document.getElementById("n-done").textContent = keys.filter(k => isDone(state[k])).length;
+    nav.querySelectorAll("a[data-key]").forEach(a => a.classList.toggle("done", !!isDone(state[a.dataset.key])));
+  }
+
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  tabs.forEach(t => t.addEventListener("click", () => {
+    tabs.forEach(x => x.setAttribute("aria-selected", String(x === t)));
+    docs.forEach(d => { d.hidden = d.dataset.doc !== t.dataset.tab; });
+    buildToc(docs.find(d => d.dataset.doc === t.dataset.tab));
+    window.scrollTo(0, 0);
+  }));
+  buildToc(docs[0]);
+
+  const feedback = () => {
+    const lines = ["Design review feedback", ""];
+    docs.forEach(d => {
+      const label = tabs.find(t => t.dataset.tab === d.dataset.doc).textContent;
+      lines.push(label + ":");
+      d.querySelectorAll("section.sec").forEach(s => {
+        const st = state[s.dataset.key] || {}, name = s.querySelector("h2").textContent.trim();
+        const note = (st.note || "").trim();
+        const verdict = note ? "change: " + note : st.ok ? "good" : "not reviewed";
+        lines.push("- " + name + ": " + verdict);
+      });
+      lines.push("");
+    });
+    return lines.join("\n").trim();
+  };
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return; } catch (e) {}
+    const ta = document.getElementById("out-text"); ta.focus(); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+  };
+  const dlg = document.getElementById("out");
+  document.getElementById("copy").addEventListener("click", () => {
+    const text = feedback(); document.getElementById("out-text").value = text; dlg.showModal(); copy(text);
+  });
+  document.getElementById("recopy").addEventListener("click", () => copy(document.getElementById("out-text").value));
+  document.getElementById("close").addEventListener("click", () => dlg.close());
+})();
+</script>
+</body>
+</html>
