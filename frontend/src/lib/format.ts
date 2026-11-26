@@ -34,6 +34,18 @@ export function formatDate(value: string | null | undefined): string | null {
   return ymd ? dateFormat.format(new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d))) : null;
 }
 
+/** "Nov 25, 2026" for a timestamp, on the calendar of the given time zone. */
+export function formatDayIn(timestamp: string | null | undefined, timeZone: string): string | null {
+  if (!timestamp) return null;
+  const when = new Date(timestamp);
+  if (Number.isNaN(when.getTime())) return null;
+  try {
+    return new Intl.DateTimeFormat("en-US", { timeZone, month: "short", day: "numeric", year: "numeric" }).format(when);
+  } catch {
+    return dateFormat.format(when);
+  }
+}
+
 const monthFormat = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", year: "numeric" });
 
 /** "Jul 2025". */

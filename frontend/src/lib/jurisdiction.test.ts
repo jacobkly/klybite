@@ -1,5 +1,5 @@
 import jurisdictionsSample from "@samples/jurisdictions.json";
-import { findJurisdiction, isStale, lastUpdated, loadJurisdiction, officialLabels } from "./jurisdiction";
+import { findJurisdiction, isStale, lastUpdated, loadAbout, loadJurisdiction, officialLabels } from "./jurisdiction";
 import type { JurisdictionList } from "./types";
 
 const list = jurisdictionsSample as unknown as JurisdictionList;
@@ -30,5 +30,15 @@ describe("jurisdiction", () => {
   it("loads quietly, so a screen still renders when the API is down", async () => {
     expect((await loadJurisdiction({ jurisdictions: async () => list }, "us-wa-king"))?.slug).toBe("us-wa-king");
     expect(await loadJurisdiction({ jurisdictions: () => Promise.reject(new Error("down")) }, "us-wa-king")).toBeNull();
+  });
+
+  it("loads the About page data with the method version", async () => {
+    const about = await loadAbout({ jurisdictions: async () => list }, "us-wa-king");
+    expect(about.jurisdiction?.strictness.routine_inspections).toBe(30457);
+    expect(about.methodVersion).toBe("kly-wa-v1");
+    expect(await loadAbout({ jurisdictions: () => Promise.reject(new Error("down")) }, "us-wa-king")).toEqual({
+      jurisdiction: null,
+      methodVersion: null,
+    });
   });
 });

@@ -26,6 +26,21 @@ export async function loadJurisdiction(
   }
 }
 
+export type AboutBundle = { jurisdiction: Jurisdiction | null; methodVersion: string | null };
+
+/** What the About page needs. Both are null when the API is down. The method still explains itself. */
+export async function loadAbout(
+  api: { jurisdictions: () => Promise<JurisdictionList> },
+  slug: string,
+): Promise<AboutBundle> {
+  try {
+    const list = await api.jurisdictions();
+    return { jurisdiction: findJurisdiction(list, slug), methodVersion: list.meta.method_version };
+  } catch {
+    return { jurisdiction: null, methodVersion: null };
+  }
+}
+
 /** When the newest source data is from, for the attribution line. */
 export function lastUpdated(j: Jurisdiction | null | undefined): string | null {
   const dates = (j?.sources ?? []).map((s) => s.last_source_data_at).filter((d): d is string => Boolean(d));

@@ -146,6 +146,10 @@ describe("copy", () => {
     expect(copy.violationShare(0.004)).toBe("Cited in less than 1% of inspections");
   });
 
+  it("names the remembered maps app", () => {
+    expect(copy.mapsAppLine("apple")).toBe("Directions open in Apple Maps on this device.");
+  });
+
   it("never uses an em dash or a semicolon", () => {
     const outputs: string[] = [];
     const visit = (value: unknown) => {
@@ -176,6 +180,7 @@ describe("copy", () => {
       copy.upFrom("D", "2025-11-19"),
       copy.closuresCount(6),
       copy.improvedCount(307),
+      copy.mapsAppLine("google"),
       copy.showPlaces(0),
       copy.showPlaces(7553),
       copy.activeFilters(2),

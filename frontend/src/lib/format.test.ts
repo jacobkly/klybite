@@ -10,6 +10,7 @@ import {
   ageShort,
   displayName,
   formatDate,
+  formatDayIn,
   formatDistance,
   isAgeFlagged,
   monthsBetween,
@@ -18,6 +19,20 @@ import {
 } from "./format";
 
 const NOW = new Date("2026-11-25T12:00:00Z");
+
+describe("formatDayIn", () => {
+  it("dates a timestamp on the local calendar", () => {
+    // 02:35 UTC on Nov 26 is still the evening of Nov 25 in Seattle.
+    expect(formatDayIn("2026-11-26T02:35:56.723848Z", "America/Los_Angeles")).toBe("Nov 25, 2026");
+    expect(formatDayIn("2026-11-25T15:16:32Z", "America/Los_Angeles")).toBe("Nov 25, 2026");
+  });
+
+  it("falls back to UTC for an unknown zone and hides bad input", () => {
+    expect(formatDayIn("2026-11-26T02:35:56Z", "Mars/Olympus")).toBe("Nov 26, 2026");
+    expect(formatDayIn("not a date", "UTC")).toBeNull();
+    expect(formatDayIn(null, "UTC")).toBeNull();
+  });
+});
 
 describe("formatDate", () => {
   it("formats a local date without shifting the day", () => {

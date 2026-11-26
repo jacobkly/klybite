@@ -236,6 +236,75 @@ export function improvedCount(n: number): string {
 
 export const PAGER = { label: "Pages", prev: "Previous", next: "Next", first: "Go to the first page" } as const;
 
+// About (S10). The method lines follow documentation/methodology.md. Change both together.
+export const ABOUT = {
+  title: "About Klybite",
+  lead: `A free, open food safety rating for places in ${JURISDICTION_NAME}, built from the health department's own inspection records.`,
+  notOfficial: `Klybite isn't the health department. Every place shows ${JURISDICTION_NAME}'s official rating next to ours, with a link to the official record.`,
+  how: {
+    title: "How the Klybite rating works",
+    lines: [
+      "Klybite looks at a place's routine inspections from the last 2 years. Follow-ups and complaint visits don't count toward the rating.",
+      "It averages the red points from the newest few. Red points come from critical violations, the ones most likely to make someone sick. Blue points show on the place page but don't change the rating.",
+      `Kitchens that cook from scratch are rated on their last 4 routine inspections. Simpler places are rated on their last 2.`,
+    ],
+    tableLabel: "Klybite rating by average red points",
+    ratingHead: "Rating",
+    pointsHead: "Average red points",
+    cutoffs: [
+      { tier: "A", points: "0 to 5" },
+      { tier: "B", points: "Over 5, up to 15" },
+      { tier: "C", points: "Over 15, up to 35" },
+      { tier: "D", points: "Over 35" },
+    ],
+    rulesTitle: "A few rules on top",
+    rules: [
+      "A place the health department closed in the last 90 days gets a D.",
+      "A place that needed 2 or more follow-up inspections within 90 days can't rate above a C.",
+      "A place with fewer than 2 routine inspections in the last 2 years gets no Klybite rating yet. That doesn't mean the place is new.",
+    ],
+    method: "Rating method",
+    more: "Read the full method",
+  },
+  official: {
+    title: `${JURISDICTION_NAME}'s own rating`,
+    intro: `${JURISDICTION_NAME} posts its own rating at each place. Klybite shows it exactly as published. The two can differ because Klybite only looks at the last 2 years and uses one scale for every kind of kitchen.`,
+    source: `How ${JURISDICTION_NAME} rates places`,
+  },
+  strictness: {
+    title: `How ${JURISDICTION_NAME} inspects`,
+    intro: "Across routine inspections in the last 2 years.",
+    inspections: "Routine inspections",
+    violations: "Violations per inspection",
+    critical: "Critical violations per inspection",
+    red: "Red points per inspection",
+    zeroRed: "Inspections with no red points",
+  },
+  sources: {
+    title: "Where the data comes from",
+    intro: "Inspection records come only from public government sources.",
+    newest: "Newest record",
+    checked: "Last checked",
+    behind: "This source is behind. Some recent inspections may be missing.",
+    failed: "Couldn't load the sources right now. Try again in a moment.",
+  },
+  device: {
+    title: "On this device",
+    none: "Klybite hasn't saved a maps app on this device.",
+    forget: "Forget my maps app",
+    forgotten: "Done. Klybite will ask which maps app to use next time.",
+  },
+  open: {
+    title: "Free and open",
+    body: "Klybite is free and open source. The rating method is public, with no hidden weights. If something looks wrong on a place, use Report a problem on its page.",
+    code: "See the code on GitHub",
+  },
+} as const;
+
+export function mapsAppLine(app: "apple" | "google"): string {
+  return `Directions open in ${DIRECTIONS[app]} on this device.`;
+}
+
 export const ACTIONS = {
   directions: "Directions",
   openIn: "Open in",

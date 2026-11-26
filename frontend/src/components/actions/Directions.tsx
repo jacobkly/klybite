@@ -8,12 +8,11 @@ import {
   type MapsOption,
   detectPlatform,
   directionsPlan,
-  readMapsApp,
-  saveMapsApp,
 } from "@/lib/directions";
 import { ChevronIcon, DirectionsIcon, ExternalIcon } from "../icons";
 import styles from "./actions.module.css";
 import own from "./Directions.module.css";
+import { rememberMapsApp, useRememberedMapsApp } from "./maps-app-store";
 
 const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -23,7 +22,7 @@ const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
  */
 export function Directions({ links }: { links: MapsLinks }) {
   const platform = useSyncExternalStore(noSubscribe, currentPlatform, () => null);
-  const remembered = useSyncExternalStore(subscribeMapsApp, rememberedApp, () => null);
+  const remembered = useRememberedMapsApp();
   const [sheetOpen, setSheetOpen] = useState(false);
   const plan = directionsPlan(platform, links, remembered);
 
@@ -164,32 +163,7 @@ function currentPlatform() {
   return detectPlatform(navigator.userAgent, navigator.maxTouchPoints);
 }
 
-// The remembered app lives in localStorage. Other tabs report changes through "storage".
-const mapsAppListeners = new Set<() => void>();
-
-function subscribeMapsApp(listener: () => void) {
-  mapsAppListeners.add(listener);
-  window.addEventListener("storage", listener);
-  return () => {
-    mapsAppListeners.delete(listener);
-    window.removeEventListener("storage", listener);
-  };
-}
-
-function deviceStorage(): Storage | undefined {
-  try {
-    return window.localStorage;
-  } catch {
-    return undefined;
-  }
-}
-
-function rememberedApp() {
-  return readMapsApp(deviceStorage());
-}
-
 function chooseApp(app: MapsApp, then: () => void) {
-  saveMapsApp(deviceStorage(), app);
-  for (const listener of mapsAppListeners) listener();
+  rememberMapsApp(app);
   then();
 }
