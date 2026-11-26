@@ -115,6 +115,8 @@ export const PLAIN_PENDING = "A plain-language explanation is on the way.";
 export const STALE_BANNER = "King County hasn't updated in a few days. Ratings may be behind.";
 export const BUSY = "Klybite is busy right now. Try again in a minute.";
 export const OFFLINE = "You're offline. Showing what's already loaded.";
+/** Read out once while a page's shapes show. */
+export const LOADING = "Loading";
 
 /** What to say when a request fails: the busy line for a 429, otherwise the usual line for that spot. */
 export function errorLine(err: unknown, fallback: string): string {

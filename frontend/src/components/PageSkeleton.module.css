@@ -1,0 +1,78 @@
+/* Loading shapes. Sizes follow the real pages so the content lands where the shapes were. */
+
+.shapes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.shape {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--hairline);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shape {
+    animation: none;
+  }
+}
+
+.line {
+  height: 0.875rem;
+}
+
+.title {
+  height: 2.25rem;
+  margin: var(--space-1) 0;
+}
+
+.card {
+  height: 11rem;
+  border-radius: var(--radius-lg);
+}
+
+.pills {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.pill {
+  width: 7rem;
+  height: var(--tap);
+  border-radius: var(--radius-pill);
+}
+
+.row {
+  height: 4.5rem;
+  border-radius: var(--radius-md);
+}
+
+.block {
+  height: 9rem;
+  border-radius: var(--radius-lg);
+}
+
+/* The search page: one reading column under the search pill. */
+.searchPage {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--gutter) var(--space-12);
+}
+
+.searchPage .shapes {
+  gap: var(--space-4);
+}
+
+.search {
+  height: 3rem;
+  border-radius: var(--radius-pill);
+}
