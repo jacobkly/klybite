@@ -59,11 +59,12 @@ describe("parseFilters", () => {
 
 describe("mapParams", () => {
   it("reads the place, the map filters and the open sheet from a URL", () => {
-    const params = new URLSearchParams("p=k7gvt5uz&tier=A&type=bakery&within=6m&filters=open");
+    const params = new URLSearchParams("p=k7gvt5uz&tier=A&type=bakery&within=6m&filters=open&q=%20pho%20%20king%20");
     expect(mapParams(params)).toEqual({
       initialId: "k7gvt5uz",
       initialFilters: { ...NO_FILTERS, tier: ["A"], type: ["bakery"] },
       openFilters: true,
+      initialQuery: "pho king",
     });
   });
 
@@ -72,6 +73,7 @@ describe("mapParams", () => {
       initialId: null,
       initialFilters: { ...NO_FILTERS, closed: true },
       openFilters: false,
+      initialQuery: "",
     });
   });
 
@@ -80,6 +82,7 @@ describe("mapParams", () => {
       initialId: null,
       initialFilters: NO_FILTERS,
       openFilters: false,
+      initialQuery: "",
     });
   });
 });

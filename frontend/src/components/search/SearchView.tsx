@@ -26,15 +26,14 @@ import {
   filterEntries,
   writeFilters,
 } from "@/lib/filters";
-import { type Here, MAX_QUERY, cleanQuery, rankResults } from "@/lib/search";
+import { type Here, MAX_QUERY, SEARCH_LIMIT, cleanQuery, rankResults } from "@/lib/search";
 import type { AreaRef, PlaceSummary } from "@/lib/types";
 import { FilterSheet } from "../filters/FilterSheet";
 import { CloseIcon, FilterIcon, LocateIcon, MapIcon, SearchIcon } from "../icons";
 import { PlaceRow } from "../place/PlaceRow";
 import styles from "./SearchView.module.css";
 
-/** The API's most per search. There's no next page. */
-export const LIMIT = 50;
+const LIMIT = SEARCH_LIMIT;
 const DEBOUNCE = 250;
 /** One letter matches half the county, so typeahead waits for two. Enter searches for one. */
 const MIN_TYPEAHEAD = 2;

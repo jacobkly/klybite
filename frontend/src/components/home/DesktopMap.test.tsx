@@ -39,18 +39,21 @@ describe("DesktopMap", () => {
   });
 
   it("opens the map from the URL, so a shared link or a reload lands in the same place", async () => {
-    window.history.replaceState(null, "", "/?p=k7gvt5uz&tier=A&filters=open");
+    window.history.replaceState(null, "", "/?p=k7gvt5uz&tier=A&filters=open&q=pho");
     render(<DesktopMap />);
     const props = await mapProps();
     expect(props.initialId).toBe("k7gvt5uz");
     expect(props.initialFilters).toMatchObject({ tier: ["A"] });
     expect(props.openFilters).toBe(true);
+    expect(props.initialQuery).toBe("pho");
   });
 
   it("hands the map King County's own rating names once they load", async () => {
     render(<DesktopMap />);
     await screen.findByText(/"1":"Excellent"/);
     expect(jurisdictions).toHaveBeenCalledTimes(1);
+    // And when the data last changed, for the credit under search results
+    expect((await mapProps()).updated).toEqual(expect.any(String));
   });
 
   it("says so when the data is out of date", async () => {

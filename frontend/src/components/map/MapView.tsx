@@ -3,7 +3,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapLibre, MapGeoJSONFeature, PointLike, StyleSpecification } from "maplibre-gl";
 import type { FeatureCollection, Point } from "geojson";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { isBusy } from "@/lib/api";
 import { clientApi } from "@/lib/api-client";
 import { BUSY_RETRY_MS, JURISDICTION } from "@/lib/config";
@@ -15,12 +15,16 @@ import {
   activeCount,
   applyFilters,
   factsFromPin,
+  factsFromSummary,
   filterEntries,
   writeFilters,
 } from "@/lib/filters";
 import { type MapData, buildMapData } from "@/lib/map-data";
 import { BASEMAP_URL, type Style, quietStyle } from "@/lib/map-style";
 import { type Pin, decodePins } from "@/lib/pins";
+import { MAX_QUERY, cleanQuery } from "@/lib/search";
+import type { PlaceSummary } from "@/lib/types";
+import { DESKTOP, PHONE, useMedia } from "@/lib/use-media";
 import { detentTop, pinOffset } from "@/lib/sheet";
 import {
   DEFAULT_COLORS,
@@ -40,6 +44,8 @@ import { FilterChips } from "./FilterChips";
 import { HoverCard, PinPreview, StackPanel } from "./MapPanels";
 import { addPinImages, bodyFont, readPinColors } from "./pin-images";
 import { PlaceSheet } from "./PlaceSheet";
+import { RESULTS_LIST, ResultsPanel } from "./ResultsPanel";
+import { useMapSearch } from "./useMapSearch";
 import styles from "./map.module.css";
 
 type Status = "loading" | "ready" | "error" | "busy";
@@ -49,8 +55,8 @@ type Hover = { pin: Pin; x: number; y: number };
 const TAP_SLACK = 6;
 const CREDIT = `<a href="/about">${MAP.credit.replace("&", "&amp;")}</a>`;
 const WORKER_URL = "/vendor/maplibre-gl-worker.mjs";
-/** Matches the 48rem breakpoint in the CSS. Phones get the sheet, bigger screens the card. */
-const PHONE = "(max-width: 47.99rem)";
+/** How close a new search can zoom in to fit its results. */
+const RESULTS_MAX_ZOOM = 15;
 
 type Props = {
   initialId: string | null;
@@ -58,17 +64,32 @@ type Props = {
   /** The home page's Filters button lands here with the sheet open. */
   openFilters?: boolean;
   officialLabels?: Record<string, string>;
+  /** A search to run on a desktop, from `q`. */
+  initialQuery?: string;
+  /** When the source data last changed, for the credit under search results. */
+  updated?: string | null;
 };
 
 /**
  * The live map (S1 and S2). The pin snapshot loads once, then everything happens on the device,
  * filters included. React state is the source of truth for what's shown, and the map follows it.
  */
-export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = false, officialLabels = {} }: Props) {
+export function MapView({
+  initialId,
+  initialFilters = NO_FILTERS,
+  openFilters = false,
+  officialLabels = {},
+  initialQuery = "",
+  updated = null,
+}: Props) {
   const box = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const mapRef = useRef<MapLibre | null>(null);
   const dataRef = useRef<MapData | null>(null);
   const initialRef = useRef(initialId);
+  const queryRef = useRef(cleanQuery(initialQuery));
+  const fitted = useRef<object | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<Status>("loading");
   const [pins, setPins] = useState<Pin[] | null>(null);
@@ -77,11 +98,41 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
   const [selected, setSelected] = useState<Pin | null>(null);
   const [stack, setStack] = useState<Pin[] | null>(null);
   const [hover, setHover] = useState<Hover | null>(null);
-  const phone = useSyncExternalStore(subscribePhone, isPhone, () => false);
+  const [query, setQuery] = useState(() => cleanQuery(initialQuery));
+  /** The result whose pin is lifted, from a hovered or focused row. */
+  const [lifted, setLifted] = useState<string | null>(null);
+  /** The map moved by hand since the last search, so "Search this area" shows. */
+  const [moved, setMoved] = useState(false);
+  const phone = useMedia(PHONE);
+  const desktop = useMedia(DESKTOP);
+  const { search, run, clear } = useMapSearch();
   const closeSelected = useCallback(() => setSelected(null), []);
 
-  const facts = useMemo(() => (pins ? pins.map(factsFromPin) : []), [pins]);
-  const visible = useMemo(() => (pins ? applyFilters(pins, factsFromPin, filters) : []), [pins, filters]);
+  // On a desktop, search shows its results in a panel and the map shows only their pins.
+  const searching = desktop ? search : null;
+  const results = searching && searching.places.length > 0 ? searching.places : null;
+  const byId = useMemo(() => new Map((pins ?? []).map((p) => [p.id, p])), [pins]);
+  const resultFacts = useCallback(
+    (r: PlaceSummary) => {
+      const pin = byId.get(r.id);
+      return pin ? factsFromPin(pin) : factsFromSummary(r);
+    },
+    [byId],
+  );
+
+  const facts = useMemo(
+    () => (results ? results.map(resultFacts) : pins ? pins.map(factsFromPin) : []),
+    [results, resultFacts, pins],
+  );
+  const visible = useMemo(() => {
+    if (!pins) return [];
+    const ids = results && new Set(results.map((r) => r.id));
+    return applyFilters(ids ? pins.filter((p) => ids.has(p.id)) : pins, factsFromPin, filters);
+  }, [pins, results, filters]);
+  const shownResults = useMemo(
+    () => (searching ? applyFilters(searching.places, resultFacts, filters) : []),
+    [searching, resultFacts, filters],
+  );
   const active = activeCount(filters);
 
   useEffect(() => {
@@ -197,6 +248,10 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
       });
       m.on("mouseout", () => setHover(null));
       m.on("movestart", () => setHover(null));
+      // Only a move by hand. The map fitting itself to results doesn't count.
+      m.on("moveend", (e) => {
+        if (e.originalEvent) setMoved(true);
+      });
     }
 
     start(el).catch((err: unknown) => {
@@ -266,6 +321,78 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
     });
   }, [selected, status, phone]);
 
+  // A desktop runs the search a shared link came with.
+  useEffect(() => {
+    if (!desktop || !queryRef.current) return;
+    void run(queryRef.current);
+    queryRef.current = "";
+  }, [desktop, run]);
+
+  // The URL keeps the search too, on a desktop.
+  const q = searching?.q ?? "";
+  useEffect(() => {
+    if (!desktop) return;
+    const url = new URL(window.location.href);
+    if (q) url.searchParams.set("q", q);
+    else url.searchParams.delete("q");
+    window.history.replaceState(window.history.state, "", url);
+  }, [q, desktop]);
+
+  // Hovering or focusing a result lifts its pin.
+  useEffect(() => {
+    if (status !== "ready") return;
+    const pin = lifted ? byId.get(lifted) : undefined;
+    mapRef.current?.getSource<GeoJSONSource>(SOURCE.lifted)?.setData(pin ? selectedFeature(pin) : NO_SELECTION);
+  }, [lifted, byId, status]);
+
+  // A new search brings its results into view, to the right of the panel. Once per search.
+  useEffect(() => {
+    const m = mapRef.current;
+    if (status !== "ready" || !m || searching?.status !== "ready" || !searching.fit) return;
+    if (fitted.current === searching) return;
+    fitted.current = searching;
+    const spots = searching.places.flatMap((r) => (r.location ? [r.location] : []));
+    if (!spots.length) return;
+    const lngs = spots.map((l) => l.lng);
+    const lats = spots.map((l) => l.lat);
+    const frame = m.getContainer().getBoundingClientRect();
+    const right = panel.current ? panel.current.getBoundingClientRect().right - frame.left : 0;
+    m.fitBounds(
+      [
+        [Math.min(...lngs), Math.min(...lats)],
+        [Math.max(...lngs), Math.max(...lats)],
+      ],
+      { padding: { top: 80, bottom: 48, left: right + 48, right: 64 }, maxZoom: RESULTS_MAX_ZOOM, duration: 600 },
+    );
+  }, [searching, status]);
+
+  const submit = useCallback(
+    (raw: string) => {
+      setSelected(null);
+      setStack(null);
+      setLifted(null);
+      setMoved(false);
+      void run(cleanQuery(raw));
+    },
+    [run],
+  );
+
+  const closeSearch = useCallback(() => {
+    clear();
+    setQuery("");
+    setLifted(null);
+    setMoved(false);
+    input.current?.focus();
+  }, [clear]);
+
+  const searchArea = useCallback(() => {
+    const m = mapRef.current;
+    if (!m || !searching) return;
+    const { lat, lng } = m.getCenter();
+    setMoved(false);
+    void run(searching.q, { lat, lng });
+  }, [run, searching]);
+
   // Escape closes the card or the list.
   useEffect(() => {
     if (!selected && !stack) return;
@@ -279,12 +406,27 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
   }, [selected, stack]);
 
   return (
-    <div className={styles.frame} data-sheet={(phone && selected !== null) || undefined}>
+    <div
+      className={styles.frame}
+      data-sheet={(phone && selected !== null) || undefined}
+      data-results={searching ? true : undefined}
+    >
       <div ref={box} className={styles.map} role="region" aria-label={MAP.title} />
 
       <div className={styles.bar}>
-        {/* A plain GET form to the search screen. Shared filters go along. Closures are map only. */}
-        <form role="search" action="/search" method="get" className={`${styles.glass} ${styles.search}`}>
+        {/* A plain GET form to the search screen. Shared filters go along. Closures are map only.
+            A desktop keeps search on the map instead. */}
+        <form
+          role="search"
+          action="/search"
+          method="get"
+          className={`${styles.glass} ${styles.search}`}
+          onSubmit={(e) => {
+            if (!desktop) return;
+            e.preventDefault();
+            submit(query);
+          }}
+        >
           <label htmlFor="map-q" className="visually-hidden">
             {SEARCH.label}
           </label>
@@ -292,14 +434,24 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
             <SearchIcon size={20} />
           </button>
           <input
+            ref={input}
             id="map-q"
             className={styles.searchInput}
             type="search"
             name="q"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              // Down from search goes into the results
+              const first = searching && e.key === "ArrowDown" && document.querySelector<HTMLElement>(`#${RESULTS_LIST} a`);
+              if (!first) return;
+              e.preventDefault();
+              first.focus();
+            }}
             placeholder={SEARCH.placeholder}
             enterKeyHint="search"
             autoComplete="off"
-            maxLength={100}
+            maxLength={MAX_QUERY}
           />
           {filterEntries({ ...filters, closed: false }).map(([k, v]) => (
             <input key={`${k}=${v}`} type="hidden" name={k} value={v} />
@@ -331,7 +483,28 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
         />
       </div>
 
-      {status === "ready" && pins && visible.length === 0 && (
+      {searching && (
+        <ResultsPanel
+          ref={panel}
+          search={searching}
+          places={shownResults}
+          active={hover?.pin.id ?? selected?.id ?? null}
+          updated={updated}
+          onHover={setLifted}
+          onClose={closeSearch}
+          onClearFilters={() => setFilters(NO_FILTERS)}
+          onLeaveTop={() => input.current?.focus()}
+        />
+      )}
+
+      {searching && moved && searching.status !== "loading" && (
+        <button type="button" className={styles.thisArea} onClick={searchArea}>
+          <SearchIcon size={16} />
+          {SEARCH.thisArea}
+        </button>
+      )}
+
+      {!searching && status === "ready" && pins && visible.length === 0 && (
         <div role="status" className={styles.error}>
           <p>{NO_FILTER_RESULTS}</p>
           <button type="button" className={styles.retry} onClick={() => setFilters(NO_FILTERS)}>
@@ -381,14 +554,4 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
       )}
     </div>
   );
-}
-
-function subscribePhone(onChange: () => void) {
-  const query = window.matchMedia(PHONE);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-function isPhone() {
-  return window.matchMedia(PHONE).matches;
 }

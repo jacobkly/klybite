@@ -10,7 +10,13 @@ import type {
 import type { FeatureCollection, Point } from "geojson";
 import type { MapData } from "@/lib/map-data";
 
-export const SOURCE = { places: "kly-places", closures: "kly-closures", selected: "kly-selected" } as const;
+export const SOURCE = {
+  places: "kly-places",
+  closures: "kly-closures",
+  /** The pin of the search result under the mouse or keyboard (desktop). */
+  lifted: "kly-lifted",
+  selected: "kly-selected",
+} as const;
 
 export const LAYER = {
   clusters: "kly-clusters",
@@ -18,6 +24,7 @@ export const LAYER = {
   dots: "kly-dots",
   badges: "kly-badges",
   closures: "kly-closures",
+  lifted: "kly-lifted",
   selected: "kly-selected",
 } as const;
 
@@ -133,6 +140,7 @@ export function sources(data: MapData, attribution: string): Record<string, GeoJ
       attribution,
     },
     [SOURCE.closures]: { type: "geojson", data: data.closures as FeatureCollection },
+    [SOURCE.lifted]: { type: "geojson", data: EMPTY },
     [SOURCE.selected]: { type: "geojson", data: EMPTY },
   };
 }
@@ -221,6 +229,17 @@ export function pinLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[] {
       layout: {
         "icon-image": CLOSED_IMAGE,
         "icon-size": ["interpolate", ["linear"], ["zoom"], 9, 0.8, BADGE_ZOOM, 1],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+      },
+    },
+    // Drawn with the selected image, so it lifts at once (the brief: no animation needed)
+    {
+      id: LAYER.lifted,
+      type: "symbol",
+      source: SOURCE.lifted,
+      layout: {
+        "icon-image": ["get", "image"],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true,
       },

@@ -5,7 +5,7 @@ import { api } from "@/lib/api-server";
 import { JURISDICTION } from "@/lib/config";
 import { MAP } from "@/lib/copy";
 import { mapParams } from "@/lib/filters";
-import { isStale, loadJurisdiction, officialLabels } from "@/lib/jurisdiction";
+import { isStale, lastUpdated, loadJurisdiction, officialLabels } from "@/lib/jurisdiction";
 
 export const metadata: Metadata = {
   title: "Map",
@@ -22,7 +22,7 @@ export default async function MapPage({ searchParams }: { searchParams: Promise<
 
   return (
     <MapShell title={MAP.title} stale={isStale(here)}>
-      <MapView {...mapParams(params)} officialLabels={officialLabels(here)} />
+      <MapView {...mapParams(params)} officialLabels={officialLabels(here)} updated={lastUpdated(here)} />
     </MapShell>
   );
 }

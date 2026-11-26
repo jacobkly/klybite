@@ -6,7 +6,7 @@ import { clientApi } from "@/lib/api-client";
 import { JURISDICTION } from "@/lib/config";
 import { HOME } from "@/lib/copy";
 import { mapParams } from "@/lib/filters";
-import { isStale, loadJurisdiction, officialLabels } from "@/lib/jurisdiction";
+import { isStale, lastUpdated, loadJurisdiction, officialLabels } from "@/lib/jurisdiction";
 import type { Jurisdiction } from "@/lib/types";
 
 // Loaded only here, so phones never download the map to see the home page.
@@ -35,7 +35,7 @@ export function DesktopMap() {
   return (
     <MapShell title={HOME.title} stale={isStale(here)}>
       <Suspense fallback={<MapPlaceholder />}>
-        <MapView {...initial} officialLabels={labels} />
+        <MapView {...initial} officialLabels={labels} updated={lastUpdated(here)} />
       </Suspense>
     </MapShell>
   );

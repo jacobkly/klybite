@@ -471,6 +471,125 @@
   cursor: pointer;
 }
 
+/* ---- Search results (desktop) ---- */
+
+/* Under the chips, down to the bottom of the map. The list scrolls inside it. */
+.results {
+  position: absolute;
+  z-index: var(--z-map-chrome);
+  top: var(--below-bar);
+  left: var(--bar-inset);
+  display: flex;
+  flex-direction: column;
+  width: var(--panel-width);
+  /* Hugs a short list, scrolls a long one. */
+  max-height: calc(100% - var(--below-bar) - var(--bar-inset));
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  animation: pop var(--dur-view) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results {
+    animation: none;
+  }
+}
+
+.resultsHead {
+  position: relative;
+  padding: var(--space-4) var(--space-10) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.resultsTitle {
+  overflow: hidden;
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultsCount {
+  min-height: 1.25rem;
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+}
+
+.resultsBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The old list stays while the same search loads for a new area */
+.results[aria-busy="true"] .resultsList {
+  opacity: 0.55;
+}
+
+.resultsList {
+  list-style: none;
+}
+
+/* The row whose pin is under the mouse */
+.resultsList > li[data-active] > a {
+  background: var(--surface-sunken);
+}
+
+.resultsNote {
+  margin-top: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+  line-height: var(--leading-body);
+}
+
+.resultsNote .more {
+  width: 100%;
+}
+
+.resultsCredit {
+  margin-top: var(--space-4);
+  color: var(--text-3);
+  font-size: var(--text-caption);
+}
+
+/* Cards move over, so they don't cover the results */
+@media (min-width: 64rem) {
+  .frame[data-results] .panel {
+    left: calc(var(--bar-inset) + var(--panel-width) + var(--space-3));
+  }
+}
+
+/* Top middle of the map, after it's moved by hand */
+.thisArea {
+  position: absolute;
+  z-index: var(--z-map-chrome);
+  top: var(--bar-inset);
+  left: calc(50% + (var(--panel-width) + var(--bar-inset)) / 2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-label);
+  cursor: pointer;
+  animation: pop var(--dur-view) var(--ease-out);
+}
+
+.thisArea:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
 /* ---- Hover card (desktop) ---- */
 
 .hover {

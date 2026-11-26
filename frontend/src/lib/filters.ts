@@ -1,6 +1,7 @@
 // Filters (S4). The API's search and pins don't filter, so this runs on the device, over the
 // pins on the map or the results of a search. Pure, so the counts are easy to test.
 import type { Pin } from "./pins";
+import { cleanQuery } from "./search";
 import type { PlaceSummary, Tier } from "./types";
 
 export type Within = "6m" | "12m";
@@ -101,15 +102,19 @@ export function parseFilters(params: ParamSource, dims: readonly Dim[]): Filters
   };
 }
 
-export type MapParams = { initialId: string | null; initialFilters: Filters; openFilters: boolean };
+export type MapParams = { initialId: string | null; initialFilters: Filters; openFilters: boolean; initialQuery: string };
 
-/** What the map opens on: the place in `p`, the map's filters, and the sheet if `filters=open`. */
+/**
+ * What the map opens on: the place in `p`, the map's filters, the sheet if `filters=open`,
+ * and a search in `q` (desktop only).
+ */
 export function mapParams(params: ParamSource): MapParams {
   const ids = all(params, "p");
   return {
     initialId: ids.length === 1 ? ids[0] : null,
     initialFilters: parseFilters(params, MAP_DIMS),
     openFilters: all(params, "filters").includes("open"),
+    initialQuery: cleanQuery(all(params, "q")),
   };
 }
 

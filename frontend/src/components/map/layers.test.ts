@@ -25,6 +25,12 @@ describe("pin layers", () => {
     expect(ids.at(-1)).toBe(LAYER.selected);
   });
 
+  it("lifts a hovered result's pin above the rest, just under the selection", () => {
+    expect(ids.at(-2)).toBe(LAYER.lifted);
+    expect(layers.find((l) => l.id === LAYER.lifted)).toMatchObject({ source: SOURCE.lifted });
+    expect(Object.keys(sources(buildMapData([]), ""))).toContain(SOURCE.lifted);
+  });
+
   it("shows dots far out and letter badges from neighborhood zoom", () => {
     const dots = layers.find((l) => l.id === LAYER.dots);
     const badges = layers.find((l) => l.id === LAYER.badges);

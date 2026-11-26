@@ -4,6 +4,8 @@ import type { PlaceSummary } from "./types";
 
 /** The API takes 1 to 100 characters. */
 export const MAX_QUERY = 100;
+/** The API's most per search. There's no next page. */
+export const SEARCH_LIMIT = 50;
 
 export type Here = { lat: number; lng: number };
 

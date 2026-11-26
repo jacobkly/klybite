@@ -451,7 +451,15 @@ export const SEARCH = {
   locationFailed: "We couldn't get your location. Results are in best match order.",
   failed: "Search isn't working right now. Try again in a minute.",
   capped: "These are the 50 best matches. Add a street or ZIP to narrow it down.",
+  close: "Close search",
+  searching: "Searching",
+  thisArea: "Search this area",
 } as const;
+
+/** The heading over the desktop map's results. */
+export function resultsFor(query: string): string {
+  return `Results for "${query}"`;
+}
 
 export const AREA_KINDS = {
   city: "City",
