@@ -1,0 +1,170 @@
+// Every user-facing sentence that depends on data lives here, so the tone stays consistent.
+// Rules: plain and short, no em dashes, no semicolons, never oversell, point to the official record.
+import { ageLong, formatDate, isAgeFlagged, yearOf } from "./format";
+import type { Tier } from "./types";
+
+export const JURISDICTION_NAME = "King County";
+
+export const TIER_NAMES: Record<Tier, string> = {
+  A: "Klybite A",
+  B: "Klybite B",
+  C: "Klybite C",
+  D: "Klybite D",
+  NEW: "Not enough recent inspections",
+  UNRATED: "Not rated by Klybite",
+};
+
+export function tierName(tier: Tier): string {
+  return TIER_NAMES[tier];
+}
+
+export function isLetter(tier: Tier): tier is "A" | "B" | "C" | "D" {
+  return tier === "A" || tier === "B" || tier === "C" || tier === "D";
+}
+
+/** "Officially Good · King County". The label is never reworded. */
+export function officialLine(label: string | null | undefined, rank: number | null | undefined): string | null {
+  if (!label) return null;
+  const words = rank ? `Officially ${label}` : `Official rating: ${label}`;
+  return `${words} · ${JURISDICTION_NAME}`;
+}
+
+export function percentileLine(percentile: number | null | undefined): string | null {
+  if (percentile === null || percentile === undefined) return null;
+  return `Did as well as or better than ${percentile}% of rated places in ${JURISDICTION_NAME}.`;
+}
+
+export type TrendDirection = "improving" | "steady" | "declining" | "not_enough_data";
+
+const TRENDS: Record<Exclude<TrendDirection, "not_enough_data">, { arrow: string; word: string }> = {
+  improving: { arrow: "↑", word: "Improving" },
+  steady: { arrow: "→", word: "Steady" },
+  declining: { arrow: "↓", word: "Slipping" },
+};
+
+export function trendText(direction: string | null | undefined): { arrow: string; word: string } | null {
+  if (!direction || !(direction in TRENDS)) return null;
+  return TRENDS[direction as keyof typeof TRENDS];
+}
+
+export function confidenceLine(inspectionsUsed: number): string {
+  const word = inspectionsUsed === 1 ? "inspection" : "inspections";
+  return `Based on ${inspectionsUsed} routine ${word} in the last 2 years.`;
+}
+
+export const NEW_LINE = "Not enough recent inspections for a Klybite rating yet.";
+export const NEW_EXPLAINER =
+  "This doesn't mean the place is new. King County hasn't done enough routine inspections here lately for us to rate it.";
+export const UNRATED_LINE = "Klybite can't rate this place from the data King County publishes.";
+
+export function onRecordSince(firstInspection: string | null | undefined): string | null {
+  const year = yearOf(firstInspection);
+  return year ? `On ${JURISDICTION_NAME}'s records since ${year}.` : null;
+}
+
+/** Klybite's A to D lines up with King County's ranks 1 to 4. */
+const TIER_RANK = { A: 1, B: 2, C: 3, D: 4 } as const;
+
+export function ratingsDiffer(tier: Tier, nativeRank: number | null | undefined): boolean {
+  if (!isLetter(tier) || !nativeRank) return false;
+  return TIER_RANK[tier] !== nativeRank;
+}
+
+export const WHY_DIFFERENT = "Why different?";
+
+const points = (n: number) => `${Number(n.toFixed(1))} red ${n === 1 ? "point" : "points"}`;
+
+export function whyDifferent(
+  rating: { tier: string; metric: number | null; inspections_used: number },
+  nativeLabel: string,
+): string {
+  const lines = [
+    "Klybite looks at more than one inspection, so the ratings can differ.",
+    `${JURISDICTION_NAME} rates this place ${nativeLabel}.`,
+  ];
+  if (rating.metric !== null) {
+    const used = rating.inspections_used === 1 ? "inspection" : `${rating.inspections_used} routine inspections`;
+    lines.push(
+      `Klybite gives it ${rating.tier === "A" ? "an" : "a"} ${rating.tier} from an average of ${points(rating.metric)} over its last ${used}.`,
+    );
+  }
+  return lines.join(" ");
+}
+
+export const OVERRIDE_NOTES: Record<string, string> = {
+  repeat_followups: "Needed several follow-up visits recently.",
+};
+
+export function closureLine(closedOn: string | null | undefined): string {
+  const date = formatDate(closedOn);
+  return date
+    ? `Closed by the health department on ${date}.`
+    : "Closed by the health department recently.";
+}
+
+export const CLOSURE_ADVICE = "Check the official record before you go.";
+export const CLOSED_TAG = "Closed";
+export const OFFICIAL_RECORD = "See the official record on King County's site.";
+export const PLAIN_PENDING = "A plain-language explanation is on the way.";
+export const STALE_BANNER = "King County hasn't updated in a few days. Ratings may be behind.";
+export const BUSY = "Klybite is busy right now. Try again in a minute.";
+export const OFFLINE = "You're offline. Showing what's already loaded.";
+export const NO_LOCATION = "No map location";
+export const FOOD_TRUCK_NO_LOCATION = "Mobile food truck";
+export const NO_FILTER_RESULTS = "No places match these filters.";
+export const CLEAR_FILTERS = "Clear filters";
+export const NOT_FOUND_TITLE = "We couldn't find that place.";
+export const NOT_FOUND_BODY = "It may have moved or the link may be wrong. Try a search.";
+
+export const DIRECTIONS = {
+  button: "Directions",
+  sheetTitle: "Open in",
+  apple: "Apple Maps",
+  google: "Google Maps",
+} as const;
+
+export const ACTIONS = {
+  share: "Share",
+  copied: "Link copied",
+  official: "Official record",
+  report: "Report a problem",
+} as const;
+
+export const SEVERITY = {
+  critical: "Critical",
+  minor: "Minor",
+} as const;
+
+export function searchEmpty(query: string): string {
+  return `Nothing found for "${query}". Try a street or a ZIP code.`;
+}
+
+export function attributionLine(updated: string | null | undefined): string {
+  const date = formatDate(updated?.slice(0, 10));
+  return date ? `Data from ${JURISDICTION_NAME}, updated ${date}` : `Data from ${JURISDICTION_NAME}`;
+}
+
+/** One sentence that says what a badge or pin shows, for screen readers. */
+export function ratingSentence(p: {
+  name: string;
+  tier: Tier;
+  nativeLabel: string | null;
+  nativeRank: number | null;
+  recentlyClosed: boolean;
+  lastInspection: string | null;
+  now?: Date;
+}): string {
+  const parts = [`${p.name}.`];
+  parts.push(isLetter(p.tier) ? `Klybite ${p.tier}.` : `${tierName(p.tier)} for a Klybite rating.`);
+  const official = p.nativeLabel
+    ? p.nativeRank
+      ? `Officially ${p.nativeLabel}.`
+      : `Official rating: ${p.nativeLabel}.`
+    : null;
+  if (official) parts.push(official);
+  if (p.recentlyClosed) parts.push("Closed by the health department recently.");
+  if (p.lastInspection && isAgeFlagged(p.lastInspection, p.now)) {
+    parts.push(`${ageLong(p.lastInspection, p.now)}.`);
+  }
+  return parts.join(" ");
+}

@@ -1,0 +1,127 @@
+import * as copy from "./copy";
+
+const NOW = new Date("2026-11-25T12:00:00Z");
+
+describe("copy", () => {
+  it("writes the official line in King County's own words", () => {
+    expect(copy.officialLine("Good", 2)).toBe("Officially Good · King County");
+    expect(copy.officialLine("Needs To Improve", 4)).toBe(
+      "Officially Needs To Improve · King County",
+    );
+    expect(copy.officialLine("Rating Not Available", null)).toBe(
+      "Official rating: Rating Not Available · King County",
+    );
+    expect(copy.officialLine(null, null)).toBeNull();
+  });
+
+  it("turns a percentile into a sentence and hides it when missing", () => {
+    expect(copy.percentileLine(46)).toBe(
+      "Did as well as or better than 46% of rated places in King County.",
+    );
+    expect(copy.percentileLine(null)).toBeNull();
+  });
+
+  it("names the trend with a word, never just a color", () => {
+    expect(copy.trendText("improving")).toEqual({ arrow: "↑", word: "Improving" });
+    expect(copy.trendText("steady")).toEqual({ arrow: "→", word: "Steady" });
+    expect(copy.trendText("declining")).toEqual({ arrow: "↓", word: "Slipping" });
+    expect(copy.trendText("not_enough_data")).toBeNull();
+    expect(copy.trendText(null)).toBeNull();
+  });
+
+  it("explains confidence as a count of inspections", () => {
+    expect(copy.confidenceLine(3)).toBe("Based on 3 routine inspections in the last 2 years.");
+    expect(copy.confidenceLine(1)).toBe("Based on 1 routine inspection in the last 2 years.");
+  });
+
+  it("says NEW is about inspections, not the place", () => {
+    expect(copy.tierName("NEW")).toBe("Not enough recent inspections");
+    expect(copy.onRecordSince("2014-03-02")).toBe("On King County's records since 2014.");
+    expect(copy.onRecordSince(null)).toBeNull();
+    expect(copy.NEW_EXPLAINER).toMatch(/doesn't mean the place is new/);
+  });
+
+  it("knows when the two ratings differ", () => {
+    expect(copy.ratingsDiffer("A", 1)).toBe(false);
+    expect(copy.ratingsDiffer("A", 2)).toBe(true);
+    expect(copy.ratingsDiffer("D", 3)).toBe(true);
+    expect(copy.ratingsDiffer("NEW", 2)).toBe(false);
+    expect(copy.ratingsDiffer("B", null)).toBe(false);
+  });
+
+  it("explains a difference with the facts it has", () => {
+    expect(copy.whyDifferent({ tier: "A", metric: 2.5, inspections_used: 2 }, "Good")).toBe(
+      "Klybite looks at more than one inspection, so the ratings can differ. King County rates this place Good. Klybite gives it an A from an average of 2.5 red points over its last 2 routine inspections.",
+    );
+  });
+
+  it("writes the closure line from the date", () => {
+    expect(copy.closureLine("2026-11-18")).toBe("Closed by the health department on Nov 18, 2026.");
+    expect(copy.closureLine(null)).toBe("Closed by the health department recently.");
+  });
+
+  it("reads a rating as one sentence for screen readers", () => {
+    expect(
+      copy.ratingSentence({
+        name: "The Latona",
+        tier: "B",
+        nativeLabel: "Good",
+        nativeRank: 2,
+        recentlyClosed: false,
+        lastInspection: "2026-10-02",
+        now: NOW,
+      }),
+    ).toBe("The Latona. Klybite B. Officially Good.");
+    expect(
+      copy.ratingSentence({
+        name: "Jersey Mike's",
+        tier: "D",
+        nativeLabel: "Needs To Improve",
+        nativeRank: 4,
+        recentlyClosed: true,
+        lastInspection: "2024-05-21",
+        now: NOW,
+      }),
+    ).toBe(
+      "Jersey Mike's. Klybite D. Officially Needs To Improve. Closed by the health department recently. Last inspected 2 years 6 months ago.",
+    );
+    expect(
+      copy.ratingSentence({
+        name: "Azteca",
+        tier: "NEW",
+        nativeLabel: null,
+        nativeRank: null,
+        recentlyClosed: false,
+        lastInspection: null,
+        now: NOW,
+      }),
+    ).toBe("Azteca. Not enough recent inspections for a Klybite rating.");
+  });
+
+  it("never uses an em dash or a semicolon", () => {
+    const outputs: string[] = [];
+    const visit = (value: unknown) => {
+      if (typeof value === "string") outputs.push(value);
+      else if (value && typeof value === "object") Object.values(value).forEach(visit);
+    };
+    for (const value of Object.values(copy)) {
+      if (typeof value === "function") continue;
+      visit(value);
+    }
+    outputs.push(
+      copy.officialLine("Good", 2) ?? "",
+      copy.percentileLine(13) ?? "",
+      copy.confidenceLine(2),
+      copy.closureLine("2026-11-18"),
+      copy.onRecordSince("2014-01-01") ?? "",
+      copy.whyDifferent({ tier: "B", metric: 10, inspections_used: 3 }, "Excellent"),
+      copy.searchEmpty("latona"),
+      copy.tierName("UNRATED"),
+      copy.tierName("A"),
+    );
+    expect(outputs.length).toBeGreaterThan(20);
+    for (const text of outputs) {
+      expect(text, text).not.toMatch(/[—–;]/);
+    }
+  });
+});

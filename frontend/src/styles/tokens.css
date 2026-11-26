@@ -1,0 +1,158 @@
+/*
+ * Klybite design tokens. The one place colors, type, space and motion are defined.
+ * Tier colors are the "muted" option from the brief. Every tier color passes 4.5:1 with a white letter.
+ */
+
+:root {
+  /* Surfaces and text */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-sunken: #f5f6f7;
+  --surface-raised: #ffffff;
+  --text: #111418;
+  --text-2: #4b5260;
+  --text-3: #6b7280;
+  --hairline: #e6e8eb;
+  --hairline-strong: #d3d7dc;
+  --accent: #1f5fbf;
+  --accent-soft: #eaf1fb;
+  --focus: #1f5fbf;
+  --primary: #111418;
+  --on-primary: #ffffff;
+
+  /* Glass, for floating chrome only (nav, search, key actions) */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-solid: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-blur: 18px;
+  --glass-shadow: 0 8px 32px rgba(17, 20, 24, 0.12), 0 1px 2px rgba(17, 20, 24, 0.06);
+
+  /* Klybite tiers */
+  --tier-a: #2f7a55;
+  --tier-a-soft: #e8f3ed;
+  --tier-b: #5f7228;
+  --tier-b-soft: #f0f3e4;
+  --tier-c: #946312;
+  --tier-c-soft: #f8f0e0;
+  --tier-d: #a3402f;
+  --tier-d-soft: #f8e9e6;
+  --tier-neutral: #6b7280;
+  --tier-neutral-soft: #f1f2f4;
+  --on-tier: #ffffff;
+
+  /* Warnings. Never used for decoration. */
+  --age: #9a4a00;
+  --age-soft: #fff3e3;
+  --closure: #8a1c1c;
+  --closure-soft: #fbeaea;
+  --on-closure: #ffffff;
+
+  /* Violation severity, a nod to King County's red and blue points */
+  --critical: #b0322a;
+  --critical-soft: #fbecea;
+  --minor: #2f5f9e;
+  --minor-soft: #eaf0f8;
+
+  /* Type. Phone first, iOS-like. Desktop bumps titles a step. */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-caption: 0.75rem; /* 12 */
+  --text-footnote: 0.8125rem; /* 13 */
+  --text-secondary: 0.9375rem; /* 15 */
+  --text-body: 1.0625rem; /* 17 */
+  --text-section: 1.25rem; /* 20 */
+  --text-page: 1.5rem; /* 24 */
+  --text-name: 2rem; /* 32 */
+  --text-hero: 2.75rem; /* 44 */
+  --weight-body: 400;
+  --weight-label: 500;
+  --weight-title: 600;
+  --weight-tier: 700;
+  --leading-tight: 1.2;
+  --leading-body: 1.45;
+
+  /* Space, on a 4 px grid */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --gutter: 1rem;
+  --reading-width: 42rem;
+  --tap: 2.75rem; /* 44 px */
+
+  /* Shape. Soft and rounded. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+  /* The Klybite badge is a rounded square, so it never reads as a round official placard */
+  --badge-radius: 28%;
+
+  --shadow-sm: 0 1px 2px rgba(17, 20, 24, 0.06);
+  --shadow-md: 0 4px 16px rgba(17, 20, 24, 0.08), 0 1px 2px rgba(17, 20, 24, 0.04);
+  --shadow-lg: 0 12px 40px rgba(17, 20, 24, 0.14), 0 2px 6px rgba(17, 20, 24, 0.06);
+
+  /* Motion. Only transform and opacity animate. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-instant: 100ms;
+  --dur-fast: 150ms;
+  --dur-fade: 120ms;
+  --dur-view: 250ms;
+  --dur-sheet: 350ms;
+  --hover-delay: 100ms;
+
+  --z-map-chrome: 10;
+  --z-sheet: 30;
+  --z-nav: 40;
+  --z-overlay: 50;
+  --z-toast: 60;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --text-section: 1.5rem;
+    --text-page: 2rem;
+    --text-name: 2.5rem;
+    --text-hero: 3.5rem;
+    --gutter: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-view: 120ms;
+    --dur-sheet: 160ms;
+    --ease-spring: linear;
+  }
+}
+
+/*
+ * Dark mode tokens are defined so adding it later is cheap. Not styled or tested yet,
+ * so they only apply when the page opts in with data-theme="dark".
+ */
+:root[data-theme="dark"] {
+  --bg: #151719;
+  --surface: #1c1f22;
+  --surface-sunken: #121416;
+  --surface-raised: #23272b;
+  --text: #f2f4f6;
+  --text-2: #b8bec6;
+  --text-3: #8f96a0;
+  --hairline: #2c3035;
+  --hairline-strong: #3a3f45;
+  --accent: #7fb0ff;
+  --accent-soft: #1d2a3d;
+  --primary: #f2f4f6;
+  --on-primary: #111418;
+  --glass-bg: rgba(28, 31, 34, 0.72);
+  --glass-bg-solid: rgba(28, 31, 34, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
