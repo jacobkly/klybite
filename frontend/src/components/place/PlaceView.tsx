@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import {
   ACTIONS,
   FOOD_TRUCK_NO_LOCATION,
@@ -31,6 +30,7 @@ import { ExternalIcon, FlagIcon, InfoIcon, PinIcon } from "../icons";
 import { ClosureBanner } from "../rating/Closure";
 import { Rating } from "../rating/Rating";
 import { TierBadge } from "../rating/TierBadge";
+import { Block } from "./Block";
 import { History } from "./History";
 import { PlaceRow } from "./PlaceRow";
 import { TierMix } from "./TierMix";
@@ -271,18 +271,6 @@ function RatingOverTime({ history }: { history: { as_of: string; tier: string }[
         ))}
       </ol>
     </Block>
-  );
-}
-
-function Block({ title, wide, children }: { title: string; wide?: boolean; children: ReactNode }) {
-  const id = `block-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-  return (
-    <section aria-labelledby={id} className={wide ? `${styles.block} ${styles.wide}` : styles.block}>
-      <h2 id={id} className={styles.blockTitle}>
-        {title}
-      </h2>
-      {children}
-    </section>
   );
 }
 

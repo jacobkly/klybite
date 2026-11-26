@@ -119,6 +119,16 @@ describe("copy", () => {
     expect(copy.resultCount(1200)).toBe("1,200 places");
   });
 
+  it("sums up a chain", () => {
+    expect(copy.chainLead(291, 284)).toBe("291 locations in King County. 284 rated.");
+    expect(copy.chainLead(1, 1)).toBe("1 location in King County. 1 rated.");
+    expect(copy.chainPercentileLine(50)).toBe(
+      "On average, its locations did as well as or better than 50% of chains in King County.",
+    );
+    expect(copy.chainPercentileLine(null)).toBeNull();
+    expect(copy.showingLine(1, 100, 1291)).toBe("Showing 1 to 100 of 1,291");
+  });
+
   it("never uses an em dash or a semicolon", () => {
     const outputs: string[] = [];
     const visit = (value: unknown) => {
@@ -141,6 +151,9 @@ describe("copy", () => {
       copy.tierName("A"),
       copy.lastInspectedLine("2026-11-18") ?? "",
       copy.stackTitle(3),
+      copy.chainLead(291, 284),
+      copy.chainPercentileLine(50) ?? "",
+      copy.showingLine(1, 100, 291),
       copy.showPlaces(0),
       copy.showPlaces(7553),
       copy.activeFilters(2),

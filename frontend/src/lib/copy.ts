@@ -134,6 +134,36 @@ export const SHARE = {
   image: "Health inspection ratings from public records",
 } as const;
 
+export const CHAIN = {
+  eyebrow: "Chain",
+  byName:
+    "Grouped by name. These places share a name but may not be one business.",
+  summary: "How the locations rate",
+  best: "Best rated locations",
+  worst: "Lowest rated locations",
+  all: "All locations",
+  sortLabel: "Sort locations",
+  sorts: { best: "Best first", worst: "Lowest first", name: "A to Z" },
+  listFailed: "Couldn't load the locations. Try again in a moment.",
+  pastEnd: "No locations on this page.",
+} as const;
+
+export function chainLead(locations: number, rated: number): string {
+  const n = locations.toLocaleString("en-US");
+  return `${n} ${locations === 1 ? "location" : "locations"} in ${JURISDICTION_NAME}. ${rated.toLocaleString("en-US")} rated.`;
+}
+
+export function chainPercentileLine(percentile: number | null | undefined): string | null {
+  if (percentile === null || percentile === undefined) return null;
+  return `On average, its locations did as well as or better than ${percentile}% of chains in ${JURISDICTION_NAME}.`;
+}
+
+export function showingLine(from: number, to: number, total: number): string {
+  return `Showing ${from.toLocaleString("en-US")} to ${to.toLocaleString("en-US")} of ${total.toLocaleString("en-US")}`;
+}
+
+export const PAGER = { label: "Pages", prev: "Previous", next: "Next", first: "Go to the first page" } as const;
+
 export const ACTIONS = {
   directions: "Directions",
   openIn: "Open in",

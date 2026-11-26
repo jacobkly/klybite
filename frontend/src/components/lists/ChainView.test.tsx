@@ -1,0 +1,86 @@
+import { render, screen, within } from "@testing-library/react";
+import { createApi } from "@/lib/api";
+import { loadChain, type ChainBundle, type ChainQuery } from "@/lib/lists";
+import { sampleTransport } from "@/lib/samples-fs";
+import { ChainView } from "./ChainView";
+
+const api = createApi(sampleTransport);
+const NOW = new Date("2026-11-25T12:00:00Z");
+const FIRST: ChainQuery = { sort: "best", page: 1 };
+
+let safeway: ChainBundle;
+beforeAll(async () => {
+  safeway = (await loadChain(api, "safeway", FIRST))!;
+});
+
+function show(bundle: ChainBundle, query: ChainQuery = FIRST) {
+  return render(<ChainView bundle={bundle} query={query} now={NOW} />);
+}
+
+describe("ChainView", () => {
+  it("leads with the chain and how many places it has", () => {
+    show(safeway);
+    expect(screen.getByRole("heading", { level: 1, name: "Safeway" })).toBeInTheDocument();
+    expect(screen.getByText("291 locations in King County. 284 rated.")).toBeInTheDocument();
+    expect(screen.queryByText(/Grouped by name/)).not.toBeInTheDocument();
+  });
+
+  it("says when a chain is only grouped by name", () => {
+    show({ ...safeway, chain: { ...safeway.chain, match: "name" } });
+    expect(screen.getByText(/Grouped by name/)).toBeInTheDocument();
+  });
+
+  it("sums up the locations with the tier mix, the average and the percentile", () => {
+    show(safeway);
+    const summary = screen.getByRole("region", { name: "How the locations rate" });
+    expect(within(summary).getByText("Klybite A: 248")).toBeInTheDocument();
+    expect(within(summary).getByText("2.4 red points")).toBeInTheDocument();
+    expect(within(summary).getByText(/better than 50% of chains in King County/)).toBeInTheDocument();
+  });
+
+  it("lists the best and lowest rated locations", () => {
+    show(safeway);
+    const best = screen.getByRole("region", { name: "Best rated locations" });
+    const worst = screen.getByRole("region", { name: "Lowest rated locations" });
+    expect(within(best).getAllByRole("link")).toHaveLength(safeway.chain.best.length);
+    expect(within(worst).getAllByRole("link")[0]).toHaveAttribute("href", "/p/kkjytj4k");
+  });
+
+  it("lists one page of locations with the city, and links to the next page", () => {
+    show(safeway);
+    const all = screen.getByRole("region", { name: "All locations" });
+    expect(within(all).getByText("Showing 1 to 100 of 291")).toBeInTheDocument();
+    const rows = within(all).getAllByRole("listitem");
+    expect(rows).toHaveLength(100);
+    expect(within(rows[0]!).getByText(/North Bend/)).toBeInTheDocument();
+    expect(within(all).getByRole("link", { name: "Next" })).toHaveAttribute("href", "/chains/safeway?page=2");
+    expect(within(all).queryByRole("link", { name: "Previous" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the sort when paging and marks the current sort", () => {
+    show(safeway, { sort: "worst", page: 2 });
+    const all = screen.getByRole("region", { name: "All locations" });
+    expect(within(all).getByRole("link", { name: "Lowest first" })).toHaveAttribute("aria-current", "true");
+    expect(within(all).getByRole("link", { name: "Best first" })).toHaveAttribute("href", "/chains/safeway");
+    expect(within(all).getByRole("link", { name: "Next" })).toHaveAttribute(
+      "href",
+      "/chains/safeway?sort=worst&page=3",
+    );
+    expect(within(all).getByRole("link", { name: "Previous" })).toHaveAttribute(
+      "href",
+      "/chains/safeway?sort=worst",
+    );
+  });
+
+  it("still shows the summary when the list fails", () => {
+    show({ ...safeway, places: null });
+    expect(screen.getByText("Couldn't load the locations. Try again in a moment.")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "How the locations rate" })).toBeInTheDocument();
+  });
+
+  it("credits the source", () => {
+    show(safeway);
+    expect(screen.getByText(safeway.attribution)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "How Klybite rates places" })).toHaveAttribute("href", "/about");
+  });
+});
