@@ -275,4 +275,9 @@ describe("PlaceRow", () => {
     render(<PlaceRow place={{ ...row, location: null, distance_m: null }} />);
     expect(screen.getByText("No map location")).toBeInTheDocument();
   });
+
+  it("can add the city, for lists that span the county", () => {
+    render(<PlaceRow place={{ ...row, address: { line1: "4130 ROOSEVELT WAY NE", city: "Seattle", zip: "98105" } }} withCity />);
+    expect(screen.getByText("4130 Roosevelt Way NE, Seattle")).toBeInTheDocument();
+  });
 });

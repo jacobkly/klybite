@@ -1,9 +1,147 @@
 .frame {
+  --bar-height: 3rem;
+  --bar-inset: var(--space-3);
+  /* Where things can sit without going under the search bar */
+  --below-bar: calc(var(--bar-inset) + var(--bar-height) + var(--space-2));
   position: relative;
   flex: 1;
   min-height: 0;
   overflow: hidden;
   background: #f2f3f0; /* Positron's land color, so the first paint doesn't flash */
+}
+
+@media (min-width: 48rem) {
+  .frame {
+    --bar-inset: var(--space-4);
+  }
+}
+
+/* ---- Search and filters over the map ---- */
+
+.bar {
+  position: absolute;
+  z-index: var(--z-map-chrome);
+  top: var(--bar-inset);
+  left: var(--bar-inset);
+  right: var(--bar-inset);
+  display: flex;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+@media (min-width: 48rem) {
+  .bar {
+    right: auto;
+    width: 22rem;
+  }
+}
+
+.glass {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-bg-solid);
+  }
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: var(--bar-height);
+  border-radius: var(--radius-pill);
+}
+
+/* The whole pill shows focus, not just the text inside it */
+.search:has(.searchInput:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.searchSubmit {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--bar-height);
+  height: 100%;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-2);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-4) 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  /* 17 px, so iPhones don't zoom in when it's tapped */
+  font-size: var(--text-body);
+}
+
+.searchInput::placeholder {
+  color: var(--text-3);
+}
+
+.searchInput:focus-visible {
+  outline: none;
+}
+
+.filterButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--bar-height);
+  height: var(--bar-height);
+  border-radius: 50%;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.filterButton:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.filterButton:disabled {
+  color: var(--text-3);
+  cursor: default;
+}
+
+.filterButton:focus-visible {
+  border-radius: 50%;
+}
+
+.badge {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-title);
+  line-height: 1;
 }
 
 .map {
@@ -26,9 +164,9 @@
   color: inherit;
 }
 
-/* The phone sheet covers the bottom of the map, so the credit moves to the top while it's open */
+/* The phone sheet covers the bottom of the map, so the credit moves up under the search bar while it's open */
 .frame[data-sheet] .map :global(.maplibregl-ctrl-bottom-right) {
-  top: 0;
+  top: var(--below-bar);
   right: auto;
   bottom: auto;
   left: 0;
@@ -59,7 +197,7 @@
 .status,
 .error {
   position: absolute;
-  top: var(--space-4);
+  top: calc(var(--below-bar) + var(--space-2));
   left: 50%;
   z-index: var(--z-map-chrome);
   transform: translateX(-50%);
@@ -136,8 +274,9 @@
 }
 
 @media (min-width: 48rem) {
+  /* Under the search bar, the same width */
   .panel {
-    top: var(--space-4);
+    top: var(--below-bar);
     right: auto;
     bottom: auto;
     width: 22rem;
@@ -146,7 +285,7 @@
 
   /* Grows with its list, up to the bottom of the map */
   .stack {
-    max-height: calc(100% - var(--space-4) - var(--space-8));
+    max-height: calc(100% - var(--below-bar) - var(--space-8));
   }
 }
 

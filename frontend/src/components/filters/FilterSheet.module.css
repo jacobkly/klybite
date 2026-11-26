@@ -1,0 +1,267 @@
+/*
+ * Filters. A bottom sheet on phones, a floating panel on the left on bigger screens.
+ * Only transform and opacity animate.
+ */
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+
+.sheet::backdrop {
+  background: rgb(17 20 24 / 0.32);
+  opacity: 1;
+  transition: opacity var(--dur-view) var(--ease-out);
+}
+
+/* The page behind stays put while the sheet is open */
+:global(html):has(.sheet[open]) {
+  overflow: hidden;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88dvh, 46rem);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(0);
+  transition: transform var(--dur-sheet) var(--ease-spring);
+}
+
+@starting-style {
+  .sheet[open] .inner {
+    transform: translateY(100%);
+  }
+
+  .sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-2) var(--space-5);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-section);
+  font-weight: var(--weight-title);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--surface-sunken);
+}
+
+.close:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-2) var(--space-5) var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.group {
+  min-width: 0;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  color: var(--text);
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-title);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-label);
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
+.chip:has(.icon) {
+  padding-left: var(--space-2);
+}
+
+.chip:hover {
+  border-color: var(--text-3);
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.chip[data-on] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.chip[data-disabled] {
+  border-color: var(--hairline);
+  color: var(--text-3);
+  cursor: default;
+}
+
+.chip[data-disabled]:active {
+  transform: none;
+}
+
+.chip:has(.box:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* The real checkbox covers the chip, so taps anywhere on it land on the input */
+.box {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.icon {
+  display: flex;
+}
+
+.chip[data-disabled] .icon {
+  opacity: 0.45;
+}
+
+.count {
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+  font-weight: 400;
+}
+
+.chip[data-on] .count {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hairline);
+}
+
+.clear {
+  min-height: var(--tap);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-label);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.clear:disabled {
+  color: var(--text-3);
+  text-decoration: none;
+  cursor: default;
+}
+
+.apply {
+  flex: 1;
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-title);
+  cursor: pointer;
+}
+
+.apply:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+/* Tablets and up: a floating panel on the left, under the search bar */
+@media (min-width: 48rem) {
+  .sheet {
+    inset: var(--space-3) auto var(--space-3) var(--space-3);
+    width: 26rem;
+    max-width: calc(100vw - var(--space-6));
+  }
+
+  .inner {
+    height: 100%;
+    max-height: none;
+    border-radius: var(--radius-xl);
+  }
+
+  @starting-style {
+    .sheet[open] .inner {
+      transform: translateX(-1.5rem);
+      opacity: 0;
+    }
+  }
+
+  .inner {
+    transition:
+      transform var(--dur-view) var(--ease-out),
+      opacity var(--dur-view) var(--ease-out);
+  }
+}

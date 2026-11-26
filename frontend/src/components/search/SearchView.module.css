@@ -1,0 +1,321 @@
+.page {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-12);
+}
+
+/* Stays under the site header while the list scrolls */
+.bar {
+  position: sticky;
+  top: calc(3.5rem + env(safe-area-inset-top));
+  z-index: var(--z-map-chrome);
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 calc(var(--gutter) * -1);
+  padding: var(--space-3) var(--gutter);
+  background: var(--bg);
+}
+
+.search {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 3rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+/* The whole pill shows focus, not just the text inside it */
+.search:has(.input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.searchIcon {
+  flex: none;
+  margin: 0 var(--space-3) 0 var(--space-4);
+  color: var(--text-2);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  /* 17 px, so iPhones don't zoom in when it's tapped */
+  font-size: var(--text-body);
+}
+
+.input::placeholder {
+  color: var(--text-3);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+/* The browser's own clear button is small and doesn't match. Ours is a full tap target. */
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearQuery {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: 0.125rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+}
+
+.clearQuery:focus-visible {
+  border-radius: 50%;
+}
+
+.filterButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.filterButton:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.filterButton:disabled {
+  color: var(--text-3);
+  box-shadow: none;
+}
+
+.filterButton:focus-visible {
+  border-radius: 50%;
+}
+
+.badge {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border: 2px solid var(--bg);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-title);
+  line-height: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-2);
+}
+
+.content[aria-busy="true"] .list {
+  opacity: 0.6;
+  transition: opacity var(--dur-fade) var(--ease-out);
+}
+
+.intro {
+  margin: var(--space-6) 0 0;
+  color: var(--text-2);
+}
+
+.notice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--closure-soft);
+  color: var(--closure);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.heading {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+  font-weight: var(--weight-label);
+}
+
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.area {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.area:hover {
+  background: var(--surface-sunken);
+  text-decoration: none;
+}
+
+.area:active {
+  transform: scale(0.98);
+}
+
+.area:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+.area > svg {
+  flex: none;
+  color: var(--text-2);
+}
+
+.areaName {
+  font-weight: var(--weight-label);
+}
+
+.areaKind {
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.count {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+  font-weight: var(--weight-label);
+}
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+}
+
+.sortName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.locate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--text-footnote);
+  font-weight: var(--weight-label);
+}
+
+.locate:disabled {
+  color: var(--text-3);
+}
+
+.private {
+  flex-basis: 100%;
+  color: var(--text-3);
+  font-size: var(--text-caption);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  color: var(--text-2);
+}
+
+.empty > p {
+  margin: 0;
+}
+
+.emptyAction {
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: var(--weight-label);
+}
+
+.emptyAction:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+.note {
+  margin: var(--space-2) 0 0;
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+}
+
+.attribution {
+  margin: 0;
+  color: var(--text-3);
+  font-size: var(--text-caption);
+}

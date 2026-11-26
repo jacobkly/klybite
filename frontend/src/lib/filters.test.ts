@@ -1,0 +1,198 @@
+import pinsSample from "@samples/pins.json";
+import searchSample from "@samples/search.json";
+import {
+  type Facts,
+  MAP_DIMS,
+  NO_FILTERS,
+  SEARCH_DIMS,
+  activeCount,
+  countOptions,
+  factsFromPin,
+  factsFromSummary,
+  filterQuery,
+  matches,
+  optionsIn,
+  parseFilters,
+  setWithin,
+  toggle,
+  writeFilters,
+} from "./filters";
+import { decodePins } from "./pins";
+import type { Pins, PlaceSummary } from "./types";
+
+const pins = decodePins(pinsSample as unknown as Pins);
+const results = searchSample.data as PlaceSummary[];
+const NOW = new Date("2026-11-25T12:00:00Z");
+
+function fact(over: Partial<Facts>): Facts {
+  return { tier: "A", official: 1, type: "restaurant", ...over };
+}
+
+describe("parseFilters", () => {
+  it("reads repeated params from a URL", () => {
+    const f = parseFilters(new URLSearchParams("tier=A&tier=B&type=bakery&official=1&official=none&closed=1"), MAP_DIMS);
+    expect(f).toEqual({ tier: ["A", "B"], official: ["1", "none"], type: ["bakery"], closed: true, within: null });
+  });
+
+  it("reads Next's searchParams objects too", () => {
+    const f = parseFilters({ tier: ["C", "D"], type: "restaurant", p: "k7gvt5uz" }, MAP_DIMS);
+    expect(f.tier).toEqual(["C", "D"]);
+    expect(f.type).toEqual(["restaurant"]);
+  });
+
+  it("drops values it doesn't know and repeats", () => {
+    const f = parseFilters(new URLSearchParams("tier=Z&tier=a&tier=A&tier=A&official=0&official=x&type=Bad%20Type&closed=yes"), MAP_DIMS);
+    expect(f).toEqual({ ...NO_FILTERS, tier: ["A"] });
+  });
+
+  it("keeps place types it hasn't seen, as long as they look like one", () => {
+    expect(parseFilters(new URLSearchParams("type=night_market"), MAP_DIMS).type).toEqual(["night_market"]);
+  });
+
+  it("leaves out what a screen can't filter on", () => {
+    const params = new URLSearchParams("closed=1&within=6m&tier=A");
+    expect(parseFilters(params, MAP_DIMS)).toEqual({ ...NO_FILTERS, tier: ["A"], closed: true });
+    expect(parseFilters(params, SEARCH_DIMS)).toEqual({ ...NO_FILTERS, tier: ["A"], within: "6m" });
+  });
+});
+
+describe("writeFilters", () => {
+  it("replaces the filter params and keeps the rest", () => {
+    const params = new URLSearchParams("p=k7gvt5uz&tier=D&filters=open");
+    const out = writeFilters(params, { ...NO_FILTERS, tier: ["A", "B"], type: ["bakery"] });
+    expect(out.toString()).toBe("p=k7gvt5uz&filters=open&tier=A&tier=B&type=bakery");
+    expect(params.toString()).toBe("p=k7gvt5uz&tier=D&filters=open");
+  });
+
+  it("writes nothing when nothing is set", () => {
+    expect(filterQuery(NO_FILTERS)).toBe("");
+  });
+
+  it("round-trips through parse", () => {
+    const f = { tier: ["NEW" as const], official: ["none"], type: ["grocery", "market"], closed: false, within: "12m" as const };
+    expect(parseFilters(new URLSearchParams(filterQuery(f)), SEARCH_DIMS)).toEqual(f);
+  });
+});
+
+describe("toggle and counts", () => {
+  it("adds a value, then takes it away", () => {
+    const on = toggle(NO_FILTERS, "tier", "C");
+    expect(on.tier).toEqual(["C"]);
+    expect(toggle(on, "tier", "C").tier).toEqual([]);
+    expect(NO_FILTERS.tier).toEqual([]);
+  });
+
+  it("keeps a stable order however they were picked", () => {
+    expect(toggle(toggle(NO_FILTERS, "tier", "D"), "tier", "A").tier).toEqual(["A", "D"]);
+  });
+
+  it("sets and clears the inspected-within choice", () => {
+    expect(setWithin(NO_FILTERS, "6m").within).toBe("6m");
+    expect(setWithin(setWithin(NO_FILTERS, "6m"), null).within).toBeNull();
+  });
+
+  it("counts each value as one active filter", () => {
+    expect(activeCount(NO_FILTERS)).toBe(0);
+    expect(activeCount({ ...NO_FILTERS, tier: ["A", "B"], closed: true, within: "6m" })).toBe(4);
+  });
+});
+
+describe("matches", () => {
+  it("matches everything with no filters", () => {
+    expect(matches(fact({}), NO_FILTERS, NOW)).toBe(true);
+  });
+
+  it("is any of the values within a group and all of the groups together", () => {
+    const f = { ...NO_FILTERS, tier: ["A" as const, "B" as const], type: ["bakery"] };
+    expect(matches(fact({ tier: "B", type: "bakery" }), f, NOW)).toBe(true);
+    expect(matches(fact({ tier: "C", type: "bakery" }), f, NOW)).toBe(false);
+    expect(matches(fact({ tier: "A", type: "restaurant" }), f, NOW)).toBe(false);
+  });
+
+  it("matches no official rating with none", () => {
+    const f = { ...NO_FILTERS, official: ["none"] };
+    expect(matches(fact({ official: null }), f, NOW)).toBe(true);
+    expect(matches(fact({ official: 2 }), f, NOW)).toBe(false);
+  });
+
+  it("only keeps recent closures when asked", () => {
+    const f = { ...NO_FILTERS, closed: true };
+    expect(matches(fact({ closed: true }), f, NOW)).toBe(true);
+    expect(matches(fact({ closed: false }), f, NOW)).toBe(false);
+  });
+
+  it("checks the last inspection date against 6 or 12 months back", () => {
+    const six = { ...NO_FILTERS, within: "6m" as const };
+    const twelve = { ...NO_FILTERS, within: "12m" as const };
+    expect(matches(fact({ inspected: "2026-05-25" }), six, NOW)).toBe(true);
+    expect(matches(fact({ inspected: "2026-05-24" }), six, NOW)).toBe(false);
+    expect(matches(fact({ inspected: "2026-05-24" }), twelve, NOW)).toBe(true);
+    expect(matches(fact({ inspected: null }), twelve, NOW)).toBe(false);
+  });
+});
+
+describe("countOptions", () => {
+  const items: Facts[] = [
+    fact({ tier: "A", type: "restaurant", official: 1 }),
+    fact({ tier: "A", type: "bakery", official: 1 }),
+    fact({ tier: "B", type: "restaurant", official: 2 }),
+    fact({ tier: "D", type: "restaurant", official: 4, closed: true }),
+    fact({ tier: "NEW", type: "grocery", official: null }),
+  ];
+
+  it("counts every option with nothing picked", () => {
+    const c = countOptions(items, NO_FILTERS, NOW);
+    expect(c.total).toBe(5);
+    expect(c.tier).toEqual({ A: 2, B: 1, D: 1, NEW: 1 });
+    expect(c.type).toEqual({ restaurant: 3, bakery: 1, grocery: 1 });
+    expect(c.official).toEqual({ "1": 2, "2": 1, "4": 1, none: 1 });
+    expect(c.closed).toBe(1);
+  });
+
+  it("narrows the other groups but not the group being picked from", () => {
+    const c = countOptions(items, { ...NO_FILTERS, tier: ["A"] }, NOW);
+    expect(c.total).toBe(2);
+    // Picking A shouldn't hide B, or nobody could add it
+    expect(c.tier).toEqual({ A: 2, B: 1, D: 1, NEW: 1 });
+    expect(c.type).toEqual({ restaurant: 1, bakery: 1 });
+    expect(c.closed).toBe(0);
+  });
+
+  it("counts what adding an option would show", () => {
+    const c = countOptions(items, { ...NO_FILTERS, type: ["restaurant"] }, NOW);
+    expect(c.tier).toEqual({ A: 1, B: 1, D: 1 });
+    expect(c.total).toBe(3);
+  });
+
+  it("counts inspected within for places that have a date", () => {
+    const dated = [fact({ inspected: "2026-10-01" }), fact({ inspected: "2026-02-01" }), fact({ inspected: "2024-01-01" })];
+    expect(countOptions(dated, NO_FILTERS, NOW).within).toEqual({ "6m": 1, "12m": 2 });
+  });
+});
+
+describe("with the sample data", () => {
+  it("counts every pin on the map once by tier", () => {
+    const facts = pins.map(factsFromPin);
+    const c = countOptions(facts, NO_FILTERS, NOW);
+    expect(c.total).toBe(pins.length);
+    expect(Object.values(c.tier).reduce((a, b) => a + b, 0)).toBe(pins.length);
+  });
+
+  it("finds no food trucks on the map, since they have no pins", () => {
+    expect(optionsIn(pins.map(factsFromPin)).type).not.toContain("food_truck");
+  });
+
+  it("lists the options in a fixed order", () => {
+    const present = optionsIn(pins.map(factsFromPin));
+    expect(present.tier.slice(0, 4)).toEqual(["A", "B", "C", "D"]);
+    expect(present.type[0]).toBe("restaurant");
+    expect(present.official.at(-1)).toBe("none");
+  });
+
+  it("reads search results the same way", () => {
+    const facts = factsFromSummary(results[1]);
+    expect(facts).toEqual({ tier: "B", official: 2, type: "restaurant", inspected: "2026-09-16" });
+    const c = countOptions(results.map(factsFromSummary), { ...NO_FILTERS, tier: ["B"] }, NOW);
+    expect(c.total).toBe(results.filter((r) => r.klybite.tier === "B").length);
+  });
+});

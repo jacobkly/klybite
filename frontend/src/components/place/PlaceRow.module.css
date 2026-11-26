@@ -12,13 +12,21 @@
     transform var(--dur-fast) var(--ease-out);
 }
 
+/* The row lifts into a soft card under the finger or the pointer (R12). Only the press animates. */
 .row:hover {
-  background: var(--surface-sunken);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-md);
   text-decoration: none;
 }
 
 .row:active {
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-md);
   transform: scale(0.99);
+}
+
+.row:focus-visible {
+  border-radius: var(--radius-md);
 }
 
 .body {

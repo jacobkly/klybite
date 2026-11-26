@@ -9,7 +9,7 @@ import {
   FilterIcon,
   MapIcon,
   SearchIcon,
-  TruckIcon,
+  SparkIcon,
   UtensilsIcon,
 } from "@/components/icons";
 import { EXPLORE, HOME } from "@/lib/copy";
@@ -18,13 +18,15 @@ import styles from "./home.module.css";
 type Entry = { label: string; href: string; Icon: ComponentType<{ size?: number }> };
 
 /** Place types and feeds. There's no cuisine data, so there are no cuisines. */
+// Types open the map with that filter on. Food trucks have no map location and there's
+// no list by type yet, so they're found through search for now.
 const MENU: Entry[] = [
-  { label: EXPLORE.restaurants, href: "/search?type=restaurant", Icon: UtensilsIcon },
-  { label: EXPLORE.foodTrucks, href: "/search?type=food_truck", Icon: TruckIcon },
-  { label: EXPLORE.bakeries, href: "/search?type=bakery", Icon: BreadIcon },
-  { label: EXPLORE.markets, href: "/search?type=grocery&type=market", Icon: BasketIcon },
+  { label: EXPLORE.restaurants, href: "/map?type=restaurant", Icon: UtensilsIcon },
+  { label: EXPLORE.bakeries, href: "/map?type=bakery", Icon: BreadIcon },
+  { label: EXPLORE.markets, href: "/map?type=grocery&type=market", Icon: BasketIcon },
   { label: EXPLORE.recentlyInspected, href: "/discover/recently-inspected", Icon: ClockIcon },
   { label: EXPLORE.recentClosures, href: "/discover/recent-closures", Icon: ClosedIcon },
+  { label: EXPLORE.biggestImprovements, href: "/discover/biggest-improvements", Icon: SparkIcon },
 ];
 
 /**
@@ -72,7 +74,7 @@ export default function HomePage() {
               autoComplete="off"
             />
           </form>
-          <Link href="/search?filters=open" className={`${styles.glass} ${styles.filters}`} aria-label={HOME.filters}>
+          <Link href="/map?filters=open" className={`${styles.glass} ${styles.filters}`} aria-label={HOME.filters}>
             <FilterIcon size={20} />
           </Link>
         </div>

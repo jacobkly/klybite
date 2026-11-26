@@ -110,6 +110,15 @@ describe("copy", () => {
     expect(copy.stackTitle(88)).toBe("88 places at this spot");
   });
 
+  it("counts places for the filters and search", () => {
+    expect(copy.showPlaces(0)).toBe("No places to show");
+    expect(copy.showPlaces(1)).toBe("Show 1 place");
+    expect(copy.showPlaces(7553)).toBe("Show 7,553 places");
+    expect(copy.activeFilters(1)).toBe("Filters, 1 on");
+    expect(copy.resultCount(1)).toBe("1 place");
+    expect(copy.resultCount(1200)).toBe("1,200 places");
+  });
+
   it("never uses an em dash or a semicolon", () => {
     const outputs: string[] = [];
     const visit = (value: unknown) => {
@@ -132,6 +141,10 @@ describe("copy", () => {
       copy.tierName("A"),
       copy.lastInspectedLine("2026-11-18") ?? "",
       copy.stackTitle(3),
+      copy.showPlaces(0),
+      copy.showPlaces(7553),
+      copy.activeFilters(2),
+      copy.resultCount(20),
     );
     expect(outputs.length).toBeGreaterThan(20);
     for (const text of outputs) {

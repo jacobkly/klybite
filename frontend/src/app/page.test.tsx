@@ -17,22 +17,22 @@ describe("home page", () => {
     expect(within(form).getByRole("button", { name: "Search" })).toHaveAttribute("type", "submit");
   });
 
-  it("has a filter button beside search", () => {
-    expect(screen.getByRole("link", { name: "Filters" })).toHaveAttribute("href", "/search?filters=open");
+  it("has a filter button beside search that opens the filters over the map", () => {
+    expect(screen.getByRole("link", { name: "Filters" })).toHaveAttribute("href", "/map?filters=open");
   });
 
-  it("offers place types and feeds to explore, with no cuisines", () => {
+  it("offers place types on the map and feeds to explore, with no cuisines", () => {
     const menu = screen.getByRole("navigation", { name: "Explore" });
     const links = within(menu)
       .getAllByRole("link")
       .map((a) => [a.textContent, a.getAttribute("href")]);
     expect(links).toEqual([
-      ["Restaurants", "/search?type=restaurant"],
-      ["Food trucks", "/search?type=food_truck"],
-      ["Bakeries", "/search?type=bakery"],
-      ["Markets", "/search?type=grocery&type=market"],
+      ["Restaurants", "/map?type=restaurant"],
+      ["Bakeries", "/map?type=bakery"],
+      ["Markets", "/map?type=grocery&type=market"],
       ["Recently inspected", "/discover/recently-inspected"],
       ["Recent closures", "/discover/recent-closures"],
+      ["Biggest improvements", "/discover/biggest-improvements"],
     ]);
   });
 

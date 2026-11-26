@@ -5,6 +5,8 @@ import { MapView } from "@/components/map/MapView";
 import { api } from "@/lib/api-server";
 import { JURISDICTION } from "@/lib/config";
 import { MAP, STALE_BANNER } from "@/lib/copy";
+import { MAP_DIMS, parseFilters } from "@/lib/filters";
+import { isStale, loadJurisdiction, officialLabels } from "@/lib/jurisdiction";
 import styles from "./map-page.module.css";
 
 export const metadata: Metadata = {
@@ -13,33 +15,30 @@ export const metadata: Metadata = {
   alternates: { canonical: "/map" },
 };
 
-async function isStale(): Promise<boolean> {
-  try {
-    const { data } = await api.jurisdictions();
-    const here = data.find((j) => j.slug === JURISDICTION);
-    return Boolean(here?.sources.some((s) => s.stale));
-  } catch {
-    // The map loads its own data and says so if that fails.
-    return false;
-  }
-}
+type Params = Record<string, string | string[] | undefined>;
 
-export default async function MapPage({ searchParams }: { searchParams: Promise<{ p?: string | string[] }> }) {
-  const { p } = await searchParams;
-  const stale = await isStale();
+export default async function MapPage({ searchParams }: { searchParams: Promise<Params> }) {
+  const params = await searchParams;
+  // The map loads its own data and says so if that fails, so a missing jurisdiction is fine here.
+  const here = await loadJurisdiction(api, JURISDICTION);
 
   return (
     <div className={styles.shell}>
       <SiteHeader />
       <main id="main" className={styles.main}>
         <h1 className="visually-hidden">{MAP.title}</h1>
-        {stale && (
+        {isStale(here) && (
           <p role="status" className={styles.stale}>
             <InfoIcon size={16} />
             {STALE_BANNER}
           </p>
         )}
-        <MapView initialId={typeof p === "string" ? p : null} />
+        <MapView
+          initialId={typeof params.p === "string" ? params.p : null}
+          initialFilters={parseFilters(params, MAP_DIMS)}
+          openFilters={params.filters === "open"}
+          officialLabels={officialLabels(here)}
+        />
       </main>
     </div>
   );

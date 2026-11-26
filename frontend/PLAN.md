@@ -45,10 +45,10 @@ Each task is a vertical slice with tests and its own commit.
 | F6 | Directions: platform-aware links, iPhone "Open in" sheet, choice remembered on the device | URL and platform tests. No button without a location |
 | F7 | Map S1 and S2: quiet basemap, pin snapshot, clusters, dots then letter badges, closures on top, selection, desktop hover card, stacked list | Pin parsing tests, manual check in a browser |
 | F8 | Phone: search-first home over a static map, place sheet at 70% and full | Manual check at 390 px |
-| F9 | Search S3 and filters S4 with counts. Home's Filters button (`/search?filters=open`) opens the filters. Desktop `/` becomes the live map with a floating search bar, as the brief's S1 says | Search and filter logic tests |
+| F9 | Search S3 and filters S4 with counts, on the search screen and over the map. Home's Filters button (`/map?filters=open`) opens them over the map, and its type tiles open the map filtered | Search and filter logic tests |
 | F10 | Share page S12 with Open Graph tags | Metadata test |
 | F11 | Chain S7, area S8, feeds S9, about S10 (with a "forget my maps app" control for the iPhone Directions choice), report S11 (links to King County until corrections exist) | Each renders from samples |
-| F12 | States and big screens: stale banner, offline, 429, skeletons, split view, tablet and ultrawide | Manual check at four widths |
+| F12 | States and big screens: stale banner, offline, 429, skeletons, split view, tablet and ultrawide. Desktop `/` becomes the live map with the floating search bar (the brief's S1), with search results in a panel over the map | Manual check at four widths |
 
 ## Routes and endpoints
 
@@ -57,8 +57,22 @@ Each task is a vertical slice with tests and its own commit.
 | S1 Home (phone, tablet) | `/` | none, it's static |
 | S1 Map | `/map` | `/pins/us-wa-king`, `/jurisdictions` |
 | S2 Pin preview | inside `/map`. The phone sheet's full stop is `/p/{id}` | `/places/{id}/summary` (desktop card), `/places/{id}` (phone sheet) |
-| S3 Search | `/search?q=&type=` and inside the map. `type` repeats, `filters=open` opens the filters | `/search`, `/areas?q=` |
-| S4 Filters | inside the map | `/facets` |
+| S3 Search | `/search?q=` plus the filter params. The map's search bar sends you here | `/search` (50 results, no paging), `/areas?q=` |
+| S4 Filters | a sheet on `/search` and `/map`. `filters=open` opens it on load | none, see below |
+
+### Filter params
+
+Shared by `/map` and `/search`, so a filtered link can be shared or reloaded. Values repeat. OR inside a group, AND across groups.
+
+- `tier`: `A`, `B`, `C`, `D`, `NEW`, `UNRATED`
+- `official`: the official rank (`1` to `4` in King County) or `none`
+- `type`: the API's place type, like `restaurant` or `grocery`
+- `closed=1`: recent closures only. Map only, since search results don't carry a closure flag
+- `within=6m` or `12m`: last inspected. Search only, since pins don't carry a date
+
+Filtering and the counts beside each option run on the device, over the pins or the search results already loaded. `/facets` isn't used: its counts don't narrow as other filters are picked, and search results can't be filtered on the server. Each group's counts ignore that group's own picks, so you can see what adding one would show.
+
+Distance sorting on `/search` also runs on the device. Your location is never sent to the API.
 | S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/similar` |
 | S6 Inspection | inline on S5 | from S5 |
 | S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` |
@@ -74,7 +88,11 @@ Each task is a vertical slice with tests and its own commit.
 - No "permanently closed" status in the data yet. Flag `2` is hidden if it ever shows up.
 - The server deploy (T32) hasn't started. Vercel previews use `samples`.
 - Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.
-- Home's links to `/search` and `/discover/...` 404 until F9 and F11 land.
+- Home's links to `/discover/...` 404 until F11 lands.
+- No list by type. A type filter works on the map and inside search results, but there's no "every bakery" list. Home's type tiles open the map filtered instead.
+- Food trucks have no pins, so they can't be filtered on the map. Home has no Food trucks tile until there's a list to send it to. They're still found by search.
+- Pins have no city or inspection date, so "last inspected" is search only.
+- Search stops at 50 results with no next page. Past that, the screen asks for a street or ZIP.
 
 ## Home map pictures
 
@@ -92,7 +110,7 @@ Ticked as each task lands.
 - [x] F6 Directions
 - [x] F7 Map
 - [x] F8 Phone home and sheet
-- [ ] F9 Search and filters
+- [x] F9 Search and filters
 - [ ] F10 Share page
 - [ ] F11 Chain, area, feeds, about, report
 - [ ] F12 States and big screens

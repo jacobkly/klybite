@@ -1,0 +1,116 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { type Facts, MAP_DIMS, NO_FILTERS, SEARCH_DIMS } from "@/lib/filters";
+import { FilterSheet } from "./FilterSheet";
+
+const NOW = new Date("2026-11-25T12:00:00Z");
+const OFFICIAL = { "1": "Excellent", "2": "Good", "3": "Okay", "4": "Needs To Improve" };
+
+const items: Facts[] = [
+  { tier: "A", official: 1, type: "restaurant", closed: false, inspected: "2026-10-01" },
+  { tier: "A", official: 1, type: "bakery", closed: false, inspected: "2026-01-10" },
+  { tier: "B", official: 2, type: "restaurant", closed: false, inspected: "2025-01-10" },
+  { tier: "D", official: 4, type: "restaurant", closed: true, inspected: "2026-11-01" },
+  { tier: "NEW", official: null, type: "grocery", closed: false, inspected: null },
+];
+
+function setup(over: Partial<Parameters<typeof FilterSheet>[0]> = {}) {
+  const onApply = vi.fn();
+  const onClose = vi.fn();
+  render(
+    <FilterSheet
+      value={NO_FILTERS}
+      items={items}
+      dims={MAP_DIMS}
+      officialLabels={OFFICIAL}
+      onApply={onApply}
+      onClose={onClose}
+      now={NOW}
+      {...over}
+    />,
+  );
+  return { onApply, onClose, dialog: screen.getByRole("dialog", { name: "Filters" }) };
+}
+
+const option = (name: RegExp | string) => screen.getByRole("checkbox", { name });
+
+describe("FilterSheet", () => {
+  it("shows a group for each filter the screen supports", () => {
+    setup();
+    for (const name of ["Klybite rating", "Official rating", "Type of place", "Closures"]) {
+      expect(screen.getByRole("group", { name })).toBeInTheDocument();
+    }
+    expect(screen.queryByRole("radiogroup", { name: "Last inspected" })).not.toBeInTheDocument();
+  });
+
+  it("puts a count on every option", () => {
+    setup();
+    expect(option(/Klybite A/)).toHaveAccessibleName("Klybite A 2");
+    expect(option(/Restaurant/)).toHaveAccessibleName("Restaurant 3");
+    expect(option(/Excellent/)).toHaveAccessibleName("Excellent 2");
+    expect(option(/No official rating/)).toHaveAccessibleName("No official rating 1");
+    expect(option(/Closed recently/)).toHaveAccessibleName("Closed recently 1");
+  });
+
+  it("leaves out options nothing has", () => {
+    setup();
+    expect(screen.queryByRole("checkbox", { name: /Klybite C/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /Food truck/ })).not.toBeInTheDocument();
+  });
+
+  it("uses the official labels as published", () => {
+    setup();
+    expect(option(/Needs To Improve/)).toBeInTheDocument();
+  });
+
+  it("updates the counts as you pick, without applying yet", () => {
+    const { onApply } = setup();
+    expect(screen.getByRole("button", { name: "Show 5 places" })).toBeInTheDocument();
+    fireEvent.click(option(/Klybite A/));
+    expect(option(/Klybite A/)).toBeChecked();
+    expect(screen.getByRole("button", { name: "Show 2 places" })).toBeInTheDocument();
+    // Types narrow to what's left among A places
+    expect(option(/Restaurant/)).toHaveAccessibleName("Restaurant 1");
+    expect(onApply).not.toHaveBeenCalled();
+  });
+
+  it("can't pick an option that would show nothing", () => {
+    setup({ value: { ...NO_FILTERS, tier: ["A"] } });
+    expect(option(/Closed recently/)).toBeDisabled();
+    expect(option(/Grocery/)).toBeDisabled();
+  });
+
+  it("applies what's picked when you ask to see the places", () => {
+    const { onApply } = setup();
+    fireEvent.click(option(/Klybite D/));
+    fireEvent.click(option(/Klybite B/));
+    fireEvent.click(screen.getByRole("button", { name: "Show 2 places" }));
+    expect(onApply).toHaveBeenCalledWith({ ...NO_FILTERS, tier: ["B", "D"] });
+  });
+
+  it("clears everything in the sheet", () => {
+    const { onApply } = setup({ value: { ...NO_FILTERS, tier: ["A"], closed: false, type: ["bakery"] } });
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(option(/Klybite A/)).not.toBeChecked();
+    fireEvent.click(screen.getByRole("button", { name: "Show 5 places" }));
+    expect(onApply).toHaveBeenCalledWith(NO_FILTERS);
+  });
+
+  it("closes without applying", () => {
+    const { onApply, onClose } = setup();
+    fireEvent.click(option(/Klybite A/));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onClose).toHaveBeenCalled();
+    expect(onApply).not.toHaveBeenCalled();
+  });
+
+  it("offers last inspected on search, as one choice", () => {
+    const { onApply } = setup({ dims: SEARCH_DIMS });
+    const group = screen.getByRole("radiogroup", { name: "Last inspected" });
+    expect(within(group).getByRole("radio", { name: "Any time" })).toBeChecked();
+    expect(within(group).getByRole("radio", { name: "In the last 6 months 2" })).toBeInTheDocument();
+    fireEvent.click(within(group).getByRole("radio", { name: "In the last 12 months 3" }));
+    expect(screen.queryByRole("group", { name: "Closures" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show 3 places" }));
+    expect(onApply).toHaveBeenCalledWith({ ...NO_FILTERS, within: "12m" });
+  });
+});

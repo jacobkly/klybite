@@ -11,13 +11,16 @@ import styles from "./PlaceRow.module.css";
 export type RowPlace = PlaceSummary & { closed_on?: string | null; recently_closed?: boolean };
 
 /** One place in a list. The whole row is the link, and it reads as one sentence. */
-export function PlaceRow({ place, now }: { place: RowPlace; now?: Date }) {
+export function PlaceRow({ place, now, withCity = false }: { place: RowPlace; now?: Date; withCity?: boolean }) {
   const r = ratingFromSummary(place);
   const name = displayName(place);
   const distance = formatDistance(place.distance_m);
   const official = officialShort(r.nativeLabel, r.nativeRank);
+  const street = formatAddress(place.address.line1);
   const where = place.location
-    ? formatAddress(place.address.line1)
+    ? withCity && place.address.city
+      ? [street, place.address.city].filter(Boolean).join(", ")
+      : street
     : place.type === "food_truck"
       ? FOOD_TRUCK_NO_LOCATION
       : NO_LOCATION;

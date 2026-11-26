@@ -2,11 +2,21 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapLibre, MapGeoJSONFeature, PointLike, StyleSpecification } from "maplibre-gl";
-import type { Point } from "geojson";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { FeatureCollection, Point } from "geojson";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { clientApi } from "@/lib/api-client";
 import { JURISDICTION } from "@/lib/config";
-import { MAP } from "@/lib/copy";
+import { CLEAR_FILTERS, FILTERS, MAP, NO_FILTER_RESULTS, SEARCH, activeFilters } from "@/lib/copy";
+import {
+  type Filters,
+  MAP_DIMS,
+  NO_FILTERS,
+  activeCount,
+  applyFilters,
+  factsFromPin,
+  filterEntries,
+  writeFilters,
+} from "@/lib/filters";
 import { type MapData, buildMapData } from "@/lib/map-data";
 import { BASEMAP_URL, type Style, quietStyle } from "@/lib/map-style";
 import { type Pin, decodePins } from "@/lib/pins";
@@ -23,6 +33,8 @@ import {
   selectedFeature,
   sources,
 } from "./layers";
+import { FilterSheet } from "../filters/FilterSheet";
+import { FilterIcon, SearchIcon } from "../icons";
 import { HoverCard, PinPreview, StackPanel } from "./MapPanels";
 import { addPinImages, bodyFont, readPinColors } from "./pin-images";
 import { PlaceSheet } from "./PlaceSheet";
@@ -38,21 +50,37 @@ const WORKER_URL = "/vendor/maplibre-gl-worker.mjs";
 /** Matches the 48rem breakpoint in the CSS. Phones get the sheet, bigger screens the card. */
 const PHONE = "(max-width: 47.99rem)";
 
+type Props = {
+  initialId: string | null;
+  initialFilters?: Filters;
+  /** The home page's Filters button lands here with the sheet open. */
+  openFilters?: boolean;
+  officialLabels?: Record<string, string>;
+};
+
 /**
- * The live map (S1 and S2). The pin snapshot loads once, then everything happens on the device.
- * React state is the source of truth for what's selected, and the map follows it.
+ * The live map (S1 and S2). The pin snapshot loads once, then everything happens on the device,
+ * filters included. React state is the source of truth for what's shown, and the map follows it.
  */
-export function MapView({ initialId }: { initialId: string | null }) {
+export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = false, officialLabels = {} }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibre | null>(null);
+  const dataRef = useRef<MapData | null>(null);
   const initialRef = useRef(initialId);
   const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<Status>("loading");
+  const [pins, setPins] = useState<Pin[] | null>(null);
+  const [filters, setFilters] = useState(initialFilters);
+  const [sheet, setSheet] = useState(openFilters);
   const [selected, setSelected] = useState<Pin | null>(null);
   const [stack, setStack] = useState<Pin[] | null>(null);
   const [hover, setHover] = useState<Hover | null>(null);
   const phone = useSyncExternalStore(subscribePhone, isPhone, () => false);
   const closeSelected = useCallback(() => setSelected(null), []);
+
+  const facts = useMemo(() => (pins ? pins.map(factsFromPin) : []), [pins]);
+  const visible = useMemo(() => (pins ? applyFilters(pins, factsFromPin, filters) : []), [pins, filters]);
+  const active = activeCount(filters);
 
   useEffect(() => {
     const el = box.current;
@@ -76,8 +104,10 @@ export function MapView({ initialId }: { initialId: string | null }) {
 
       // scripts/copy-map-worker.mjs puts this file in public/ before dev and build.
       maplibre.setWorkerUrl(WORKER_URL);
-      const data = buildMapData(decodePins(pins));
-      const initial = initialRef.current ? data.byId.get(initialRef.current) : undefined;
+      const all = decodePins(pins);
+      // A shared link opens on its place even when the filters would hide it.
+      const initial = initialRef.current ? all.find((p) => p.id === initialRef.current) : undefined;
+      setPins(all);
 
       const m = new maplibre.Map({
         container,
@@ -103,16 +133,18 @@ export function MapView({ initialId }: { initialId: string | null }) {
       m.once("style.load", () => {
         const colors = readPinColors(DEFAULT_COLORS);
         addPinImages(m, colors, font);
-        for (const [id, source] of Object.entries(sources(data, CREDIT))) m.addSource(id, source);
+        // Empty to start. The filter effect fills them as soon as the map is ready.
+        for (const [id, source] of Object.entries(sources(buildMapData([]), CREDIT))) m.addSource(id, source);
         for (const layer of pinLayers(colors)) m.addLayer(layer);
         setStatus("ready");
         if (initial) setSelected(initial);
       });
 
-      wire(m, data);
+      wire(m);
     }
 
-    function wire(m: MapLibre, data: MapData) {
+    // Reads the data through a ref, so taps always see what the filters left on the map.
+    function wire(m: MapLibre) {
       const pick = (p: { x: number; y: number }): MapGeoJSONFeature | null => {
         const box: [PointLike, PointLike] = [
           [p.x - TAP_SLACK, p.y - TAP_SLACK],
@@ -124,7 +156,8 @@ export function MapView({ initialId }: { initialId: string | null }) {
       m.on("click", (e) => {
         const hit = pick(e.point);
         const props = hit?.properties ?? {};
-        if (!hit) {
+        const data = dataRef.current;
+        if (!hit || !data) {
           setSelected(null);
           setStack(null);
         } else if (props.stack) {
@@ -152,7 +185,7 @@ export function MapView({ initialId }: { initialId: string | null }) {
         const hit = pick(e.point);
         m.getCanvas().style.cursor = hit ? "pointer" : "";
         if (!hoverable) return;
-        const pin = hit?.properties?.pid ? data.byId.get(String(hit.properties.pid)) : undefined;
+        const pin = hit?.properties?.pid ? dataRef.current?.byId.get(String(hit.properties.pid)) : undefined;
         if (!pin) return setHover(null);
         setHover((h) => {
           if (h?.pin.id === pin.id) return h;
@@ -172,8 +205,28 @@ export function MapView({ initialId }: { initialId: string | null }) {
       cancelled = true;
       map?.remove();
       mapRef.current = null;
+      dataRef.current = null;
     };
   }, [attempt]);
+
+  // The map draws whatever the filters let through.
+  useEffect(() => {
+    const m = mapRef.current;
+    if (status !== "ready" || !m) return;
+    const data = buildMapData(visible);
+    dataRef.current = data;
+    m.getSource<GeoJSONSource>(SOURCE.places)?.setData(data.places as FeatureCollection);
+    m.getSource<GeoJSONSource>(SOURCE.closures)?.setData(data.closures as FeatureCollection);
+  }, [visible, status]);
+
+  // The URL keeps the filters, so the map can be shared or reloaded as it is.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const params = writeFilters(url.searchParams, filters);
+    params.delete("filters");
+    url.search = params.toString();
+    window.history.replaceState(window.history.state, "", url);
+  }, [filters]);
 
   // The map draws whatever React says is selected.
   useEffect(() => {
@@ -215,6 +268,54 @@ export function MapView({ initialId }: { initialId: string | null }) {
     <div className={styles.frame} data-sheet={(phone && selected !== null) || undefined}>
       <div ref={box} className={styles.map} role="region" aria-label={MAP.title} />
 
+      <div className={styles.bar}>
+        {/* A plain GET form to the search screen. Shared filters go along. Closures are map only. */}
+        <form role="search" action="/search" method="get" className={`${styles.glass} ${styles.search}`}>
+          <label htmlFor="map-q" className="visually-hidden">
+            {SEARCH.label}
+          </label>
+          <button type="submit" className={styles.searchSubmit} aria-label={SEARCH.title}>
+            <SearchIcon size={20} />
+          </button>
+          <input
+            id="map-q"
+            className={styles.searchInput}
+            type="search"
+            name="q"
+            placeholder={SEARCH.placeholder}
+            enterKeyHint="search"
+            autoComplete="off"
+            maxLength={100}
+          />
+          {filterEntries({ ...filters, closed: false }).map(([k, v]) => (
+            <input key={`${k}=${v}`} type="hidden" name={k} value={v} />
+          ))}
+        </form>
+        <button
+          type="button"
+          className={`${styles.glass} ${styles.filterButton}`}
+          aria-label={active ? activeFilters(active) : FILTERS.open}
+          disabled={!pins}
+          onClick={() => setSheet(true)}
+        >
+          <FilterIcon size={20} />
+          {active > 0 && (
+            <span className={`${styles.badge} num`} aria-hidden="true">
+              {active}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {status === "ready" && pins && visible.length === 0 && (
+        <div role="status" className={styles.error}>
+          <p>{NO_FILTER_RESULTS}</p>
+          <button type="button" className={styles.retry} onClick={() => setFilters(NO_FILTERS)}>
+            {CLEAR_FILTERS}
+          </button>
+        </div>
+      )}
+
       {status === "loading" && (
         <p role="status" className={styles.status}>
           {MAP.loading}
@@ -245,6 +346,22 @@ export function MapView({ initialId }: { initialId: string | null }) {
           <PinPreview key={selected.id} pin={selected} onClose={closeSelected} />
         ))}
       {stack && <StackPanel key={stack[0]?.id} pins={stack} onClose={() => setStack(null)} />}
+
+      {sheet && pins && (
+        <FilterSheet
+          value={filters}
+          items={facts}
+          dims={MAP_DIMS}
+          officialLabels={officialLabels}
+          onApply={(next) => {
+            setFilters(next);
+            // A stack may hold places the new filters hide
+            setStack(null);
+            setSheet(false);
+          }}
+          onClose={() => setSheet(false)}
+        />
+      )}
     </div>
   );
 }

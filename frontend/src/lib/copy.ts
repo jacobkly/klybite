@@ -177,7 +177,68 @@ export const EXPLORE = {
   markets: "Markets",
   recentlyInspected: "Recently inspected",
   recentClosures: "Recent closures",
+  biggestImprovements: "Biggest improvements",
 } as const;
+
+export const FILTERS = {
+  title: "Filters",
+  open: "Filters",
+  more: "More filters",
+  close: "Close",
+  tier: "Klybite rating",
+  official: "Official rating",
+  type: "Type of place",
+  closed: "Closures",
+  closedOption: "Closed recently",
+  within: "Last inspected",
+  any: "Any time",
+  "6m": "In the last 6 months",
+  "12m": "In the last 12 months",
+  noOfficial: "No official rating",
+  /** Filter labels for the two tiers that aren't a grade. Short, since they sit in a list of chips. */
+  tierNew: "Too few inspections",
+  tierUnrated: "Not rated",
+} as const;
+
+export function showPlaces(count: number): string {
+  if (count === 0) return "No places to show";
+  return count === 1 ? "Show 1 place" : `Show ${count.toLocaleString("en-US")} places`;
+}
+
+export function activeFilters(count: number): string {
+  return count === 1 ? "Filters, 1 on" : `Filters, ${count} on`;
+}
+
+export const SEARCH = {
+  title: "Search",
+  label: "Search for a place",
+  placeholder: "Name, street or ZIP",
+  clear: "Clear search",
+  back: "Back",
+  intro: "Search by name, street or ZIP code.",
+  places: "Places",
+  areas: "Areas",
+  useLocation: "Use my location",
+  locating: "Finding you",
+  closest: "Closest first",
+  bestMatch: "Best match first",
+  locationPrivate: "Your location stays on your device.",
+  locationFailed: "We couldn't get your location. Results are in best match order.",
+  failed: "Search isn't working right now. Try again in a minute.",
+  capped: "These are the 50 best matches. Add a street or ZIP to narrow it down.",
+} as const;
+
+export const AREA_KINDS = {
+  city: "City",
+  neighborhood: "Neighborhood",
+  cdp: "Community",
+  zip: "ZIP code",
+  county: "County",
+} as const;
+
+export function resultCount(count: number): string {
+  return count === 1 ? "1 place" : `${count.toLocaleString("en-US")} places`;
+}
 
 export const NAV = {
   label: "Main",
