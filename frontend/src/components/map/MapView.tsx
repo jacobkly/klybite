@@ -36,6 +36,7 @@ import {
 } from "./layers";
 import { FilterSheet } from "../filters/FilterSheet";
 import { FilterIcon, SearchIcon } from "../icons";
+import { FilterChips } from "./FilterChips";
 import { HoverCard, PinPreview, StackPanel } from "./MapPanels";
 import { addPinImages, bodyFont, readPinColors } from "./pin-images";
 import { PlaceSheet } from "./PlaceSheet";
@@ -318,6 +319,16 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
             </span>
           )}
         </button>
+        <FilterChips
+          value={filters}
+          disabled={!pins}
+          onChange={(next) => {
+            setFilters(next);
+            // A stack may hold places the new filters hide
+            setStack(null);
+          }}
+          onMore={() => setSheet(true)}
+        />
       </div>
 
       {status === "ready" && pins && visible.length === 0 && (

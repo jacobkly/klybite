@@ -429,6 +429,11 @@ export function activeFilters(count: number): string {
   return count === 1 ? "Filters, 1 on" : `Filters, ${count} on`;
 }
 
+/** The desktop's "More filters" chip, counting only what's behind it. */
+export function moreFilters(count: number): string {
+  return count > 0 ? `${FILTERS.more}, ${count} on` : FILTERS.more;
+}
+
 export const SEARCH = {
   title: "Search",
   label: "Search for a place",
