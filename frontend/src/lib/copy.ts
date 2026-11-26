@@ -301,6 +301,32 @@ export const ABOUT = {
   },
 } as const;
 
+export const REPORT = {
+  title: "Report a problem",
+  lead: "Klybite can't take reports yet. Until it can, here's where to go.",
+  county: {
+    title: "Contact King County",
+    body: "Inspection results come straight from Public Health - Seattle & King County. Klybite shows them exactly as published and can't change them. If a result looks wrong, or you got sick or saw something unsafe here, tell the county.",
+    link: "Search King County's ratings",
+  },
+  klybite: {
+    title: "Something wrong on Klybite",
+    body: "Like a pin in the wrong spot, the wrong chain or a page that doesn't work. Tell us on GitHub. It needs a free GitHub account.",
+    privacy: "Issues are public, so leave out anything private.",
+    link: "Open an issue on GitHub",
+  },
+} as const;
+
+/** The name King County publishes, so people can find the place on the county's site. */
+export function listedAs(officialName: string): string {
+  return `King County lists this place as ${officialName}. Search for that name on their site.`;
+}
+
+/** Prefilled title for a GitHub issue about one place. */
+export function issueTitle(name: string, id: string): string {
+  return `Problem on ${name} (${id})`;
+}
+
 export function mapsAppLine(app: "apple" | "google"): string {
   return `Directions open in ${DIRECTIONS[app]} on this device.`;
 }

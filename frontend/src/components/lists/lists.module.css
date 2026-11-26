@@ -218,3 +218,14 @@
   align-items: center;
   min-height: var(--tap);
 }
+
+/* An outside link. Inline so a long one wraps like text and the icon trails its last word. */
+.external {
+  font-weight: var(--weight-label);
+}
+
+.external > svg {
+  display: inline-block;
+  margin-left: var(--space-1);
+  vertical-align: -0.125em;
+}

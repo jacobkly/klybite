@@ -62,7 +62,7 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
               {ABOUT.how.method}: <code>{bundle.methodVersion}</code>.{" "}
             </>
           )}
-          <a href={METHODOLOGY_URL} {...NEW_TAB} className={styles.external}>
+          <a href={METHODOLOGY_URL} {...NEW_TAB} className={lists.external}>
             {ABOUT.how.more}
             <ExternalIcon size={14} />
           </a>
@@ -88,7 +88,7 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
       <Block title={ABOUT.open.title}>
         <p>{ABOUT.open.body}</p>
         <p>
-          <a href={REPO_URL} {...NEW_TAB} className={styles.external}>
+          <a href={REPO_URL} {...NEW_TAB} className={lists.external}>
             {ABOUT.open.code}
             <ExternalIcon size={14} />
           </a>
@@ -112,7 +112,7 @@ function OfficialRating({ system }: { system: NonNullable<Jurisdiction["rating_s
       </dl>
       {system.source_url && (
         <p>
-          <a href={system.source_url} {...NEW_TAB} className={styles.external}>
+          <a href={system.source_url} {...NEW_TAB} className={lists.external}>
             {ABOUT.official.source}
             <ExternalIcon size={14} />
           </a>
@@ -159,7 +159,7 @@ function Sources({ jurisdiction: j }: { jurisdiction: Jurisdiction }) {
           return (
             <li key={s.slug}>
               {s.url ? (
-                <a href={s.url} {...NEW_TAB} className={styles.external}>
+                <a href={s.url} {...NEW_TAB} className={lists.external}>
                   {s.attribution_text}
                   <ExternalIcon size={14} />
                 </a>

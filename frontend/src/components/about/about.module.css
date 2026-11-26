@@ -42,17 +42,6 @@
   padding-left: var(--space-5);
 }
 
-/* Inline so a long link wraps like text and the icon trails its last word. */
-.external {
-  font-weight: var(--weight-label);
-}
-
-.external > svg {
-  display: inline-block;
-  margin-left: var(--space-1);
-  vertical-align: -0.125em;
-}
-
 /* Official labels as published, each with its meaning. */
 .labels {
   display: flex;

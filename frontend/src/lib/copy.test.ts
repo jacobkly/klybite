@@ -150,6 +150,10 @@ describe("copy", () => {
     expect(copy.mapsAppLine("apple")).toBe("Directions open in Apple Maps on this device.");
   });
 
+  it("names a place the way King County lists it", () => {
+    expect(copy.listedAs("TAN DINH DELI")).toBe("King County lists this place as TAN DINH DELI. Search for that name on their site.");
+  });
+
   it("never uses an em dash or a semicolon", () => {
     const outputs: string[] = [];
     const visit = (value: unknown) => {
@@ -181,6 +185,8 @@ describe("copy", () => {
       copy.closuresCount(6),
       copy.improvedCount(307),
       copy.mapsAppLine("google"),
+      copy.listedAs("TAN DINH DELI"),
+      copy.issueTitle("Tan Dinh Deli", "k7gvt5uz"),
       copy.showPlaces(0),
       copy.showPlaces(7553),
       copy.activeFilters(2),

@@ -50,3 +50,13 @@ export async function loadPlace(api: Api, id: string): Promise<PlaceBundle | nul
     closedOn: closureDate(page.data),
   };
 }
+
+/** Just the place, for pages that need nothing else. Returns null for a 404. */
+export async function loadReportPlace(api: Api, id: string): Promise<Place | null> {
+  try {
+    return (await api.place(id)).data;
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 404) return null;
+    throw err;
+  }
+}

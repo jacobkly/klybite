@@ -1,5 +1,5 @@
 import { createApi, type Transport } from "./api";
-import { loadPlace } from "./place-data";
+import { loadPlace, loadReportPlace } from "./place-data";
 import { sampleTransport } from "./samples-fs";
 
 const api = createApi(sampleTransport);
@@ -50,5 +50,22 @@ describe("loadPlace", () => {
     expect(b?.nearby).toEqual([]);
     expect(b?.similar).toBeNull();
     expect(calls.some((c) => c.includes("/nearby") || c.includes("/similar"))).toBe(false);
+  });
+});
+
+describe("loadReportPlace", () => {
+  it("loads only the place, in one request", async () => {
+    const calls: string[] = [];
+    const spy: Transport = (path) => {
+      calls.push(path);
+      return sampleTransport(path);
+    };
+    const place = await loadReportPlace(createApi(spy), "k7gvt5uz");
+    expect(place?.name).toBe("TAN DINH DELI");
+    expect(calls).toHaveLength(1);
+  });
+
+  it("returns null for a place that doesn't exist", async () => {
+    expect(await loadReportPlace(api, "notaplace")).toBeNull();
   });
 });

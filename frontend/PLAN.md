@@ -88,11 +88,12 @@ Distance sorting on `/search` also runs on the device. Your location is never se
 
 ## Known gaps
 
-- `GET /v1/pins?bbox`, `/v1/methodology` and `POST /v1/corrections` aren't built. The map uses the snapshot, About uses the repo docs, Report links to King County.
+- `GET /v1/pins?bbox`, `/v1/methodology` and `POST /v1/corrections` aren't built. The map uses the snapshot, About uses the repo docs and the method version from `meta`. Report sends inspection problems to King County's ratings search and Klybite problems to a GitHub issue. Swap in the form once `POST /corrections` exists.
 - No "permanently closed" status in the data yet. Flag `2` is hidden if it ever shows up.
 - The server deploy (T32) hasn't started. Vercel previews use `samples`.
 - Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.
-- Home's links to `/discover/...` 404 until F11 lands.
+- The chain page has no map of every location yet (S7 asks for one). It waits for F12's big-screen layout.
+- A chain's `other_jurisdictions` isn't shown. Every chain is King County only for now.
 - No list by type. A type filter works on the map and inside search results, but there's no "every bakery" list. Home's type tiles open the map filtered instead.
 - Food trucks have no pins, so they can't be filtered on the map. Home has no Food trucks tile until there's a list to send it to. They're still found by search.
 - Pins have no city or inspection date, so "last inspected" is search only.
@@ -117,5 +118,5 @@ Ticked as each task lands.
 - [x] F8 Phone home and sheet
 - [x] F9 Search and filters
 - [x] F10 Share page
-- [ ] F11 Chain, area, feeds, about, report
+- [x] F11 Chain, area, feeds, about, report
 - [ ] F12 States and big screens
