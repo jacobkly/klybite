@@ -1,9 +1,62 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import HomePage from "./page";
 
 describe("home page", () => {
-  it("names the app", () => {
-    render(<HomePage />);
-    expect(screen.getByRole("heading", { name: "Klybite" })).toBeInTheDocument();
+  beforeEach(() => render(<HomePage />));
+
+  it("says what it's for", () => {
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Check a place before you eat");
+  });
+
+  it("puts search first, as a plain form that works without JavaScript", () => {
+    const form = screen.getByRole("search");
+    expect(form).toHaveAttribute("action", "/search");
+    expect(form).toHaveAttribute("method", "get");
+    const box = within(form).getByRole("searchbox", { name: "Search for a place" });
+    expect(box).toHaveAttribute("name", "q");
+    expect(within(form).getByRole("button", { name: "Search" })).toHaveAttribute("type", "submit");
+  });
+
+  it("has a filter button beside search", () => {
+    expect(screen.getByRole("link", { name: "Filters" })).toHaveAttribute("href", "/search?filters=open");
+  });
+
+  it("offers place types and feeds to explore, with no cuisines", () => {
+    const menu = screen.getByRole("navigation", { name: "Explore" });
+    const links = within(menu)
+      .getAllByRole("link")
+      .map((a) => [a.textContent, a.getAttribute("href")]);
+    expect(links).toEqual([
+      ["Restaurants", "/search?type=restaurant"],
+      ["Food trucks", "/search?type=food_truck"],
+      ["Bakeries", "/search?type=bakery"],
+      ["Markets", "/search?type=grocery&type=market"],
+      ["Recently inspected", "/discover/recently-inspected"],
+      ["Recent closures", "/discover/recent-closures"],
+    ]);
+  });
+
+  it("opens the live map in one tap", () => {
+    expect(screen.getByRole("link", { name: "Open the map" })).toHaveAttribute("href", "/map");
+  });
+
+  it("credits OpenStreetMap for the map behind it", () => {
+    expect(screen.getByRole("link", { name: "© OpenStreetMap" })).toHaveAttribute(
+      "href",
+      "https://www.openstreetmap.org/copyright",
+    );
+  });
+
+  it("has the pill nav, with home marked as the current page", () => {
+    const nav = screen.getByRole("navigation", { name: "Main" });
+    const links = within(nav).getAllByRole("link");
+    expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["Home", "/"],
+      ["Map", "/map"],
+      ["Discover", "/discover"],
+      ["About", "/about"],
+    ]);
+    expect(links[0]).toHaveAttribute("aria-current", "page");
+    expect(links[1]).not.toHaveAttribute("aria-current");
   });
 });

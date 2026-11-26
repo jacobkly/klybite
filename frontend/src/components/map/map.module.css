@@ -26,6 +26,18 @@
   color: inherit;
 }
 
+/* The phone sheet covers the bottom of the map, so the credit moves to the top while it's open */
+.frame[data-sheet] .map :global(.maplibregl-ctrl-bottom-right) {
+  top: 0;
+  right: auto;
+  bottom: auto;
+  left: 0;
+}
+
+.frame[data-sheet] .map :global(.maplibregl-ctrl-attrib) {
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
 .map :global(.maplibregl-ctrl-group) {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);

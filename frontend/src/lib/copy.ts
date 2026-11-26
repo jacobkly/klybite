@@ -153,6 +153,40 @@ export const MAP = {
   credit: "Inspections: Public Health - Seattle & King County",
 } as const;
 
+/** The phone place sheet's handle, for keyboards and screen readers. */
+export const SHEET = {
+  more: "Show more",
+  less: "Show less",
+} as const;
+
+export const HOME = {
+  title: "Check a place before you eat",
+  lede: "Health inspection results from King County, made easy to read.",
+  searchLabel: "Search for a place",
+  searchPlaceholder: "Name, street or ZIP",
+  search: "Search",
+  filters: "Filters",
+  explore: "Explore",
+  openMap: "Open the map",
+} as const;
+
+export const EXPLORE = {
+  restaurants: "Restaurants",
+  foodTrucks: "Food trucks",
+  bakeries: "Bakeries",
+  markets: "Markets",
+  recentlyInspected: "Recently inspected",
+  recentClosures: "Recent closures",
+} as const;
+
+export const NAV = {
+  label: "Main",
+  home: "Home",
+  map: "Map",
+  discover: "Discover",
+  about: "About",
+} as const;
+
 export function lastInspectedLine(date: string | null | undefined): string | null {
   const d = formatDate(date);
   return d ? `Last inspected ${d}` : null;

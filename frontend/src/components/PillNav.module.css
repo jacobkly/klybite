@@ -1,0 +1,53 @@
+/* A glass pill that floats above the page. Glass is a highlight here, never a whole surface. */
+.nav {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav {
+    background: var(--glass-bg-solid);
+  }
+}
+
+.item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-width: 4.25rem;
+  min-height: 3.25rem;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--text-2);
+}
+
+.item:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The current page lifts into its own bubble with a soft iridescent edge */
+.item[aria-current="page"] {
+  background:
+    linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box,
+    linear-gradient(135deg, #cfe0ff, #f1dcff 50%, #d4f3e6) border-box;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: var(--weight-label);
+  line-height: 1;
+}

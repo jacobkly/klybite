@@ -3,13 +3,14 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapLibre, MapGeoJSONFeature, PointLike, StyleSpecification } from "maplibre-gl";
 import type { Point } from "geojson";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { clientApi } from "@/lib/api-client";
 import { JURISDICTION } from "@/lib/config";
 import { MAP } from "@/lib/copy";
 import { type MapData, buildMapData } from "@/lib/map-data";
 import { BASEMAP_URL, type Style, quietStyle } from "@/lib/map-style";
 import { type Pin, decodePins } from "@/lib/pins";
+import { detentTop, pinOffset } from "@/lib/sheet";
 import {
   DEFAULT_COLORS,
   DEFAULT_VIEW,
@@ -24,6 +25,7 @@ import {
 } from "./layers";
 import { HoverCard, PinPreview, StackPanel } from "./MapPanels";
 import { addPinImages, bodyFont, readPinColors } from "./pin-images";
+import { PlaceSheet } from "./PlaceSheet";
 import styles from "./map.module.css";
 
 type Status = "loading" | "ready" | "error";
@@ -33,6 +35,8 @@ type Hover = { pin: Pin; x: number; y: number };
 const TAP_SLACK = 6;
 const CREDIT = `<a href="/about">${MAP.credit.replace("&", "&amp;")}</a>`;
 const WORKER_URL = "/vendor/maplibre-gl-worker.mjs";
+/** Matches the 48rem breakpoint in the CSS. Phones get the sheet, bigger screens the card. */
+const PHONE = "(max-width: 47.99rem)";
 
 /**
  * The live map (S1 and S2). The pin snapshot loads once, then everything happens on the device.
@@ -47,6 +51,8 @@ export function MapView({ initialId }: { initialId: string | null }) {
   const [selected, setSelected] = useState<Pin | null>(null);
   const [stack, setStack] = useState<Pin[] | null>(null);
   const [hover, setHover] = useState<Hover | null>(null);
+  const phone = useSyncExternalStore(subscribePhone, isPhone, () => false);
+  const closeSelected = useCallback(() => setSelected(null), []);
 
   useEffect(() => {
     const el = box.current;
@@ -181,6 +187,18 @@ export function MapView({ initialId }: { initialId: string | null }) {
     window.history.replaceState(window.history.state, "", url);
   }, [selected, status]);
 
+  // On a phone the sheet covers the bottom 70%, so bring the pin into the map left above it.
+  useEffect(() => {
+    const m = mapRef.current;
+    if (status !== "ready" || !phone || !selected || !m) return;
+    const height = m.getContainer().clientHeight;
+    m.easeTo({
+      center: [selected.lng, selected.lat],
+      offset: [0, pinOffset(height, detentTop("half", height))],
+      duration: 350,
+    });
+  }, [selected, status, phone]);
+
   // Escape closes the card or the list.
   useEffect(() => {
     if (!selected && !stack) return;
@@ -194,7 +212,7 @@ export function MapView({ initialId }: { initialId: string | null }) {
   }, [selected, stack]);
 
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} data-sheet={(phone && selected !== null) || undefined}>
       <div ref={box} className={styles.map} role="region" aria-label={MAP.title} />
 
       {status === "loading" && (
@@ -220,8 +238,23 @@ export function MapView({ initialId }: { initialId: string | null }) {
       )}
 
       {hover && hover.pin.id !== selected?.id && <HoverCard pin={hover.pin} x={hover.x} y={hover.y} />}
-      {selected && <PinPreview key={selected.id} pin={selected} onClose={() => setSelected(null)} />}
+      {selected &&
+        (phone ? (
+          <PlaceSheet key={selected.id} pin={selected} onClose={closeSelected} />
+        ) : (
+          <PinPreview key={selected.id} pin={selected} onClose={closeSelected} />
+        ))}
       {stack && <StackPanel key={stack[0]?.id} pins={stack} onClose={() => setStack(null)} />}
     </div>
   );
+}
+
+function subscribePhone(onChange: () => void) {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function isPhone() {
+  return window.matchMedia(PHONE).matches;
 }

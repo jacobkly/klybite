@@ -1,0 +1,80 @@
+/*
+ * The phone place sheet. It's as tall as the map and slides with transform only.
+ * The stop is a data attribute, so the CSS owns where each one sits.
+ */
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-sheet);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  /* The whole sheet drags. At 70% nothing inside needs to scroll. */
+  touch-action: none;
+  user-select: none;
+  transform: translateY(30%);
+  transition: transform var(--dur-sheet) var(--ease-spring);
+  animation: rise var(--dur-sheet) var(--ease-spring);
+  will-change: transform;
+}
+
+.sheet[data-stop="full"] {
+  transform: translateY(0);
+}
+
+.sheet[data-stop="peek"] {
+  transform: translateY(calc(100% - var(--peek)));
+}
+
+.sheet[data-stop="closed"] {
+  transform: translateY(100%);
+}
+
+.sheet[data-dragging] {
+  transition: none;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.handle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 100%;
+  height: 1.5rem;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+}
+
+.grip {
+  width: 2.25rem;
+  height: 0.3125rem;
+  border-radius: var(--radius-pill);
+  background: var(--hairline-strong);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: 0 var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.body > .actions {
+  margin-top: var(--space-1);
+}
+
+/* Directions is the main thing at 70%, so it gets the width */
+.actions > :first-child {
+  flex: 1;
+  justify-content: center;
+}

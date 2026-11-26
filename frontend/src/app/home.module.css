@@ -1,0 +1,281 @@
+/*
+ * The phone home. Search sits in the middle over a still picture of the map.
+ * Glass is only on search and the nav. The menu tiles are solid.
+ */
+.home {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) var(--gutter) 0;
+  /* The basemap's land color, so nothing flashes while the picture loads */
+  background: #f3f3f1;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* A white wash keeps the words easy to read. It's strongest behind search and fades out toward the bottom. */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, 0.94) 42%, rgba(255, 255, 255, 0.55) 68%, rgba(255, 255, 255, 0) 88%);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+}
+
+.wordmark {
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+/* The gaps show the map, and a tap there opens it */
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: var(--space-4) 0 var(--space-8);
+  pointer-events: none;
+}
+
+.main > * {
+  pointer-events: auto;
+}
+
+.title {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-name);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: var(--space-2) 0 0;
+  color: var(--text-2);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-body);
+}
+
+.glass {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-bg-solid);
+  }
+}
+
+.searchRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 3.5rem;
+  border-radius: var(--radius-pill);
+}
+
+/* The whole pill shows focus, not just the text inside it */
+.search:has(.input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.submit {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 100%;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-2);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-4) 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  /* 17 px, so iPhones don't zoom in when it's tapped */
+  font-size: var(--text-body);
+}
+
+.input::placeholder {
+  color: var(--text-3);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.filters {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  color: var(--text);
+}
+
+.filters:focus-visible {
+  border-radius: 50%;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 5.75rem;
+  padding: var(--space-3) var(--space-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  font-size: var(--text-footnote);
+  font-weight: var(--weight-label);
+  line-height: var(--leading-tight);
+  text-align: center;
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
+.tile:hover {
+  border-color: var(--hairline-strong);
+  text-decoration: none;
+}
+
+.tile:active {
+  transform: scale(0.97);
+}
+
+.tile:focus-visible {
+  border-radius: var(--radius-lg);
+}
+
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+/* Stays at the bottom while a small phone scrolls */
+.foot {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.foot > * {
+  pointer-events: auto;
+}
+
+.openMap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  box-shadow: var(--shadow-md);
+  color: var(--on-primary);
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-title);
+}
+
+.openMap:hover {
+  text-decoration: none;
+}
+
+.openMap:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+.credit {
+  align-self: flex-end;
+  margin: 0;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--text-2);
+  font-size: 0.6875rem;
+}
+
+.credit a {
+  color: inherit;
+}
+
+.nav {
+  width: 100%;
+  max-width: 22rem;
+}
+
+/* Tablets get the same home, wider, with the whole menu on one row */
+@media (min-width: 48rem) {
+  .main {
+    max-width: 46rem;
+  }
+
+  .menu {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

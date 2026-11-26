@@ -45,7 +45,7 @@ Each task is a vertical slice with tests and its own commit.
 | F6 | Directions: platform-aware links, iPhone "Open in" sheet, choice remembered on the device | URL and platform tests. No button without a location |
 | F7 | Map S1 and S2: quiet basemap, pin snapshot, clusters, dots then letter badges, closures on top, selection, desktop hover card, stacked list | Pin parsing tests, manual check in a browser |
 | F8 | Phone: search-first home over a static map, place sheet at 70% and full | Manual check at 390 px |
-| F9 | Search S3 and filters S4 with counts | Search and filter logic tests |
+| F9 | Search S3 and filters S4 with counts. Home's Filters button (`/search?filters=open`) opens the filters. Desktop `/` becomes the live map with a floating search bar, as the brief's S1 says | Search and filter logic tests |
 | F10 | Share page S12 with Open Graph tags | Metadata test |
 | F11 | Chain S7, area S8, feeds S9, about S10 (with a "forget my maps app" control for the iPhone Directions choice), report S11 (links to King County until corrections exist) | Each renders from samples |
 | F12 | States and big screens: stale banner, offline, 429, skeletons, split view, tablet and ultrawide | Manual check at four widths |
@@ -54,15 +54,16 @@ Each task is a vertical slice with tests and its own commit.
 
 | Screen | Route | Endpoints |
 | --- | --- | --- |
+| S1 Home (phone, tablet) | `/` | none, it's static |
 | S1 Map | `/map` | `/pins/us-wa-king`, `/jurisdictions` |
-| S2 Pin preview | inside `/map` | `/places/{id}/summary` |
-| S3 Search | `/search?q=` and inside the map | `/search`, `/areas?q=` |
+| S2 Pin preview | inside `/map`. The phone sheet's full stop is `/p/{id}` | `/places/{id}/summary` (desktop card), `/places/{id}` (phone sheet) |
+| S3 Search | `/search?q=&type=` and inside the map. `type` repeats, `filters=open` opens the filters | `/search`, `/areas?q=` |
 | S4 Filters | inside the map | `/facets` |
 | S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/similar` |
 | S6 Inspection | inline on S5 | from S5 |
 | S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` |
 | S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}` |
-| S9 Feeds | `/discover` | `/feeds` |
+| S9 Feeds | `/discover`, and one feed per page at `/discover/recently-inspected`, `/discover/recent-closures` and `/discover/biggest-improvements` | `/feeds` |
 | S10 About | `/about` | `/jurisdictions` |
 | S11 Report | `/p/{id}/report` | none yet, `POST /corrections` isn't built |
 | S12 Share | `/r/{id}` | `/places/{id}` |
@@ -73,6 +74,11 @@ Each task is a vertical slice with tests and its own commit.
 - No "permanently closed" status in the data yet. Flag `2` is hidden if it ever shows up.
 - The server deploy (T32) hasn't started. Vercel previews use `samples`.
 - Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.
+- Home's links to `/search` and `/discover/...` 404 until F9 and F11 land.
+
+## Home map pictures
+
+`public/home-map-portrait.webp` (780×1688) and `public/home-map-landscape.webp` (1600×1000) are stills of the quiet basemap over downtown Seattle, WebP at 0.8. No pins, so they never go stale. To redo them, render `quietStyle()` in a throwaway page with `canvasContextAttributes: { preserveDrawingBuffer: true }` and `pixelRatio` 2 (portrait, 390×844) or 1.25 (landscape, 1280×800), then save the canvas with `toBlob("image/webp", 0.8)`. Credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever they show.
 
 ## Progress
 
@@ -85,7 +91,7 @@ Ticked as each task lands.
 - [x] F5 Place page
 - [x] F6 Directions
 - [x] F7 Map
-- [ ] F8 Phone home and sheet
+- [x] F8 Phone home and sheet
 - [ ] F9 Search and filters
 - [ ] F10 Share page
 - [ ] F11 Chain, area, feeds, about, report
