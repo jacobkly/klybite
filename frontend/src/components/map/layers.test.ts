@@ -8,6 +8,7 @@ import {
   LAYER,
   SOURCE,
   imageName,
+  inView,
   pinImages,
   pinLayers,
   selectedFeature,
@@ -94,5 +95,21 @@ describe("pin images", () => {
       CLOSED_SELECTED_IMAGE,
     );
     expect(selectedFeature(pin).features[0]?.geometry.coordinates).toEqual([2, 1]);
+  });
+});
+
+describe("inView", () => {
+  const size = { width: 1000, height: 800 };
+
+  it("is true for a point in the open part of the map", () => {
+    expect(inView({ x: 600, y: 400 }, size, 400)).toBe(true);
+  });
+
+  it("is false under the results panel or near an edge", () => {
+    expect(inView({ x: 300, y: 400 }, size, 400)).toBe(false);
+    expect(inView({ x: 420, y: 400 }, size, 400)).toBe(false);
+    expect(inView({ x: 990, y: 400 }, size, 400)).toBe(false);
+    expect(inView({ x: 600, y: 10 }, size, 400)).toBe(false);
+    expect(inView({ x: 600, y: 790 }, size, 400)).toBe(false);
   });
 });

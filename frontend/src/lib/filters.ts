@@ -102,11 +102,18 @@ export function parseFilters(params: ParamSource, dims: readonly Dim[]): Filters
   };
 }
 
-export type MapParams = { initialId: string | null; initialFilters: Filters; openFilters: boolean; initialQuery: string };
+export type MapParams = {
+  initialId: string | null;
+  initialFilters: Filters;
+  openFilters: boolean;
+  initialQuery: string;
+  /** `view=map`: a wide screen shows the place's card, not the split. */
+  mapOnly: boolean;
+};
 
 /**
  * What the map opens on: the place in `p`, the map's filters, the sheet if `filters=open`,
- * and a search in `q` (desktop only).
+ * a search in `q` (desktop only) and map only in `view=map` (wide screens only).
  */
 export function mapParams(params: ParamSource): MapParams {
   const ids = all(params, "p");
@@ -115,6 +122,7 @@ export function mapParams(params: ParamSource): MapParams {
     initialFilters: parseFilters(params, MAP_DIMS),
     openFilters: all(params, "filters").includes("open"),
     initialQuery: cleanQuery(all(params, "q")),
+    mapOnly: all(params, "view").includes("map"),
   };
 }
 

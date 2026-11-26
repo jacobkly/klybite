@@ -147,6 +147,13 @@ export const SplitIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const PageIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3" y="4" width="18" height="16" rx="2.5" />
+    <path d="M7 9h10M7 13h10M7 17h6" />
+  </Icon>
+);
+
 export const CriticalIcon = (p: IconProps) => (
   <Icon {...p} fill="currentColor" stroke="none">
     <path d="M12 2.5 22 20.5H2z" />

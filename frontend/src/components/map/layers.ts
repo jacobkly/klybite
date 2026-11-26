@@ -275,3 +275,19 @@ export function selectedFeature(pin: { id: string; lat: number; lng: number; tie
 }
 
 export const NO_SELECTION = EMPTY;
+
+/** How far from an edge a place has to be to count as on screen. */
+const VIEW_MARGIN = 32;
+
+/**
+ * Whether a point on the map is in the part people can see: right of the results panel's edge
+ * (`left`), and not hard against any edge.
+ */
+export function inView(at: { x: number; y: number }, size: { width: number; height: number }, left: number): boolean {
+  return (
+    at.x > left + VIEW_MARGIN &&
+    at.x < size.width - VIEW_MARGIN &&
+    at.y > VIEW_MARGIN &&
+    at.y < size.height - VIEW_MARGIN
+  );
+}

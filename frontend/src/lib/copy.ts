@@ -373,6 +373,20 @@ export const MAP = {
   credit: "Inspections: Public Health - Seattle & King County",
 } as const;
 
+/** The switch between map only, split and the full place page, on wide screens. */
+export const VIEWS = {
+  label: "Place view",
+  map: "Map",
+  split: "Split",
+  page: "Full page",
+} as const;
+
+/** The place beside the map on wide screens. */
+export const SPLIT = {
+  label: "Place",
+  failed: "This place didn't load. Try again in a moment.",
+} as const;
+
 /** The phone place sheet's handle, for keyboards and screen readers. */
 export const SHEET = {
   more: "Show more",

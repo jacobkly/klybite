@@ -625,3 +625,68 @@
   color: var(--text-2);
   font-size: var(--text-footnote);
 }
+
+/* ---- Split view (wide screens) ---- */
+
+@media (min-width: 96rem) {
+  .frame {
+    --split-width: clamp(30rem, 38vw, 46rem);
+  }
+
+  /* The map gives up the right side, so its controls and credit stay visible */
+  .frame[data-split] .map {
+    right: var(--split-width);
+  }
+
+  .frame[data-split] .status,
+  .frame[data-split] .error {
+    left: calc(50% - var(--split-width) / 2);
+  }
+
+  .frame[data-split] .thisArea {
+    left: calc(50% + (var(--panel-width) + var(--bar-inset) - var(--split-width)) / 2);
+  }
+}
+
+.split {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-map-chrome);
+  display: flex;
+  flex-direction: column;
+  width: var(--split-width);
+  border-left: 1px solid var(--hairline);
+  background: var(--surface);
+  animation: splitIn var(--dur-view) var(--ease-out);
+}
+
+.splitBar {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3) var(--gutter);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.splitBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.splitNote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--gutter);
+}
+
+@keyframes splitIn {
+  from {
+    opacity: 0;
+    transform: translateX(var(--space-6));
+  }
+}

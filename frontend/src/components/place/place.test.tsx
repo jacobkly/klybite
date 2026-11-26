@@ -56,6 +56,17 @@ describe("PlaceView", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("offers the map views on the full page, and drops them when condensed", async () => {
+    const b = await bundle(IDS.a);
+    const { unmount } = render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByRole("navigation", { name: "Place view" })).toBeInTheDocument();
+    unmount();
+
+    const { container } = render(<PlaceView bundle={b} now={NOW} condensed />);
+    expect(screen.queryByRole("navigation", { name: "Place view" })).not.toBeInTheDocument();
+    expect(container.querySelector("article")).toHaveAttribute("data-condensed");
+  });
+
   it("shows the address and type in the header", async () => {
     render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
     const header = screen.getByRole("heading", { level: 1 }).closest("header")!;

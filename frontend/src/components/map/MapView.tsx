@@ -3,7 +3,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapLibre, MapGeoJSONFeature, PointLike, StyleSpecification } from "maplibre-gl";
 import type { FeatureCollection, Point } from "geojson";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { isBusy } from "@/lib/api";
 import { clientApi } from "@/lib/api-client";
 import { BUSY_RETRY_MS, JURISDICTION } from "@/lib/config";
@@ -22,9 +22,10 @@ import {
 import { type MapData, buildMapData } from "@/lib/map-data";
 import { BASEMAP_URL, type Style, quietStyle } from "@/lib/map-style";
 import { type Pin, decodePins } from "@/lib/pins";
+import { placeLinkId } from "@/lib/place-link";
 import { MAX_QUERY, cleanQuery } from "@/lib/search";
 import type { PlaceSummary } from "@/lib/types";
-import { DESKTOP, PHONE, useMedia } from "@/lib/use-media";
+import { DESKTOP, PHONE, WIDE, useMedia } from "@/lib/use-media";
 import { detentTop, pinOffset } from "@/lib/sheet";
 import {
   DEFAULT_COLORS,
@@ -34,6 +35,7 @@ import {
   NO_SELECTION,
   PLACE_ZOOM,
   SOURCE,
+  inView,
   pinLayers,
   selectedFeature,
   sources,
@@ -45,6 +47,7 @@ import { HoverCard, PinPreview, StackPanel } from "./MapPanels";
 import { addPinImages, bodyFont, readPinColors } from "./pin-images";
 import { PlaceSheet } from "./PlaceSheet";
 import { RESULTS_LIST, ResultsPanel } from "./ResultsPanel";
+import { SplitPlace } from "./SplitPlace";
 import { useMapSearch } from "./useMapSearch";
 import styles from "./map.module.css";
 
@@ -68,6 +71,8 @@ type Props = {
   initialQuery?: string;
   /** When the source data last changed, for the credit under search results. */
   updated?: string | null;
+  /** A wide screen shows the place's card instead of the split, from `view=map`. */
+  mapOnly?: boolean;
 };
 
 /**
@@ -81,6 +86,7 @@ export function MapView({
   officialLabels = {},
   initialQuery = "",
   updated = null,
+  mapOnly = false,
 }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -95,7 +101,10 @@ export function MapView({
   const [pins, setPins] = useState<Pin[] | null>(null);
   const [filters, setFilters] = useState(initialFilters);
   const [sheet, setSheet] = useState(openFilters);
-  const [selected, setSelected] = useState<Pin | null>(null);
+  /** The open place. Usually a pin, but a wide screen can open one the map can't show. */
+  const [selectedId, setSelectedId] = useState(initialId);
+  /** Wide screens open places beside the map, unless someone picked map only. */
+  const [split, setSplit] = useState(!mapOnly);
   const [stack, setStack] = useState<Pin[] | null>(null);
   const [hover, setHover] = useState<Hover | null>(null);
   const [query, setQuery] = useState(() => cleanQuery(initialQuery));
@@ -105,13 +114,17 @@ export function MapView({
   const [moved, setMoved] = useState(false);
   const phone = useMedia(PHONE);
   const desktop = useMedia(DESKTOP);
+  const wide = useMedia(WIDE);
   const { search, run, clear } = useMapSearch();
-  const closeSelected = useCallback(() => setSelected(null), []);
+  const closeSelected = useCallback(() => setSelectedId(null), []);
 
   // On a desktop, search shows its results in a panel and the map shows only their pins.
   const searching = desktop ? search : null;
   const results = searching && searching.places.length > 0 ? searching.places : null;
   const byId = useMemo(() => new Map((pins ?? []).map((p) => [p.id, p])), [pins]);
+  const selected = (selectedId && byId.get(selectedId)) || null;
+  const splitId = wide && split ? selectedId : null;
+  const splitOpen = splitId !== null;
   const resultFacts = useCallback(
     (r: PlaceSummary) => {
       const pin = byId.get(r.id);
@@ -190,7 +203,6 @@ export function MapView({
         for (const [id, source] of Object.entries(sources(buildMapData([]), CREDIT))) m.addSource(id, source);
         for (const layer of pinLayers(colors)) m.addLayer(layer);
         setStatus("ready");
-        if (initial) setSelected(initial);
       });
 
       wire(m);
@@ -211,10 +223,10 @@ export function MapView({
         const props = hit?.properties ?? {};
         const data = dataRef.current;
         if (!hit || !data) {
-          setSelected(null);
+          setSelectedId(null);
           setStack(null);
         } else if (props.stack) {
-          setSelected(null);
+          setSelectedId(null);
           setStack(data.stacks.get(String(props.stack)) ?? null);
         } else if (hit.layer.id === LAYER.clusters) {
           // Zoom in until the cluster splits apart.
@@ -227,7 +239,7 @@ export function MapView({
           const pin = data.byId.get(String(props.pid));
           if (pin) {
             setStack(null);
-            setSelected(pin);
+            setSelectedId(pin.id);
           }
         }
       });
@@ -302,12 +314,42 @@ export function MapView({
     if (status !== "ready") return;
     const source = mapRef.current?.getSource<GeoJSONSource>(SOURCE.selected);
     source?.setData(selected ? selectedFeature(selected) : NO_SELECTION);
-
-    const url = new URL(window.location.href);
-    if (selected) url.searchParams.set("p", selected.id);
-    else url.searchParams.delete("p");
-    window.history.replaceState(window.history.state, "", url);
   }, [selected, status]);
+
+  // The URL keeps the open place, and map only on a wide screen. A place with no pin and no
+  // split has nothing on screen, so it's left out.
+  const shownId = splitId ?? selected?.id ?? null;
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (shownId) url.searchParams.set("p", shownId);
+    else url.searchParams.delete("p");
+    if (shownId && wide && !split) url.searchParams.set("view", "map");
+    else url.searchParams.delete("view");
+    window.history.replaceState(window.history.state, "", url);
+  }, [shownId, wide, split]);
+
+  // The map gets narrower when a place opens beside it. Keep what's on its left edge in place,
+  // so the map doesn't jump under the search panel.
+  useLayoutEffect(() => {
+    const m = mapRef.current;
+    if (status !== "ready" || !m) return;
+    const before = m.getCanvas().clientWidth;
+    m.resize();
+    const after = m.getCanvas().clientWidth;
+    if (after !== before) m.panBy([(after - before) / 2, 0], { duration: 0 });
+  }, [splitOpen, status]);
+
+  // A place opened beside the map comes into view when it's hidden. Otherwise the map stays put.
+  useEffect(() => {
+    const m = mapRef.current;
+    const pin = splitId ? byId.get(splitId) : undefined;
+    if (status !== "ready" || !m || !pin) return;
+    const frame = m.getContainer();
+    const left = panel.current ? panel.current.getBoundingClientRect().right - frame.getBoundingClientRect().left : 0;
+    const size = { width: frame.clientWidth, height: frame.clientHeight };
+    if (inView(m.project([pin.lng, pin.lat]), size, left)) return;
+    m.easeTo({ center: [pin.lng, pin.lat], offset: [left / 2, 0], duration: 400 });
+  }, [splitId, byId, status]);
 
   // On a phone the sheet covers the bottom 70%, so bring the pin into the map left above it.
   useEffect(() => {
@@ -368,7 +410,7 @@ export function MapView({
 
   const submit = useCallback(
     (raw: string) => {
-      setSelected(null);
+      setSelectedId(null);
       setStack(null);
       setLifted(null);
       setMoved(false);
@@ -393,23 +435,40 @@ export function MapView({
     void run(searching.q, { lat, lng });
   }, [run, searching]);
 
-  // Escape closes the card or the list.
+  // Map only keeps the pin and its card. A place with no pin has nothing left to show.
+  const showMapOnly = useCallback(() => {
+    setSplit(false);
+    if (!selected) setSelectedId(null);
+  }, [selected]);
+
+  // Escape closes the card, the list or the place beside the map.
   useEffect(() => {
-    if (!selected && !stack) return;
+    if (!selectedId && !stack) return;
     function onKey(e: KeyboardEvent) {
       if (e.key !== "Escape") return;
-      setSelected(null);
+      setSelectedId(null);
       setStack(null);
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [selected, stack]);
+  }, [selectedId, stack]);
 
   return (
     <div
       className={styles.frame}
       data-sheet={(phone && selected !== null) || undefined}
       data-results={searching ? true : undefined}
+      data-split={splitOpen || undefined}
+      // On a wide screen, a link to a place opens it beside the map instead of leaving it.
+      // This runs before the link's own click, so the link sees it handled.
+      onClickCapture={(e) => {
+        const id = wide ? placeLinkId(e) : null;
+        if (!id) return;
+        e.preventDefault();
+        setSelectedId(id);
+        setStack(null);
+        setSplit(true);
+      }}
     >
       <div ref={box} className={styles.map} role="region" aria-label={MAP.title} />
 
@@ -488,7 +547,7 @@ export function MapView({
           ref={panel}
           search={searching}
           places={shownResults}
-          active={hover?.pin.id ?? selected?.id ?? null}
+          active={hover?.pin.id ?? selectedId}
           updated={updated}
           onHover={setLifted}
           onClose={closeSearch}
@@ -530,11 +589,13 @@ export function MapView({
 
       {hover && hover.pin.id !== selected?.id && <HoverCard pin={hover.pin} x={hover.x} y={hover.y} />}
       {selected &&
+        !splitOpen &&
         (phone ? (
           <PlaceSheet key={selected.id} pin={selected} onClose={closeSelected} />
         ) : (
           <PinPreview key={selected.id} pin={selected} onClose={closeSelected} />
         ))}
+      {splitId && <SplitPlace id={splitId} onMap={showMapOnly} />}
       {stack && <StackPanel key={stack[0]?.id} pins={stack} onClose={() => setStack(null)} />}
 
       {sheet && pins && (

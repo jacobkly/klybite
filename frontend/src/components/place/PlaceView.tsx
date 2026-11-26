@@ -34,13 +34,21 @@ import { Block } from "./Block";
 import { History } from "./History";
 import { PlaceRow } from "./PlaceRow";
 import { TierMix } from "./TierMix";
+import { ViewSwitch } from "./ViewSwitch";
 import styles from "./place.module.css";
+
+type Props = {
+  bundle: PlaceBundle;
+  now?: Date;
+  /** One column, for the split view beside the map. The split has its own view switch. */
+  condensed?: boolean;
+};
 
 /**
  * The full place page (S5). Closure first, then who and where, then the rating and what to do
  * next, then the evidence.
  */
-export function PlaceView({ bundle, now }: { bundle: PlaceBundle; now?: Date }) {
+export function PlaceView({ bundle, now, condensed = false }: Props) {
   const { place, inspections, nearby, similar, area, closedOn, attribution } = bundle;
   const rating = ratingFromPlace(place);
   const maps = mapsLinks(place);
@@ -50,12 +58,14 @@ export function PlaceView({ bundle, now }: { bundle: PlaceBundle; now?: Date }) 
   const alike = (similar?.same_type_nearby ?? []).filter((p) => !nearbyIds.has(p.id)).slice(0, 3);
 
   return (
-    <article className={styles.page}>
+    <article className={styles.page} data-condensed={condensed || undefined}>
       {rating.recentlyClosed && (
         <div className={styles.banner}>
           <ClosureBanner closedOn={closedOn} officialUrl={place.links.official ?? null} />
         </div>
       )}
+      {/* After the closure banner, which always comes first */}
+      {!condensed && <ViewSwitch id={place.id} current="page" />}
       {place.source.stale && (
         <p role="status" className={styles.stale}>
           <InfoIcon size={16} />
