@@ -1,3 +1,4 @@
+/* Dead ends: the not found page, and the error page (app/error.tsx). */
 .wrap {
   max-width: var(--reading-width);
   margin: 0 auto;
@@ -56,4 +57,19 @@
   min-height: var(--tap);
   margin-top: var(--space-4);
   font-weight: var(--weight-label);
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-top: var(--space-8);
+  padding: 0 var(--space-6);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: var(--weight-label);
+  cursor: pointer;
 }

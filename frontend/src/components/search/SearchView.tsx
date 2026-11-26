@@ -12,6 +12,7 @@ import {
   SEARCH,
   activeFilters,
   attributionLine,
+  errorLine,
   resultCount,
   searchEmpty,
 } from "@/lib/copy";
@@ -75,7 +76,8 @@ export function SearchView(props: Props) {
   );
   const shown = useRef(result?.q ?? "");
   const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(props.initialFailed);
+  /** What to say when the last search failed, or null. */
+  const [failed, setFailed] = useState<string | null>(props.initialFailed ? SEARCH.failed : null);
   const [filters, setFilters] = useState(props.initialFilters);
   const [sheet, setSheet] = useState(props.openFilters && Boolean(props.initialResults?.length));
   const [here, setHere] = useState<Here | null>(null);
@@ -87,7 +89,7 @@ export function SearchView(props: Props) {
     if (!q) {
       setResult(null);
       setLoading(false);
-      setFailed(false);
+      setFailed(null);
       return;
     }
     setLoading(true);
@@ -100,10 +102,10 @@ export function SearchView(props: Props) {
       ]);
       if (id !== latest.current) return;
       setResult({ q, places: found.data, areas: near?.data ?? [] });
-      setFailed(false);
-    } catch {
+      setFailed(null);
+    } catch (err) {
       if (id !== latest.current) return;
-      setFailed(true);
+      setFailed(errorLine(err, SEARCH.failed));
     } finally {
       if (id === latest.current) setLoading(false);
     }
@@ -231,7 +233,7 @@ export function SearchView(props: Props) {
       <div className={styles.content} aria-busy={loading}>
         {failed && (
           <p role="alert" className={styles.notice}>
-            {SEARCH.failed}
+            {failed}
           </p>
         )}
 

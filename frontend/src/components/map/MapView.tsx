@@ -4,9 +4,10 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapLibre, MapGeoJSONFeature, PointLike, StyleSpecification } from "maplibre-gl";
 import type { FeatureCollection, Point } from "geojson";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { isBusy } from "@/lib/api";
 import { clientApi } from "@/lib/api-client";
-import { JURISDICTION } from "@/lib/config";
-import { CLEAR_FILTERS, FILTERS, MAP, NO_FILTER_RESULTS, SEARCH, activeFilters } from "@/lib/copy";
+import { BUSY_RETRY_MS, JURISDICTION } from "@/lib/config";
+import { BUSY, CLEAR_FILTERS, FILTERS, MAP, NO_FILTER_RESULTS, SEARCH, activeFilters } from "@/lib/copy";
 import {
   type Filters,
   MAP_DIMS,
@@ -40,7 +41,7 @@ import { addPinImages, bodyFont, readPinColors } from "./pin-images";
 import { PlaceSheet } from "./PlaceSheet";
 import styles from "./map.module.css";
 
-type Status = "loading" | "ready" | "error";
+type Status = "loading" | "ready" | "error" | "busy";
 type Hover = { pin: Pin; x: number; y: number };
 
 /** Taps get a little slack around each pin, so small dots are easy to hit. */
@@ -197,8 +198,8 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
       m.on("movestart", () => setHover(null));
     }
 
-    start(el).catch(() => {
-      if (!cancelled) setStatus("error");
+    start(el).catch((err: unknown) => {
+      if (!cancelled) setStatus(isBusy(err) ? "busy" : "error");
     });
 
     return () => {
@@ -208,6 +209,18 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
       dataRef.current = null;
     };
   }, [attempt]);
+
+  const retry = useCallback(() => {
+    setStatus("loading");
+    setAttempt((a) => a + 1);
+  }, []);
+
+  // The API asked us to slow down, so wait a while and try again without being asked.
+  useEffect(() => {
+    if (status !== "busy") return;
+    const timer = setTimeout(retry, BUSY_RETRY_MS);
+    return () => clearTimeout(timer);
+  }, [status, retry]);
 
   // The map draws whatever the filters let through.
   useEffect(() => {
@@ -322,17 +335,10 @@ export function MapView({ initialId, initialFilters = NO_FILTERS, openFilters = 
         </p>
       )}
 
-      {status === "error" && (
+      {(status === "error" || status === "busy") && (
         <div role="alert" className={styles.error}>
-          <p>{MAP.failed}</p>
-          <button
-            type="button"
-            className={styles.retry}
-            onClick={() => {
-              setStatus("loading");
-              setAttempt((a) => a + 1);
-            }}
-          >
+          <p>{status === "busy" ? BUSY : MAP.failed}</p>
+          <button type="button" className={styles.retry} onClick={retry}>
             {MAP.retry}
           </button>
         </div>

@@ -34,3 +34,6 @@ export const JURISDICTION = "us-wa-king";
 /** The public repo, for the methodology and the code. */
 export const REPO_URL = "https://github.com/jacobkly/klybite";
 export const METHODOLOGY_URL = `${REPO_URL}/blob/main/documentation/methodology.md`;
+
+/** After the quiet retries run out, a busy screen tries once more on its own after this long. */
+export const BUSY_RETRY_MS = 30_000;

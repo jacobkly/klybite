@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { clientApi } from "@/lib/api-client";
-import { PLAIN_PENDING, SEVERITY } from "@/lib/copy";
+import { PLAIN_PENDING, SEVERITY, errorLine } from "@/lib/copy";
 import { formatDate, inspectionType } from "@/lib/format";
 import type { Inspection, InspectionPage, Violation } from "@/lib/types";
 import { ChevronIcon, CriticalIcon, MinorIcon } from "../icons";
@@ -10,6 +10,8 @@ import { ClosedTag } from "../rating/Closure";
 import styles from "./History.module.css";
 
 type Loader = (cursor: string) => Promise<InspectionPage>;
+
+const MORE_FAILED = "Couldn't load more. Try again.";
 
 /**
  * Inspection history, newest first. Every result is shown as King County published it.
@@ -27,12 +29,13 @@ export function History({
   const [rows, setRows] = useState<Inspection[]>(initial.data);
   const [cursor, setCursor] = useState<string | null>(initial.next_cursor);
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  /** What to say when the last load failed, or null. */
+  const [failed, setFailed] = useState<string | null>(null);
 
   async function more() {
     if (!cursor) return;
     setBusy(true);
-    setFailed(false);
+    setFailed(null);
     try {
       const page = await (load ?? ((c: string) => clientApi.placeInspections(placeId, c)))(cursor);
       const seen = new Set(rows.map((r) => r.id));
@@ -40,8 +43,8 @@ export function History({
       setRows((prev) => [...prev, ...fresh]);
       // A page with nothing new means we've reached the end, even if it offers a cursor.
       setCursor(fresh.length > 0 ? page.next_cursor : null);
-    } catch {
-      setFailed(true);
+    } catch (err) {
+      setFailed(errorLine(err, MORE_FAILED));
     } finally {
       setBusy(false);
     }
@@ -56,7 +59,7 @@ export function History({
           <InspectionItem key={row.id} inspection={row} open={i === 0} />
         ))}
       </ol>
-      {failed && <p className={styles.error}>Couldn&apos;t load more. Try again.</p>}
+      {failed && <p className={styles.error}>{failed}</p>}
       {cursor && (
         <button type="button" className={styles.more} onClick={more} disabled={busy} aria-busy={busy}>
           {busy ? "Loading…" : "Show older inspections"}

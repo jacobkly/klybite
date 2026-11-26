@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import areaSample from "@samples/area-search.json";
 import emptySample from "@samples/search-no-results.json";
 import searchSample from "@samples/search.json";
+import { ApiError } from "@/lib/api";
 import { NO_FILTERS } from "@/lib/filters";
 import type { AreaRef, PlaceSummary } from "@/lib/types";
 import { SearchView } from "./SearchView";
@@ -140,5 +141,20 @@ describe("SearchView", () => {
   it("says so when search fails", () => {
     view({ initialQuery: "pho", initialResults: null, initialFailed: true });
     expect(screen.getByRole("alert")).toHaveTextContent("Search isn't working right now.");
+  });
+
+  it("says Klybite is busy when the API is rate limiting", async () => {
+    search.mockRejectedValue(new ApiError({ type: "about:blank", title: "Too Many Requests", status: 429 }));
+    vi.useFakeTimers();
+    try {
+      view();
+      fireEvent.change(screen.getByRole("searchbox", { name: "Search for a place" }), { target: { value: "tacos" } });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(400);
+      });
+      expect(screen.getByRole("alert")).toHaveTextContent("Klybite is busy right now. Try again in a minute.");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

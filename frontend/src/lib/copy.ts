@@ -1,5 +1,6 @@
 // Every user-facing sentence that depends on data lives here, so the tone stays consistent.
 // Rules: plain and short, no em dashes, no semicolons, never oversell, point to the official record.
+import { isBusy } from "./api";
 import { ageLong, formatDate, formatMonth, isAgeFlagged, yearOf } from "./format";
 import type { Tier } from "./types";
 
@@ -114,6 +115,20 @@ export const PLAIN_PENDING = "A plain-language explanation is on the way.";
 export const STALE_BANNER = "King County hasn't updated in a few days. Ratings may be behind.";
 export const BUSY = "Klybite is busy right now. Try again in a minute.";
 export const OFFLINE = "You're offline. Showing what's already loaded.";
+
+/** What to say when a request fails: the busy line for a 429, otherwise the usual line for that spot. */
+export function errorLine(err: unknown, fallback: string): string {
+  return isBusy(err) ? BUSY : fallback;
+}
+
+/** The page shown when a page throws. */
+export const ERROR_PAGE = {
+  title: "Something went wrong.",
+  body: "This page didn't load. Try again, or come back in a few minutes.",
+  busyTitle: "Klybite is busy right now.",
+  busyBody: "Try again in a minute. This page will also try again on its own.",
+  retry: "Try again",
+} as const;
 export const NO_LOCATION = "No map location";
 export const FOOD_TRUCK_NO_LOCATION = "Mobile food truck";
 export const NO_FILTER_RESULTS = "No places match these filters.";

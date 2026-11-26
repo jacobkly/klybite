@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { OfflineBanner } from "@/components/OfflineBanner";
 import { SITE_URL } from "@/lib/config";
 import "@/styles/globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         {children}
+        <OfflineBanner />
       </body>
     </html>
   );

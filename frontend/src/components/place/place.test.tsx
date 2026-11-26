@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import page2 from "@samples/place-inspections-page-2.json";
 import nearbySample from "@samples/place-tier-a-nearby.json";
-import { createApi } from "@/lib/api";
+import { ApiError, createApi } from "@/lib/api";
 import { PLAIN_PENDING } from "@/lib/copy";
 import { loadPlace, type PlaceBundle } from "@/lib/place-data";
 import { sampleTransport } from "@/lib/samples-fs";
@@ -185,6 +185,21 @@ describe("History", () => {
     expect(load).toHaveBeenCalledWith(b.inspections.next_cursor);
     expect(await screen.findAllByRole("listitem", { name: /inspection|visit/i })).toHaveLength(40);
     expect(screen.queryByRole("button", { name: "Show older inspections" })).not.toBeInTheDocument();
+  });
+
+  it("says why it couldn't load more, and keeps the button", async () => {
+    const b = await bundle(IDS.a);
+    const load = vi
+      .fn<(cursor: string) => Promise<InspectionPage>>()
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new ApiError({ type: "about:blank", title: "Too Many Requests", status: 429 }));
+    render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
+    const more = screen.getByRole("button", { name: "Show older inspections" });
+    await userEvent.click(more);
+    expect(await screen.findByText("Couldn't load more. Try again.")).toBeInTheDocument();
+    await userEvent.click(more);
+    expect(await screen.findByText("Klybite is busy right now. Try again in a minute.")).toBeInTheDocument();
+    expect(screen.queryByText("Couldn't load more. Try again.")).not.toBeInTheDocument();
   });
 
   it("ignores rows it already has", async () => {

@@ -25,19 +25,69 @@ import type {
   ViolationCatalogEnvelope,
 } from "./types";
 
-/** Takes a path under /v1 (like `/places/k7gvt5uz`) and returns the status and parsed body. */
-export type Transport = (path: string) => Promise<{ status: number; body: unknown }>;
+/**
+ * Takes a path under /v1 (like `/places/k7gvt5uz`) and returns the status and parsed body.
+ * `retryAfter` is the Retry-After header in seconds, when the API sent one.
+ */
+export type Transport = (path: string) => Promise<{ status: number; body: unknown; retryAfter?: number }>;
+
+/**
+ * Set on a 429. Next keeps a digest that's already there, and the digest is the one thing that
+ * reaches error.tsx from the server in production, so this is how the page knows it was "busy".
+ */
+export const BUSY_DIGEST = "klybite-busy";
 
 export class ApiError extends Error {
   readonly status: number;
   readonly problem: Problem;
+  readonly digest?: string;
 
   constructor(problem: Problem) {
     super(problem.detail ?? problem.title);
     this.name = "ApiError";
     this.status = problem.status;
     this.problem = problem;
+    if (problem.status === 429) this.digest = BUSY_DIGEST;
   }
+}
+
+/** True when the API is rate limiting us, whether the error was thrown here or on the server. */
+export function isBusy(err: unknown): boolean {
+  if (err instanceof ApiError) return err.status === 429;
+  return typeof err === "object" && err !== null && (err as { digest?: unknown }).digest === BUSY_DIGEST;
+}
+
+type RetryOptions = {
+  /** Every try, the first one included. */
+  tries: number;
+  /** The longest single wait in ms. If the API asks for longer, give up now instead. */
+  maxWait: number;
+  sleep?: (ms: number) => Promise<void>;
+};
+
+const BACKOFF_MS = 500;
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** Retries a 429 quietly. Waits as long as the API asks, or backs off, then hands back the last reply. */
+export function retryOnBusy(transport: Transport, { tries, maxWait, sleep = wait }: RetryOptions): Transport {
+  return async (path) => {
+    for (let attempt = 1; ; attempt++) {
+      const res = await transport(path);
+      if (res.status !== 429 || attempt >= tries) return res;
+      const ms = res.retryAfter !== undefined ? res.retryAfter * 1000 : BACKOFF_MS * 2 ** (attempt - 1);
+      if (ms > maxWait) return res;
+      await sleep(ms);
+    }
+  };
+}
+
+/** Reads a Retry-After header, which is either seconds or a date. */
+export function parseRetryAfter(value: string | null, now = Date.now()): number | undefined {
+  if (!value) return undefined;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds)) return Math.max(0, seconds);
+  const at = Date.parse(value);
+  return Number.isNaN(at) ? undefined : Math.max(0, (at - now) / 1000);
 }
 
 type Params = Record<string, string | number | boolean | null | undefined>;
@@ -117,6 +167,6 @@ export function fetchTransport(base: string, init: RequestInit = {}): Transport 
     });
     const type = res.headers.get("content-type") ?? "";
     const body: unknown = type.includes("json") ? await res.json() : await res.text();
-    return { status: res.status, body };
+    return { status: res.status, body, retryAfter: parseRetryAfter(res.headers.get("retry-after")) };
   };
 }
