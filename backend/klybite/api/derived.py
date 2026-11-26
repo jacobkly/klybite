@@ -53,7 +53,8 @@ async def _jurisdiction(conn, slug: str):
 # $2 lat, $3 lng of the place we start from
 _ORIGIN = "st_setsrid(st_makepoint($3, $2), 4326)::geography"
 # Sphere distance, the same one the <-> index order uses. The default spheroid
-# distance can differ by a few meters and put a farther place first.
+# distance can differ by a few meters and put a farther place first. Places at the same
+# spot, like a food court, go in public ID order so the list is the same every time.
 DISTANCE = f"st_distance(e.geom, {_ORIGIN}, false) as distance_m,"
 
 
@@ -75,7 +76,7 @@ async def nearby(
             + f"""
             where e.geom is not null and e.id <> $4 and {OPEN}
               and ($5::text is null or e.establishment_type = $5)
-            order by e.geom <-> {_ORIGIN}
+            order by e.geom <-> {_ORIGIN}, e.public_id
             limit $6
             """,
             METHOD,
@@ -108,7 +109,9 @@ async def similar(pid: str, conn: Conn, response: Response, limit: Limit = 5) ->
             """
         )
         args = [METHOD, r["lat"], r["lng"], r["id"], r["establishment_type"], limit]
-        same = await conn.fetch(base + f" order by e.geom <-> {_ORIGIN} limit $6", *args)
+        same = await conn.fetch(
+            base + f" order by e.geom <-> {_ORIGIN}, e.public_id limit $6", *args
+        )
 
         # Better: a strictly better tier. An A place compares on red points instead.
         # A place that isn't rated yet gets A places.

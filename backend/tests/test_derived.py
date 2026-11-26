@@ -93,6 +93,23 @@ async def test_local_context_counts_tiers_within_500_m(api, mapped, monkeypatch)
     assert alone["local_context"] is None
 
 
+async def test_places_at_the_same_spot_keep_one_order(api, mapped, db):
+    """Two places in one building are the same distance away. They used to come back in
+    whatever order Postgres found them, so the list and its ETag could change."""
+    await db.execute(
+        "update establishment set geom = (select geom from establishment where public_id = $1) "
+        "where public_id = $2",
+        mapped[SEVEN_ELEVEN],
+        mapped[OLD_FIFTH],
+    )
+    pair = sorted([mapped[OLD_FIFTH], mapped[SEVEN_ELEVEN]])
+    for _ in range(3):
+        near = (await api.get(f"/v1/places/{mapped[SCOOTERS]}/nearby")).json()["data"]
+        assert ids_of(near)[1:3] == pair
+        same = (await api.get(f"/v1/places/{mapped[SCOOTERS]}/similar")).json()["data"]
+        assert ids_of(same["same_type_nearby"]) == pair
+
+
 async def test_nearby_without_a_location_is_empty(api, mapped):
     r = await api.get(f"/v1/places/{mapped[ZOUAVE]}/nearby")
     assert r.status_code == 200 and r.json()["data"] == []
