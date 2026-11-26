@@ -1,0 +1,92 @@
+# Klybite web: build plan and handoff
+
+Nov 25, 2026. This replaces the planned `docs/handoffs/frontend-build-agent.md`. Jacob chose on Nov 25 to skip the throwaway mockup directions and build the real app straight from the locked brief, so this file is both the build plan and the handoff for whoever picks the frontend up next.
+
+## Read first
+
+1. `design/design-brief.md`, the locked brief. Source of truth for look and behaviour.
+2. `docs/frontend-data-contract.md` (v1.6 or later, private). Source of truth for data.
+3. `documentation/api/README.md`, `openapi.json` and `samples/`.
+4. `CLAUDE.md` (and `CLAUDE.local.md` if you have it).
+
+## Ground rules
+
+- Next.js App Router and TypeScript in `frontend/`. npm. Dev server on **port 3001**, since 3000 is often taken. Set `KLYBITE_WEB_URL` and `KLYBITE_WEB_ORIGINS` for the API to match.
+- Lean. CSS Modules plus one token file (`src/styles/tokens.css`). No Tailwind, no component kit, no state library.
+- MapLibre GL JS with OpenFreeMap vector tiles. No paid service, no key, no analytics.
+- Public data is fetched without credentials. Cookies only ever go to `/v1/auth/*`. There's no sign-in UI yet because accounts don't own anything.
+- Data source switch: `KLYBITE_API_URL` (server) and `NEXT_PUBLIC_KLYBITE_API_URL` (browser). Unset means the local API at `http://localhost:8000/v1`. The value `samples` serves `documentation/api/samples/` through a built-in mock route, for previews with no API.
+- Show official results exactly as published, next to Klybite's. Hide, don't guess. Attribution on every data view. "© OpenStreetMap" always visible on the map.
+- Copy: plain and short. No em dashes or semicolons in app text. A test checks the copy module.
+- Tests: Vitest and Testing Library. Every formatter, URL builder and copy rule has a unit test. Fixtures come from `documentation/api/samples/`.
+
+## Defaults for the brief's open questions
+
+The brief left four things to "decide by seeing the directions". Without mockups these are the defaults. Each one lives in the token file or a single component, so changing it is cheap.
+
+| Open question | Default | Where to change |
+| --- | --- | --- |
+| Tier colors, muted vs monochrome | Muted: soft green A, olive B, amber C, brick D. NEW and UNRATED neutral | `src/styles/tokens.css` |
+| Klybite shape | Rounded square, so it never reads as an official round placard | `TierBadge`, map pin images |
+| Ratings-differ copy | The short line, plus the facts we have (routine inspections used, average red points) | `src/lib/copy.ts` |
+| Cluster "has a C or D" hint | Not shown, since it would sit on almost every cluster. Recent closures are never clustered and always draw on top instead | `src/components/map/layers.ts` |
+
+## Build order
+
+Each task is a vertical slice with tests and its own commit.
+
+| # | Task | Done when |
+| --- | --- | --- |
+| F1 | Scaffold: Next.js, TypeScript, ESLint, Vitest, port 3001, CI job | lint, typecheck, test and build pass locally |
+| F2 | Data layer: types from OpenAPI, typed client, sample-backed mock route, problem+json errors | Client tests pass on sample fixtures. The mock route serves every URL in `index.json` |
+| F3 | Theme and formatting: tokens, Inter, base styles, date, distance, age, name and percentile helpers, copy module | Formatter and copy tests pass |
+| F4 | Rating components: tier badge in four sizes, official line, percentile, trend, confidence, NEW, age flag, closure banner, screen reader sentence | Component tests for every tier sample |
+| F5 | Place page S5, server rendered: header, rating hero, action row, local context, history with violations and paging, nearby, similar, chain, area, source | All 10 sample places render. 404 page works |
+| F6 | Directions: platform-aware links, iPhone "Open in" sheet, choice remembered on the device | URL and platform tests. No button without a location |
+| F7 | Map S1 and S2: quiet basemap, pin snapshot, clusters, dots then letter badges, closures on top, selection, desktop hover card, stacked list | Pin parsing tests, manual check in a browser |
+| F8 | Phone: search-first home over a static map, place sheet at 70% and full | Manual check at 390 px |
+| F9 | Search S3 and filters S4 with counts | Search and filter logic tests |
+| F10 | Share page S12 with Open Graph tags | Metadata test |
+| F11 | Chain S7, area S8, feeds S9, about S10, report S11 (links to King County until corrections exist) | Each renders from samples |
+| F12 | States and big screens: stale banner, offline, 429, skeletons, split view, tablet and ultrawide | Manual check at four widths |
+
+## Routes and endpoints
+
+| Screen | Route | Endpoints |
+| --- | --- | --- |
+| S1 Map | `/map` | `/pins/us-wa-king`, `/jurisdictions` |
+| S2 Pin preview | inside `/map` | `/places/{id}/summary` |
+| S3 Search | `/search?q=` and inside the map | `/search`, `/areas?q=` |
+| S4 Filters | inside the map | `/facets` |
+| S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/similar` |
+| S6 Inspection | inline on S5 | from S5 |
+| S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` |
+| S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}` |
+| S9 Feeds | `/discover` | `/feeds` |
+| S10 About | `/about` | `/jurisdictions` |
+| S11 Report | `/p/{id}/report` | none yet, `POST /corrections` isn't built |
+| S12 Share | `/r/{id}` | `/places/{id}` |
+
+## Known gaps
+
+- `GET /v1/pins?bbox`, `/v1/methodology` and `POST /v1/corrections` aren't built. The map uses the snapshot, About uses the repo docs, Report links to King County.
+- No "permanently closed" status in the data yet. Flag `2` is hidden if it ever shows up.
+- The server deploy (T32) hasn't started. Vercel previews use `samples`.
+- Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.
+
+## Progress
+
+Ticked as each task lands.
+
+- [x] F1 Scaffold
+- [ ] F2 Data layer
+- [ ] F3 Theme and formatting
+- [ ] F4 Rating components
+- [ ] F5 Place page
+- [ ] F6 Directions
+- [ ] F7 Map
+- [ ] F8 Phone home and sheet
+- [ ] F9 Search and filters
+- [ ] F10 Share page
+- [ ] F11 Chain, area, feeds, about, report
+- [ ] F12 States and big screens

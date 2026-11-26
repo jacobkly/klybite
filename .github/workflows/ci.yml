@@ -42,3 +42,25 @@ jobs:
         working-directory: backend
       - run: uv run pytest
         working-directory: backend
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      # No API server in CI. The app reads the saved samples in documentation/api.
+      KLYBITE_API_URL: samples
+      NEXT_PUBLIC_KLYBITE_API_URL: samples
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
