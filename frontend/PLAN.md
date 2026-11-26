@@ -79,7 +79,7 @@ Each task is a vertical slice with tests and its own commit.
 Ticked as each task lands.
 
 - [x] F1 Scaffold
-- [ ] F2 Data layer
+- [x] F2 Data layer
 - [ ] F3 Theme and formatting
 - [ ] F4 Rating components
 - [ ] F5 Place page
