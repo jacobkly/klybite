@@ -1,0 +1,283 @@
+{
+  "data": {
+    "same_type_nearby": [
+      {
+        "id": "ktii7dh7",
+        "name": "UNIVERSITY INN",
+        "display_name": "University Inn",
+        "address": {
+          "line1": "4140 ROOSEVELT WAY NE",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.657744,
+          "lng": -122.317713,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2011-12-01",
+        "last_inspection_date": "2026-01-22",
+        "distance_m": 11
+      },
+      {
+        "id": "k3lvxobr",
+        "name": "LITTLE DUCK KITCHEN",
+        "display_name": "Little Duck Kitchen",
+        "address": {
+          "line1": "4100 ROOSEVELT WAY NE, B",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.656943,
+          "lng": -122.317733,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 6
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2021-10-11",
+        "last_inspection_date": "2026-11-09",
+        "distance_m": 78
+      },
+      {
+        "id": "k2kq2txe",
+        "name": "INSOMNIA COOKIES OPERATORS LLC",
+        "display_name": "Insomnia Cookies Operators LLC",
+        "address": {
+          "line1": "4220 12th AVE NE, MR-2",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.658676,
+          "lng": -122.315427,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2024-10-03",
+        "last_inspection_date": "2026-08-13",
+        "distance_m": 206
+      },
+      {
+        "id": "k5dpynq4",
+        "name": "WATERTOWN",
+        "display_name": "Watertown",
+        "address": {
+          "line1": "4242 ROOSEVELT WAY NE",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.65951,
+          "lng": -122.317667,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-04-21",
+        "last_inspection_date": "2026-01-22",
+        "distance_m": 207
+      },
+      {
+        "id": "kskefcj4",
+        "name": "TRINITY MARKET & DELI",
+        "display_name": "Trinity Market & Deli",
+        "address": {
+          "line1": "4301 ROOSEVELT WAY NE",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.659512,
+          "lng": -122.317837,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 18
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2015-10-09",
+        "last_inspection_date": "2026-09-28",
+        "distance_m": 208
+      }
+    ],
+    "better_nearby": [
+      {
+        "id": "ktii7dh7",
+        "name": "UNIVERSITY INN",
+        "display_name": "University Inn",
+        "address": {
+          "line1": "4140 ROOSEVELT WAY NE",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.657744,
+          "lng": -122.317713,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2011-12-01",
+        "last_inspection_date": "2026-01-22",
+        "distance_m": 11
+      },
+      {
+        "id": "k2kq2txe",
+        "name": "INSOMNIA COOKIES OPERATORS LLC",
+        "display_name": "Insomnia Cookies Operators LLC",
+        "address": {
+          "line1": "4220 12th AVE NE, MR-2",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.658676,
+          "lng": -122.315427,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2024-10-03",
+        "last_inspection_date": "2026-08-13",
+        "distance_m": 206
+      },
+      {
+        "id": "k5dpynq4",
+        "name": "WATERTOWN",
+        "display_name": "Watertown",
+        "address": {
+          "line1": "4242 ROOSEVELT WAY NE",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.65951,
+          "lng": -122.317667,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-04-21",
+        "last_inspection_date": "2026-01-22",
+        "distance_m": 207
+      },
+      {
+        "id": "kry3h4h3",
+        "name": "BIG TIME BREWING CO",
+        "display_name": "Big Time Brewing Co",
+        "address": {
+          "line1": "4133 UNIVERSITY WAY NE",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.657336,
+          "lng": -122.31332,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2015-07-24",
+        "last_inspection_date": "2026-01-02",
+        "distance_m": 331
+      },
+      {
+        "id": "kdsbot2g",
+        "name": "CAFE SOLSTICE",
+        "display_name": "Cafe Solstice",
+        "address": {
+          "line1": "4116 UNIVERSITY WAY NE",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.657111,
+          "lng": -122.313156,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-02-08",
+        "last_inspection_date": "2026-10-02",
+        "distance_m": 347
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

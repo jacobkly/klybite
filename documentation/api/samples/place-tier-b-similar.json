@@ -1,0 +1,283 @@
+{
+  "data": {
+    "same_type_nearby": [
+      {
+        "id": "kiaw65r7",
+        "name": "OCEAN STAR RESTAURANT",
+        "display_name": "Ocean Star Restaurant",
+        "address": {
+          "line1": "605 7TH AVE S",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.597422,
+          "lng": -122.323844,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Rating Not Available",
+          "rank": null
+        },
+        "first_inspection_date": "2019-09-09",
+        "last_inspection_date": "2026-10-02",
+        "distance_m": 13
+      },
+      {
+        "id": "keahadhh",
+        "name": "Gan Bei",
+        "display_name": "Gan Bei",
+        "address": {
+          "line1": "670 S WELLER ST",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.597567,
+          "lng": -122.324238,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "NEW",
+          "percentile": null
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2015-10-01",
+        "last_inspection_date": "2025-10-08",
+        "distance_m": 44
+      },
+      {
+        "id": "kcv7hvsv",
+        "name": "TON KIANG BBQ NOODLE HOUSE",
+        "display_name": "Ton Kiang BBQ Noodle House",
+        "address": {
+          "line1": "668 S WELLER ST",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.597567,
+          "lng": -122.324266,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 13
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2008-08-28",
+        "last_inspection_date": "2026-09-21",
+        "distance_m": 46
+      },
+      {
+        "id": "ke726fc3",
+        "name": "HOMESTYLE DIM SUM",
+        "display_name": "Homestyle Dim Sum",
+        "address": {
+          "line1": "664 S WELLER ST",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.597567,
+          "lng": -122.324323,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 19
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2024-06-17",
+        "last_inspection_date": "2026-09-22",
+        "distance_m": 50
+      },
+      {
+        "id": "kz3k6n6z",
+        "name": "663 BISTRO",
+        "display_name": "663 Bistro",
+        "address": {
+          "line1": "663 S WELLER ST",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.597453,
+          "lng": -122.32473,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 20
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2022-03-23",
+        "last_inspection_date": "2026-11-02",
+        "distance_m": 79
+      }
+    ],
+    "better_nearby": [
+      {
+        "id": "kiaw65r7",
+        "name": "OCEAN STAR RESTAURANT",
+        "display_name": "Ocean Star Restaurant",
+        "address": {
+          "line1": "605 7TH AVE S",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.597422,
+          "lng": -122.323844,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Rating Not Available",
+          "rank": null
+        },
+        "first_inspection_date": "2019-09-09",
+        "last_inspection_date": "2026-10-02",
+        "distance_m": 13
+      },
+      {
+        "id": "k5pauzhp",
+        "name": "Miero LLC",
+        "display_name": "Miero LLC",
+        "address": {
+          "line1": "665 S KING ST",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.598292,
+          "lng": -122.324321,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-09-16",
+        "last_inspection_date": "2026-09-08",
+        "distance_m": 105
+      },
+      {
+        "id": "krc62bgj",
+        "name": "WORLD PIZZA LLC",
+        "display_name": "World Pizza LLC",
+        "address": {
+          "line1": "672 S KING ST",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.598406,
+          "lng": -122.324187,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2011-08-17",
+        "last_inspection_date": "2026-09-01",
+        "distance_m": 113
+      },
+      {
+        "id": "kppy3jn2",
+        "name": "Le Grey Tea",
+        "display_name": "Le Grey Tea",
+        "address": {
+          "line1": "619 S KING ST",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.598294,
+          "lng": -122.325855,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2026-06-10",
+        "last_inspection_date": "2026-10-07",
+        "distance_m": 189
+      },
+      {
+        "id": "kjcynwrn",
+        "name": "International Lobster Rolls",
+        "display_name": "International Lobster Rolls",
+        "address": {
+          "line1": "414 8TH AVE S",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.599023,
+          "lng": -122.322362,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-05-22",
+        "last_inspection_date": "2026-08-27",
+        "distance_m": 201
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

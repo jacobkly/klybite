@@ -1,0 +1,112 @@
+{
+  "data": {
+    "id": "kz5ryqnp",
+    "name": "TAQUERIA GUADALAJARA",
+    "display_name": "Taqueria Guadalajara",
+    "address": {
+      "line1": "13256 NEWCASTLE COMMONS",
+      "city": "Newcastle",
+      "zip": "98059"
+    },
+    "location": null,
+    "type": "food_truck",
+    "klybite": {
+      "tier": "A",
+      "percentile": 34
+    },
+    "native": {
+      "label": "Excellent",
+      "rank": 1
+    },
+    "first_inspection_date": "2006-01-09",
+    "last_inspection_date": "2026-09-10",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": null,
+    "status": "open",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Excellent",
+      "label": "Excellent",
+      "rank": 1,
+      "origin": "published",
+      "as_of": "2026-11-19",
+      "reproduced": "Excellent"
+    },
+    "klybite_rating": {
+      "tier": "A",
+      "metric": 5.0,
+      "metric_label": "avg red points",
+      "inspections_used": 2,
+      "confidence": "medium",
+      "override_reason": null,
+      "percentile": 34,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-11-19"
+    },
+    "trend": {
+      "direction": "steady",
+      "compared_to": "2025-11-19",
+      "history": [
+        {
+          "as_of": "2024-02-01",
+          "tier": "B",
+          "metric": 15.0
+        },
+        {
+          "as_of": "2024-09-12",
+          "tier": "B",
+          "metric": 8.75
+        },
+        {
+          "as_of": "2025-04-08",
+          "tier": "A",
+          "metric": 2.5
+        },
+        {
+          "as_of": "2026-09-10",
+          "tier": "A",
+          "metric": 3.33
+        },
+        {
+          "as_of": "2026-11-19",
+          "tier": "A",
+          "metric": 5.0
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 52,
+      "routine": 36,
+      "closures": 1
+    },
+    "chain": null,
+    "area": {
+      "zip": "98059",
+      "city": "Newcastle"
+    },
+    "local_context": null,
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-11-26T02:35:56.723848Z",
+      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/kz5ryqnp",
+      "google_maps": null,
+      "apple_maps": null,
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

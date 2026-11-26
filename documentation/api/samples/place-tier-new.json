@@ -1,0 +1,120 @@
+{
+  "data": {
+    "id": "ken2x35y",
+    "name": "AZTECA RESTAURANT",
+    "display_name": "Azteca Restaurant",
+    "address": {
+      "line1": "25633 102ND PL SE",
+      "city": "Kent",
+      "zip": "98030"
+    },
+    "location": {
+      "lat": 47.372138,
+      "lng": -122.204741,
+      "source": "census"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "NEW",
+      "percentile": null
+    },
+    "native": {
+      "label": "Good",
+      "rank": 2
+    },
+    "first_inspection_date": "2006-01-30",
+    "last_inspection_date": "2026-02-10",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": "151-250",
+    "status": "open",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Good",
+      "label": "Good",
+      "rank": 2,
+      "origin": "published",
+      "as_of": "2026-11-19",
+      "reproduced": "Good"
+    },
+    "klybite_rating": {
+      "tier": "NEW",
+      "metric": null,
+      "metric_label": "avg red points",
+      "inspections_used": 1,
+      "confidence": "low",
+      "override_reason": null,
+      "percentile": null,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-11-19"
+    },
+    "trend": {
+      "direction": "not_enough_data",
+      "compared_to": "2025-11-19",
+      "history": [
+        {
+          "as_of": "2024-04-04",
+          "tier": "C",
+          "metric": 17.5
+        },
+        {
+          "as_of": "2026-02-10",
+          "tier": "B",
+          "metric": 15.0
+        },
+        {
+          "as_of": "2026-11-19",
+          "tier": "NEW",
+          "metric": null
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 51,
+      "routine": 33,
+      "closures": 0
+    },
+    "chain": null,
+    "area": {
+      "zip": "98030",
+      "city": "Kent"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 62,
+      "rated": 43,
+      "avg_metric": 15.39,
+      "tier_counts": {
+        "A": 15,
+        "B": 11,
+        "C": 13,
+        "D": 4,
+        "NEW": 19,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-11-26T02:35:56.723848Z",
+      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/ken2x35y",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.372138,-122.204741",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.372138,-122.204741",
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

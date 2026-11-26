@@ -1,0 +1,444 @@
+{
+  "data": [
+    {
+      "id": "PFE-RT-125471-2026",
+      "date": "2026-11-09",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 5.0,
+      "red_points": 5.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "0200",
+          "code_set": "us-wa-2024",
+          "category": "training",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Food Worker Cards current for all food workers; new food workers trained",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-RT-0461296-2026",
+      "date": "2026-03-27",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 10.0,
+      "red_points": 10.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAYMA8JJW",
+      "date": "2025-11-20",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 5.0,
+      "red_points": 5.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2120",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DARAEF3H6",
+      "date": "2025-07-21",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-DAU1J3OWF",
+      "date": "2024-06-03",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-DATRKFAB9",
+      "date": "2024-02-12",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 5.0,
+      "red_points": 0.0,
+      "blue_points": 5.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "3300",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Potential food contamination prevented during delivery, preparation, storage, display",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAFBKMAAT",
+      "date": "2023-05-31",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 20.0,
+      "red_points": 10.0,
+      "blue_points": 10.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "0900",
+          "code_set": "us-wa-2024",
+          "category": "food_source",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper washing of fruits and vegetables",
+          "plain": null
+        },
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored; sanitizer concentration",
+          "plain": null
+        },
+        {
+          "code": "4200",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Food-contact surfaces maintained, cleaned, sanitized",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DANBZUM6F",
+      "date": "2022-05-02",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-DAIMUCIKA",
+      "date": "2021-09-16",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 5.0,
+      "red_points": 0.0,
+      "blue_points": 5.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "3300",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Potential food contamination prevented during delivery, preparation, storage, display",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAGSCISHE",
+      "date": "2019-02-20",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DA8ZHDSNU",
+      "date": "2018-11-01",
+      "type": "educational",
+      "native_type": "Consultation/Education - Field",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "not_applicable",
+      "native_result": "Complete",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAZKAJNAJ",
+      "date": "2018-06-11",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 15.0,
+      "red_points": 10.0,
+      "blue_points": 5.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures (greater than  45° F)",
+          "plain": null
+        },
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored, proper sanitizer",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAZLR0VWF",
+      "date": "2018-01-10",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 25.0,
+      "red_points": 25.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1600",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper cooling procedure",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DA0FJJCDX",
+      "date": "2017-09-11",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 25.0,
+      "red_points": 25.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1600",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper cooling procedure",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAI07Q9MW",
+      "date": "2017-03-21",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DALNVOBEQ",
+      "date": "2016-11-07",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 15.0,
+      "red_points": 15.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures (greater than  45° F)",
+          "plain": null
+        },
+        {
+          "code": "1500",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper handling of pooled eggs",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAR6GOM4A",
+      "date": "2016-06-28",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAYCQXCNQ",
+      "date": "2016-06-15",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 35.0,
+      "red_points": 35.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1600",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper cooling procedure",
+          "plain": null
+        },
+        {
+          "code": "0600",
+          "code_set": "us-wa-2024",
+          "category": "staff_hygiene",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Adequate handwashing facilities",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAZJVP4XD",
+      "date": "2016-05-10",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 35.0,
+      "red_points": 35.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1900",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "No room temperature storage; proper use of time...",
+          "plain": null
+        },
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures (greater than  45° F)",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAVVZDILK",
+      "date": "2016-02-17",
+      "type": "educational",
+      "native_type": "Consultation/Education - Field",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "not_applicable",
+      "native_result": "Complete",
+      "closed_business": false,
+      "violations": []
+    }
+  ],
+  "next_cursor": "eyJkIjoiMjAxNi0wMi0xNyIsImkiOiJEQVZWWkRJTEsifQ",
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

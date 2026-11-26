@@ -1,0 +1,546 @@
+{
+  "data": [
+    {
+      "id": "kb2k5pwk",
+      "name": "COFFEE TREE",
+      "display_name": "Coffee Tree",
+      "address": {
+        "line1": "905 8TH AVE",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.607273,
+        "lng": -122.32796,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2013-08-22",
+      "last_inspection_date": "2026-09-11",
+      "distance_m": 333
+    },
+    {
+      "id": "kx7zarls",
+      "name": "Coffee Tab",
+      "display_name": "Coffee Tab",
+      "address": {
+        "line1": "719 2nd AVE",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.60315,
+        "lng": -122.333394,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2026-09-24",
+      "last_inspection_date": "2026-09-24",
+      "distance_m": 353
+    },
+    {
+      "id": "k5ldkdc4",
+      "name": "Coffee Tab",
+      "display_name": "Coffee Tab",
+      "address": {
+        "line1": "211 LENORA ST",
+        "city": "Seattle",
+        "zip": "98121"
+      },
+      "location": {
+        "lat": 47.612565,
+        "lng": -122.342858,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2025-06-05",
+      "last_inspection_date": "2026-03-23",
+      "distance_m": 1073
+    },
+    {
+      "id": "kcerbcs5",
+      "name": "COFFEE MIND",
+      "display_name": "Coffee Mind",
+      "address": {
+        "line1": "1907 10TH AVE W",
+        "city": "Seattle",
+        "zip": "98119"
+      },
+      "location": {
+        "lat": 47.636042,
+        "lng": -122.37044,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2026-01-28",
+      "last_inspection_date": "2026-01-28",
+      "distance_m": 4390
+    },
+    {
+      "id": "kn7pyz6p",
+      "name": "COFFEE BAE",
+      "display_name": "Coffee Bae",
+      "address": {
+        "line1": "90 Andover Park W",
+        "city": "Tukwila",
+        "zip": "98188"
+      },
+      "location": {
+        "lat": 47.459994,
+        "lng": -122.254288,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2025-09-23",
+      "last_inspection_date": "2026-06-30",
+      "distance_m": 17275
+    },
+    {
+      "id": "kppksboc",
+      "name": "COFFEE BEAR",
+      "display_name": "Coffee Bear",
+      "address": {
+        "line1": "31827 MILITARY RD S",
+        "city": "Auburn",
+        "zip": "98001"
+      },
+      "location": {
+        "lat": 47.317449,
+        "lng": -122.284473,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2024-02-12",
+      "last_inspection_date": "2026-01-13",
+      "distance_m": 32307
+    },
+    {
+      "id": "kdu3mrnj",
+      "name": "Coffee & Acai",
+      "display_name": "Coffee & Acai",
+      "address": {
+        "line1": "12067 124TH AVE NE",
+        "city": "Kirkland",
+        "zip": "98034"
+      },
+      "location": {
+        "lat": 47.707031,
+        "lng": -122.175797,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 34
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2022-03-24",
+      "last_inspection_date": "2026-09-17",
+      "distance_m": 16210
+    },
+    {
+      "id": "kyc2axz7",
+      "name": "COFFEE and CONE",
+      "display_name": "COFFEE and CONE",
+      "address": {
+        "line1": "1 LAKESHORE PLZ",
+        "city": "Kirkland",
+        "zip": "98033"
+      },
+      "location": null,
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2025-05-16",
+      "last_inspection_date": "2026-02-10",
+      "distance_m": null
+    },
+    {
+      "id": "k274ggha",
+      "name": "COFFEE TREE & BOP",
+      "display_name": "Coffee Tree & Bop",
+      "address": {
+        "line1": "904 7TH AVE, 101",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.607017,
+        "lng": -122.32908,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2021-10-15",
+      "last_inspection_date": "2026-09-21",
+      "distance_m": 244
+    },
+    {
+      "id": "kgzmcafq",
+      "name": "COFFEE TREE & POKE",
+      "display_name": "Coffee Tree & Poke",
+      "address": {
+        "line1": "613 9TH AVE",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.605647,
+        "lng": -122.324937,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 13
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2016-08-09",
+      "last_inspection_date": "2026-08-03",
+      "distance_m": 541
+    },
+    {
+      "id": "ksk6gh6c",
+      "name": "COFFEEHOLIC HOUSE",
+      "display_name": "Coffeeholic House",
+      "address": {
+        "line1": "4417 Wallingford AVE N",
+        "city": "Seattle",
+        "zip": "98103"
+      },
+      "location": {
+        "lat": 47.660524,
+        "lng": -122.336276,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2025-07-24",
+      "last_inspection_date": "2026-11-09",
+      "distance_m": 6049
+    },
+    {
+      "id": "kuxdefdi",
+      "name": "COFFEEHOLIC HOUSE",
+      "display_name": "Coffeeholic House",
+      "address": {
+        "line1": "3700 S HUDSON ST, SUITE C1",
+        "city": "Seattle",
+        "zip": "98118"
+      },
+      "location": {
+        "lat": 47.5571,
+        "lng": -122.286057,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 13
+      },
+      "native": {
+        "label": "Okay",
+        "rank": 3
+      },
+      "first_inspection_date": "2020-10-26",
+      "last_inspection_date": "2026-06-16",
+      "distance_m": 6460
+    },
+    {
+      "id": "kzq2k4ry",
+      "name": "COFFEEHOLIC HOUSE",
+      "display_name": "Coffeeholic House",
+      "address": {
+        "line1": "8525 Greenwood AVE N",
+        "city": "Seattle",
+        "zip": "98103"
+      },
+      "location": {
+        "lat": 47.690857,
+        "lng": -122.355391,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 34
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2022-07-20",
+      "last_inspection_date": "2026-01-15",
+      "distance_m": 9574
+    },
+    {
+      "id": "k2rqgw5r",
+      "name": "Coffeeholic Commissary Kitchen",
+      "display_name": "Coffeeholic Commissary Kitchen",
+      "address": {
+        "line1": "3810 Airport WAY S",
+        "city": "Seattle",
+        "zip": "98108"
+      },
+      "location": {
+        "lat": 47.569693,
+        "lng": -122.322626,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Okay",
+        "rank": 3
+      },
+      "first_inspection_date": "2023-04-17",
+      "last_inspection_date": "2025-09-26",
+      "distance_m": 4121
+    },
+    {
+      "id": "kktnct7i",
+      "name": "Coffee Gig, Inc. (DBA Cutters Point Coffee)",
+      "display_name": "Coffee Gig, Inc. (DBA Cutters Point Coffee)",
+      "address": {
+        "line1": "125 S 348TH ST, 101",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.289824,
+        "lng": -122.334169,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2025-08-21",
+      "last_inspection_date": "2025-08-21",
+      "distance_m": 35180
+    },
+    {
+      "id": "kyllcuiu",
+      "name": "OG COFFEE",
+      "display_name": "Og Coffee",
+      "address": {
+        "line1": "9229 HOLMAN RD NW",
+        "city": "Seattle",
+        "zip": "98117"
+      },
+      "location": {
+        "lat": 47.696586,
+        "lng": -122.372335,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 46
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2024-06-12",
+      "last_inspection_date": "2026-02-26",
+      "distance_m": 10493
+    },
+    {
+      "id": "ky6sjkyg",
+      "name": "VOXX COFFEE",
+      "display_name": "Voxx Coffee",
+      "address": {
+        "line1": "1200 6TH AVE, #150",
+        "city": "Seattle",
+        "zip": "98101"
+      },
+      "location": {
+        "lat": 47.608521,
+        "lng": -122.331968,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2012-10-25",
+      "last_inspection_date": "2026-03-05",
+      "distance_m": 258
+    },
+    {
+      "id": "k6ie2lhj",
+      "name": "QED COFFEE",
+      "display_name": "Qed Coffee",
+      "address": {
+        "line1": "1418 31ST AVE S",
+        "city": "Seattle",
+        "zip": "98144"
+      },
+      "location": {
+        "lat": 47.589868,
+        "lng": -122.292334,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2015-12-01",
+      "last_inspection_date": "2026-09-21",
+      "distance_m": 3491
+    },
+    {
+      "id": "kigxroxt",
+      "name": "QED COFFEE",
+      "display_name": "Qed Coffee",
+      "address": {
+        "line1": "6080 35TH AVE SW",
+        "city": "Seattle",
+        "zip": "98126"
+      },
+      "location": {
+        "lat": 47.547805,
+        "lng": -122.376295,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 46
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2025-09-05",
+      "last_inspection_date": "2026-11-06",
+      "distance_m": 7291
+    },
+    {
+      "id": "kc2kqlz7",
+      "name": "ZOKA COFFEE",
+      "display_name": "Zoka Coffee",
+      "address": {
+        "line1": "129 CENTRAL WAY",
+        "city": "Kirkland",
+        "zip": "98033"
+      },
+      "location": {
+        "lat": 47.676479,
+        "lng": -122.207341,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2009-08-28",
+      "last_inspection_date": "2026-03-05",
+      "distance_m": 12183
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  },
+  "query": "coffee"
+}

@@ -1,0 +1,135 @@
+{
+  "data": {
+    "id": "kpg2peon",
+    "name": "SAIGON DELI",
+    "display_name": "Saigon Deli",
+    "address": {
+      "line1": "1237 S JACKSON ST",
+      "city": "Seattle",
+      "zip": "98144"
+    },
+    "location": {
+      "lat": 47.599134,
+      "lng": -122.316609,
+      "source": "census"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "C",
+      "percentile": 3
+    },
+    "native": {
+      "label": "Okay",
+      "rank": 3
+    },
+    "first_inspection_date": "2006-02-14",
+    "last_inspection_date": "2026-11-05",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": "0-12",
+    "status": "open",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Okay",
+      "label": "Okay",
+      "rank": 3,
+      "origin": "published",
+      "as_of": "2026-11-19",
+      "reproduced": "Okay"
+    },
+    "klybite_rating": {
+      "tier": "C",
+      "metric": 26.67,
+      "metric_label": "avg red points",
+      "inspections_used": 3,
+      "confidence": "medium",
+      "override_reason": null,
+      "percentile": 3,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-11-19"
+    },
+    "trend": {
+      "direction": "declining",
+      "compared_to": "2025-11-19",
+      "history": [
+        {
+          "as_of": "2024-06-04",
+          "tier": "B",
+          "metric": 11.67
+        },
+        {
+          "as_of": "2024-10-08",
+          "tier": "B",
+          "metric": 8.75
+        },
+        {
+          "as_of": "2025-03-06",
+          "tier": "A",
+          "metric": 5.0
+        },
+        {
+          "as_of": "2026-04-02",
+          "tier": "A",
+          "metric": 0.0
+        },
+        {
+          "as_of": "2026-11-05",
+          "tier": "C",
+          "metric": 26.67
+        },
+        {
+          "as_of": "2026-11-19",
+          "tier": "C",
+          "metric": 26.67
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 84,
+      "routine": 37,
+      "closures": 1
+    },
+    "chain": null,
+    "area": {
+      "zip": "98144",
+      "city": "Seattle"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 67,
+      "rated": 53,
+      "avg_metric": 6.05,
+      "tier_counts": {
+        "A": 38,
+        "B": 8,
+        "C": 7,
+        "D": 0,
+        "NEW": 14,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-11-26T02:35:56.723848Z",
+      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/kpg2peon",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.599134,-122.316609",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.599134,-122.316609",
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

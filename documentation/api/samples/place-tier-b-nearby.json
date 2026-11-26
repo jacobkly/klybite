@@ -1,0 +1,144 @@
+{
+  "data": [
+    {
+      "id": "kwckktdv",
+      "name": "LULU MART LLC",
+      "display_name": "Lulu Mart LLC",
+      "address": {
+        "line1": "516 7TH AVE S",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.597566,
+        "lng": -122.323673,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2025-11-24",
+      "last_inspection_date": "2026-04-01",
+      "distance_m": 13
+    },
+    {
+      "id": "kwt6i6vy",
+      "name": "LULU MART LLC",
+      "display_name": "Lulu Mart LLC",
+      "address": {
+        "line1": "516 7TH AVE S",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.597566,
+        "lng": -122.323673,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2025-04-07",
+      "last_inspection_date": "2026-04-01",
+      "distance_m": 13
+    },
+    {
+      "id": "kiaw65r7",
+      "name": "OCEAN STAR RESTAURANT",
+      "display_name": "Ocean Star Restaurant",
+      "address": {
+        "line1": "605 7TH AVE S",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.597422,
+        "lng": -122.323844,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Rating Not Available",
+        "rank": null
+      },
+      "first_inspection_date": "2019-09-09",
+      "last_inspection_date": "2026-10-02",
+      "distance_m": 13
+    },
+    {
+      "id": "keahadhh",
+      "name": "Gan Bei",
+      "display_name": "Gan Bei",
+      "address": {
+        "line1": "670 S WELLER ST",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.597567,
+        "lng": -122.324238,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Okay",
+        "rank": 3
+      },
+      "first_inspection_date": "2015-10-01",
+      "last_inspection_date": "2025-10-08",
+      "distance_m": 44
+    },
+    {
+      "id": "kcv7hvsv",
+      "name": "TON KIANG BBQ NOODLE HOUSE",
+      "display_name": "Ton Kiang BBQ Noodle House",
+      "address": {
+        "line1": "668 S WELLER ST",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.597567,
+        "lng": -122.324266,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 13
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2008-08-28",
+      "last_inspection_date": "2026-09-21",
+      "distance_m": 46
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

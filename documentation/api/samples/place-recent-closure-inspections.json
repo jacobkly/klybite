@@ -1,0 +1,79 @@
+{
+  "data": [
+    {
+      "id": "PFE-RT-184749-2026",
+      "date": "2026-11-23",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 10.0,
+      "red_points": 10.0,
+      "blue_points": 0.0,
+      "result": "closed",
+      "native_result": "Unsatisfactory",
+      "closed_business": true,
+      "violations": [
+        {
+          "code": "2600",
+          "code_set": "us-wa-2024",
+          "category": "permits",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Compliance with valid permit; operating and risk control plans, and required written procedures",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-RT-0462679-2026",
+      "date": "2026-11-18",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 10.0,
+      "red_points": 10.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "0600",
+          "code_set": "us-wa-2024",
+          "category": "staff_hygiene",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Adequate handwashing facilities",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAIODBGYH",
+      "date": "2025-09-23",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 2.0,
+      "red_points": 0.0,
+      "blue_points": 2.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "5000",
+          "code_set": "us-wa-2024",
+          "category": "permits",
+          "severity": "minor",
+          "points": 2.0,
+          "original_text": "Posting of permit; mobile establishment name easily visible",
+          "plain": null
+        }
+      ]
+    }
+  ],
+  "next_cursor": null,
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

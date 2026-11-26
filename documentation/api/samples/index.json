@@ -1,0 +1,454 @@
+{
+  "about": "Real responses from the Klybite API for building the frontend. Each sample lists the URL it came from. Places that only King County GIS could place have no location here. See README.md.",
+  "jurisdiction": "us-wa-king",
+  "samples": [
+    {
+      "name": "jurisdictions",
+      "url": "/v1/jurisdictions",
+      "status": 200,
+      "about": "Every jurisdiction Klybite covers",
+      "file": "jurisdictions.json"
+    },
+    {
+      "name": "status",
+      "url": "/v1/status",
+      "status": 200,
+      "about": "Freshness of every source",
+      "file": "status.json"
+    },
+    {
+      "name": "pins",
+      "url": "/v1/pins/us-wa-king",
+      "status": 200,
+      "about": "Every map pin, as columns and rows",
+      "file": "pins.json"
+    },
+    {
+      "name": "feeds",
+      "url": "/v1/feeds?jurisdiction=us-wa-king",
+      "status": 200,
+      "about": "Recently inspected, recent closures, most improved",
+      "file": "feeds.json"
+    },
+    {
+      "name": "facets",
+      "url": "/v1/facets?jurisdiction=us-wa-king",
+      "status": 200,
+      "about": "Counts for every filter",
+      "file": "facets.json"
+    },
+    {
+      "name": "grid",
+      "url": "/v1/grid?jurisdiction=us-wa-king",
+      "status": 200,
+      "about": "Hex grid for the zoomed out map",
+      "file": "grid.json"
+    },
+    {
+      "name": "search",
+      "url": "/v1/search?q=pho",
+      "status": 200,
+      "about": "Name search",
+      "file": "search.json"
+    },
+    {
+      "name": "search-near-me",
+      "url": "/v1/search?q=coffee&lat=47.6062&lng=-122.3321",
+      "status": 200,
+      "about": "Name search sorted by distance from a point",
+      "file": "search-near-me.json"
+    },
+    {
+      "name": "search-no-results",
+      "url": "/v1/search?q=zzqx",
+      "status": 200,
+      "about": "A search with no matches",
+      "file": "search-no-results.json"
+    },
+    {
+      "name": "area-search",
+      "url": "/v1/areas?q=sea",
+      "status": 200,
+      "about": "Area name search",
+      "file": "area-search.json"
+    },
+    {
+      "name": "violation-codes",
+      "url": "/v1/violation-codes",
+      "status": 200,
+      "about": "Violation codes and categories",
+      "file": "violation-codes.json"
+    },
+    {
+      "name": "chains",
+      "url": "/v1/chains?jurisdiction=us-wa-king",
+      "status": 200,
+      "about": "Chains, most locations first",
+      "file": "chains.json"
+    },
+    {
+      "name": "chain",
+      "url": "/v1/chains/safeway",
+      "status": 200,
+      "about": "One chain compared across its locations",
+      "file": "chain.json"
+    },
+    {
+      "name": "chain-places",
+      "url": "/v1/chains/safeway/places",
+      "status": 200,
+      "about": "Every location of a chain",
+      "file": "chain-places.json"
+    },
+    {
+      "name": "area-city",
+      "url": "/v1/areas/city/seattle",
+      "status": 200,
+      "about": "Stats for one city",
+      "file": "area-city.json"
+    },
+    {
+      "name": "area-city-boundary",
+      "url": "/v1/areas/city/seattle/boundary",
+      "status": 200,
+      "about": "Its outline",
+      "file": "area-city-boundary.json"
+    },
+    {
+      "name": "boundaries-city",
+      "url": "/v1/boundaries?jurisdiction=us-wa-king&kind=city",
+      "status": 200,
+      "about": "Every city",
+      "file": "boundaries-city.json"
+    },
+    {
+      "name": "area-zip",
+      "url": "/v1/areas/zip/98101",
+      "status": 200,
+      "about": "Stats for one zip",
+      "file": "area-zip.json"
+    },
+    {
+      "name": "area-zip-boundary",
+      "url": "/v1/areas/zip/98101/boundary",
+      "status": 200,
+      "about": "Its outline",
+      "file": "area-zip-boundary.json"
+    },
+    {
+      "name": "boundaries-zip",
+      "url": "/v1/boundaries?jurisdiction=us-wa-king&kind=zip",
+      "status": 200,
+      "about": "Every zip",
+      "file": "boundaries-zip.json"
+    },
+    {
+      "name": "area-neighborhood",
+      "url": "/v1/areas/neighborhood/central-business-district",
+      "status": 200,
+      "about": "Stats for one neighborhood",
+      "file": "area-neighborhood.json"
+    },
+    {
+      "name": "area-neighborhood-boundary",
+      "url": "/v1/areas/neighborhood/central-business-district/boundary",
+      "status": 200,
+      "about": "Its outline",
+      "file": "area-neighborhood-boundary.json"
+    },
+    {
+      "name": "boundaries-neighborhood",
+      "url": "/v1/boundaries?jurisdiction=us-wa-king&kind=neighborhood",
+      "status": 200,
+      "about": "Every neighborhood",
+      "file": "boundaries-neighborhood.json"
+    },
+    {
+      "name": "place-tier-a",
+      "url": "/v1/places/k7gvt5uz",
+      "status": 200,
+      "about": "Place page: tier a",
+      "file": "place-tier-a.json"
+    },
+    {
+      "name": "place-tier-a-inspections",
+      "url": "/v1/places/k7gvt5uz/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-tier-a-inspections.json"
+    },
+    {
+      "name": "place-inspections-page-2",
+      "url": "/v1/places/k7gvt5uz/inspections?cursor=eyJkIjoiMjAxNi0wNi0wMiIsImkiOiJEQTJESElTVUsifQ",
+      "status": 200,
+      "about": "The next page of inspections, from next_cursor",
+      "file": "place-inspections-page-2.json"
+    },
+    {
+      "name": "place-tier-a-nearby",
+      "url": "/v1/places/k7gvt5uz/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-tier-a-nearby.json"
+    },
+    {
+      "name": "place-tier-a-similar",
+      "url": "/v1/places/k7gvt5uz/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-tier-a-similar.json"
+    },
+    {
+      "name": "place-summary",
+      "url": "/v1/places/k7gvt5uz/summary",
+      "status": 200,
+      "about": "A place in a list",
+      "file": "place-summary.json"
+    },
+    {
+      "name": "place-tier-b",
+      "url": "/v1/places/kkrip2ze",
+      "status": 200,
+      "about": "Place page: tier b",
+      "file": "place-tier-b.json"
+    },
+    {
+      "name": "place-tier-b-inspections",
+      "url": "/v1/places/kkrip2ze/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-tier-b-inspections.json"
+    },
+    {
+      "name": "place-tier-b-nearby",
+      "url": "/v1/places/kkrip2ze/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-tier-b-nearby.json"
+    },
+    {
+      "name": "place-tier-b-similar",
+      "url": "/v1/places/kkrip2ze/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-tier-b-similar.json"
+    },
+    {
+      "name": "place-tier-c",
+      "url": "/v1/places/kpg2peon",
+      "status": 200,
+      "about": "Place page: tier c",
+      "file": "place-tier-c.json"
+    },
+    {
+      "name": "place-tier-c-inspections",
+      "url": "/v1/places/kpg2peon/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-tier-c-inspections.json"
+    },
+    {
+      "name": "place-tier-c-nearby",
+      "url": "/v1/places/kpg2peon/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-tier-c-nearby.json"
+    },
+    {
+      "name": "place-tier-c-similar",
+      "url": "/v1/places/kpg2peon/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-tier-c-similar.json"
+    },
+    {
+      "name": "place-tier-d",
+      "url": "/v1/places/knjlnj2l",
+      "status": 200,
+      "about": "Place page: tier d",
+      "file": "place-tier-d.json"
+    },
+    {
+      "name": "place-tier-d-inspections",
+      "url": "/v1/places/knjlnj2l/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-tier-d-inspections.json"
+    },
+    {
+      "name": "place-tier-d-nearby",
+      "url": "/v1/places/knjlnj2l/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-tier-d-nearby.json"
+    },
+    {
+      "name": "place-tier-d-similar",
+      "url": "/v1/places/knjlnj2l/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-tier-d-similar.json"
+    },
+    {
+      "name": "place-tier-new",
+      "url": "/v1/places/ken2x35y",
+      "status": 200,
+      "about": "Place page: tier new",
+      "file": "place-tier-new.json"
+    },
+    {
+      "name": "place-tier-new-inspections",
+      "url": "/v1/places/ken2x35y/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-tier-new-inspections.json"
+    },
+    {
+      "name": "place-tier-new-nearby",
+      "url": "/v1/places/ken2x35y/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-tier-new-nearby.json"
+    },
+    {
+      "name": "place-tier-new-similar",
+      "url": "/v1/places/ken2x35y/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-tier-new-similar.json"
+    },
+    {
+      "name": "place-no-location",
+      "url": "/v1/places/klxpruaw",
+      "status": 200,
+      "about": "Place page: no location",
+      "file": "place-no-location.json"
+    },
+    {
+      "name": "place-no-location-inspections",
+      "url": "/v1/places/klxpruaw/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-no-location-inspections.json"
+    },
+    {
+      "name": "place-no-location-nearby",
+      "url": "/v1/places/klxpruaw/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-no-location-nearby.json"
+    },
+    {
+      "name": "place-no-location-similar",
+      "url": "/v1/places/klxpruaw/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-no-location-similar.json"
+    },
+    {
+      "name": "place-food-truck",
+      "url": "/v1/places/kz5ryqnp",
+      "status": 200,
+      "about": "Place page: food truck",
+      "file": "place-food-truck.json"
+    },
+    {
+      "name": "place-food-truck-inspections",
+      "url": "/v1/places/kz5ryqnp/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-food-truck-inspections.json"
+    },
+    {
+      "name": "place-food-truck-nearby",
+      "url": "/v1/places/kz5ryqnp/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-food-truck-nearby.json"
+    },
+    {
+      "name": "place-food-truck-similar",
+      "url": "/v1/places/kz5ryqnp/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-food-truck-similar.json"
+    },
+    {
+      "name": "place-chain-location",
+      "url": "/v1/places/kqbj32vq",
+      "status": 200,
+      "about": "Place page: chain location",
+      "file": "place-chain-location.json"
+    },
+    {
+      "name": "place-chain-location-inspections",
+      "url": "/v1/places/kqbj32vq/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-chain-location-inspections.json"
+    },
+    {
+      "name": "place-chain-location-nearby",
+      "url": "/v1/places/kqbj32vq/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-chain-location-nearby.json"
+    },
+    {
+      "name": "place-chain-location-similar",
+      "url": "/v1/places/kqbj32vq/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-chain-location-similar.json"
+    },
+    {
+      "name": "place-recent-closure",
+      "url": "/v1/places/k5tbma56",
+      "status": 200,
+      "about": "Place page: recent closure",
+      "file": "place-recent-closure.json"
+    },
+    {
+      "name": "place-recent-closure-inspections",
+      "url": "/v1/places/k5tbma56/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-recent-closure-inspections.json"
+    },
+    {
+      "name": "place-recent-closure-nearby",
+      "url": "/v1/places/k5tbma56/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-recent-closure-nearby.json"
+    },
+    {
+      "name": "place-recent-closure-similar",
+      "url": "/v1/places/k5tbma56/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-recent-closure-similar.json"
+    },
+    {
+      "name": "error-not-found",
+      "url": "/v1/places/notaplace",
+      "status": 404,
+      "about": "Error: no such place",
+      "file": "error-not-found.json"
+    },
+    {
+      "name": "error-invalid",
+      "url": "/v1/search",
+      "status": 422,
+      "about": "Error: a missing or bad parameter",
+      "file": "error-invalid.json"
+    },
+    {
+      "name": "error-signed-out",
+      "url": "/v1/auth/me",
+      "status": 401,
+      "about": "Error: not signed in",
+      "file": "error-signed-out.json"
+    }
+  ]
+}

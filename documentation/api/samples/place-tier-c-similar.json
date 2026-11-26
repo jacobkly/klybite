@@ -1,0 +1,283 @@
+{
+  "data": {
+    "same_type_nearby": [
+      {
+        "id": "k2ewnjsn",
+        "name": "PHO BAC SUP SHOP",
+        "display_name": "Pho Bac Sup Shop",
+        "address": {
+          "line1": "1240 S JACKSON ST",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599249,
+          "lng": -122.316552,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 34
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-01-26",
+        "last_inspection_date": "2026-10-01",
+        "distance_m": 13
+      },
+      {
+        "id": "kxsywteu",
+        "name": "Bo Ne House",
+        "display_name": "Bo Ne House",
+        "address": {
+          "line1": "1226 S JACKSON ST",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599247,
+          "lng": -122.316758,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-12-11",
+        "last_inspection_date": "2026-10-06",
+        "distance_m": 17
+      },
+      {
+        "id": "kg4ib7ju",
+        "name": "HUONG BINH RESTAURANT",
+        "display_name": "Huong Binh Restaurant",
+        "address": {
+          "line1": "1207 S JACKSON ST, 104",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599131,
+          "lng": -122.317051,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2019-06-07",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": 33
+      },
+      {
+        "id": "kmtz3ewx",
+        "name": "PHO SO 1 LLC",
+        "display_name": "Pho So 1 LLC",
+        "address": {
+          "line1": "1207 S JACKSON ST, #107",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599131,
+          "lng": -122.317051,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2013-07-23",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": 33
+      },
+      {
+        "id": "kwetntpf",
+        "name": "HENRY'S TAIWAN ORIGINAL",
+        "display_name": "Henry's Taiwan Original",
+        "address": {
+          "line1": "1207 S JACKSON ST, #110B",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599131,
+          "lng": -122.317051,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 51
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2024-01-17",
+        "last_inspection_date": "2026-11-04",
+        "distance_m": 33
+      }
+    ],
+    "better_nearby": [
+      {
+        "id": "kxsywteu",
+        "name": "Bo Ne House",
+        "display_name": "Bo Ne House",
+        "address": {
+          "line1": "1226 S JACKSON ST",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599247,
+          "lng": -122.316758,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-12-11",
+        "last_inspection_date": "2026-10-06",
+        "distance_m": 17
+      },
+      {
+        "id": "kg4ib7ju",
+        "name": "HUONG BINH RESTAURANT",
+        "display_name": "Huong Binh Restaurant",
+        "address": {
+          "line1": "1207 S JACKSON ST, 104",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599131,
+          "lng": -122.317051,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2019-06-07",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": 33
+      },
+      {
+        "id": "kmtz3ewx",
+        "name": "PHO SO 1 LLC",
+        "display_name": "Pho So 1 LLC",
+        "address": {
+          "line1": "1207 S JACKSON ST, #107",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599131,
+          "lng": -122.317051,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2013-07-23",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": 33
+      },
+      {
+        "id": "kuqmaxsb",
+        "name": "THANH SON TOFU OF SEATTLE INC",
+        "display_name": "Thanh Son Tofu of Seattle INC",
+        "address": {
+          "line1": "1248 S KING ST, #B",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.598392,
+          "lng": -122.31626,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2014-07-07",
+        "last_inspection_date": "2026-11-13",
+        "distance_m": 87
+      },
+      {
+        "id": "kkgiuulk",
+        "name": "KIM NHUNG MARKETPLACE INC",
+        "display_name": "Kim Nhung Marketplace INC",
+        "address": {
+          "line1": "1221 S KING ST",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.598278,
+          "lng": -122.316776,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2015-07-09",
+        "last_inspection_date": "2026-10-06",
+        "distance_m": 96
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

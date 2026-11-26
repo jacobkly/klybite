@@ -1,0 +1,283 @@
+{
+  "data": {
+    "same_type_nearby": [
+      {
+        "id": "kvelzbnc",
+        "name": "LA ETERNA PRIMAVERA",
+        "display_name": "La Eterna Primavera",
+        "address": {
+          "line1": "303 12TH AVE S",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599943,
+          "lng": -122.317282,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-09-19",
+        "last_inspection_date": "2026-09-30",
+        "distance_m": 48
+      },
+      {
+        "id": "kruagbl5",
+        "name": "DANG DANG CHA LUA RESTAURANT",
+        "display_name": "Dang Dang Cha Lua Restaurant",
+        "address": {
+          "line1": "1221 S MAIN ST, #101",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.59995,
+          "lng": -122.315996,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 13
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2009-06-02",
+        "last_inspection_date": "2026-11-05",
+        "distance_m": 52
+      },
+      {
+        "id": "ks442nuu",
+        "name": "SPRINGROLL HOUSE DELI",
+        "display_name": "Springroll House Deli",
+        "address": {
+          "line1": "1221 S MAIN ST",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.59995,
+          "lng": -122.315996,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 50
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-02-15",
+        "last_inspection_date": "2026-11-05",
+        "distance_m": 52
+      },
+      {
+        "id": "kwtajfjb",
+        "name": "HAHU ABYSSINIA REST",
+        "display_name": "Hahu Abyssinia Rest",
+        "address": {
+          "line1": "1221 S MAIN ST, #202",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.59995,
+          "lng": -122.315996,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "NEW",
+          "percentile": null
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2015-07-14",
+        "last_inspection_date": "2025-09-10",
+        "distance_m": 52
+      },
+      {
+        "id": "k62ghtyg",
+        "name": "MI LA CAY RESTAURANT",
+        "display_name": "Mi la Cay Restaurant",
+        "address": {
+          "line1": "212 12TH AVE S",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.600693,
+          "lng": -122.31694,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2016-06-23",
+        "last_inspection_date": "2026-09-30",
+        "distance_m": 73
+      }
+    ],
+    "better_nearby": [
+      {
+        "id": "kvelzbnc",
+        "name": "LA ETERNA PRIMAVERA",
+        "display_name": "La Eterna Primavera",
+        "address": {
+          "line1": "303 12TH AVE S",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599943,
+          "lng": -122.317282,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-09-19",
+        "last_inspection_date": "2026-09-30",
+        "distance_m": 48
+      },
+      {
+        "id": "k62ghtyg",
+        "name": "MI LA CAY RESTAURANT",
+        "display_name": "Mi la Cay Restaurant",
+        "address": {
+          "line1": "212 12TH AVE S",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.600693,
+          "lng": -122.31694,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2016-06-23",
+        "last_inspection_date": "2026-09-30",
+        "distance_m": 73
+      },
+      {
+        "id": "kssk7mnj",
+        "name": "JUCIVANA COFFEE & SMOOTHIES",
+        "display_name": "Jucivana Coffee & Smoothies",
+        "address": {
+          "line1": "110 BOREN AVE S",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.600798,
+          "lng": -122.316804,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2012-05-07",
+        "last_inspection_date": "2026-10-14",
+        "distance_m": 82
+      },
+      {
+        "id": "k3lwihpn",
+        "name": "GRAZE CRAZE",
+        "display_name": "Graze Craze",
+        "address": {
+          "line1": "209 12TH AVE S, Suite B",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.600751,
+          "lng": -122.317093,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2023-12-14",
+        "last_inspection_date": "2026-05-14",
+        "distance_m": 83
+      },
+      {
+        "id": "kxsywteu",
+        "name": "Bo Ne House",
+        "display_name": "Bo Ne House",
+        "address": {
+          "line1": "1226 S JACKSON ST",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599247,
+          "lng": -122.316758,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-12-11",
+        "last_inspection_date": "2026-10-06",
+        "distance_m": 91
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

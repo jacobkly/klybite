@@ -1,0 +1,147 @@
+{
+  "data": {
+    "id": "kqbj32vq",
+    "name": "PORTAGE BAY CAFE",
+    "display_name": "Portage Bay Cafe",
+    "address": {
+      "line1": "4130 ROOSEVELT WAY NE",
+      "city": "Seattle",
+      "zip": "98105"
+    },
+    "location": {
+      "lat": 47.657646,
+      "lng": -122.317715,
+      "source": "census"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "A",
+      "percentile": 34
+    },
+    "native": {
+      "label": "Good",
+      "rank": 2
+    },
+    "first_inspection_date": "2006-04-04",
+    "last_inspection_date": "2026-11-09",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": "13-50",
+    "status": "open",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Good",
+      "label": "Good",
+      "rank": 2,
+      "origin": "published",
+      "as_of": "2026-11-19",
+      "reproduced": "Good"
+    },
+    "klybite_rating": {
+      "tier": "A",
+      "metric": 5.0,
+      "metric_label": "avg red points",
+      "inspections_used": 4,
+      "confidence": "high",
+      "override_reason": null,
+      "percentile": 34,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-11-19"
+    },
+    "trend": {
+      "direction": "declining",
+      "compared_to": "2025-11-19",
+      "history": [
+        {
+          "as_of": "2024-02-12",
+          "tier": "A",
+          "metric": 3.33
+        },
+        {
+          "as_of": "2024-06-03",
+          "tier": "A",
+          "metric": 3.33
+        },
+        {
+          "as_of": "2025-07-21",
+          "tier": "A",
+          "metric": 0.0
+        },
+        {
+          "as_of": "2025-11-20",
+          "tier": "A",
+          "metric": 1.25
+        },
+        {
+          "as_of": "2026-03-27",
+          "tier": "A",
+          "metric": 3.75
+        },
+        {
+          "as_of": "2026-11-09",
+          "tier": "A",
+          "metric": 5.0
+        },
+        {
+          "as_of": "2026-11-19",
+          "tier": "A",
+          "metric": 5.0
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 59,
+      "routine": 36,
+      "closures": 0
+    },
+    "chain": {
+      "id": "portage-bay-cafe",
+      "name": "Portage Bay Cafe",
+      "locations": 4,
+      "rated_locations": 4,
+      "rank": 3,
+      "avg_metric": 4.1
+    },
+    "area": {
+      "zip": "98105",
+      "city": "Seattle"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 85,
+      "rated": 75,
+      "avg_metric": 10.09,
+      "tier_counts": {
+        "A": 46,
+        "B": 12,
+        "C": 9,
+        "D": 8,
+        "NEW": 10,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-11-26T02:35:56.723848Z",
+      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/kqbj32vq",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.657646,-122.317715",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.657646,-122.317715",
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

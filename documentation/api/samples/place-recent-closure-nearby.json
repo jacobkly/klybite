@@ -1,0 +1,144 @@
+{
+  "data": [
+    {
+      "id": "k5u6wefo",
+      "name": "STARBUCKS COFFEE",
+      "display_name": "Starbucks Coffee",
+      "address": {
+        "line1": "17313 SE 270TH PL, 102",
+        "city": "Covington",
+        "zip": "98042"
+      },
+      "location": {
+        "lat": 47.35931,
+        "lng": -122.111299,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-09-25",
+      "last_inspection_date": "2026-09-09",
+      "distance_m": 7
+    },
+    {
+      "id": "kvegamge",
+      "name": "GYROS HOUSE MEDITERRANEAN CUISINE",
+      "display_name": "Gyros House Mediterranean Cuisine",
+      "address": {
+        "line1": "17313 SE 270TH PL, C110",
+        "city": "Covington",
+        "zip": "98042"
+      },
+      "location": {
+        "lat": 47.35931,
+        "lng": -122.111299,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2017-08-22",
+      "last_inspection_date": "2026-03-18",
+      "distance_m": 7
+    },
+    {
+      "id": "kwjij5cx",
+      "name": "PANDA EXPRESS , #1161",
+      "display_name": "Panda Express , #1161",
+      "address": {
+        "line1": "17335 SE 270TH PL",
+        "city": "Covington",
+        "zip": "98042"
+      },
+      "location": {
+        "lat": 47.359306,
+        "lng": -122.110806,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 50
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-11-02",
+      "last_inspection_date": "2026-10-19",
+      "distance_m": 44
+    },
+    {
+      "id": "kimjjpfy",
+      "name": "WALGREEN'S #7908",
+      "display_name": "Walgreen's #7908",
+      "address": {
+        "line1": "27130 172ND AVE SE",
+        "city": "Covington",
+        "zip": "98042"
+      },
+      "location": {
+        "lat": 47.358952,
+        "lng": -122.112332,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "B",
+        "percentile": 18
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-04-18",
+      "last_inspection_date": "2026-11-19",
+      "distance_m": 82
+    },
+    {
+      "id": "k7epwffh",
+      "name": "SUBWAY AT WALMART #5073",
+      "display_name": "Subway at Walmart #5073",
+      "address": {
+        "line1": "17432 SE 270TH PL",
+        "city": "Covington",
+        "zip": "98042"
+      },
+      "location": {
+        "lat": 47.359427,
+        "lng": -122.110132,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2015-03-25",
+      "last_inspection_date": "2026-09-15",
+      "distance_m": 95
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "checked_at": "2026-11-26T00:00:00Z",
+  "sources": [
+    {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-11-26T02:35:56.723848Z",
+      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "stale": false,
+      "stale_reason": null,
+      "jurisdiction": "us-wa-king",
+      "last_run": {
+        "status": "success",
+        "started_at": "2026-11-26T02:35:55.564034Z",
+        "finished_at": "2026-11-26T02:36:30.172240Z",
+        "error": null
+      }
+    },
+    {
+      "slug": "us-wa-king-socrata-vbyt",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspections-spatial-/vbyt-shxd",
+      "last_success_at": "2026-11-26T02:36:33.338470Z",
+      "last_source_data_at": "2026-07-15T08:10:07Z",
+      "stale": false,
+      "stale_reason": null,
+      "jurisdiction": "us-wa-king",
+      "last_run": {
+        "status": "success",
+        "started_at": "2026-11-26T02:36:30.359945Z",
+        "finished_at": "2026-11-26T02:36:33.348579Z",
+        "error": null
+      }
+    }
+  ]
+}

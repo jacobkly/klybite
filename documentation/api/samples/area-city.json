@@ -1,0 +1,201 @@
+{
+  "data": {
+    "kind": "city",
+    "key": "seattle",
+    "name": "Seattle",
+    "basis": "boundary",
+    "has_boundary": true,
+    "places": 4902,
+    "rated": 4223,
+    "tier_counts": {
+      "A": 3087,
+      "B": 754,
+      "C": 327,
+      "D": 55,
+      "NEW": 679
+    },
+    "avg_metric": 4.95,
+    "jurisdiction_avg_metric": 4.82,
+    "routine_inspections_24m": 12553,
+    "closures_12m": 19,
+    "top_rated": [
+      {
+        "id": "k23xtdxn",
+        "name": "PAGLIACCI PIZZA INC",
+        "display_name": "Pagliacci Pizza INC",
+        "address": {
+          "line1": "315 N 145TH ST",
+          "city": "Seattle",
+          "zip": "98133"
+        },
+        "location": {
+          "lat": 47.734072,
+          "lng": -122.355324,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-01-23",
+        "last_inspection_date": "2026-10-27",
+        "distance_m": null
+      },
+      {
+        "id": "k26qefuy",
+        "name": "WHOLE FOODS (MEAT & SEAFOOD)",
+        "display_name": "Whole Foods (Meat & Seafood)",
+        "address": {
+          "line1": "4755 FAUNTLEROY WAY SW",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.560098,
+          "lng": -122.38155,
+          "source": "census"
+        },
+        "type": "market",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2019-10-18",
+        "last_inspection_date": "2026-09-30",
+        "distance_m": null
+      },
+      {
+        "id": "k274ggha",
+        "name": "COFFEE TREE & BOP",
+        "display_name": "Coffee Tree & Bop",
+        "address": {
+          "line1": "904 7TH AVE, 101",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.607017,
+          "lng": -122.32908,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2021-10-15",
+        "last_inspection_date": "2026-09-21",
+        "distance_m": null
+      },
+      {
+        "id": "k2crilzo",
+        "name": "TOSHI'S TERIYAKI",
+        "display_name": "Toshi's Teriyaki",
+        "address": {
+          "line1": "9029 25TH AVE SW",
+          "city": "Seattle",
+          "zip": "98126"
+        },
+        "location": {
+          "lat": 47.522552,
+          "lng": -122.364626,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2008-09-04",
+        "last_inspection_date": "2026-10-09",
+        "distance_m": null
+      },
+      {
+        "id": "k2e5jz5n",
+        "name": "RAINIER VIEW ELEMENTARY SCHOOL",
+        "display_name": "Rainier View Elementary School",
+        "address": {
+          "line1": "11650 BEACON AVE S",
+          "city": "Seattle",
+          "zip": "98178"
+        },
+        "location": {
+          "lat": 47.498469,
+          "lng": -122.26385,
+          "source": "census"
+        },
+        "type": "school_lunch",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Not Rated",
+          "rank": null
+        },
+        "first_inspection_date": "2006-03-29",
+        "last_inspection_date": "2026-11-04",
+        "distance_m": null
+      }
+    ],
+    "common_violations": [
+      {
+        "code": "4100",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
+        "share_of_inspections": 0.078
+      },
+      {
+        "code": "3400",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Wiping cloths properly used, stored; sanitizer concentration",
+        "share_of_inspections": 0.078
+      },
+      {
+        "code": "2110",
+        "category": "temperature",
+        "severity": "critical",
+        "text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+        "share_of_inspections": 0.061
+      },
+      {
+        "code": "0600",
+        "category": "staff_hygiene",
+        "severity": "critical",
+        "text": "Adequate handwashing facilities",
+        "share_of_inspections": 0.06
+      },
+      {
+        "code": "4200",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Food-contact surfaces maintained, cleaned, sanitized",
+        "share_of_inspections": 0.058
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

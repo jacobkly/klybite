@@ -1,0 +1,442 @@
+{
+  "data": [
+    {
+      "id": "PFE-RT-107951-2026",
+      "date": "2026-11-23",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-RT-0461153-2026",
+      "date": "2026-01-09",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 5.0,
+      "red_points": 0.0,
+      "blue_points": 5.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "3700",
+          "code_set": "us-wa-2024",
+          "category": "equipment",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "In-use utensils properly stored",
+          "plain": null
+        },
+        {
+          "code": "4800",
+          "code_set": "us-wa-2024",
+          "category": "facilities",
+          "severity": "minor",
+          "points": 2.0,
+          "original_text": "Physical facilities properly installed, maintained, cleaned; unnecessary persons excluded from establishment",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAGBOENUC",
+      "date": "2025-09-02",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 13.0,
+      "red_points": 10.0,
+      "blue_points": 3.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+          "plain": null
+        },
+        {
+          "code": "3700",
+          "code_set": "us-wa-2024",
+          "category": "equipment",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "In-use utensils properly stored",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAJTQEHZT",
+      "date": "2025-02-11",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-DAL1AZVGC",
+      "date": "2025-01-30",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 10.0,
+      "red_points": 10.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAHLGD26P",
+      "date": "2025-01-09",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 15.0,
+      "red_points": 10.0,
+      "blue_points": 5.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+          "plain": null
+        },
+        {
+          "code": "4000",
+          "code_set": "us-wa-2024",
+          "category": "equipment",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Food and nonfood surfaces properly used and constructed; cleanable",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAGPYIA0D",
+      "date": "2023-10-10",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 13.0,
+      "red_points": 10.0,
+      "blue_points": 3.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+          "plain": null
+        },
+        {
+          "code": "3700",
+          "code_set": "us-wa-2024",
+          "category": "equipment",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "In-use utensils properly stored",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DADROV19Q",
+      "date": "2022-09-14",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAOMMS6O5",
+      "date": "2020-01-02",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 18.0,
+      "red_points": 15.0,
+      "blue_points": 3.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures (greater than  45° F)",
+          "plain": null
+        },
+        {
+          "code": "1400",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Raw meats below and away from ready to eat food; species separated",
+          "plain": null
+        },
+        {
+          "code": "3800",
+          "code_set": "us-wa-2024",
+          "category": "equipment",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "Utensils, equipment, linens properly stored,...",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DANJ0B9CP",
+      "date": "2019-06-17",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 3.0,
+      "red_points": 0.0,
+      "blue_points": 3.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "3700",
+          "code_set": "us-wa-2024",
+          "category": "equipment",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "In-use utensils properly stored",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAPKYYNZQ",
+      "date": "2018-07-06",
+      "type": "educational",
+      "native_type": "Consultation/Education - Field",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "not_applicable",
+      "native_result": "Complete",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DASLCRLLP",
+      "date": "2018-05-23",
+      "type": "educational",
+      "native_type": "Consultation/Education - Field",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "not_applicable",
+      "native_result": "Complete",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAKSIWNQB",
+      "date": "2018-04-13",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 15.0,
+      "red_points": 15.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2110",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures (greater than  45° F)",
+          "plain": null
+        },
+        {
+          "code": "2300",
+          "code_set": "us-wa-2024",
+          "category": "permits",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper Consumer Advisory posted for raw ...",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAR4OP5Q2",
+      "date": "2017-12-01",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAECNE6JF",
+      "date": "2017-07-28",
+      "type": "educational",
+      "native_type": "Consultation/Education - Field",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "not_applicable",
+      "native_result": "Complete",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DARM8ILO8",
+      "date": "2017-03-24",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAKVGWAKY",
+      "date": "2016-11-29",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 5.0,
+      "red_points": 0.0,
+      "blue_points": 5.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "4100",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Warewashing facilities properly installed,...",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DA6R3MW9A",
+      "date": "2016-07-18",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 7.0,
+      "red_points": 0.0,
+      "blue_points": 7.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2900",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Adequate equipment for temperature control",
+          "plain": null
+        },
+        {
+          "code": "4900",
+          "code_set": "us-wa-2024",
+          "category": "facilities",
+          "severity": "minor",
+          "points": 2.0,
+          "original_text": "Adequate ventilation; lighting; designated area...",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAC6H0OYU",
+      "date": "2016-03-29",
+      "type": "educational",
+      "native_type": "Consultation/Education - Field",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "not_applicable",
+      "native_result": "Complete",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAJP9G3CY",
+      "date": "2016-01-26",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    }
+  ],
+  "next_cursor": "eyJkIjoiMjAxNi0wMS0yNiIsImkiOiJEQUpQOUczQ1kifQ",
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

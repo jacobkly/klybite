@@ -1,0 +1,2894 @@
+{
+  "data": [
+    {
+      "id": "k22iikzs",
+      "name": "SAFEWAY STORE #1528",
+      "display_name": "Safeway Store #1528",
+      "address": {
+        "line1": "460 SW MT SI BLVD",
+        "city": "North Bend",
+        "zip": "98045"
+      },
+      "location": {
+        "lat": 47.486997,
+        "lng": -121.792717,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2011-11-04",
+      "last_inspection_date": "2026-02-04",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k24evtgx",
+      "name": "SAFEWAY # 1965",
+      "display_name": "Safeway # 1965",
+      "address": {
+        "line1": "9262 RAINIER AVE S",
+        "city": "Seattle",
+        "zip": "98118"
+      },
+      "location": {
+        "lat": 47.51991,
+        "lng": -122.268554,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-20",
+      "last_inspection_date": "2026-04-14",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k2cligjc",
+      "name": "SAFEWAY STORE #459",
+      "display_name": "Safeway Store #459",
+      "address": {
+        "line1": "20830 108TH AVE SE",
+        "city": "Kent",
+        "zip": "98031"
+      },
+      "location": {
+        "lat": 47.415532,
+        "lng": -122.196961,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-24",
+      "last_inspection_date": "2026-03-25",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k2ev3xkn",
+      "name": "SAFEWAY INC #1508",
+      "display_name": "Safeway INC #1508",
+      "address": {
+        "line1": "3820 RAINIER AVE S",
+        "city": "Seattle",
+        "zip": "98118"
+      },
+      "location": {
+        "lat": 47.569605,
+        "lng": -122.290388,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-04-04",
+      "last_inspection_date": "2026-11-18",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k2idtrj5",
+      "name": "SAFEWAY INC #219",
+      "display_name": "Safeway INC #219",
+      "address": {
+        "line1": "3900 S OTHELLO ST",
+        "city": "Seattle",
+        "zip": "98118"
+      },
+      "location": {
+        "lat": 47.537101,
+        "lng": -122.283314,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-04-05",
+      "last_inspection_date": "2026-08-07",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k2jmpt5d",
+      "name": "SAFEWAY #3006",
+      "display_name": "Safeway #3006",
+      "address": {
+        "line1": "1451 HIGHLANDS DR NE",
+        "city": "Issaquah",
+        "zip": "98029"
+      },
+      "location": {
+        "lat": 47.540446,
+        "lng": -122.019182,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2013-12-12",
+      "last_inspection_date": "2026-04-10",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k2rhqrol",
+      "name": "SAFEWAY  #1143",
+      "display_name": "Safeway #1143",
+      "address": {
+        "line1": "8340 15TH AVE NW",
+        "city": "Seattle",
+        "zip": "98117"
+      },
+      "location": {
+        "lat": 47.689147,
+        "lng": -122.376717,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2007-07-23",
+      "last_inspection_date": "2026-04-01",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k2tavxbj",
+      "name": "SAFEWAY INC #1294",
+      "display_name": "Safeway INC #1294",
+      "address": {
+        "line1": "210 WASHINGTON AVE S",
+        "city": "Kent",
+        "zip": "98032"
+      },
+      "location": null,
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-20",
+      "last_inspection_date": "2026-05-22",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k2yy4ukl",
+      "name": "SAFEWAY #1444",
+      "display_name": "Safeway #1444",
+      "address": {
+        "line1": "15100 SE 38TH ST",
+        "city": "Bellevue",
+        "zip": "98006"
+      },
+      "location": {
+        "lat": 47.576026,
+        "lng": -122.139119,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2013-07-29",
+      "last_inspection_date": "2026-05-05",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k3amycl5",
+      "name": "SAFEWAY STORE  #1923",
+      "display_name": "Safeway Store #1923",
+      "address": {
+        "line1": "9620 28TH AVE SW",
+        "city": "Seattle",
+        "zip": "98126"
+      },
+      "location": {
+        "lat": 47.517094,
+        "lng": -122.368564,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-07-07",
+      "last_inspection_date": "2026-05-26",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k3bvmnd3",
+      "name": "SAFEWAY #1142 - STARBUCKS",
+      "display_name": "Safeway #1142 - Starbucks",
+      "address": {
+        "line1": "12519 NE 85TH ST",
+        "city": "Kirkland",
+        "zip": "98033"
+      },
+      "location": {
+        "lat": 47.679287,
+        "lng": -122.174084,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-14",
+      "last_inspection_date": "2026-10-23",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k3xlgoqb",
+      "name": "SAFEWAY INC #497-GROCERY",
+      "display_name": "Safeway INC #497-Grocery",
+      "address": {
+        "line1": "17202 15TH AVE NE",
+        "city": "Shoreline",
+        "zip": "98155"
+      },
+      "location": {
+        "lat": 47.75402,
+        "lng": -122.313317,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-09",
+      "last_inspection_date": "2026-10-13",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k3yzuaau",
+      "name": "SAFEWAY  #1143",
+      "display_name": "Safeway #1143",
+      "address": {
+        "line1": "8340 15TH AVE NW",
+        "city": "Seattle",
+        "zip": "98117"
+      },
+      "location": {
+        "lat": 47.689147,
+        "lng": -122.376717,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2008-06-17",
+      "last_inspection_date": "2026-04-01",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k43dffpj",
+      "name": "SAFEWAY STORES INC #1550",
+      "display_name": "Safeway Stores INC #1550",
+      "address": {
+        "line1": "7300 ROOSEVELT WAY NE",
+        "city": "Seattle",
+        "zip": "98115"
+      },
+      "location": {
+        "lat": 47.68161,
+        "lng": -122.317375,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2011-07-08",
+      "last_inspection_date": "2026-02-11",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k442qo5f",
+      "name": "SAFEWAY INC #1555",
+      "display_name": "Safeway INC #1555",
+      "address": {
+        "line1": "1207 S 320TH ST",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.315105,
+        "lng": -122.317422,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-24",
+      "last_inspection_date": "2026-08-12",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k4qsqnk4",
+      "name": "SAFEWAY INC #497-GROCERY",
+      "display_name": "Safeway INC #497-Grocery",
+      "address": {
+        "line1": "17202 15TH AVE NE",
+        "city": "Shoreline",
+        "zip": "98155"
+      },
+      "location": {
+        "lat": 47.75402,
+        "lng": -122.313317,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2007-06-28",
+      "last_inspection_date": "2026-10-13",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k4s3ciul",
+      "name": "SAFEWAY # 1965",
+      "display_name": "Safeway # 1965",
+      "address": {
+        "line1": "9262 RAINIER AVE S",
+        "city": "Seattle",
+        "zip": "98118"
+      },
+      "location": {
+        "lat": 47.51991,
+        "lng": -122.268554,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2011-10-17",
+      "last_inspection_date": "2026-04-14",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k4sjf6lq",
+      "name": "SAFEWAY INC #490",
+      "display_name": "Safeway INC #490",
+      "address": {
+        "line1": "1645 140TH AVE NE",
+        "city": "Bellevue",
+        "zip": "98005"
+      },
+      "location": {
+        "lat": 47.624808,
+        "lng": -122.153773,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-06",
+      "last_inspection_date": "2026-09-04",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k4w3xuk5",
+      "name": "SAFEWAY # 1965",
+      "display_name": "Safeway # 1965",
+      "address": {
+        "line1": "9262 RAINIER AVE S",
+        "city": "Seattle",
+        "zip": "98118"
+      },
+      "location": {
+        "lat": 47.51991,
+        "lng": -122.268554,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-08-07",
+      "last_inspection_date": "2026-04-14",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k525zmxi",
+      "name": "SAFEWAY #2734",
+      "display_name": "Safeway #2734",
+      "address": {
+        "line1": "10020 NE 137TH ST",
+        "city": "Kirkland",
+        "zip": "98034"
+      },
+      "location": {
+        "lat": 47.723178,
+        "lng": -122.207632,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-06-15",
+      "last_inspection_date": "2026-04-28",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k53szes6",
+      "name": "SAFEWAY #4483",
+      "display_name": "Safeway #4483",
+      "address": {
+        "line1": "4010 A ST SE",
+        "city": "Auburn",
+        "zip": "98002"
+      },
+      "location": {
+        "lat": 47.273002,
+        "lng": -122.228809,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2013-08-27",
+      "last_inspection_date": "2026-04-15",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k5ernffn",
+      "name": "SAFEWAY INC #3500",
+      "display_name": "Safeway INC #3500",
+      "address": {
+        "line1": "6850 NE BOTHELL WAY",
+        "city": "Kenmore",
+        "zip": "98028"
+      },
+      "location": {
+        "lat": 47.758203,
+        "lng": -122.248034,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-13",
+      "last_inspection_date": "2026-09-21",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k5gkxq2i",
+      "name": "SAFEWAY STORE #1966",
+      "display_name": "Safeway Store #1966",
+      "address": {
+        "line1": "13101 KENT KANGLEY RD",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.358102,
+        "lng": -122.166633,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-04-03",
+      "last_inspection_date": "2026-04-03",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k5gxmmcf",
+      "name": "SAFEWAY INC #1555",
+      "display_name": "Safeway INC #1555",
+      "address": {
+        "line1": "1207 S 320TH ST",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.315105,
+        "lng": -122.317422,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-12-05",
+      "last_inspection_date": "2026-08-12",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k5m5t4x7",
+      "name": "SAFEWAY INC #3500",
+      "display_name": "Safeway INC #3500",
+      "address": {
+        "line1": "6850 NE BOTHELL WAY",
+        "city": "Kenmore",
+        "zip": "98028"
+      },
+      "location": {
+        "lat": 47.758203,
+        "lng": -122.248034,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-13",
+      "last_inspection_date": "2026-08-05",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k5ntfuac",
+      "name": "SAFEWAY STORE #1142",
+      "display_name": "Safeway Store #1142",
+      "address": {
+        "line1": "12519 NE 85TH ST",
+        "city": "Kirkland",
+        "zip": "98033"
+      },
+      "location": {
+        "lat": 47.679287,
+        "lng": -122.174084,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-14",
+      "last_inspection_date": "2026-10-23",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k5tbjg4s",
+      "name": "SAFEWAY STORE #1966",
+      "display_name": "Safeway Store #1966",
+      "address": {
+        "line1": "13101 KENT KANGLEY RD",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.358102,
+        "lng": -122.166633,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-04-03",
+      "last_inspection_date": "2026-04-03",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k5vv7giw",
+      "name": "SAFEWAY STORE #1528",
+      "display_name": "Safeway Store #1528",
+      "address": {
+        "line1": "460 SW MT SI BLVD",
+        "city": "North Bend",
+        "zip": "98045"
+      },
+      "location": {
+        "lat": 47.486997,
+        "lng": -121.792717,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2014-02-26",
+      "last_inspection_date": "2026-09-01",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k67jhvph",
+      "name": "SAFEWAY INC #3540",
+      "display_name": "Safeway INC #3540",
+      "address": {
+        "line1": "21401 PACIFIC HWY S",
+        "city": "Des Moines",
+        "zip": "98198"
+      },
+      "location": {
+        "lat": 47.411745,
+        "lng": -122.297922,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-09-22",
+      "last_inspection_date": "2026-07-27",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k6o2536l",
+      "name": "SAFEWAY #1586-",
+      "display_name": "Safeway #1586-",
+      "address": {
+        "line1": "12318 15TH AVE NE",
+        "city": "Seattle",
+        "zip": "98125"
+      },
+      "location": {
+        "lat": 47.717815,
+        "lng": -122.31254,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2010-12-10",
+      "last_inspection_date": "2026-06-01",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k6r5f5ls",
+      "name": "SAFEWAY STORE #1600",
+      "display_name": "Safeway Store #1600",
+      "address": {
+        "line1": "300 BELLEVUE WAY NE",
+        "city": "Bellevue",
+        "zip": "98004"
+      },
+      "location": {
+        "lat": 47.612932,
+        "lng": -122.201507,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2008-08-29",
+      "last_inspection_date": "2026-05-15",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k6wimpvh",
+      "name": "SAFEWAY INC #423",
+      "display_name": "Safeway INC #423",
+      "address": {
+        "line1": "7340 35TH AVE NE",
+        "city": "Seattle",
+        "zip": "98115"
+      },
+      "location": {
+        "lat": 47.68237,
+        "lng": -122.290376,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-05-24",
+      "last_inspection_date": "2026-04-01",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k7cep3yr",
+      "name": "SAFEWAY INC #1563",
+      "display_name": "Safeway INC #1563",
+      "address": {
+        "line1": "200 S 3RD ST",
+        "city": "Renton",
+        "zip": "98057"
+      },
+      "location": {
+        "lat": 47.479794,
+        "lng": -122.214571,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-08-11",
+      "last_inspection_date": "2026-01-05",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k7i24o4e",
+      "name": "SAFEWAY INC #531",
+      "display_name": "Safeway INC #531",
+      "address": {
+        "line1": "101 AUBURN WAY S",
+        "city": "Auburn",
+        "zip": "98002"
+      },
+      "location": {
+        "lat": 47.306594,
+        "lng": -122.225823,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2012-04-10",
+      "last_inspection_date": "2026-03-18",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "k7lbd5pl",
+      "name": "SAFEWAY INC #1555",
+      "display_name": "Safeway INC #1555",
+      "address": {
+        "line1": "1207 S 320TH ST",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.315105,
+        "lng": -122.317422,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-24",
+      "last_inspection_date": "2026-10-14",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "ka2bquck",
+      "name": "SAFEWAY INC #531",
+      "display_name": "Safeway INC #531",
+      "address": {
+        "line1": "101 AUBURN WAY S",
+        "city": "Auburn",
+        "zip": "98002"
+      },
+      "location": {
+        "lat": 47.306594,
+        "lng": -122.225823,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-15",
+      "last_inspection_date": "2026-03-18",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kaaoylw2",
+      "name": "SAFEWAY STORE  #1923",
+      "display_name": "Safeway Store #1923",
+      "address": {
+        "line1": "9620 28TH AVE SW",
+        "city": "Seattle",
+        "zip": "98126"
+      },
+      "location": {
+        "lat": 47.517094,
+        "lng": -122.368564,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-01-27",
+      "last_inspection_date": "2026-05-26",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kagry6gq",
+      "name": "SAFEWAY INC #519",
+      "display_name": "Safeway INC #519",
+      "address": {
+        "line1": "17230 140TH AVE SE",
+        "city": "Renton",
+        "zip": "98058"
+      },
+      "location": {
+        "lat": 47.44767,
+        "lng": -122.15401,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-04-24",
+      "last_inspection_date": "2026-09-14",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kals2o2d",
+      "name": "SAFEWAY #2980",
+      "display_name": "Safeway #2980",
+      "address": {
+        "line1": "4732 Brooklyn AVE NE",
+        "city": "Seattle",
+        "zip": "98105"
+      },
+      "location": {
+        "lat": 47.663337,
+        "lng": -122.314151,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2024-08-23",
+      "last_inspection_date": "2026-07-15",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kaqugyir",
+      "name": "SAFEWAY #1664",
+      "display_name": "Safeway #1664",
+      "address": {
+        "line1": "138 SW 148TH ST",
+        "city": "Burien",
+        "zip": "98166"
+      },
+      "location": {
+        "lat": 47.470505,
+        "lng": -122.336202,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-06-16",
+      "last_inspection_date": "2026-04-23",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kaveas7g",
+      "name": "SAFEWAY STORE #558",
+      "display_name": "Safeway Store #558",
+      "address": {
+        "line1": "6911 COAL CREEK PKWY SE",
+        "city": "Newcastle",
+        "zip": "98059"
+      },
+      "location": {
+        "lat": 47.539022,
+        "lng": -122.166064,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-01-10",
+      "last_inspection_date": "2026-10-09",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kb2hy2mf",
+      "name": "SAFEWAY INC #494",
+      "display_name": "Safeway INC #494",
+      "address": {
+        "line1": "152 ROOSEVELT AVE",
+        "city": "Enumclaw",
+        "zip": "98022"
+      },
+      "location": {
+        "lat": 47.199339,
+        "lng": -121.979868,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-03",
+      "last_inspection_date": "2026-05-22",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kb2rc65b",
+      "name": "SAFEWAY #1664",
+      "display_name": "Safeway #1664",
+      "address": {
+        "line1": "138 SW 148TH ST",
+        "city": "Burien",
+        "zip": "98166"
+      },
+      "location": {
+        "lat": 47.470505,
+        "lng": -122.336202,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-01-11",
+      "last_inspection_date": "2026-11-13",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kbbjplmv",
+      "name": "SAFEWAY STORE #3613",
+      "display_name": "Safeway Store #3613",
+      "address": {
+        "line1": "34828 SE DOUGLAS ST",
+        "city": "Snoqualmie",
+        "zip": "98065"
+      },
+      "location": {
+        "lat": 47.527589,
+        "lng": -121.875772,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2017-08-25",
+      "last_inspection_date": "2026-01-06",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kbo6f4x2",
+      "name": "SAFEWAY INC #477",
+      "display_name": "Safeway INC #477",
+      "address": {
+        "line1": "28810 MILITARY RD S",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.34325,
+        "lng": -122.301151,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-02",
+      "last_inspection_date": "2026-10-05",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kbpzygxw",
+      "name": "SAFEWAY STORE  #1923",
+      "display_name": "Safeway Store #1923",
+      "address": {
+        "line1": "9620 28TH AVE SW",
+        "city": "Seattle",
+        "zip": "98126"
+      },
+      "location": {
+        "lat": 47.517094,
+        "lng": -122.368564,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2012-07-11",
+      "last_inspection_date": "2026-01-14",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kc7m74zd",
+      "name": "Safeway Store #3120",
+      "display_name": "Safeway Store #3120",
+      "address": {
+        "line1": "12725 1ST AVE S",
+        "city": "Burien",
+        "zip": "98168"
+      },
+      "location": {
+        "lat": 47.489261,
+        "lng": -122.333905,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2016-08-26",
+      "last_inspection_date": "2026-04-02",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kcb7j2vj",
+      "name": "Safeway Store #3120",
+      "display_name": "Safeway Store #3120",
+      "address": {
+        "line1": "12725 1ST AVE S",
+        "city": "Burien",
+        "zip": "98168"
+      },
+      "location": {
+        "lat": 47.489261,
+        "lng": -122.333905,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2016-07-06",
+      "last_inspection_date": "2026-11-05",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kcrxebpi",
+      "name": "SAFEWAY FUEL CENTER #3006",
+      "display_name": "Safeway Fuel Center #3006",
+      "address": {
+        "line1": "1355 HIGHLANDS DR NE",
+        "city": "Issaquah",
+        "zip": "98029"
+      },
+      "location": {
+        "lat": 47.539673,
+        "lng": -122.019483,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2013-12-24",
+      "last_inspection_date": "2026-04-14",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kcsbsg5h",
+      "name": "SAFEWAY INC #1563",
+      "display_name": "Safeway INC #1563",
+      "address": {
+        "line1": "200 S 3RD ST",
+        "city": "Renton",
+        "zip": "98057"
+      },
+      "location": {
+        "lat": 47.479794,
+        "lng": -122.214571,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-07",
+      "last_inspection_date": "2026-05-20",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kcseu2ab",
+      "name": "SAFEWAY INC #792",
+      "display_name": "Safeway INC #792",
+      "address": {
+        "line1": "17051 SE 272ND ST",
+        "city": "Covington",
+        "zip": "98042"
+      },
+      "location": {
+        "lat": 47.358122,
+        "lng": -122.114168,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-12-04",
+      "last_inspection_date": "2026-08-24",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kczjej3u",
+      "name": "SAFEWAY STORE  #1923",
+      "display_name": "Safeway Store #1923",
+      "address": {
+        "line1": "9620 28TH AVE SW",
+        "city": "Seattle",
+        "zip": "98126"
+      },
+      "location": {
+        "lat": 47.517094,
+        "lng": -122.368564,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-01-27",
+      "last_inspection_date": "2026-05-26",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kdi2tdgf",
+      "name": "SAFEWAY #555 - STARBUCKS",
+      "display_name": "Safeway #555 - Starbucks",
+      "address": {
+        "line1": "630 228TH AVE NE",
+        "city": "Sammamish",
+        "zip": "98074"
+      },
+      "location": {
+        "lat": 47.61533,
+        "lng": -122.035387,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2016-10-26",
+      "last_inspection_date": "2026-02-09",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kdyunhqv",
+      "name": "SAFEWAY #3319",
+      "display_name": "Safeway #3319",
+      "address": {
+        "line1": "4300 NE 4TH ST",
+        "city": "Renton",
+        "zip": "98059"
+      },
+      "location": {
+        "lat": 47.488609,
+        "lng": -122.161625,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2016-10-26",
+      "last_inspection_date": "2026-05-14",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "ke2nnqpi",
+      "name": "SAFEWAY #1664",
+      "display_name": "Safeway #1664",
+      "address": {
+        "line1": "138 SW 148TH ST",
+        "city": "Burien",
+        "zip": "98166"
+      },
+      "location": {
+        "lat": 47.470505,
+        "lng": -122.336202,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-06-16",
+      "last_inspection_date": "2026-04-23",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kepclvgp",
+      "name": "SAFEWAY INC #1471",
+      "display_name": "Safeway INC #1471",
+      "address": {
+        "line1": "26916 MAPLE VALLEY BLACK DIAMON RD SE",
+        "city": "Maple Valley",
+        "zip": "98038"
+      },
+      "location": {
+        "lat": 47.360222,
+        "lng": -122.020596,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-07",
+      "last_inspection_date": "2026-05-27",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "ketvfo2n",
+      "name": "SAFEWAY #1993",
+      "display_name": "Safeway #1993",
+      "address": {
+        "line1": "2201 E MADISON ST",
+        "city": "Seattle",
+        "zip": "98112"
+      },
+      "location": {
+        "lat": 47.618323,
+        "lng": -122.303676,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2011-03-14",
+      "last_inspection_date": "2026-04-07",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kewvsvgm",
+      "name": "SAFEWAY STORE #1572",
+      "display_name": "Safeway Store #1572",
+      "address": {
+        "line1": "14020 MAIN ST NE",
+        "city": "Duvall",
+        "zip": "98019"
+      },
+      "location": null,
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-14",
+      "last_inspection_date": "2026-06-23",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "key2i5fw",
+      "name": "SAFEWAY INC #3275",
+      "display_name": "Safeway INC #3275",
+      "address": {
+        "line1": "2100 QUEEN ANNE AVE N",
+        "city": "Seattle",
+        "zip": "98109"
+      },
+      "location": {
+        "lat": 47.637494,
+        "lng": -122.356853,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2024-11-21",
+      "last_inspection_date": "2026-03-17",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kf6nktiv",
+      "name": "SAFEWAY INC #497-GROCERY",
+      "display_name": "Safeway INC #497-Grocery",
+      "address": {
+        "line1": "17202 15TH AVE NE",
+        "city": "Shoreline",
+        "zip": "98155"
+      },
+      "location": {
+        "lat": 47.75402,
+        "lng": -122.313317,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-09",
+      "last_inspection_date": "2026-10-13",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kfbvclu5",
+      "name": "SAFEWAY #2980",
+      "display_name": "Safeway #2980",
+      "address": {
+        "line1": "4732 Brooklyn AVE NE",
+        "city": "Seattle",
+        "zip": "98105"
+      },
+      "location": {
+        "lat": 47.663337,
+        "lng": -122.314151,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2023-09-13",
+      "last_inspection_date": "2026-07-15",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kfdlh3sy",
+      "name": "SAFEWAY INC #531",
+      "display_name": "Safeway INC #531",
+      "address": {
+        "line1": "101 AUBURN WAY S",
+        "city": "Auburn",
+        "zip": "98002"
+      },
+      "location": {
+        "lat": 47.306594,
+        "lng": -122.225823,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-15",
+      "last_inspection_date": "2026-08-04",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kff3zt32",
+      "name": "SAFEWAY INC #1294",
+      "display_name": "Safeway INC #1294",
+      "address": {
+        "line1": "210 WASHINGTON AVE S",
+        "city": "Kent",
+        "zip": "98032"
+      },
+      "location": null,
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-08-22",
+      "last_inspection_date": "2026-05-22",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kffoxvi5",
+      "name": "SAFEWAY INC #792",
+      "display_name": "Safeway INC #792",
+      "address": {
+        "line1": "17051 SE 272ND ST",
+        "city": "Covington",
+        "zip": "98042"
+      },
+      "location": {
+        "lat": 47.358122,
+        "lng": -122.114168,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-29",
+      "last_inspection_date": "2026-08-24",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kg3qg7ei",
+      "name": "SAFEWAY INC #3500",
+      "display_name": "Safeway INC #3500",
+      "address": {
+        "line1": "6850 NE BOTHELL WAY",
+        "city": "Kenmore",
+        "zip": "98028"
+      },
+      "location": {
+        "lat": 47.758203,
+        "lng": -122.248034,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-06-07",
+      "last_inspection_date": "2026-09-21",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kg7cmrnh",
+      "name": "SAFEWAY #3213",
+      "display_name": "Safeway #3213",
+      "address": {
+        "line1": "15332 AURORA AVE N",
+        "city": "Shoreline",
+        "zip": "98133"
+      },
+      "location": {
+        "lat": 47.740654,
+        "lng": -122.345124,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2016-05-02",
+      "last_inspection_date": "2026-05-27",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kgingfp4",
+      "name": "SAFEWAY INC #1186",
+      "display_name": "Safeway INC #1186",
+      "address": {
+        "line1": "27035 PACIFIC HWY S",
+        "city": "Des Moines",
+        "zip": "98198"
+      },
+      "location": {
+        "lat": 47.35939,
+        "lng": -122.308836,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-04-11",
+      "last_inspection_date": "2026-07-21",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kgkptexi",
+      "name": "SAFEWAY STORE #459",
+      "display_name": "Safeway Store #459",
+      "address": {
+        "line1": "20830 108TH AVE SE",
+        "city": "Kent",
+        "zip": "98031"
+      },
+      "location": {
+        "lat": 47.415532,
+        "lng": -122.196961,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-11-13",
+      "last_inspection_date": "2026-03-25",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kgljdz6q",
+      "name": "SAFEWAY #3319",
+      "display_name": "Safeway #3319",
+      "address": {
+        "line1": "4300 NE 4TH ST",
+        "city": "Renton",
+        "zip": "98059"
+      },
+      "location": {
+        "lat": 47.488609,
+        "lng": -122.161625,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2017-02-09",
+      "last_inspection_date": "2026-05-14",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kgtdveyj",
+      "name": "SAFEWAY INC #526",
+      "display_name": "Safeway INC #526",
+      "address": {
+        "line1": "14444 124TH AVE NE",
+        "city": "Kirkland",
+        "zip": "98034"
+      },
+      "location": {
+        "lat": 47.732381,
+        "lng": -122.175541,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-15",
+      "last_inspection_date": "2026-05-04",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "khdpbkz3",
+      "name": "SAFEWAY  #2932",
+      "display_name": "Safeway #2932",
+      "address": {
+        "line1": "2622 CALIFORNIA AVE SW",
+        "city": "Seattle",
+        "zip": "98116"
+      },
+      "location": {
+        "lat": 47.580738,
+        "lng": -122.386481,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2011-08-18",
+      "last_inspection_date": "2026-08-19",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "khdz7dsp",
+      "name": "SAFEWAY #1444",
+      "display_name": "Safeway #1444",
+      "address": {
+        "line1": "15100 SE 38TH ST",
+        "city": "Bellevue",
+        "zip": "98006"
+      },
+      "location": {
+        "lat": 47.576026,
+        "lng": -122.139119,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2013-07-29",
+      "last_inspection_date": "2026-05-05",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "khenb6wy",
+      "name": "SAFEWAY INC #1062",
+      "display_name": "Safeway INC #1062",
+      "address": {
+        "line1": "4754 42ND AVE SW",
+        "city": "Seattle",
+        "zip": "98116"
+      },
+      "location": {
+        "lat": 47.560112,
+        "lng": -122.385403,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-01-10",
+      "last_inspection_date": "2026-10-15",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "khfcnf4p",
+      "name": "SAFEWAY STORE #1600",
+      "display_name": "Safeway Store #1600",
+      "address": {
+        "line1": "300 BELLEVUE WAY NE",
+        "city": "Bellevue",
+        "zip": "98004"
+      },
+      "location": {
+        "lat": 47.612932,
+        "lng": -122.201507,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2008-08-29",
+      "last_inspection_date": "2026-05-15",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "ki36wmpt",
+      "name": "SAFEWAY INC #494",
+      "display_name": "Safeway INC #494",
+      "address": {
+        "line1": "152 ROOSEVELT AVE",
+        "city": "Enumclaw",
+        "zip": "98022"
+      },
+      "location": {
+        "lat": 47.199339,
+        "lng": -121.979868,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-03",
+      "last_inspection_date": "2026-05-22",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kia74n6g",
+      "name": "SAFEWAY #1624",
+      "display_name": "Safeway #1624",
+      "address": {
+        "line1": "735 NW GILMAN BLVD",
+        "city": "Issaquah",
+        "zip": "98027"
+      },
+      "location": {
+        "lat": 47.543645,
+        "lng": -122.048463,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-05-02",
+      "last_inspection_date": "2026-04-03",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kijj7z7z",
+      "name": "SAFEWAY STORE #1600",
+      "display_name": "Safeway Store #1600",
+      "address": {
+        "line1": "300 BELLEVUE WAY NE",
+        "city": "Bellevue",
+        "zip": "98004"
+      },
+      "location": {
+        "lat": 47.612932,
+        "lng": -122.201507,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2008-08-29",
+      "last_inspection_date": "2026-07-30",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kiolrlqy",
+      "name": "SAFEWAY INC #1062",
+      "display_name": "Safeway INC #1062",
+      "address": {
+        "line1": "4754 42ND AVE SW",
+        "city": "Seattle",
+        "zip": "98116"
+      },
+      "location": {
+        "lat": 47.560112,
+        "lng": -122.385403,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-04-27",
+      "last_inspection_date": "2026-04-22",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kiq3yugm",
+      "name": "SAFEWAY INC #555",
+      "display_name": "Safeway INC #555",
+      "address": {
+        "line1": "630 228TH AVE NE",
+        "city": "Sammamish",
+        "zip": "98074"
+      },
+      "location": {
+        "lat": 47.61533,
+        "lng": -122.035387,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-01-18",
+      "last_inspection_date": "2026-10-19",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kj36p3jp",
+      "name": "SAFEWAY INC #1186",
+      "display_name": "Safeway INC #1186",
+      "address": {
+        "line1": "27035 PACIFIC HWY S",
+        "city": "Des Moines",
+        "zip": "98198"
+      },
+      "location": {
+        "lat": 47.35939,
+        "lng": -122.308836,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-04-11",
+      "last_inspection_date": "2026-07-21",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kj6xsv3r",
+      "name": "SAFEWAY STORE #1600",
+      "display_name": "Safeway Store #1600",
+      "address": {
+        "line1": "300 BELLEVUE WAY NE",
+        "city": "Bellevue",
+        "zip": "98004"
+      },
+      "location": {
+        "lat": 47.612932,
+        "lng": -122.201507,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2008-08-29",
+      "last_inspection_date": "2026-05-15",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kjio3cyq",
+      "name": "SAFEWAY STORE #1528",
+      "display_name": "Safeway Store #1528",
+      "address": {
+        "line1": "460 SW MT SI BLVD",
+        "city": "North Bend",
+        "zip": "98045"
+      },
+      "location": {
+        "lat": 47.486997,
+        "lng": -121.792717,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-08-17",
+      "last_inspection_date": "2026-09-01",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kjiu2yye",
+      "name": "SAFEWAY INC #526",
+      "display_name": "Safeway INC #526",
+      "address": {
+        "line1": "14444 124TH AVE NE",
+        "city": "Kirkland",
+        "zip": "98034"
+      },
+      "location": {
+        "lat": 47.732381,
+        "lng": -122.175541,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-06-08",
+      "last_inspection_date": "2026-05-04",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kjklukjq",
+      "name": "SAFEWAY STORE #1528",
+      "display_name": "Safeway Store #1528",
+      "address": {
+        "line1": "460 SW MT SI BLVD",
+        "city": "North Bend",
+        "zip": "98045"
+      },
+      "location": {
+        "lat": 47.486997,
+        "lng": -121.792717,
+        "source": "census"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-04-10",
+      "last_inspection_date": "2026-09-01",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kjnaylnv",
+      "name": "SAFEWAY INC #366",
+      "display_name": "Safeway INC #366",
+      "address": {
+        "line1": "2725 NE SUNSET BLVD",
+        "city": "Renton",
+        "zip": "98056"
+      },
+      "location": {
+        "lat": 47.499079,
+        "lng": -122.181479,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-08-10",
+      "last_inspection_date": "2026-01-16",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kjwfl5xf",
+      "name": "SAFEWAY INC #1555",
+      "display_name": "Safeway INC #1555",
+      "address": {
+        "line1": "1207 S 320TH ST",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.315105,
+        "lng": -122.317422,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-08-02",
+      "last_inspection_date": "2026-03-11",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kk2rlxnm",
+      "name": "SAFEWAY INC #477",
+      "display_name": "Safeway INC #477",
+      "address": {
+        "line1": "28810 MILITARY RD S",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.34325,
+        "lng": -122.301151,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-08-04",
+      "last_inspection_date": "2026-03-11",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kk5ddeul",
+      "name": "SAFEWAY #3213",
+      "display_name": "Safeway #3213",
+      "address": {
+        "line1": "15332 AURORA AVE N",
+        "city": "Shoreline",
+        "zip": "98133"
+      },
+      "location": {
+        "lat": 47.740654,
+        "lng": -122.345124,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2016-05-02",
+      "last_inspection_date": "2026-03-10",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kk7gjpig",
+      "name": "SAFEWAY STORE #1966",
+      "display_name": "Safeway Store #1966",
+      "address": {
+        "line1": "13101 KENT KANGLEY RD",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.358102,
+        "lng": -122.166633,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-09-05",
+      "last_inspection_date": "2026-04-03",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kkc4yely",
+      "name": "SAFEWAY INC DBA HAGGEN #349B",
+      "display_name": "Safeway INC DBA Haggen #349B",
+      "address": {
+        "line1": "17641 GARDEN WAY NE",
+        "city": "Woodinville",
+        "zip": "98072"
+      },
+      "location": {
+        "lat": 47.754775,
+        "lng": -122.155295,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2016-08-19",
+      "last_inspection_date": "2026-04-06",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kkgvewcl",
+      "name": "SAFEWAY STORE #533",
+      "display_name": "Safeway Store #533",
+      "address": {
+        "line1": "19150 NE WOODINVILLE DUVALL RD",
+        "city": "Woodinville",
+        "zip": "98077"
+      },
+      "location": {
+        "lat": 47.755247,
+        "lng": -122.081182,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-09",
+      "last_inspection_date": "2026-07-31",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kkhyqyef",
+      "name": "SAFEWAY # 1965",
+      "display_name": "Safeway # 1965",
+      "address": {
+        "line1": "9262 RAINIER AVE S",
+        "city": "Seattle",
+        "zip": "98118"
+      },
+      "location": {
+        "lat": 47.51991,
+        "lng": -122.268554,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-20",
+      "last_inspection_date": "2026-10-15",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kkiric2c",
+      "name": "SAFEWAY INC #494",
+      "display_name": "Safeway INC #494",
+      "address": {
+        "line1": "152 ROOSEVELT AVE",
+        "city": "Enumclaw",
+        "zip": "98022"
+      },
+      "location": {
+        "lat": 47.199339,
+        "lng": -121.979868,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2006-07-25",
+      "last_inspection_date": "2026-05-22",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kkmj7k7b",
+      "name": "SAFEWAY INC #526",
+      "display_name": "Safeway INC #526",
+      "address": {
+        "line1": "14444 124TH AVE NE",
+        "city": "Kirkland",
+        "zip": "98034"
+      },
+      "location": {
+        "lat": 47.732381,
+        "lng": -122.175541,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-15",
+      "last_inspection_date": "2026-05-04",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kkovs3zr",
+      "name": "SAFEWAY INC #1294",
+      "display_name": "Safeway INC #1294",
+      "address": {
+        "line1": "210 WASHINGTON AVE S",
+        "city": "Kent",
+        "zip": "98032"
+      },
+      "location": null,
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-03-20",
+      "last_inspection_date": "2026-05-22",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kleujysd",
+      "name": "SAFEWAY STORE #1528",
+      "display_name": "Safeway Store #1528",
+      "address": {
+        "line1": "460 SW MT SI BLVD",
+        "city": "North Bend",
+        "zip": "98045"
+      },
+      "location": {
+        "lat": 47.486997,
+        "lng": -121.792717,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-04-10",
+      "last_inspection_date": "2026-09-01",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kllhxs5h",
+      "name": "SAFEWAY INC #366",
+      "display_name": "Safeway INC #366",
+      "address": {
+        "line1": "2725 NE SUNSET BLVD",
+        "city": "Renton",
+        "zip": "98056"
+      },
+      "location": {
+        "lat": 47.499079,
+        "lng": -122.181479,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-04-18",
+      "last_inspection_date": "2026-01-16",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "klmpj7q6",
+      "name": "SAFEWAY INC #3275",
+      "display_name": "Safeway INC #3275",
+      "address": {
+        "line1": "2100 QUEEN ANNE AVE N",
+        "city": "Seattle",
+        "zip": "98109"
+      },
+      "location": {
+        "lat": 47.637494,
+        "lng": -122.356853,
+        "source": "census"
+      },
+      "type": "grocery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Not Rated",
+        "rank": null
+      },
+      "first_inspection_date": "2024-11-21",
+      "last_inspection_date": "2026-03-17",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kltlrjrp",
+      "name": "SAFEWAY #3006",
+      "display_name": "Safeway #3006",
+      "address": {
+        "line1": "1451 HIGHLANDS DR NE",
+        "city": "Issaquah",
+        "zip": "98029"
+      },
+      "location": {
+        "lat": 47.540446,
+        "lng": -122.019182,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2013-12-24",
+      "last_inspection_date": "2026-04-10",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "kltmwq77",
+      "name": "SAFEWAY STORE #1477",
+      "display_name": "Safeway Store #1477",
+      "address": {
+        "line1": "1423 NW MARKET ST",
+        "city": "Seattle",
+        "zip": "98107"
+      },
+      "location": {
+        "lat": 47.668595,
+        "lng": -122.374294,
+        "source": "census"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2006-02-10",
+      "last_inspection_date": "2026-04-10",
+      "distance_m": null,
+      "metric": 0.0,
+      "rank": 1
+    }
+  ],
+  "total": 291,
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

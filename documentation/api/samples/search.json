@@ -1,0 +1,546 @@
+{
+  "data": [
+    {
+      "id": "kyzbevsj",
+      "name": "PHO 7",
+      "display_name": "Pho 7",
+      "address": {
+        "line1": "13121 SE KENT KANGLEY RD, 105",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.35807,
+        "lng": -122.16642,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Okay",
+        "rank": 3
+      },
+      "first_inspection_date": "2011-08-10",
+      "last_inspection_date": "2026-04-24",
+      "distance_m": null
+    },
+    {
+      "id": "khvtm2ok",
+      "name": "PHO J",
+      "display_name": "Pho J",
+      "address": {
+        "line1": "1202 OUTLET COLLECTION WAY SW, 104",
+        "city": "Auburn",
+        "zip": "98001"
+      },
+      "location": null,
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 19
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2024-11-08",
+      "last_inspection_date": "2026-09-16",
+      "distance_m": null
+    },
+    {
+      "id": "k44r3gxh",
+      "name": "PHO S",
+      "display_name": "Pho S",
+      "address": {
+        "line1": "9646 16TH AVE SW",
+        "city": "Seattle",
+        "zip": "98106"
+      },
+      "location": {
+        "lat": 47.51692,
+        "lng": -122.355078,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "C",
+        "percentile": 7
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2024-02-12",
+      "last_inspection_date": "2026-10-30",
+      "distance_m": null
+    },
+    {
+      "id": "kkd6ckkz",
+      "name": "PHO 99",
+      "display_name": "Pho 99",
+      "address": {
+        "line1": "19828 AURORA AVE N",
+        "city": "Shoreline",
+        "zip": "98133"
+      },
+      "location": {
+        "lat": 47.772949,
+        "lng": -122.345864,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 18
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2006-06-01",
+      "last_inspection_date": "2026-11-02",
+      "distance_m": null
+    },
+    {
+      "id": "kpnqnjjo",
+      "name": "PHO 99",
+      "display_name": "Pho 99",
+      "address": {
+        "line1": "9828 15TH AVE SW, B",
+        "city": "Seattle",
+        "zip": "98106"
+      },
+      "location": {
+        "lat": 47.515228,
+        "lng": -122.353903,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 34
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2006-01-30",
+      "last_inspection_date": "2026-10-27",
+      "distance_m": null
+    },
+    {
+      "id": "kx7nfhss",
+      "name": "PHO AN",
+      "display_name": "Pho An",
+      "address": {
+        "line1": "12526 LAKE CITY WAY NE",
+        "city": "Seattle",
+        "zip": "98125"
+      },
+      "location": {
+        "lat": 47.720101,
+        "lng": -122.294655,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 18
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2025-10-06",
+      "last_inspection_date": "2026-08-17",
+      "distance_m": null
+    },
+    {
+      "id": "knjwdiap",
+      "name": "PHO BA",
+      "display_name": "Pho Ba",
+      "address": {
+        "line1": "415 7TH AVE S",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.599026,
+        "lng": -122.323838,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 51
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2022-10-26",
+      "last_inspection_date": "2026-10-02",
+      "distance_m": null
+    },
+    {
+      "id": "kgwrviyq",
+      "name": "Pho Bo",
+      "display_name": "Pho Bo",
+      "address": {
+        "line1": "2820 MARTIN LUTHER KING JR WAY S",
+        "city": "Seattle",
+        "zip": "98144"
+      },
+      "location": {
+        "lat": 47.578094,
+        "lng": -122.296108,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2026-09-18",
+      "last_inspection_date": "2026-11-20",
+      "distance_m": null
+    },
+    {
+      "id": "k6ompdp6",
+      "name": "PHO HA",
+      "display_name": "Pho Ha",
+      "address": {
+        "line1": "15215 AURORA AVE N",
+        "city": "Shoreline",
+        "zip": "98133"
+      },
+      "location": {
+        "lat": 47.739583,
+        "lng": -122.345462,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "C",
+        "percentile": 8
+      },
+      "native": {
+        "label": "Okay",
+        "rank": 3
+      },
+      "first_inspection_date": "2018-01-03",
+      "last_inspection_date": "2026-11-04",
+      "distance_m": null
+    },
+    {
+      "id": "kz2ce3zq",
+      "name": "PHO VY",
+      "display_name": "Pho Vy",
+      "address": {
+        "line1": "12910 SE KENT KANGLEY RD",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.358987,
+        "lng": -122.169156,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Okay",
+        "rank": 3
+      },
+      "first_inspection_date": "2018-11-19",
+      "last_inspection_date": "2025-12-10",
+      "distance_m": null
+    },
+    {
+      "id": "kqgd2ijz",
+      "name": "PHO 175",
+      "display_name": "Pho 175",
+      "address": {
+        "line1": "13317 NE 175TH ST, M",
+        "city": "Woodinville",
+        "zip": "98072"
+      },
+      "location": {
+        "lat": 47.754417,
+        "lng": -122.161673,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "C",
+        "percentile": 4
+      },
+      "native": {
+        "label": "Okay",
+        "rank": 3
+      },
+      "first_inspection_date": "2016-05-18",
+      "last_inspection_date": "2026-05-20",
+      "distance_m": null
+    },
+    {
+      "id": "kwd4dcgz",
+      "name": "PHO BOX",
+      "display_name": "Pho Box",
+      "address": {
+        "line1": "364 RENTON CENTER WAY SW, #56",
+        "city": "Renton",
+        "zip": "98057"
+      },
+      "location": {
+        "lat": 47.478689,
+        "lng": -122.219181,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 26
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2021-05-06",
+      "last_inspection_date": "2026-09-10",
+      "distance_m": null
+    },
+    {
+      "id": "kfses6dy",
+      "name": "PHO HIHO",
+      "display_name": "Pho Hiho",
+      "address": {
+        "line1": "5963 CORSON AVE S, #172",
+        "city": "Seattle",
+        "zip": "98108"
+      },
+      "location": {
+        "lat": 47.547938,
+        "lng": -122.321415,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 14
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2010-07-21",
+      "last_inspection_date": "2026-09-11",
+      "distance_m": null
+    },
+    {
+      "id": "kkqralfz",
+      "name": "PHO KIM",
+      "display_name": "Pho Kim",
+      "address": {
+        "line1": "33320 PACIFIC HWY S, 103A",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.302258,
+        "lng": -122.313165,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2015-07-13",
+      "last_inspection_date": "2026-11-09",
+      "distance_m": null
+    },
+    {
+      "id": "ktk5ovot",
+      "name": "PHO LAM",
+      "display_name": "Pho Lam",
+      "address": {
+        "line1": "320 E MEEKER ST, 106",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.381589,
+        "lng": -122.230754,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2021-07-26",
+      "last_inspection_date": "2024-04-18",
+      "distance_m": null
+    },
+    {
+      "id": "ksgk6o73",
+      "name": "PHO TAI",
+      "display_name": "Pho Tai",
+      "address": {
+        "line1": "31513 PACIFIC HWY S",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.319538,
+        "lng": -122.313556,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 46
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2019-07-22",
+      "last_inspection_date": "2026-09-02",
+      "distance_m": null
+    },
+    {
+      "id": "ktgplmom",
+      "name": "PHO TAI",
+      "display_name": "Pho Tai",
+      "address": {
+        "line1": "16880 SOUTHCENTER PKWY",
+        "city": "Tukwila",
+        "zip": "98188"
+      },
+      "location": {
+        "lat": 47.453056,
+        "lng": -122.262371,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 46
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2023-10-26",
+      "last_inspection_date": "2026-10-14",
+      "distance_m": null
+    },
+    {
+      "id": "kbjlaatr",
+      "name": "PHO 25 LLC",
+      "display_name": "Pho 25 LLC",
+      "address": {
+        "line1": "1525 3RD AVE",
+        "city": "Seattle",
+        "zip": "98101"
+      },
+      "location": {
+        "lat": 47.610526,
+        "lng": -122.338606,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "C",
+        "percentile": 4
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2016-11-21",
+      "last_inspection_date": "2026-05-11",
+      "distance_m": null
+    },
+    {
+      "id": "kndbgibh",
+      "name": "PHO 7 INC",
+      "display_name": "Pho 7 INC",
+      "address": {
+        "line1": "32901 1ST AVE S, J",
+        "city": "Federal Way",
+        "zip": "98003"
+      },
+      "location": {
+        "lat": 47.308101,
+        "lng": -122.334721,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2021-05-27",
+      "last_inspection_date": "2026-09-28",
+      "distance_m": null
+    },
+    {
+      "id": "kd5rkd6m",
+      "name": "PHO AROMA",
+      "display_name": "Pho Aroma",
+      "address": {
+        "line1": "5605 DELRIDGE WAY SW",
+        "city": "Seattle",
+        "zip": "98106"
+      },
+      "location": {
+        "lat": 47.551836,
+        "lng": -122.363076,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2010-09-21",
+      "last_inspection_date": "2026-09-29",
+      "distance_m": null
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  },
+  "query": "pho"
+}

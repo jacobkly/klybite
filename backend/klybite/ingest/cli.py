@@ -6,6 +6,8 @@ klybite-ingest geocode
 klybite-ingest export [us-wa-king]
 klybite-ingest boundaries us-wa-king
 klybite-ingest violation-codes
+klybite-ingest samples [--out DIR]
+klybite-ingest openapi [--out FILE]
 
 `run` also geocodes new or changed addresses after a successful pull, then rebuilds
 the bulk exports.
@@ -18,16 +20,20 @@ import asyncio
 import json
 import os
 import sys
+from pathlib import Path
 
 import asyncpg
 
-from klybite import export
+from klybite import export, samples
 from klybite.ingest import boundaries, violation_codes
 from klybite.ingest.geocode import geocode
 from klybite.ingest.run import ADAPTERS
 
 
 async def _main(args: argparse.Namespace) -> int:
+    if args.cmd == "openapi":
+        print(samples.write_openapi(*([args.out] if args.out else [])))
+        return 0
     conn = await asyncpg.connect(os.environ["DATABASE_URL"])
     if args.cmd == "geocode":
         try:
@@ -40,6 +46,13 @@ async def _main(args: argparse.Namespace) -> int:
             print(
                 json.dumps({"boundaries": await boundaries.load(conn, args.jurisdiction)}, indent=2)
             )
+        finally:
+            await conn.close()
+        return 0
+    if args.cmd == "samples":
+        try:
+            done = await samples.capture(conn, *([args.out] if args.out else []))
+            print(json.dumps({"samples": done}, indent=2))
         finally:
             await conn.close()
         return 0
@@ -100,6 +113,10 @@ def main() -> None:
     sub.add_parser("violation-codes", help="load the violation code catalog and link codes")
     exp = sub.add_parser("export", help="rebuild the bulk export zips")
     exp.add_argument("jurisdiction", nargs="?", help="jurisdiction slug, default all")
+    smp = sub.add_parser("samples", help="save real API responses for frontend work")
+    smp.add_argument("--out", type=Path, help="default documentation/api/samples")
+    oas = sub.add_parser("openapi", help="save the OpenAPI description")
+    oas.add_argument("--out", type=Path, help="default documentation/api/openapi.json")
     args = p.parse_args()
     if args.cmd == "run" and not args.all and not args.source:
         p.error("give a source slug or --all")

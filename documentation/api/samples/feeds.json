@@ -1,0 +1,859 @@
+{
+  "data": {
+    "recently_inspected": [
+      {
+        "id": "k2cnhp4x",
+        "name": "AFC ZENSHI @ SAFEWAY #423",
+        "display_name": "Afc Zenshi @ Safeway #423",
+        "address": {
+          "line1": "7340 35TH AVE NE",
+          "city": "Seattle",
+          "zip": "98115"
+        },
+        "location": {
+          "lat": 47.68237,
+          "lng": -122.290376,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 46
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2018-10-01",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      },
+      {
+        "id": "k2cpbho6",
+        "name": "SAFEWAY INC #792",
+        "display_name": "Safeway INC #792",
+        "address": {
+          "line1": "17051 SE 272ND ST",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.358122,
+          "lng": -122.114168,
+          "source": "census"
+        },
+        "type": "market",
+        "klybite": {
+          "tier": "A",
+          "percentile": 39
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2006-03-29",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      },
+      {
+        "id": "k3o7cdab",
+        "name": "ABBOUD'S MCDONALDS, LLC",
+        "display_name": "Abboud's McDonalds, LLC",
+        "address": {
+          "line1": "3003 CALIFORNIA AVE SW",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.576923,
+          "lng": -122.386802,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 51
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-03-13",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      },
+      {
+        "id": "k4whziia",
+        "name": "DUKE'S BELLEVUE CHOWDER HOUSE LLC",
+        "display_name": "Duke's Bellevue Chowder House LLC",
+        "address": {
+          "line1": "500 BELLEVUE WAY NE, 212",
+          "city": "Bellevue",
+          "zip": "98004"
+        },
+        "location": {
+          "lat": 47.614716,
+          "lng": -122.201569,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 46
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2017-11-09",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      },
+      {
+        "id": "k577qquq",
+        "name": "InReach",
+        "display_name": "InReach",
+        "address": {
+          "line1": "9521 WILLOWS RD NE",
+          "city": "Redmond",
+          "zip": "98052"
+        },
+        "location": {
+          "lat": 47.685966,
+          "lng": -122.14627,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "NEW",
+          "percentile": null
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2026-11-23",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      },
+      {
+        "id": "k5sgr7pi",
+        "name": "PIZZA HUT #13905",
+        "display_name": "Pizza Hut #13905",
+        "address": {
+          "line1": "17636 108TH AVE SE",
+          "city": "Renton",
+          "zip": "98055"
+        },
+        "location": {
+          "lat": 47.44489,
+          "lng": -122.19684,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-01-06",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      },
+      {
+        "id": "k5sy3col",
+        "name": "MELROSE GRILL",
+        "display_name": "Melrose Grill",
+        "address": {
+          "line1": "819 HOUSER WAY S",
+          "city": "Renton",
+          "zip": "98057"
+        },
+        "location": {
+          "lat": 47.478639,
+          "lng": -122.206361,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2009-12-15",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      },
+      {
+        "id": "k5tbma56",
+        "name": "JERSEY MIKE'S",
+        "display_name": "Jersey Mike's",
+        "address": {
+          "line1": "17309 SE 270th PL, A119",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.359313,
+          "lng": -122.111388,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 24
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2025-09-23",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      },
+      {
+        "id": "k6pmnosj",
+        "name": "ABBOUD'S MCDONALD'S, LLC",
+        "display_name": "Abboud's McDonald's, LLC",
+        "address": {
+          "line1": "6546 CALIFORNIA AVE SW",
+          "city": "Seattle",
+          "zip": "98136"
+        },
+        "location": {
+          "lat": 47.544421,
+          "lng": -122.387134,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 51
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-02-17",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      },
+      {
+        "id": "k6qk2lbg",
+        "name": "LEVANTINE CUISINE (KC850)",
+        "display_name": "Levantine Cuisine (KC850)",
+        "address": {
+          "line1": "11099 EASTRIDGE DR NE, B203",
+          "city": "Redmond",
+          "zip": "98053"
+        },
+        "location": null,
+        "type": "food_truck",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-09-12",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null
+      }
+    ],
+    "recent_closures": [
+      {
+        "id": "k5tbma56",
+        "name": "JERSEY MIKE'S",
+        "display_name": "Jersey Mike's",
+        "address": {
+          "line1": "17309 SE 270th PL, A119",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.359313,
+          "lng": -122.111388,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 24
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2025-09-23",
+        "last_inspection_date": "2026-11-23",
+        "distance_m": null,
+        "closed_on": "2026-11-23"
+      },
+      {
+        "id": "kgofctcj",
+        "name": "MR GYROS",
+        "display_name": "Mr Gyros",
+        "address": {
+          "line1": "5522 20TH AVE NW",
+          "city": "Seattle",
+          "zip": "98107"
+        },
+        "location": null,
+        "type": "food_truck",
+        "klybite": {
+          "tier": "D",
+          "percentile": 5
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2020-10-12",
+        "last_inspection_date": "2026-11-20",
+        "distance_m": null,
+        "closed_on": "2026-11-20"
+      },
+      {
+        "id": "knsmfwaj",
+        "name": "HMART GROCERY- DELI",
+        "display_name": "Hmart Grocery- Deli",
+        "address": {
+          "line1": "1601 2ND AVE, 100",
+          "city": "Seattle",
+          "zip": "98101"
+        },
+        "location": {
+          "lat": 47.610295,
+          "lng": -122.339931,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 20
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2019-08-13",
+        "last_inspection_date": "2026-11-19",
+        "distance_m": null,
+        "closed_on": "2026-11-18"
+      },
+      {
+        "id": "kcejzroe",
+        "name": "MIGHTY MUGS COFFEE",
+        "display_name": "Mighty Mugs Coffee",
+        "address": {
+          "line1": "14424 AMBAUM BLVD SW, #2",
+          "city": "Burien",
+          "zip": "98166"
+        },
+        "location": {
+          "lat": 47.473529,
+          "lng": -122.347258,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 34
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2021-05-12",
+        "last_inspection_date": "2026-11-05",
+        "distance_m": null,
+        "closed_on": "2026-11-05"
+      },
+      {
+        "id": "kb6z5z5d",
+        "name": "ANGRY BEAVER",
+        "display_name": "Angry Beaver",
+        "address": {
+          "line1": "8412 GREENWOOD AVE N",
+          "city": "Seattle",
+          "zip": "98103"
+        },
+        "location": {
+          "lat": 47.689972,
+          "lng": -122.355218,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 1
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2026-05-05",
+        "last_inspection_date": "2026-10-29",
+        "distance_m": null,
+        "closed_on": "2026-10-28"
+      },
+      {
+        "id": "k2yymrfo",
+        "name": "SCOOTER'S BURGERS",
+        "display_name": "Scooter's Burgers",
+        "address": {
+          "line1": "5802 24TH AVE NW",
+          "city": "Seattle",
+          "zip": "98107"
+        },
+        "location": {
+          "lat": 47.670985,
+          "lng": -122.387504,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 9
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2025-01-22",
+        "last_inspection_date": "2026-10-27",
+        "distance_m": null,
+        "closed_on": "2026-10-27"
+      },
+      {
+        "id": "kgupcybo",
+        "name": "DELTA GAMMA",
+        "display_name": "Delta Gamma",
+        "address": {
+          "line1": "2012 NE 45TH ST",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.661312,
+          "lng": -122.306336,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 6
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2006-01-31",
+        "last_inspection_date": "2026-10-15",
+        "distance_m": null,
+        "closed_on": "2026-10-13"
+      },
+      {
+        "id": "kac7z7wp",
+        "name": "Express Burrito Inc./DBA  Burrito Express",
+        "display_name": "Express Burrito Inc./DBA Burrito Express",
+        "address": {
+          "line1": "8515 14th AVE S",
+          "city": "Seattle",
+          "zip": "98108"
+        },
+        "location": null,
+        "type": "food_truck",
+        "klybite": {
+          "tier": "D",
+          "percentile": 4
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2024-04-18",
+        "last_inspection_date": "2026-10-08",
+        "distance_m": null,
+        "closed_on": "2026-10-05"
+      },
+      {
+        "id": "kknsiyoc",
+        "name": "BALLARD MANDARIN CHINESE RESTAURANT",
+        "display_name": "Ballard Mandarin Chinese Restaurant",
+        "address": {
+          "line1": "5500 8TH AVE NW",
+          "city": "Seattle",
+          "zip": "98107"
+        },
+        "location": {
+          "lat": 47.669044,
+          "lng": -122.366094,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 4
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2008-03-25",
+        "last_inspection_date": "2026-10-05",
+        "distance_m": null,
+        "closed_on": "2026-10-02"
+      },
+      {
+        "id": "ke4xgpwj",
+        "name": "BENJARONG THAI",
+        "display_name": "Benjarong Thai",
+        "address": {
+          "line1": "17017 SE 270TH PL",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.359025,
+          "lng": -122.113698,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 1
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2006-05-04",
+        "last_inspection_date": "2026-11-17",
+        "distance_m": null,
+        "closed_on": "2026-09-29"
+      }
+    ],
+    "biggest_improvements": [
+      {
+        "id": "k5zax62c",
+        "name": "LUNE CAFE",
+        "display_name": "Lune Cafe",
+        "address": {
+          "line1": "107 1ST AVE S",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.601619,
+          "lng": -122.334266,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2023-01-11",
+        "last_inspection_date": "2026-11-17",
+        "distance_m": null,
+        "was": {
+          "tier": "D",
+          "as_of": "2025-11-19"
+        }
+      },
+      {
+        "id": "k2l6xzru",
+        "name": "DUKEM MARKET",
+        "display_name": "Dukem Market",
+        "address": {
+          "line1": "215 SW 152ND ST",
+          "city": "Burien",
+          "zip": "98166"
+        },
+        "location": {
+          "lat": 47.466805,
+          "lng": -122.33679,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 34
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2024-09-12",
+        "last_inspection_date": "2026-11-04",
+        "distance_m": null,
+        "was": {
+          "tier": "D",
+          "as_of": "2025-11-19"
+        }
+      },
+      {
+        "id": "kcd7ychn",
+        "name": "LA FONDITA TRUCK RESTAURANT INC",
+        "display_name": "La Fondita Truck Restaurant INC",
+        "address": {
+          "line1": "10050 15TH AVE SW",
+          "city": "Seattle",
+          "zip": "98146"
+        },
+        "location": null,
+        "type": "food_truck",
+        "klybite": {
+          "tier": "A",
+          "percentile": 34
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2022-08-19",
+        "last_inspection_date": "2026-10-15",
+        "distance_m": null,
+        "was": {
+          "tier": "D",
+          "as_of": "2025-11-19"
+        }
+      },
+      {
+        "id": "k7q4nn32",
+        "name": "SIAM THAI CUISINE",
+        "display_name": "Siam Thai Cuisine",
+        "address": {
+          "line1": "1629 EASTLAKE AVE E",
+          "city": "Seattle",
+          "zip": "98102"
+        },
+        "location": {
+          "lat": 47.634054,
+          "lng": -122.325604,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 10
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2020-05-27",
+        "last_inspection_date": "2026-01-08",
+        "distance_m": null,
+        "was": {
+          "tier": "D",
+          "as_of": "2025-11-19"
+        }
+      },
+      {
+        "id": "kbbkryqh",
+        "name": "MEET FRESH",
+        "display_name": "Meet Fresh",
+        "address": {
+          "line1": "15552 LAKE HILLS BLVD, F5",
+          "city": "Bellevue",
+          "zip": "98007"
+        },
+        "location": {
+          "lat": 47.603357,
+          "lng": -122.132092,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 18
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2018-10-15",
+        "last_inspection_date": "2026-05-12",
+        "distance_m": null,
+        "was": {
+          "tier": "D",
+          "as_of": "2025-11-23"
+        }
+      },
+      {
+        "id": "kmmpm3vo",
+        "name": "GOLDEN PEACOCK",
+        "display_name": "Golden Peacock",
+        "address": {
+          "line1": "14412 SE PETROVITSKY RD",
+          "city": "Renton",
+          "zip": "98058"
+        },
+        "location": {
+          "lat": 47.444307,
+          "lng": -122.149106,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 10
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2006-05-16",
+        "last_inspection_date": "2026-07-22",
+        "distance_m": null,
+        "was": {
+          "tier": "D",
+          "as_of": "2025-11-19"
+        }
+      },
+      {
+        "id": "kox6wqgs",
+        "name": "BUCKS TERIYAKI  WOK",
+        "display_name": "Bucks Teriyaki Wok",
+        "address": {
+          "line1": "2000 BENSON RD, 100",
+          "city": "Renton",
+          "zip": "98055"
+        },
+        "location": {
+          "lat": 47.462369,
+          "lng": -122.203702,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2006-10-25",
+        "last_inspection_date": "2026-11-19",
+        "distance_m": null,
+        "was": {
+          "tier": "C",
+          "as_of": "2025-11-19"
+        }
+      },
+      {
+        "id": "kgd5qrhc",
+        "name": "SAFFRON SPICE",
+        "display_name": "Saffron Spice",
+        "address": {
+          "line1": "1901 RAINIER AVE S, 2",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": null,
+        "type": "food_truck",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2018-08-09",
+        "last_inspection_date": "2025-11-21",
+        "distance_m": null,
+        "was": {
+          "tier": "C",
+          "as_of": "2025-11-23"
+        }
+      },
+      {
+        "id": "k35anvcg",
+        "name": "TERIYAKI MADNESS",
+        "display_name": "Teriyaki Madness",
+        "address": {
+          "line1": "111 15TH AVE E",
+          "city": "Seattle",
+          "zip": "98112"
+        },
+        "location": {
+          "lat": 47.618682,
+          "lng": -122.312826,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 39
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2024-01-02",
+        "last_inspection_date": "2026-01-29",
+        "distance_m": null,
+        "was": {
+          "tier": "C",
+          "as_of": "2025-11-19"
+        }
+      },
+      {
+        "id": "k5iurga6",
+        "name": "CARDAMON INDIAN CUISINE",
+        "display_name": "Cardamon Indian Cuisine",
+        "address": {
+          "line1": "3840 A ST SE, 103",
+          "city": "Auburn",
+          "zip": "98002"
+        },
+        "location": {
+          "lat": 47.274441,
+          "lng": -122.228802,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2024-09-19",
+        "last_inspection_date": "2026-01-26",
+        "distance_m": null,
+        "was": {
+          "tier": "C",
+          "as_of": "2025-11-19"
+        }
+      }
+    ],
+    "counts": {
+      "closures_30d": 6,
+      "improved_to_a_or_b_12m": 307
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

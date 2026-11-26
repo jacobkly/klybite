@@ -1,0 +1,52 @@
+{
+  "data": {
+    "tier": {
+      "A": 7553,
+      "NEW": 2317,
+      "B": 1700,
+      "C": 742,
+      "D": 151
+    },
+    "native": {
+      "Excellent": 6831,
+      "Good": 2874,
+      "Not Rated": 1745,
+      "Okay": 893,
+      "Rating Not Available": 69,
+      "Needs To Improve": 51
+    },
+    "type": {
+      "restaurant": 9096,
+      "grocery": 903,
+      "food_truck": 699,
+      "school_lunch": 468,
+      "market": 395,
+      "caterer": 344,
+      "institution": 275,
+      "bakery": 239,
+      "commissary": 29,
+      "other": 10,
+      "lodging": 5
+    },
+    "inspected_within": {
+      "6m": 7460,
+      "12m": 11237
+    },
+    "recent_closure": 13,
+    "city_top": {
+      "Seattle": 5602,
+      "Bellevue": 853,
+      "Kent": 631,
+      "Renton": 562,
+      "Redmond": 553,
+      "Federal Way": 472,
+      "Kirkland": 462,
+      "Auburn": 400
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

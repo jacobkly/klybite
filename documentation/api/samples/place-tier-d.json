@@ -1,0 +1,130 @@
+{
+  "data": {
+    "id": "knjlnj2l",
+    "name": "MEE SUM INC",
+    "display_name": "Mee Sum INC",
+    "address": {
+      "line1": "4343 UNIVERSITY WAY NE",
+      "city": "Seattle",
+      "zip": "98105"
+    },
+    "location": {
+      "lat": 47.660655,
+      "lng": -122.313232,
+      "source": "census"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "D",
+      "percentile": 1
+    },
+    "native": {
+      "label": "Okay",
+      "rank": 3
+    },
+    "first_inspection_date": "2007-10-09",
+    "last_inspection_date": "2026-04-15",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": "13-50",
+    "status": "open",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Okay",
+      "label": "Okay",
+      "rank": 3,
+      "origin": "published",
+      "as_of": "2026-11-19",
+      "reproduced": "Okay"
+    },
+    "klybite_rating": {
+      "tier": "D",
+      "metric": 41.67,
+      "metric_label": "avg red points",
+      "inspections_used": 3,
+      "confidence": "medium",
+      "override_reason": null,
+      "percentile": 1,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-11-19"
+    },
+    "trend": {
+      "direction": "declining",
+      "compared_to": "2025-11-19",
+      "history": [
+        {
+          "as_of": "2024-09-19",
+          "tier": "C",
+          "metric": 27.5
+        },
+        {
+          "as_of": "2025-03-11",
+          "tier": "C",
+          "metric": 30.0
+        },
+        {
+          "as_of": "2025-09-19",
+          "tier": "C",
+          "metric": 30.0
+        },
+        {
+          "as_of": "2026-04-02",
+          "tier": "D",
+          "metric": 42.5
+        },
+        {
+          "as_of": "2026-11-19",
+          "tier": "D",
+          "metric": 41.67
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 61,
+      "routine": 35,
+      "closures": 0
+    },
+    "chain": null,
+    "area": {
+      "zip": "98105",
+      "city": "Seattle"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 166,
+      "rated": 148,
+      "avg_metric": 8.46,
+      "tier_counts": {
+        "A": 95,
+        "B": 26,
+        "C": 17,
+        "D": 10,
+        "NEW": 18,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-11-26T02:35:56.723848Z",
+      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/knjlnj2l",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.660655,-122.313232",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.660655,-122.313232",
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

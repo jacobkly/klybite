@@ -1,0 +1,88 @@
+{
+  "data": [
+    {
+      "slug": "us-wa-king",
+      "name": "King County, Washington",
+      "country_code": "US",
+      "timezone": "America/Los_Angeles",
+      "rating_system": {
+        "code": "us-wa-king-placard",
+        "kind": "tier_label",
+        "labels": [
+          {
+            "value": "Excellent",
+            "label": "Excellent",
+            "rank": 1,
+            "description": "Few or no red critical violations over recent routine inspections."
+          },
+          {
+            "value": "Good",
+            "label": "Good",
+            "rank": 2,
+            "description": "Some red critical violations over recent routine inspections."
+          },
+          {
+            "value": "Okay",
+            "label": "Okay",
+            "rank": 3,
+            "description": "Many red critical violations over recent routine inspections."
+          },
+          {
+            "value": "Needs To Improve",
+            "label": "Needs To Improve",
+            "rank": 4,
+            "description": "Closed by Public Health in the last 90 days, or needed multiple return inspections to fix unsafe practices."
+          },
+          {
+            "value": "Not Rated",
+            "label": "Not Rated",
+            "rank": null,
+            "description": "King County has not given this place a rating."
+          },
+          {
+            "value": "Rating Not Available",
+            "label": "Rating Not Available",
+            "rank": null,
+            "description": "King County does not have a rating to show for this place right now."
+          }
+        ],
+        "source_url": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/inspection-rating-system/rating-system"
+      },
+      "places": 12463,
+      "rated_places": 10146,
+      "strictness": {
+        "window": "24 months",
+        "routine_inspections": 30457,
+        "avg_violations": 0.97,
+        "avg_critical_violations": 0.46,
+        "avg_red_points": 4.75,
+        "share_zero_red": 0.7
+      },
+      "sources": [
+        {
+          "slug": "us-wa-king-socrata-r878",
+          "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+          "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+          "last_success_at": "2026-11-26T02:35:56.723848Z",
+          "last_source_data_at": "2026-11-25T15:16:32Z",
+          "stale": false,
+          "stale_reason": null
+        },
+        {
+          "slug": "us-wa-king-socrata-vbyt",
+          "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain.",
+          "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspections-spatial-/vbyt-shxd",
+          "last_success_at": "2026-11-26T02:36:33.338470Z",
+          "last_source_data_at": "2026-07-15T08:10:07Z",
+          "stale": false,
+          "stale_reason": null
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

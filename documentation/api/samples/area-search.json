@@ -1,0 +1,60 @@
+{
+  "data": [
+    {
+      "kind": "city",
+      "key": "seatac",
+      "name": "SeaTac",
+      "district": null,
+      "jurisdiction": "us-wa-king",
+      "bbox": [
+        -122.326235,
+        47.395704,
+        -122.265137,
+        47.48873
+      ],
+      "center": {
+        "lat": 47.441615,
+        "lng": -122.293439
+      }
+    },
+    {
+      "kind": "city",
+      "key": "seattle",
+      "name": "Seattle",
+      "district": null,
+      "jurisdiction": "us-wa-king",
+      "bbox": [
+        -122.436941,
+        47.495523,
+        -122.219822,
+        47.734164
+      ],
+      "center": {
+        "lat": 47.616352,
+        "lng": -122.310577
+      }
+    },
+    {
+      "kind": "neighborhood",
+      "key": "seaview",
+      "name": "Seaview",
+      "district": "West Seattle",
+      "jurisdiction": "us-wa-king",
+      "bbox": [
+        -122.404276,
+        47.539939,
+        -122.386794,
+        47.561076
+      ],
+      "center": {
+        "lat": 47.5505,
+        "lng": -122.392708
+      }
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "data": {
+    "same_type_nearby": [
+      {
+        "id": "k5u6wefo",
+        "name": "STARBUCKS COFFEE",
+        "display_name": "Starbucks Coffee",
+        "address": {
+          "line1": "17313 SE 270TH PL, 102",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.35931,
+          "lng": -122.111299,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-09-25",
+        "last_inspection_date": "2026-09-09",
+        "distance_m": 7
+      },
+      {
+        "id": "kvegamge",
+        "name": "GYROS HOUSE MEDITERRANEAN CUISINE",
+        "display_name": "Gyros House Mediterranean Cuisine",
+        "address": {
+          "line1": "17313 SE 270TH PL, C110",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.35931,
+          "lng": -122.111299,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "NEW",
+          "percentile": null
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2017-08-22",
+        "last_inspection_date": "2026-03-18",
+        "distance_m": 7
+      },
+      {
+        "id": "kwjij5cx",
+        "name": "PANDA EXPRESS , #1161",
+        "display_name": "Panda Express , #1161",
+        "address": {
+          "line1": "17335 SE 270TH PL",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.359306,
+          "lng": -122.110806,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 50
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-11-02",
+        "last_inspection_date": "2026-10-19",
+        "distance_m": 44
+      },
+      {
+        "id": "k7epwffh",
+        "name": "SUBWAY AT WALMART #5073",
+        "display_name": "Subway at Walmart #5073",
+        "address": {
+          "line1": "17432 SE 270TH PL",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.359427,
+          "lng": -122.110132,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2015-03-25",
+        "last_inspection_date": "2026-09-15",
+        "distance_m": 95
+      },
+      {
+        "id": "kqn74mij",
+        "name": "JAMBA JUICE #671",
+        "display_name": "Jamba Juice #671",
+        "address": {
+          "line1": "17125 SE 270TH PL, #101",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.359115,
+          "lng": -122.112946,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 50
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2018-01-04",
+        "last_inspection_date": "2026-11-02",
+        "distance_m": 119
+      }
+    ],
+    "better_nearby": [
+      {
+        "id": "k5u6wefo",
+        "name": "STARBUCKS COFFEE",
+        "display_name": "Starbucks Coffee",
+        "address": {
+          "line1": "17313 SE 270TH PL, 102",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.35931,
+          "lng": -122.111299,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-09-25",
+        "last_inspection_date": "2026-09-09",
+        "distance_m": 7
+      },
+      {
+        "id": "k7epwffh",
+        "name": "SUBWAY AT WALMART #5073",
+        "display_name": "Subway at Walmart #5073",
+        "address": {
+          "line1": "17432 SE 270TH PL",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.359427,
+          "lng": -122.110132,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2015-03-25",
+        "last_inspection_date": "2026-09-15",
+        "distance_m": 95
+      },
+      {
+        "id": "keog2now",
+        "name": "JIMMY JOHN'S #2753",
+        "display_name": "Jimmy John's #2753",
+        "address": {
+          "line1": "17224 SE 272ND ST, #3",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.358247,
+          "lng": -122.112004,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2017-09-14",
+        "last_inspection_date": "2026-09-29",
+        "distance_m": 127
+      },
+      {
+        "id": "kcte6xh2",
+        "name": "TACO TIME",
+        "display_name": "Taco Time",
+        "address": {
+          "line1": "17211 SE 272ND ST",
+          "city": "Kent",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.358136,
+          "lng": -122.112197,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-04-06",
+        "last_inspection_date": "2026-09-30",
+        "distance_m": 144
+      },
+      {
+        "id": "k2p5y7sl",
+        "name": "Emerald City Smoothies",
+        "display_name": "Emerald City Smoothies",
+        "address": {
+          "line1": "17017 SE 270th PL, C-113",
+          "city": "Covington",
+          "zip": "98042"
+        },
+        "location": {
+          "lat": 47.359025,
+          "lng": -122.113698,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-07-22",
+        "last_inspection_date": "2026-10-26",
+        "distance_m": 177
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

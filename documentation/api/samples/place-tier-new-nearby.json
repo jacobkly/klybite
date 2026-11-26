@@ -1,0 +1,144 @@
+{
+  "data": [
+    {
+      "id": "kbh5cc7s",
+      "name": "EZELL'S FAMOUS CHICKEN",
+      "display_name": "Ezell's Famous Chicken",
+      "address": {
+        "line1": "25616 102ND PL SE",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.372131,
+        "lng": -122.204572,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "C",
+        "percentile": 6
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2011-08-31",
+      "last_inspection_date": "2026-02-23",
+      "distance_m": 13
+    },
+    {
+      "id": "kpgsla4c",
+      "name": "BASKIN ROBBINS",
+      "display_name": "Baskin Robbins",
+      "address": {
+        "line1": "25620 102ND PL SE",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.372039,
+        "lng": -122.204572,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 10
+      },
+      "native": {
+        "label": "Okay",
+        "rank": 3
+      },
+      "first_inspection_date": "2022-09-30",
+      "last_inspection_date": "2026-09-08",
+      "distance_m": 17
+    },
+    {
+      "id": "kdaga6kf",
+      "name": "CARRIAGE SQUARE BAR & GRILL",
+      "display_name": "Carriage Square Bar & Grill",
+      "address": {
+        "line1": "25626 102ND PL SE",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.371902,
+        "lng": -122.204572,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2019-05-22",
+      "last_inspection_date": "2026-01-27",
+      "distance_m": 29
+    },
+    {
+      "id": "ktxr23r5",
+      "name": "SMALL STOP",
+      "display_name": "Small Stop",
+      "address": {
+        "line1": "10225 SE 256TH ST",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.372498,
+        "lng": -122.204321,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 11
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "first_inspection_date": "2025-03-19",
+      "last_inspection_date": "2026-06-03",
+      "distance_m": 51
+    },
+    {
+      "id": "k76aczsw",
+      "name": "TASTY DOUX BAKERY",
+      "display_name": "Tasty Doux Bakery",
+      "address": {
+        "line1": "10216 SE 256TH ST, 111",
+        "city": "Kent",
+        "zip": "98030"
+      },
+      "location": {
+        "lat": 47.372612,
+        "lng": -122.204405,
+        "source": "census"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2017-05-12",
+      "last_inspection_date": "2026-10-30",
+      "distance_m": 58
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "data": {
+    "id": "safeway",
+    "name": "Safeway",
+    "match": "curated",
+    "jurisdiction": "us-wa-king",
+    "locations": 291,
+    "rated_locations": 284,
+    "tier_counts": {
+      "A": 248,
+      "B": 26,
+      "C": 10,
+      "D": 0,
+      "NEW": 7,
+      "UNRATED": 0
+    },
+    "avg_metric": 2.4,
+    "chain_percentile": 50,
+    "other_jurisdictions": [],
+    "best": [
+      {
+        "id": "k22iikzs",
+        "name": "SAFEWAY STORE #1528",
+        "display_name": "Safeway Store #1528",
+        "address": {
+          "line1": "460 SW MT SI BLVD",
+          "city": "North Bend",
+          "zip": "98045"
+        },
+        "location": {
+          "lat": 47.486997,
+          "lng": -121.792717,
+          "source": "census"
+        },
+        "type": "grocery",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Not Rated",
+          "rank": null
+        },
+        "first_inspection_date": "2011-11-04",
+        "last_inspection_date": "2026-02-04",
+        "distance_m": null
+      },
+      {
+        "id": "k24evtgx",
+        "name": "SAFEWAY # 1965",
+        "display_name": "Safeway # 1965",
+        "address": {
+          "line1": "9262 RAINIER AVE S",
+          "city": "Seattle",
+          "zip": "98118"
+        },
+        "location": {
+          "lat": 47.51991,
+          "lng": -122.268554,
+          "source": "census"
+        },
+        "type": "bakery",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-03-20",
+        "last_inspection_date": "2026-04-14",
+        "distance_m": null
+      },
+      {
+        "id": "k2cligjc",
+        "name": "SAFEWAY STORE #459",
+        "display_name": "Safeway Store #459",
+        "address": {
+          "line1": "20830 108TH AVE SE",
+          "city": "Kent",
+          "zip": "98031"
+        },
+        "location": {
+          "lat": 47.415532,
+          "lng": -122.196961,
+          "source": "census"
+        },
+        "type": "bakery",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-03-24",
+        "last_inspection_date": "2026-03-25",
+        "distance_m": null
+      }
+    ],
+    "worst": [
+      {
+        "id": "kkjytj4k",
+        "name": "SAFEWAY STORE #533",
+        "display_name": "Safeway Store #533",
+        "address": {
+          "line1": "19150 NE WOODINVILLE DUVALL RD",
+          "city": "Woodinville",
+          "zip": "98077"
+        },
+        "location": {
+          "lat": 47.755247,
+          "lng": -122.081182,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 2
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2006-02-09",
+        "last_inspection_date": "2026-08-14",
+        "distance_m": null
+      },
+      {
+        "id": "kascd4vp",
+        "name": "SAFEWAY #3006",
+        "display_name": "Safeway #3006",
+        "address": {
+          "line1": "1451 HIGHLANDS DR NE",
+          "city": "Issaquah",
+          "zip": "98029"
+        },
+        "location": {
+          "lat": 47.540446,
+          "lng": -122.019182,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 2
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2013-12-12",
+        "last_inspection_date": "2026-04-10",
+        "distance_m": null
+      },
+      {
+        "id": "kyv2euhu",
+        "name": "SAFEWAY #3213",
+        "display_name": "Safeway #3213",
+        "address": {
+          "line1": "15332 AURORA AVE N",
+          "city": "Shoreline",
+          "zip": "98133"
+        },
+        "location": {
+          "lat": 47.740654,
+          "lng": -122.345124,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 2
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2016-05-02",
+        "last_inspection_date": "2026-03-10",
+        "distance_m": null
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

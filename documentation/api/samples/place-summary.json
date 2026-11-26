@@ -1,0 +1,34 @@
+{
+  "data": {
+    "id": "k7gvt5uz",
+    "name": "TAN DINH DELI",
+    "display_name": "Tan Dinh Deli",
+    "address": {
+      "line1": "1212 S MAIN ST",
+      "city": "Seattle",
+      "zip": "98144"
+    },
+    "location": {
+      "lat": 47.600067,
+      "lng": -122.316662,
+      "source": "census"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "A",
+      "percentile": 46
+    },
+    "native": {
+      "label": "Excellent",
+      "rank": 1
+    },
+    "first_inspection_date": "2006-02-01",
+    "last_inspection_date": "2026-11-18",
+    "distance_m": null
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

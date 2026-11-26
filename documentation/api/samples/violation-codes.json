@@ -1,0 +1,556 @@
+{
+  "data": {
+    "categories": [
+      {
+        "key": "training",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "staff_hygiene",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "food_source",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "temperature",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "contamination",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "cleaning",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "equipment",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "pests",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "chemicals",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "facilities",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      },
+      {
+        "key": "permits",
+        "label": null,
+        "blurb": null,
+        "status": "draft"
+      }
+    ],
+    "codes": [
+      {
+        "code_set": "us-wa-2024",
+        "code": "0100",
+        "severity": "critical",
+        "default_points": 5.0,
+        "category": "training",
+        "official_text": "PIC present, demonstrates knowledge and performs duties to maintain AMC; certified manager on staff unless exempt",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "0200",
+        "severity": "critical",
+        "default_points": 5.0,
+        "category": "training",
+        "official_text": "Food Worker Cards current for all food workers; new food workers trained",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "0300",
+        "severity": "critical",
+        "default_points": 25.0,
+        "category": "staff_hygiene",
+        "official_text": "Proper ill worker and conditional employee practices; no ill workers present; proper reporting of illness",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "0400",
+        "severity": "critical",
+        "default_points": 25.0,
+        "category": "staff_hygiene",
+        "official_text": "Hands washed as required",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "0500",
+        "severity": "critical",
+        "default_points": 25.0,
+        "category": "staff_hygiene",
+        "official_text": "Proper barriers used to prevent bare hand contact with ready-to-eat foods",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "0600",
+        "severity": "critical",
+        "default_points": 10.0,
+        "category": "staff_hygiene",
+        "official_text": "Adequate handwashing facilities",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "0700",
+        "severity": "critical",
+        "default_points": 15.0,
+        "category": "food_source",
+        "official_text": "Food obtained from approved source",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "0800",
+        "severity": "critical",
+        "default_points": 15.0,
+        "category": "food_source",
+        "official_text": "Water supply, ice from approved source",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "0900",
+        "severity": "critical",
+        "default_points": 10.0,
+        "category": "food_source",
+        "official_text": "Proper washing of fruits and vegetables",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1000",
+        "severity": "critical",
+        "default_points": 10.0,
+        "category": "food_source",
+        "official_text": "Food in good condition, safe and unadulterated; approved additives",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1100",
+        "severity": "critical",
+        "default_points": 10.0,
+        "category": "food_source",
+        "official_text": "Proper disposition of returned, unsafe, or contaminated food; proper date marking procedures for food at high risk for Listeria",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1200",
+        "severity": "critical",
+        "default_points": 5.0,
+        "category": "food_source",
+        "official_text": "Proper shellstock ID; wild mushroom ID; parasite destruction procedures for fish",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1300",
+        "severity": "critical",
+        "default_points": 15.0,
+        "category": "contamination",
+        "official_text": "Food contact surfaces cleaned and sanitized; no cross contamination",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1400",
+        "severity": "critical",
+        "default_points": 5.0,
+        "category": "contamination",
+        "official_text": "Raw meats below and away from ready-to-eat food; species separated",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1500",
+        "severity": "critical",
+        "default_points": 5.0,
+        "category": "contamination",
+        "official_text": "Proper preparation of raw shell eggs",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1600",
+        "severity": "critical",
+        "default_points": 25.0,
+        "category": "temperature",
+        "official_text": "Proper cooling procedure",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1710",
+        "severity": "critical",
+        "default_points": 25.0,
+        "category": "temperature",
+        "official_text": "Proper hot holding temperatures; less than 130 degrees Fahrenheit (F) (54 degrees Celsius (C))",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1720",
+        "severity": "critical",
+        "default_points": 5.0,
+        "category": "temperature",
+        "official_text": "Proper hot holding temperatures; between 130 to 134 degrees Fahrenheit (F) (54 to 56 degrees Celsius (C))",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1800",
+        "severity": "critical",
+        "default_points": 25.0,
+        "category": "temperature",
+        "official_text": "Proper cooking time and temperature; proper use of noncontinuous cooking",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "1900",
+        "severity": "critical",
+        "default_points": 25.0,
+        "category": "temperature",
+        "official_text": "No room temperature storage; proper use of time as a control, procedures available",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2000",
+        "severity": "critical",
+        "default_points": 15.0,
+        "category": "temperature",
+        "official_text": "Proper reheating procedures for hot holding",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2110",
+        "severity": "critical",
+        "default_points": 10.0,
+        "category": "temperature",
+        "official_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2120",
+        "severity": "critical",
+        "default_points": 5.0,
+        "category": "temperature",
+        "official_text": "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2200",
+        "severity": "critical",
+        "default_points": 5.0,
+        "category": "temperature",
+        "official_text": "Accurate thermometer provided and used to evaluate temperature of TCS foods",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2300",
+        "severity": "critical",
+        "default_points": 5.0,
+        "category": "permits",
+        "official_text": "Proper consumer advisory posted for raw or undercooked foods",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2400",
+        "severity": "critical",
+        "default_points": 10.0,
+        "category": "food_source",
+        "official_text": "Pasteurized foods used as required; prohibited foods not offered",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2500",
+        "severity": "critical",
+        "default_points": 10.0,
+        "category": "chemicals",
+        "official_text": "Toxic substances properly identified, stored, used",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2600",
+        "severity": "critical",
+        "default_points": 10.0,
+        "category": "permits",
+        "official_text": "Compliance with valid permit; operating and risk control plans, and required written procedures",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2700",
+        "severity": "critical",
+        "default_points": 10.0,
+        "category": "permits",
+        "official_text": "Compliance with variance; specialized processes; HACCP plan",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2800",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "temperature",
+        "official_text": "Food received at proper temperature",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "2900",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "temperature",
+        "official_text": "Adequate equipment for temperature control",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3000",
+        "severity": "minor",
+        "default_points": 3.0,
+        "category": "temperature",
+        "official_text": "Proper thawing methods used",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3100",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "contamination",
+        "official_text": "Food properly labeled; proper date marking",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3200",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "pests",
+        "official_text": "Insects, rodents, animals not present; entrance controlled",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3300",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "contamination",
+        "official_text": "Potential food contamination prevented during delivery, preparation, storage, display",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3400",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "cleaning",
+        "official_text": "Wiping cloths properly used, stored; sanitizer concentration",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3500",
+        "severity": "minor",
+        "default_points": 3.0,
+        "category": "staff_hygiene",
+        "official_text": "Employee cleanliness and hygiene",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3600",
+        "severity": "minor",
+        "default_points": 3.0,
+        "category": "staff_hygiene",
+        "official_text": "Proper eating, tasting, drinking, or tobacco use",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3700",
+        "severity": "minor",
+        "default_points": 3.0,
+        "category": "equipment",
+        "official_text": "In-use utensils properly stored",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3800",
+        "severity": "minor",
+        "default_points": 3.0,
+        "category": "equipment",
+        "official_text": "Utensils, equipment, linens properly stored, used, handled",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "3900",
+        "severity": "minor",
+        "default_points": 3.0,
+        "category": "equipment",
+        "official_text": "Single-use and single-service articles properly stored, used",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4000",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "equipment",
+        "official_text": "Food and nonfood surfaces properly used and constructed; cleanable",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4100",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "cleaning",
+        "official_text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4200",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "cleaning",
+        "official_text": "Food-contact surfaces maintained, cleaned, sanitized",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4300",
+        "severity": "minor",
+        "default_points": 3.0,
+        "category": "cleaning",
+        "official_text": "Nonfood-contact surfaces maintained and clean",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4400",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "facilities",
+        "official_text": "Plumbing properly sized, installed, and maintained; proper backflow devices, indirect drains, no cross-connections",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4500",
+        "severity": "minor",
+        "default_points": 5.0,
+        "category": "facilities",
+        "official_text": "Sewage, wastewater properly disposed",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4600",
+        "severity": "minor",
+        "default_points": 3.0,
+        "category": "facilities",
+        "official_text": "Toilet facilities properly constructed, supplied, cleaned",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4700",
+        "severity": "minor",
+        "default_points": 3.0,
+        "category": "facilities",
+        "official_text": "Garbage, refuse properly disposed; facilities maintained",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4800",
+        "severity": "minor",
+        "default_points": 2.0,
+        "category": "facilities",
+        "official_text": "Physical facilities properly installed, maintained, cleaned; unnecessary persons excluded from establishment",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "4900",
+        "severity": "minor",
+        "default_points": 2.0,
+        "category": "facilities",
+        "official_text": "Adequate ventilation; lighting; designated areas used",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "5000",
+        "severity": "minor",
+        "default_points": 2.0,
+        "category": "permits",
+        "official_text": "Posting of permit; mobile establishment name easily visible",
+        "plain": null
+      },
+      {
+        "code_set": "us-wa-2024",
+        "code": "5100",
+        "severity": "minor",
+        "default_points": 0.0,
+        "category": "permits",
+        "official_text": "Food safety rating placard is not posted or visible",
+        "plain": null
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

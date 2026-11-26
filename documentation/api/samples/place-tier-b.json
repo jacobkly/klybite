@@ -1,0 +1,135 @@
+{
+  "data": {
+    "id": "kkrip2ze",
+    "name": "JADE GARDEN LLC",
+    "display_name": "Jade Garden LLC",
+    "address": {
+      "line1": "424 7TH AVE S",
+      "city": "Seattle",
+      "zip": "98104"
+    },
+    "location": {
+      "lat": 47.597451,
+      "lng": -122.323673,
+      "source": "census"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "B",
+      "percentile": 14
+    },
+    "native": {
+      "label": "Good",
+      "rank": 2
+    },
+    "first_inspection_date": "2006-02-07",
+    "last_inspection_date": "2026-10-02",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": "51-150",
+    "status": "open",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Good",
+      "label": "Good",
+      "rank": 2,
+      "origin": "published",
+      "as_of": "2026-11-19",
+      "reproduced": "Good"
+    },
+    "klybite_rating": {
+      "tier": "B",
+      "metric": 11.67,
+      "metric_label": "avg red points",
+      "inspections_used": 3,
+      "confidence": "medium",
+      "override_reason": null,
+      "percentile": 14,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-11-19"
+    },
+    "trend": {
+      "direction": "declining",
+      "compared_to": "2025-11-19",
+      "history": [
+        {
+          "as_of": "2024-03-20",
+          "tier": "B",
+          "metric": 13.33
+        },
+        {
+          "as_of": "2024-07-24",
+          "tier": "B",
+          "metric": 10.0
+        },
+        {
+          "as_of": "2025-04-07",
+          "tier": "A",
+          "metric": 2.5
+        },
+        {
+          "as_of": "2026-04-01",
+          "tier": "A",
+          "metric": 0.0
+        },
+        {
+          "as_of": "2026-06-15",
+          "tier": "B",
+          "metric": 8.75
+        },
+        {
+          "as_of": "2026-11-19",
+          "tier": "B",
+          "metric": 11.67
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 68,
+      "routine": 36,
+      "closures": 0
+    },
+    "chain": null,
+    "area": {
+      "zip": "98104",
+      "city": "Seattle"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 110,
+      "rated": 94,
+      "avg_metric": 11.46,
+      "tier_counts": {
+        "A": 47,
+        "B": 19,
+        "C": 24,
+        "D": 4,
+        "NEW": 16,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-11-26T02:35:56.723848Z",
+      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/kkrip2ze",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.597451,-122.323673",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.597451,-122.323673",
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "data": {
+    "kind": "neighborhood",
+    "key": "central-business-district",
+    "name": "Central Business District",
+    "basis": "boundary",
+    "has_boundary": true,
+    "places": 310,
+    "rated": 267,
+    "tier_counts": {
+      "A": 209,
+      "B": 35,
+      "C": 22,
+      "D": 1,
+      "NEW": 43
+    },
+    "avg_metric": 4.59,
+    "jurisdiction_avg_metric": 4.82,
+    "routine_inspections_24m": 802,
+    "closures_12m": 1,
+    "top_rated": [
+      {
+        "id": "k4baxmmj",
+        "name": "CATERING BY ROSEMARY- INDEED CORPORATE OFFICE",
+        "display_name": "Catering by Rosemary- Indeed Corporate Office",
+        "address": {
+          "line1": "1201 2ND AVE",
+          "city": "Seattle",
+          "zip": "98101"
+        },
+        "location": {
+          "lat": 47.606603,
+          "lng": -122.336553,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2022-01-05",
+        "last_inspection_date": "2026-10-21",
+        "distance_m": null
+      },
+      {
+        "id": "k5t5hr2n",
+        "name": "MENDOCINO FARMS",
+        "display_name": "Mendocino Farms",
+        "address": {
+          "line1": "1350 4TH AVE",
+          "city": "Seattle",
+          "zip": "98101"
+        },
+        "location": {
+          "lat": 47.608762,
+          "lng": -122.335259,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2024-05-07",
+        "last_inspection_date": "2026-07-02",
+        "distance_m": null
+      },
+      {
+        "id": "kbvcdi4k",
+        "name": "HYATT AT OLIVE 8",
+        "display_name": "Hyatt at Olive 8",
+        "address": {
+          "line1": "1635 8TH AVE",
+          "city": "Seattle",
+          "zip": "98101"
+        },
+        "location": {
+          "lat": 47.613339,
+          "lng": -122.333507,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2009-03-10",
+        "last_inspection_date": "2026-08-17",
+        "distance_m": null
+      },
+      {
+        "id": "kbxuwf2v",
+        "name": "MARKET FRESH LLC",
+        "display_name": "Market Fresh LLC",
+        "address": {
+          "line1": "701 5TH AVE, 107",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.60443,
+          "lng": -122.32996,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-01-30",
+        "last_inspection_date": "2026-09-29",
+        "distance_m": null
+      },
+      {
+        "id": "kcswr4gn",
+        "name": "JACK'S BBQ",
+        "display_name": "Jack's BBQ",
+        "address": {
+          "line1": "701 5TH AVE, #112A",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.60443,
+          "lng": -122.32996,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2018-12-14",
+        "last_inspection_date": "2026-11-13",
+        "distance_m": null
+      }
+    ],
+    "common_violations": [
+      {
+        "code": "3400",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Wiping cloths properly used, stored; sanitizer concentration",
+        "share_of_inspections": 0.143
+      },
+      {
+        "code": "4100",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
+        "share_of_inspections": 0.123
+      },
+      {
+        "code": "2110",
+        "category": "temperature",
+        "severity": "critical",
+        "text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+        "share_of_inspections": 0.085
+      },
+      {
+        "code": "4200",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Food-contact surfaces maintained, cleaned, sanitized",
+        "share_of_inspections": 0.074
+      },
+      {
+        "code": "2120",
+        "category": "temperature",
+        "severity": "critical",
+        "text": "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))",
+        "share_of_inspections": 0.065
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "about:blank",
+  "title": "Unprocessable Entity",
+  "status": 422,
+  "detail": "Some parameters are missing or invalid",
+  "errors": [
+    {
+      "loc": [
+        "query",
+        "q"
+      ],
+      "msg": "Field required"
+    }
+  ]
+}

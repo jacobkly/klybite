@@ -1,0 +1,859 @@
+{
+  "data": [
+    {
+      "id": "safeway",
+      "name": "Safeway",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 291,
+      "rated_locations": 284,
+      "tier_counts": {
+        "A": 248,
+        "B": 26,
+        "C": 10,
+        "D": 0,
+        "NEW": 7,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.4
+    },
+    {
+      "id": "qfc",
+      "name": "QFC",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 212,
+      "rated_locations": 203,
+      "tier_counts": {
+        "A": 194,
+        "B": 9,
+        "C": 0,
+        "D": 0,
+        "NEW": 9,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.0
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 133,
+      "rated_locations": 118,
+      "tier_counts": {
+        "A": 118,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 15,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.7
+    },
+    {
+      "id": "subway",
+      "name": "Subway",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 100,
+      "rated_locations": 87,
+      "tier_counts": {
+        "A": 54,
+        "B": 20,
+        "C": 12,
+        "D": 1,
+        "NEW": 13,
+        "UNRATED": 0
+      },
+      "avg_metric": 6.2
+    },
+    {
+      "id": "canteen",
+      "name": "Canteen",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 90,
+      "rated_locations": 53,
+      "tier_counts": {
+        "A": 53,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 37,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.1
+    },
+    {
+      "id": "7-eleven",
+      "name": "7-Eleven",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 86,
+      "rated_locations": 80,
+      "tier_counts": {
+        "A": 39,
+        "B": 22,
+        "C": 19,
+        "D": 0,
+        "NEW": 6,
+        "UNRATED": 0
+      },
+      "avg_metric": 8.9
+    },
+    {
+      "id": "fred-meyer",
+      "name": "Fred Meyer",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 82,
+      "rated_locations": 78,
+      "tier_counts": {
+        "A": 75,
+        "B": 1,
+        "C": 2,
+        "D": 0,
+        "NEW": 4,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.2
+    },
+    {
+      "id": "afc-sushi",
+      "name": "AFC Sushi",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 64,
+      "rated_locations": 60,
+      "tier_counts": {
+        "A": 53,
+        "B": 5,
+        "C": 2,
+        "D": 0,
+        "NEW": 4,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.3
+    },
+    {
+      "id": "mcdonalds",
+      "name": "McDonald's",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 59,
+      "rated_locations": 54,
+      "tier_counts": {
+        "A": 50,
+        "B": 4,
+        "C": 0,
+        "D": 0,
+        "NEW": 5,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.5
+    },
+    {
+      "id": "inreach",
+      "name": "InReach",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 51,
+      "rated_locations": 0,
+      "tier_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 51,
+        "UNRATED": 0
+      },
+      "avg_metric": null
+    },
+    {
+      "id": "costco",
+      "name": "Costco",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 50,
+      "rated_locations": 42,
+      "tier_counts": {
+        "A": 39,
+        "B": 3,
+        "C": 0,
+        "D": 0,
+        "NEW": 8,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.9
+    },
+    {
+      "id": "whole-foods-market",
+      "name": "Whole Foods Market",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 43,
+      "rated_locations": 43,
+      "tier_counts": {
+        "A": 40,
+        "B": 3,
+        "C": 0,
+        "D": 0,
+        "NEW": 0,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.8
+    },
+    {
+      "id": "pcc-community-markets",
+      "name": "PCC Community Markets",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 42,
+      "rated_locations": 41,
+      "tier_counts": {
+        "A": 40,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.8
+    },
+    {
+      "id": "dominos",
+      "name": "Domino's",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 39,
+      "rated_locations": 30,
+      "tier_counts": {
+        "A": 27,
+        "B": 3,
+        "C": 0,
+        "D": 0,
+        "NEW": 9,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.2
+    },
+    {
+      "id": "metropolitan-market",
+      "name": "Metropolitan Market",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 37,
+      "rated_locations": 37,
+      "tier_counts": {
+        "A": 32,
+        "B": 4,
+        "C": 1,
+        "D": 0,
+        "NEW": 0,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.8
+    },
+    {
+      "id": "yummi-sushi",
+      "name": "Yummi Sushi",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 35,
+      "rated_locations": 34,
+      "tier_counts": {
+        "A": 31,
+        "B": 3,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.3
+    },
+    {
+      "id": "walgreens",
+      "name": "Walgreens",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 34,
+      "rated_locations": 27,
+      "tier_counts": {
+        "A": 26,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "NEW": 7,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.3
+    },
+    {
+      "id": "jack-in-the-box",
+      "name": "Jack in the Box",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 32,
+      "rated_locations": 31,
+      "tier_counts": {
+        "A": 23,
+        "B": 7,
+        "C": 1,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 4.0
+    },
+    {
+      "id": "taco-time",
+      "name": "Taco Time",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 31,
+      "rated_locations": 30,
+      "tier_counts": {
+        "A": 27,
+        "B": 3,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.3
+    },
+    {
+      "id": "chipotle",
+      "name": "Chipotle",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 29,
+      "rated_locations": 25,
+      "tier_counts": {
+        "A": 21,
+        "B": 4,
+        "C": 0,
+        "D": 0,
+        "NEW": 4,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.1
+    },
+    {
+      "id": "papa-murphys",
+      "name": "Papa Murphy's",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 27,
+      "rated_locations": 22,
+      "tier_counts": {
+        "A": 20,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 5,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.6
+    },
+    {
+      "id": "jimmy-johns",
+      "name": "Jimmy John's",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 25,
+      "rated_locations": 22,
+      "tier_counts": {
+        "A": 21,
+        "B": 0,
+        "C": 1,
+        "D": 0,
+        "NEW": 3,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.7
+    },
+    {
+      "id": "supreme-produce",
+      "name": "Supreme Produce",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 25,
+      "rated_locations": 12,
+      "tier_counts": {
+        "A": 12,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 13,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.8
+    },
+    {
+      "id": "taco-bell",
+      "name": "Taco Bell",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 25,
+      "rated_locations": 24,
+      "tier_counts": {
+        "A": 23,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.0
+    },
+    {
+      "id": "dollar-tree",
+      "name": "Dollar Tree",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 24,
+      "rated_locations": 21,
+      "tier_counts": {
+        "A": 20,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "NEW": 3,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.2
+    },
+    {
+      "id": "mod-pizza",
+      "name": "MOD Pizza",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 24,
+      "rated_locations": 24,
+      "tier_counts": {
+        "A": 22,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 0,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.9
+    },
+    {
+      "id": "albertsons",
+      "name": "Albertsons",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 23,
+      "rated_locations": 18,
+      "tier_counts": {
+        "A": 18,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 5,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.3
+    },
+    {
+      "id": "pagliacci-pizza",
+      "name": "Pagliacci Pizza",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 22,
+      "rated_locations": 21,
+      "tier_counts": {
+        "A": 19,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.3
+    },
+    {
+      "id": "cvs",
+      "name": "CVS",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 21,
+      "rated_locations": 8,
+      "tier_counts": {
+        "A": 8,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 13,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.6
+    },
+    {
+      "id": "sodexo",
+      "name": "Sodexo",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 21,
+      "rated_locations": 5,
+      "tier_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 16,
+        "UNRATED": 0
+      },
+      "avg_metric": 4.3
+    },
+    {
+      "id": "wendys",
+      "name": "Wendy's",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 21,
+      "rated_locations": 18,
+      "tier_counts": {
+        "A": 16,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 3,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.6
+    },
+    {
+      "id": "jacksons",
+      "name": "Jacksons",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 20,
+      "rated_locations": 18,
+      "tier_counts": {
+        "A": 14,
+        "B": 3,
+        "C": 1,
+        "D": 0,
+        "NEW": 2,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.7
+    },
+    {
+      "id": "arco-am-pm",
+      "name": "Arco Am/Pm",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 19,
+      "rated_locations": 17,
+      "tier_counts": {
+        "A": 14,
+        "B": 3,
+        "C": 0,
+        "D": 0,
+        "NEW": 2,
+        "UNRATED": 0
+      },
+      "avg_metric": 3.0
+    },
+    {
+      "id": "burger-king",
+      "name": "Burger King",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 19,
+      "rated_locations": 19,
+      "tier_counts": {
+        "A": 12,
+        "B": 7,
+        "C": 0,
+        "D": 0,
+        "NEW": 0,
+        "UNRATED": 0
+      },
+      "avg_metric": 3.8
+    },
+    {
+      "id": "emerald-city-smoothie",
+      "name": "Emerald City Smoothie",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 19,
+      "rated_locations": 18,
+      "tier_counts": {
+        "A": 16,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.4
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 19,
+      "rated_locations": 17,
+      "tier_counts": {
+        "A": 17,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 2,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.3
+    },
+    {
+      "id": "panda-express",
+      "name": "Panda Express",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 18,
+      "rated_locations": 18,
+      "tier_counts": {
+        "A": 16,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 0,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.8
+    },
+    {
+      "id": "chevron",
+      "name": "Chevron",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 17,
+      "rated_locations": 17,
+      "tier_counts": {
+        "A": 14,
+        "B": 2,
+        "C": 1,
+        "D": 0,
+        "NEW": 0,
+        "UNRATED": 0
+      },
+      "avg_metric": 4.0
+    },
+    {
+      "id": "trader-joes",
+      "name": "Trader Joes",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 17,
+      "rated_locations": 11,
+      "tier_counts": {
+        "A": 10,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "NEW": 6,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.4
+    },
+    {
+      "id": "winco-foods",
+      "name": "Winco Foods",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 17,
+      "rated_locations": 6,
+      "tier_counts": {
+        "A": 6,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 11,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.2
+    },
+    {
+      "id": "h-mart",
+      "name": "H Mart",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 16,
+      "rated_locations": 16,
+      "tier_counts": {
+        "A": 11,
+        "B": 5,
+        "C": 0,
+        "D": 0,
+        "NEW": 0,
+        "UNRATED": 0
+      },
+      "avg_metric": 4.2
+    },
+    {
+      "id": "just-poke",
+      "name": "Just Poke",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 15,
+      "rated_locations": 14,
+      "tier_counts": {
+        "A": 8,
+        "B": 4,
+        "C": 2,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 7.1
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 15,
+      "rated_locations": 12,
+      "tier_counts": {
+        "A": 9,
+        "B": 3,
+        "C": 0,
+        "D": 0,
+        "NEW": 3,
+        "UNRATED": 0
+      },
+      "avg_metric": 4.0
+    },
+    {
+      "id": "wingstop",
+      "name": "Wingstop",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 15,
+      "rated_locations": 14,
+      "tier_counts": {
+        "A": 13,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.5
+    },
+    {
+      "id": "caffe-ladro",
+      "name": "Caffe Ladro",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 14,
+      "rated_locations": 13,
+      "tier_counts": {
+        "A": 11,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.9
+    },
+    {
+      "id": "dough-zone",
+      "name": "Dough Zone",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 14,
+      "rated_locations": 13,
+      "tier_counts": {
+        "A": 11,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 3.1
+    },
+    {
+      "id": "little-caesars",
+      "name": "Little Caesars",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 14,
+      "rated_locations": 11,
+      "tier_counts": {
+        "A": 9,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 3,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.8
+    },
+    {
+      "id": "mercurys-coffee",
+      "name": "Mercurys Coffee Co",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 13,
+      "rated_locations": 12,
+      "tier_counts": {
+        "A": 10,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.7
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "match": "name",
+      "jurisdiction": "us-wa-king",
+      "locations": 12,
+      "rated_locations": 4,
+      "tier_counts": {
+        "A": 4,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 8,
+        "UNRATED": 0
+      },
+      "avg_metric": 3.3
+    },
+    {
+      "id": "ivars",
+      "name": "Ivar's",
+      "match": "curated",
+      "jurisdiction": "us-wa-king",
+      "locations": 12,
+      "rated_locations": 11,
+      "tier_counts": {
+        "A": 9,
+        "B": 2,
+        "C": 0,
+        "D": 0,
+        "NEW": 1,
+        "UNRATED": 0
+      },
+      "avg_metric": 2.5
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

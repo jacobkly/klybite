@@ -1,0 +1,130 @@
+{
+  "data": {
+    "id": "k7gvt5uz",
+    "name": "TAN DINH DELI",
+    "display_name": "Tan Dinh Deli",
+    "address": {
+      "line1": "1212 S MAIN ST",
+      "city": "Seattle",
+      "zip": "98144"
+    },
+    "location": {
+      "lat": 47.600067,
+      "lng": -122.316662,
+      "source": "census"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "A",
+      "percentile": 46
+    },
+    "native": {
+      "label": "Excellent",
+      "rank": 1
+    },
+    "first_inspection_date": "2006-02-01",
+    "last_inspection_date": "2026-11-18",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": "0-12",
+    "status": "open",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Excellent",
+      "label": "Excellent",
+      "rank": 1,
+      "origin": "published",
+      "as_of": "2026-11-19",
+      "reproduced": "Excellent"
+    },
+    "klybite_rating": {
+      "tier": "A",
+      "metric": 2.5,
+      "metric_label": "avg red points",
+      "inspections_used": 2,
+      "confidence": "medium",
+      "override_reason": null,
+      "percentile": 46,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-11-25"
+    },
+    "trend": {
+      "direction": "steady",
+      "compared_to": "2025-11-25",
+      "history": [
+        {
+          "as_of": "2024-03-28",
+          "tier": "B",
+          "metric": 10.0
+        },
+        {
+          "as_of": "2024-07-31",
+          "tier": "B",
+          "metric": 7.5
+        },
+        {
+          "as_of": "2025-04-23",
+          "tier": "A",
+          "metric": 0.0
+        },
+        {
+          "as_of": "2026-11-18",
+          "tier": "A",
+          "metric": 2.5
+        },
+        {
+          "as_of": "2026-11-25",
+          "tier": "A",
+          "metric": 2.5
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 73,
+      "routine": 34,
+      "closures": 0
+    },
+    "chain": null,
+    "area": {
+      "zip": "98144",
+      "city": "Seattle"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 67,
+      "rated": 54,
+      "avg_metric": 6.38,
+      "tier_counts": {
+        "A": 38,
+        "B": 8,
+        "C": 8,
+        "D": 0,
+        "NEW": 13,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-11-26T02:35:56.723848Z",
+      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/k7gvt5uz",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.600067,-122.316662",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.600067,-122.316662",
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

@@ -1,0 +1,5545 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Klybite API",
+    "description": "Restaurant health inspection ratings. Official results plus an open, standardized rating. Free to use. Please show the attribution from `meta.attribution` and link people to the official record.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/jurisdictions": {
+      "get": {
+        "tags": [
+          "jurisdictions"
+        ],
+        "summary": "Jurisdictions",
+        "description": "Every jurisdiction we cover, with its official rating system, how strict its\ninspections look, and how fresh each source is.",
+        "operationId": "jurisdictions_v1_jurisdictions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JurisdictionList"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pins/{jurisdiction}": {
+      "get": {
+        "tags": [
+          "map"
+        ],
+        "summary": "Pins",
+        "description": "Every place with coordinates, as compact rows for the map.\n\n`flags` is a bitmask: 1 = closed by the health department in the last 90 days,\n2 = permanently closed. `native_rank` is 0 when the official label has no rank.",
+        "operationId": "pins_v1_pins__jurisdiction__get",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jurisdiction"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pins"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Search",
+        "description": "Search names and street addresses. Sorted by match, then distance when you send\n`lat` and `lng`.",
+        "operationId": "search_v1_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 90,
+                  "minimum": -90
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lat"
+            }
+          },
+          {
+            "name": "lng",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 180,
+                  "minimum": -180
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lng"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/places/{pid}/summary": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Place Summary",
+        "description": "The short version of a place, for map pin previews and lists.",
+        "operationId": "place_summary_v1_places__pid__summary_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/places/{pid}": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Place",
+        "description": "Everything about one place: both ratings, how they were worked out, the trend,\nits chain, and where the data came from. Inspections are paged separately.",
+        "operationId": "place_v1_places__pid__get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/places/{pid}/inspections": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Inspections",
+        "description": "Inspections newest first, each with its violations. Pass `next_cursor` back as\n`cursor` for the next page.",
+        "operationId": "inspections_v1_places__pid__inspections_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionPage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Register",
+        "description": "Create an account and sign in. A link to confirm the email is sent right away.",
+        "operationId": "register_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "description": "Sign in with a username or email and a password.",
+        "operationId": "login_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Logout",
+        "description": "Sign out on this browser.",
+        "operationId": "logout_v1_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Me",
+        "description": "The signed-in user. 401 when signed out.",
+        "operationId": "me_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/verify-email": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Verify Email",
+        "description": "Confirm an email with the token from the link. Works without being signed in.",
+        "operationId": "verify_email_v1_auth_verify_email_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailToken"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/resend-verification": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Resend Verification",
+        "description": "Send the confirmation link again. Quietly does nothing if it was sent in the last\nminute, or 5 times today.",
+        "operationId": "resend_verification_v1_auth_resend_verification_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/forgot-password": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Forgot Password",
+        "description": "Email a reset link. Always answers the same way, so it doesn't reveal who has an\naccount.",
+        "operationId": "forgot_password_v1_auth_forgot_password_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPassword"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/reset-password": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Reset Password",
+        "description": "Set a new password with the token from the reset link. Signs out every other\nbrowser and signs in this one.",
+        "operationId": "reset_password_v1_auth_reset_password_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPassword"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/{pid}/nearby": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Nearby",
+        "description": "The closest places to this one, with their ratings and distance in meters.\nLeaves out permanently closed places. Empty when this place has no map location.",
+        "operationId": "nearby_v1_places__pid__nearby_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "default": 5,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryListEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/places/{pid}/similar": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Similar",
+        "description": "Places of the same type within 1.5 km, and the ones among them rated better.",
+        "operationId": "similar_v1_places__pid__similar_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "default": 5,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimilarEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/areas/{kind}/{key}": {
+      "get": {
+        "tags": [
+          "areas"
+        ],
+        "summary": "Area",
+        "description": "Stats for an area: tier mix, average red points against the whole jurisdiction,\ntop rated places and the most common violations.\n\nCities, CDPs and neighborhoods count the places inside their outline. A city with\nno outline loaded falls back to the city in the address. ZIP codes always use the\naddress. `seattle`, `Seattle` and `federal-way` all work as keys.",
+        "operationId": "area_v1_areas__kind___key__get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "city",
+                "zip",
+                "neighborhood",
+                "cdp",
+                "county"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/feeds": {
+      "get": {
+        "tags": [
+          "discover"
+        ],
+        "summary": "Feeds",
+        "description": "Recently inspected places, recent closures by the health department, and the\nbiggest improvements over the last 12 months.",
+        "operationId": "feeds_v1_feeds_get",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedsEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/facets": {
+      "get": {
+        "tags": [
+          "map"
+        ],
+        "summary": "Facets",
+        "description": "Counts for every map filter. Leaves out permanently closed places.",
+        "operationId": "facets_v1_facets_get",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jurisdiction"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacetsEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "tags": [
+          "status"
+        ],
+        "summary": "Status",
+        "description": "How fresh every source is and how its last ingest went. For uptime checks.",
+        "operationId": "status_v1_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/export/{file}": {
+      "get": {
+        "tags": [
+          "export"
+        ],
+        "summary": "Bulk Export",
+        "description": "Every place, inspection and violation for one jurisdiction as LIVES-style CSVs.\n\nRebuilt after each ingest. Coordinates are only ones anyone may reuse (source or\nU.S. Census), so a few places have none. See the README inside.",
+        "operationId": "bulk_export_v1_export__file__get",
+        "parameters": [
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+\\.zip$",
+              "examples": [
+                "us-wa-king.zip"
+              ],
+              "title": "File"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The export zip",
+            "content": {
+              "application/zip": {}
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/chains": {
+      "get": {
+        "tags": [
+          "chains"
+        ],
+        "summary": "Chains",
+        "description": "Chains in a jurisdiction, most locations first. `q` filters by name.",
+        "operationId": "chains_v1_chains_get",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChainListEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/chains/{slug}": {
+      "get": {
+        "tags": [
+          "chains"
+        ],
+        "summary": "Chain",
+        "description": "A chain's locations in one jurisdiction: tier mix, average red points, how it\ncompares to other chains, and its best and worst locations.\n\nChains are per jurisdiction. Without `jurisdiction` you get the one with the most\nlocations, and `other_jurisdictions` lists the rest.",
+        "operationId": "chain_v1_chains__slug__get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,80}$",
+              "examples": [
+                "starbucks"
+              ],
+              "title": "Slug"
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "us-wa-king"
+              ],
+              "title": "Jurisdiction"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChainEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/chains/{slug}/places": {
+      "get": {
+        "tags": [
+          "chains"
+        ],
+        "summary": "Chain Places",
+        "description": "Every open location of a chain with its rank, for a list or a map. Locations\nthat aren't rated yet come last.",
+        "operationId": "chain_places_v1_chains__slug__places_get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,80}$",
+              "examples": [
+                "starbucks"
+              ],
+              "title": "Slug"
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "us-wa-king"
+              ],
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "best",
+                "worst",
+                "name"
+              ],
+              "type": "string",
+              "default": "best",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChainPlacesEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/areas": {
+      "get": {
+        "tags": [
+          "areas"
+        ],
+        "summary": "Search",
+        "description": "Find a city, neighborhood, census designated place, ZIP code or county by name,\nfor search. Each result has a bounding box to zoom to. Fetch its outline from\n`/v1/areas/{kind}/{key}/boundary`.",
+        "operationId": "search_v1_areas_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "examples": [
+                "federal"
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "us-wa-king"
+              ],
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "city",
+                    "neighborhood",
+                    "cdp",
+                    "zip",
+                    "county"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaRefListEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/areas/{kind}/{key}/boundary": {
+      "get": {
+        "tags": [
+          "areas"
+        ],
+        "summary": "Boundary",
+        "description": "One area's outline as a GeoJSON Feature, to highlight it on the map. Properties\nhold the area's place count, tier mix and average red points.\n\n`detail=low` simplifies the outline to about 20 m, which is plenty for a city.",
+        "operationId": "boundary_v1_areas__kind___key__boundary_get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "city",
+                "neighborhood",
+                "cdp",
+                "zip",
+                "county"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "examples": [
+                "federal-way"
+              ],
+              "title": "Key"
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "detail",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "low",
+                "full"
+              ],
+              "type": "string",
+              "default": "full",
+              "title": "Detail"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "GeoJSON",
+            "content": {
+              "application/geo+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoundaryFeature"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/boundaries": {
+      "get": {
+        "tags": [
+          "map"
+        ],
+        "summary": "Boundaries",
+        "description": "Every outline of one kind in a jurisdiction as a GeoJSON FeatureCollection, with\nstats on each feature, for shading areas by how they score.\n\n`avg_metric` is null when an area has fewer than three rated places.",
+        "operationId": "boundaries_v1_boundaries_get",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "city",
+                "neighborhood",
+                "cdp",
+                "zip",
+                "county"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "detail",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "low",
+                "full"
+              ],
+              "type": "string",
+              "default": "low",
+              "title": "Detail"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "GeoJSON",
+            "content": {
+              "application/geo+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoundaryCollection"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/grid": {
+      "get": {
+        "tags": [
+          "map"
+        ],
+        "summary": "Grid",
+        "description": "Places binned into hexagons, as a GeoJSON FeatureCollection, for a heat map over\nthe county. Only hexagons with places are sent.\n\nEach hexagon has its place count, tier mix and average red points. The average is\nnull with fewer than three rated places, so one bad place can't paint a block red.",
+        "operationId": "grid_v1_grid_get",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "cell",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Hexagon edge in meters, one of (250, 500, 1000, 2000, 5000).",
+              "default": 1000,
+              "title": "Cell"
+            },
+            "description": "Hexagon edge in meters, one of (250, 500, 1000, 2000, 5000)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "GeoJSON",
+            "content": {
+              "application/geo+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GridCollection"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/v1/violation-codes": {
+      "get": {
+        "tags": [
+          "violations"
+        ],
+        "summary": "Violation Codes",
+        "description": "Every violation category and code, with the official text exactly as published.\nUse it to group a place's violations and show short explanations. Klybite's own\nlabels and explanations are only included once a maintainer approves them, unless\ninclude_drafts is true. Drafts are marked with status \"draft\".",
+        "operationId": "violation_codes_v1_violation_codes_get",
+        "parameters": [
+          {
+            "name": "code_set",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Code Set"
+            }
+          },
+          {
+            "name": "include_drafts",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Drafts"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViolationCatalogEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Address": {
+        "properties": {
+          "line1": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line1"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "zip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zip"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line1",
+          "city",
+          "zip"
+        ],
+        "title": "Address"
+      },
+      "Area": {
+        "properties": {
+          "zip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zip"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          }
+        },
+        "type": "object",
+        "required": [
+          "zip",
+          "city"
+        ],
+        "title": "Area"
+      },
+      "AreaEnvelope": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AreaStats"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "AreaEnvelope"
+      },
+      "AreaRef": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "city",
+              "neighborhood",
+              "cdp",
+              "zip",
+              "county"
+            ],
+            "title": "Kind",
+            "description": "city: an incorporated city. cdp: a census designated place, a named unincorporated community like White Center. zip: a ZIP code (Census ZCTA outline). neighborhood: a city's own neighborhood map. county: the whole jurisdiction."
+          },
+          "key": {
+            "type": "string",
+            "title": "Key",
+            "description": "Use with /v1/areas/{kind}/{key}.",
+            "examples": [
+              "federal-way"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District",
+            "description": "A neighborhood's larger district, if any."
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction"
+          },
+          "bbox": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Bbox",
+            "description": "[west, south, east, north] to zoom to."
+          },
+          "center": {
+            "$ref": "#/components/schemas/LatLng",
+            "description": "A point inside the area, for a label."
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "key",
+          "name",
+          "district",
+          "jurisdiction",
+          "bbox",
+          "center"
+        ],
+        "title": "AreaRef"
+      },
+      "AreaRefListEnvelope": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/AreaRef"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "AreaRefListEnvelope"
+      },
+      "AreaStats": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "city",
+              "zip",
+              "neighborhood",
+              "cdp",
+              "county"
+            ],
+            "title": "Kind"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "boundary",
+              "address"
+            ],
+            "title": "Basis",
+            "description": "boundary: places whose pin is inside the area's outline. address: places whose address has this city or ZIP code."
+          },
+          "has_boundary": {
+            "type": "boolean",
+            "title": "Has Boundary",
+            "description": "An outline is at /v1/areas/{kind}/{key}/boundary."
+          },
+          "places": {
+            "type": "integer",
+            "title": "Places",
+            "description": "Places not permanently closed."
+          },
+          "rated": {
+            "type": "integer",
+            "title": "Rated"
+          },
+          "tier_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Tier Counts"
+          },
+          "avg_metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Metric",
+            "description": "Average red points of rated places."
+          },
+          "jurisdiction_avg_metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jurisdiction Avg Metric"
+          },
+          "routine_inspections_24m": {
+            "type": "integer",
+            "title": "Routine Inspections 24M"
+          },
+          "closures_12m": {
+            "type": "integer",
+            "title": "Closures 12M"
+          },
+          "top_rated": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSummary"
+            },
+            "type": "array",
+            "title": "Top Rated"
+          },
+          "common_violations": {
+            "items": {
+              "$ref": "#/components/schemas/AreaViolation"
+            },
+            "type": "array",
+            "title": "Common Violations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "key",
+          "name",
+          "basis",
+          "has_boundary",
+          "places",
+          "rated",
+          "tier_counts",
+          "avg_metric",
+          "jurisdiction_avg_metric",
+          "routine_inspections_24m",
+          "closures_12m",
+          "top_rated",
+          "common_violations"
+        ],
+        "title": "AreaStats"
+      },
+      "AreaViolation": {
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "A key from /v1/violation-codes."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "minor",
+              "unknown"
+            ],
+            "title": "Severity"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Official text, with the leading code removed."
+          },
+          "share_of_inspections": {
+            "type": "number",
+            "title": "Share Of Inspections",
+            "description": "Share of routine inspections in the last 24 months that found it."
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "category",
+          "severity",
+          "text",
+          "share_of_inspections"
+        ],
+        "title": "AreaViolation"
+      },
+      "BoundaryCollection": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection",
+            "title": "Type"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/BoundaryFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "features",
+          "meta"
+        ],
+        "title": "BoundaryCollection"
+      },
+      "BoundaryFeature": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Feature",
+            "title": "Type"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "examples": [
+              "city:federal-way"
+            ]
+          },
+          "bbox": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Bbox"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/Geometry"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/BoundaryProperties"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Meta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "bbox",
+          "geometry",
+          "properties"
+        ],
+        "title": "BoundaryFeature"
+      },
+      "BoundaryProperties": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "city",
+              "neighborhood",
+              "cdp",
+              "zip",
+              "county"
+            ],
+            "title": "Kind"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "census-tiger or a city GIS office, like seattle-gis."
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id",
+            "description": "Census GEOID, or the source's own name."
+          },
+          "vintage": {
+            "type": "string",
+            "title": "Vintage"
+          },
+          "places": {
+            "type": "integer",
+            "title": "Places"
+          },
+          "rated": {
+            "type": "integer",
+            "title": "Rated"
+          },
+          "avg_metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Metric",
+            "description": "Null with fewer than three rated places."
+          },
+          "tier_counts": {
+            "$ref": "#/components/schemas/TierCounts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "key",
+          "name",
+          "district",
+          "jurisdiction",
+          "source",
+          "source_url",
+          "source_id",
+          "vintage",
+          "places",
+          "rated",
+          "avg_metric",
+          "tier_counts"
+        ],
+        "title": "BoundaryProperties"
+      },
+      "Chain": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Slug. Unique within a jurisdiction."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "curated",
+              "name"
+            ],
+            "title": "Match",
+            "description": "How locations were grouped. curated: a hand-made list of brand names. name: places that share a name at three or more addresses."
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations",
+            "description": "Open locations in this jurisdiction."
+          },
+          "rated_locations": {
+            "type": "integer",
+            "title": "Rated Locations"
+          },
+          "tier_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Tier Counts"
+          },
+          "avg_metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Metric",
+            "description": "Average red points of rated locations."
+          },
+          "chain_percentile": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chain Percentile",
+            "description": "Did as well as or better than this share of chains in the same jurisdiction, by average red points. Null under 3 rated locations."
+          },
+          "other_jurisdictions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Other Jurisdictions",
+            "description": "Other jurisdictions with a chain of the same id."
+          },
+          "best": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSummary"
+            },
+            "type": "array",
+            "title": "Best"
+          },
+          "worst": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSummary"
+            },
+            "type": "array",
+            "title": "Worst"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "match",
+          "jurisdiction",
+          "locations",
+          "rated_locations",
+          "tier_counts",
+          "avg_metric",
+          "chain_percentile",
+          "other_jurisdictions",
+          "best",
+          "worst"
+        ],
+        "title": "Chain"
+      },
+      "ChainBrief": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations",
+            "description": "Open locations in this jurisdiction."
+          },
+          "rated_locations": {
+            "type": "integer",
+            "title": "Rated Locations"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank",
+            "description": "Where this location stands among the chain's rated locations. 1 is best. Null when it isn't rated."
+          },
+          "avg_metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Metric",
+            "description": "Average red points of rated locations."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "locations",
+          "rated_locations",
+          "rank",
+          "avg_metric"
+        ],
+        "title": "ChainBrief"
+      },
+      "ChainEnvelope": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Chain"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "ChainEnvelope"
+      },
+      "ChainListEnvelope": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ChainSummary"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "ChainListEnvelope"
+      },
+      "ChainPlace": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "As published by the source. Often ALL CAPS."
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name",
+            "description": "Friendlier casing. Best effort."
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "klybite": {
+            "$ref": "#/components/schemas/KlybiteBrief"
+          },
+          "native": {
+            "$ref": "#/components/schemas/NativeBrief"
+          },
+          "first_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Inspection Date",
+            "description": "On record since. The earliest inspection Klybite has, which can be later than the day the place opened."
+          },
+          "last_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Inspection Date"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric",
+            "description": "Average red points behind the tier."
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank",
+            "description": "1 is the chain's best rated location."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "display_name",
+          "address",
+          "location",
+          "type",
+          "klybite",
+          "native",
+          "first_inspection_date",
+          "last_inspection_date",
+          "metric",
+          "rank"
+        ],
+        "title": "ChainPlace"
+      },
+      "ChainPlacesEnvelope": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ChainPlace"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "total",
+          "meta"
+        ],
+        "title": "ChainPlacesEnvelope"
+      },
+      "ChainSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Slug. Unique within a jurisdiction."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "curated",
+              "name"
+            ],
+            "title": "Match",
+            "description": "How locations were grouped. curated: a hand-made list of brand names. name: places that share a name at three or more addresses."
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations",
+            "description": "Open locations in this jurisdiction."
+          },
+          "rated_locations": {
+            "type": "integer",
+            "title": "Rated Locations"
+          },
+          "tier_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Tier Counts"
+          },
+          "avg_metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Metric",
+            "description": "Average red points of rated locations."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "match",
+          "jurisdiction",
+          "locations",
+          "rated_locations",
+          "tier_counts",
+          "avg_metric"
+        ],
+        "title": "ChainSummary"
+      },
+      "ClosureSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "As published by the source. Often ALL CAPS."
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name",
+            "description": "Friendlier casing. Best effort."
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "klybite": {
+            "$ref": "#/components/schemas/KlybiteBrief"
+          },
+          "native": {
+            "$ref": "#/components/schemas/NativeBrief"
+          },
+          "first_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Inspection Date",
+            "description": "On record since. The earliest inspection Klybite has, which can be later than the day the place opened."
+          },
+          "last_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Inspection Date"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "closed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Closed On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "display_name",
+          "address",
+          "location",
+          "type",
+          "klybite",
+          "native",
+          "first_inspection_date",
+          "last_inspection_date",
+          "closed_on"
+        ],
+        "title": "ClosureSummary"
+      },
+      "CodeText": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "draft"
+            ],
+            "title": "Status",
+            "description": "Drafts are written with a model and not yet reviewed. Don't show them as final."
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "explanation",
+          "status"
+        ],
+        "title": "CodeText"
+      },
+      "Counts": {
+        "properties": {
+          "inspections": {
+            "type": "integer",
+            "title": "Inspections"
+          },
+          "routine": {
+            "type": "integer",
+            "title": "Routine"
+          },
+          "closures": {
+            "type": "integer",
+            "title": "Closures"
+          }
+        },
+        "type": "object",
+        "required": [
+          "inspections",
+          "routine",
+          "closures"
+        ],
+        "title": "Counts"
+      },
+      "EmailToken": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 10,
+            "title": "Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "title": "EmailToken"
+      },
+      "Facets": {
+        "properties": {
+          "tier": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Tier"
+          },
+          "native": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Native"
+          },
+          "type": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Type"
+          },
+          "inspected_within": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Inspected Within"
+          },
+          "recent_closure": {
+            "type": "integer",
+            "title": "Recent Closure"
+          },
+          "city_top": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "City Top"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tier",
+          "native",
+          "type",
+          "inspected_within",
+          "recent_closure",
+          "city_top"
+        ],
+        "title": "Facets"
+      },
+      "FacetsEnvelope": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Facets"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "FacetsEnvelope"
+      },
+      "FeedCounts": {
+        "properties": {
+          "closures_30d": {
+            "type": "integer",
+            "title": "Closures 30D"
+          },
+          "improved_to_a_or_b_12m": {
+            "type": "integer",
+            "title": "Improved To A Or B 12M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "closures_30d",
+          "improved_to_a_or_b_12m"
+        ],
+        "title": "FeedCounts"
+      },
+      "Feeds": {
+        "properties": {
+          "recently_inspected": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSummary"
+            },
+            "type": "array",
+            "title": "Recently Inspected"
+          },
+          "recent_closures": {
+            "items": {
+              "$ref": "#/components/schemas/ClosureSummary"
+            },
+            "type": "array",
+            "title": "Recent Closures"
+          },
+          "biggest_improvements": {
+            "items": {
+              "$ref": "#/components/schemas/ImprovedSummary"
+            },
+            "type": "array",
+            "title": "Biggest Improvements"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/FeedCounts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recently_inspected",
+          "recent_closures",
+          "biggest_improvements",
+          "counts"
+        ],
+        "title": "Feeds"
+      },
+      "FeedsEnvelope": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Feeds"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "FeedsEnvelope"
+      },
+      "ForgotPassword": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "ForgotPassword"
+      },
+      "Geometry": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "Polygon",
+              "MultiPolygon"
+            ],
+            "title": "Type"
+          },
+          "coordinates": {
+            "items": {},
+            "type": "array",
+            "title": "Coordinates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "title": "Geometry"
+      },
+      "GridCollection": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection",
+            "title": "Type"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/GridFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/GridMeta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "features",
+          "meta"
+        ],
+        "title": "GridCollection"
+      },
+      "GridFeature": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Feature",
+            "title": "Type"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/Geometry"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/GridProperties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "geometry",
+          "properties"
+        ],
+        "title": "GridFeature"
+      },
+      "GridMeta": {
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "method_version": {
+            "type": "string",
+            "title": "Method Version"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution",
+            "description": "Show this wherever the data is shown."
+          },
+          "cell_m": {
+            "type": "integer",
+            "title": "Cell M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "generated_at",
+          "method_version",
+          "attribution",
+          "cell_m"
+        ],
+        "title": "GridMeta"
+      },
+      "GridProperties": {
+        "properties": {
+          "places": {
+            "type": "integer",
+            "title": "Places"
+          },
+          "rated": {
+            "type": "integer",
+            "title": "Rated"
+          },
+          "avg_metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Metric",
+            "description": "Null with fewer than three rated places."
+          },
+          "tier_counts": {
+            "$ref": "#/components/schemas/TierCounts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "places",
+          "rated",
+          "avg_metric",
+          "tier_counts"
+        ],
+        "title": "GridProperties"
+      },
+      "ImprovedSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "As published by the source. Often ALL CAPS."
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name",
+            "description": "Friendlier casing. Best effort."
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "klybite": {
+            "$ref": "#/components/schemas/KlybiteBrief"
+          },
+          "native": {
+            "$ref": "#/components/schemas/NativeBrief"
+          },
+          "first_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Inspection Date",
+            "description": "On record since. The earliest inspection Klybite has, which can be later than the day the place opened."
+          },
+          "last_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Inspection Date"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "was": {
+            "$ref": "#/components/schemas/Was"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "display_name",
+          "address",
+          "location",
+          "type",
+          "klybite",
+          "native",
+          "first_inspection_date",
+          "last_inspection_date",
+          "was"
+        ],
+        "title": "ImprovedSummary"
+      },
+      "Inspection": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "routine",
+              "follow_up",
+              "complaint",
+              "pre_opening",
+              "educational",
+              "other"
+            ],
+            "title": "Type"
+          },
+          "native_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Native Type"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "red_points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Red Points"
+          },
+          "blue_points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blue Points"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "conditional",
+                  "fail",
+                  "closed",
+                  "not_applicable",
+                  "unknown"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "native_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Native Result"
+          },
+          "closed_business": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed Business"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/Violation"
+            },
+            "type": "array",
+            "title": "Violations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "date",
+          "type",
+          "native_type",
+          "score",
+          "red_points",
+          "blue_points",
+          "result",
+          "native_result",
+          "closed_business",
+          "violations"
+        ],
+        "title": "Inspection"
+      },
+      "InspectionPage": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Inspection"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "next_cursor",
+          "meta"
+        ],
+        "title": "InspectionPage"
+      },
+      "Jurisdiction": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "country_code": {
+            "type": "string",
+            "title": "Country Code"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "rating_system": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RatingSystem"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "places": {
+            "type": "integer",
+            "title": "Places"
+          },
+          "rated_places": {
+            "type": "integer",
+            "title": "Rated Places"
+          },
+          "strictness": {
+            "$ref": "#/components/schemas/Strictness"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceInfo"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "country_code",
+          "timezone",
+          "rating_system",
+          "places",
+          "rated_places",
+          "strictness",
+          "sources"
+        ],
+        "title": "Jurisdiction"
+      },
+      "JurisdictionList": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Jurisdiction"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "JurisdictionList"
+      },
+      "KlybiteBrief": {
+        "properties": {
+          "tier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "NEW",
+                  "UNRATED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier"
+          },
+          "percentile": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentile",
+            "description": "Did as well as or better than this share of rated places in the same jurisdiction. Null when the tier is NEW or UNRATED."
+          }
+        },
+        "type": "object",
+        "required": [
+          "tier",
+          "percentile"
+        ],
+        "title": "KlybiteBrief"
+      },
+      "KlybiteRating": {
+        "properties": {
+          "tier": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "NEW",
+              "UNRATED"
+            ],
+            "title": "Tier"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric"
+          },
+          "metric_label": {
+            "type": "string",
+            "title": "Metric Label"
+          },
+          "inspections_used": {
+            "type": "integer",
+            "title": "Inspections Used"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence"
+          },
+          "override_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "recent_closure",
+                  "repeat_followups"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Override Reason"
+          },
+          "percentile": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentile"
+          },
+          "percentile_scope": {
+            "type": "string",
+            "title": "Percentile Scope"
+          },
+          "method_version": {
+            "type": "string",
+            "title": "Method Version"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tier",
+          "metric",
+          "metric_label",
+          "inspections_used",
+          "confidence",
+          "override_reason",
+          "percentile",
+          "percentile_scope",
+          "method_version",
+          "as_of"
+        ],
+        "title": "KlybiteRating"
+      },
+      "LastRun": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "success",
+              "partial",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "started_at",
+          "finished_at",
+          "error"
+        ],
+        "title": "LastRun"
+      },
+      "LatLng": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "title": "LatLng"
+      },
+      "Links": {
+        "properties": {
+          "share": {
+            "type": "string",
+            "title": "Share"
+          },
+          "google_maps": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Google Maps"
+          },
+          "apple_maps": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apple Maps"
+          },
+          "official": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official"
+          }
+        },
+        "type": "object",
+        "required": [
+          "share",
+          "google_maps",
+          "apple_maps",
+          "official"
+        ],
+        "title": "Links"
+      },
+      "LocalContext": {
+        "properties": {
+          "radius_m": {
+            "type": "integer",
+            "title": "Radius M",
+            "description": "How far around the place we looked, in meters."
+          },
+          "places": {
+            "type": "integer",
+            "title": "Places",
+            "description": "Open places in that circle, not counting this one."
+          },
+          "rated": {
+            "type": "integer",
+            "title": "Rated",
+            "description": "How many of them have an A to D tier."
+          },
+          "avg_metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Metric",
+            "description": "Their average red points. Null when fewer than 5 are rated."
+          },
+          "tier_counts": {
+            "$ref": "#/components/schemas/TierCounts"
+          },
+          "enough_data": {
+            "type": "boolean",
+            "title": "Enough Data",
+            "description": "True when at least 5 nearby places are rated. Below that, a comparison with the neighbors says very little."
+          }
+        },
+        "type": "object",
+        "required": [
+          "radius_m",
+          "places",
+          "rated",
+          "avg_metric",
+          "tier_counts",
+          "enough_data"
+        ],
+        "title": "LocalContext"
+      },
+      "Location": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source",
+            "description": "Where the coordinates came from: kc_address_point, kc_parcel, census, source (the health department) or manual."
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "title": "Location"
+      },
+      "Meta": {
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "method_version": {
+            "type": "string",
+            "title": "Method Version"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution",
+            "description": "Show this wherever the data is shown."
+          }
+        },
+        "type": "object",
+        "required": [
+          "generated_at",
+          "method_version",
+          "attribution"
+        ],
+        "title": "Meta"
+      },
+      "NativeBrief": {
+        "properties": {
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label",
+            "description": "The official rating, exactly as published."
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank",
+            "description": "1 is best. Null when the label isn't ranked."
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "rank"
+        ],
+        "title": "NativeBrief"
+      },
+      "NativeRating": {
+        "properties": {
+          "system": {
+            "type": "string",
+            "title": "System"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "origin": {
+            "type": "string",
+            "const": "published",
+            "title": "Origin"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "reproduced": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reproduced",
+            "description": "What Klybite gets when it applies the official formula to the inspections. A data check only. The published value always wins."
+          }
+        },
+        "type": "object",
+        "required": [
+          "system",
+          "value",
+          "label",
+          "rank",
+          "origin",
+          "as_of"
+        ],
+        "title": "NativeRating"
+      },
+      "Pins": {
+        "properties": {
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fields"
+          },
+          "rows": {
+            "items": {
+              "items": {},
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Rows",
+            "description": "[id, lat, lng, tier, native_rank, flags, type]"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "method_version": {
+            "type": "string",
+            "title": "Method Version"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fields",
+          "rows",
+          "count",
+          "generated_at",
+          "method_version",
+          "attribution"
+        ],
+        "title": "Pins"
+      },
+      "Place": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "As published by the source. Often ALL CAPS."
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name",
+            "description": "Friendlier casing. Best effort."
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "klybite": {
+            "$ref": "#/components/schemas/KlybiteBrief"
+          },
+          "native": {
+            "$ref": "#/components/schemas/NativeBrief"
+          },
+          "first_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Inspection Date",
+            "description": "On record since. The earliest inspection Klybite has, which can be later than the day the place opened."
+          },
+          "last_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Inspection Date"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unknown"
+            ],
+            "title": "Risk Level"
+          },
+          "seating": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seating"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "unknown"
+            ],
+            "title": "Status"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "native_rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NativeRating"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "klybite_rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KlybiteRating"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trend": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Trend"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "counts": {
+            "$ref": "#/components/schemas/Counts"
+          },
+          "chain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChainBrief"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The chain this place is part of in its jurisdiction, if any."
+          },
+          "area": {
+            "$ref": "#/components/schemas/Area"
+          },
+          "local_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LocalContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The tier mix of the places around this one. Null without a map location."
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceInfo"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "display_name",
+          "address",
+          "location",
+          "type",
+          "klybite",
+          "native",
+          "first_inspection_date",
+          "last_inspection_date",
+          "risk_level",
+          "seating",
+          "status",
+          "phone",
+          "native_rating",
+          "klybite_rating",
+          "trend",
+          "counts",
+          "area",
+          "local_context",
+          "source",
+          "links"
+        ],
+        "title": "Place"
+      },
+      "PlaceEnvelope": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Place"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "PlaceEnvelope"
+      },
+      "PlaceSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "As published by the source. Often ALL CAPS."
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name",
+            "description": "Friendlier casing. Best effort."
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "klybite": {
+            "$ref": "#/components/schemas/KlybiteBrief"
+          },
+          "native": {
+            "$ref": "#/components/schemas/NativeBrief"
+          },
+          "first_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Inspection Date",
+            "description": "On record since. The earliest inspection Klybite has, which can be later than the day the place opened."
+          },
+          "last_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Inspection Date"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "display_name",
+          "address",
+          "location",
+          "type",
+          "klybite",
+          "native",
+          "first_inspection_date",
+          "last_inspection_date"
+        ],
+        "title": "PlaceSummary"
+      },
+      "PlainText": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "explanation"
+        ],
+        "title": "PlainText"
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "title": "Problem"
+      },
+      "RatingLabel": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "rank"
+        ],
+        "title": "RatingLabel"
+      },
+      "RatingSystem": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "labels": {
+            "items": {
+              "$ref": "#/components/schemas/RatingLabel"
+            },
+            "type": "array",
+            "title": "Labels"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "kind",
+          "labels",
+          "source_url"
+        ],
+        "title": "RatingSystem"
+      },
+      "ResetPassword": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 10,
+            "title": "Token"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 10,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "password"
+        ],
+        "title": "ResetPassword"
+      },
+      "SearchEnvelope": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSummary"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta",
+          "query"
+        ],
+        "title": "SearchEnvelope"
+      },
+      "SignIn": {
+        "properties": {
+          "login": {
+            "type": "string",
+            "maxLength": 254,
+            "minLength": 1,
+            "title": "Login"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "login",
+          "password"
+        ],
+        "title": "SignIn"
+      },
+      "SignUp": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]{3,30}$",
+            "title": "Username"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 10,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "email",
+          "password"
+        ],
+        "title": "SignUp"
+      },
+      "Similar": {
+        "properties": {
+          "same_type_nearby": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSummary"
+            },
+            "type": "array",
+            "title": "Same Type Nearby",
+            "description": "Same type of place within 1.5 km, closest first."
+          },
+          "better_nearby": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSummary"
+            },
+            "type": "array",
+            "title": "Better Nearby",
+            "description": "Same type within 1.5 km with a better Klybite tier, best first. For an A place, A places with fewer red points. For a place that isn't rated yet, A places."
+          }
+        },
+        "type": "object",
+        "required": [
+          "same_type_nearby",
+          "better_nearby"
+        ],
+        "title": "Similar"
+      },
+      "SimilarEnvelope": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Similar"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "SimilarEnvelope"
+      },
+      "SourceInfo": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "attribution_text": {
+            "type": "string",
+            "title": "Attribution Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "last_success_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Success At"
+          },
+          "last_source_data_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Source Data At"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "stale_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "attribution_text",
+          "url",
+          "last_success_at",
+          "last_source_data_at",
+          "stale"
+        ],
+        "title": "SourceInfo"
+      },
+      "SourceStatus": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "attribution_text": {
+            "type": "string",
+            "title": "Attribution Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "last_success_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Success At"
+          },
+          "last_source_data_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Source Data At"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "stale_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale Reason"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction"
+          },
+          "last_run": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LastRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "attribution_text",
+          "url",
+          "last_success_at",
+          "last_source_data_at",
+          "stale",
+          "jurisdiction",
+          "last_run"
+        ],
+        "title": "SourceStatus"
+      },
+      "Status": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok",
+            "description": "False when any source is stale or its last run failed."
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Checked At"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceStatus"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok",
+          "checked_at",
+          "sources"
+        ],
+        "title": "Status"
+      },
+      "Strictness": {
+        "properties": {
+          "window": {
+            "type": "string",
+            "title": "Window"
+          },
+          "routine_inspections": {
+            "type": "integer",
+            "title": "Routine Inspections"
+          },
+          "avg_violations": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Violations"
+          },
+          "avg_critical_violations": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Critical Violations"
+          },
+          "avg_red_points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Red Points"
+          },
+          "share_zero_red": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Zero Red"
+          }
+        },
+        "type": "object",
+        "required": [
+          "window",
+          "routine_inspections",
+          "avg_violations",
+          "avg_critical_violations",
+          "avg_red_points",
+          "share_zero_red"
+        ],
+        "title": "Strictness"
+      },
+      "SummaryEnvelope": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PlaceSummary"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "SummaryEnvelope"
+      },
+      "SummaryListEnvelope": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSummary"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "SummaryListEnvelope"
+      },
+      "TierCounts": {
+        "properties": {
+          "A": {
+            "type": "integer",
+            "title": "A"
+          },
+          "B": {
+            "type": "integer",
+            "title": "B"
+          },
+          "C": {
+            "type": "integer",
+            "title": "C"
+          },
+          "D": {
+            "type": "integer",
+            "title": "D"
+          },
+          "NEW": {
+            "type": "integer",
+            "title": "New"
+          },
+          "UNRATED": {
+            "type": "integer",
+            "title": "Unrated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "NEW",
+          "UNRATED"
+        ],
+        "title": "TierCounts"
+      },
+      "Trend": {
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "improving",
+              "steady",
+              "declining",
+              "not_enough_data"
+            ],
+            "title": "Direction"
+          },
+          "compared_to": {
+            "type": "string",
+            "format": "date",
+            "title": "Compared To"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/TrendPoint"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "direction",
+          "compared_to",
+          "history"
+        ],
+        "title": "Trend"
+      },
+      "TrendPoint": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "NEW",
+              "UNRATED"
+            ],
+            "title": "Tier"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "tier",
+          "metric"
+        ],
+        "title": "TrendPoint"
+      },
+      "User": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "email_verified": {
+            "type": "boolean",
+            "title": "Email Verified"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "email",
+          "email_verified",
+          "created_at"
+        ],
+        "title": "User"
+      },
+      "UserEnvelope": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "UserEnvelope"
+      },
+      "Violation": {
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "code_set": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code Set",
+            "description": "Which official code list the code is from."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "Klybite's group for the code, a key from /v1/violation-codes."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "minor",
+              "unknown"
+            ],
+            "title": "Severity"
+          },
+          "points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points"
+          },
+          "original_text": {
+            "type": "string",
+            "title": "Original Text",
+            "description": "Official text, with the leading code removed."
+          },
+          "plain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlainText"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until a maintainer approves it."
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "code_set",
+          "category",
+          "severity",
+          "points",
+          "original_text",
+          "plain"
+        ],
+        "title": "Violation"
+      },
+      "ViolationCatalog": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/ViolationCategory"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "codes": {
+            "items": {
+              "$ref": "#/components/schemas/ViolationCode"
+            },
+            "type": "array",
+            "title": "Codes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "categories",
+          "codes"
+        ],
+        "title": "ViolationCatalog"
+      },
+      "ViolationCatalogEnvelope": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ViolationCatalog"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "ViolationCatalogEnvelope"
+      },
+      "ViolationCategory": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label",
+            "description": "Null until approved, unless drafts were asked for."
+          },
+          "blurb": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blurb"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "draft"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "blurb",
+          "status"
+        ],
+        "title": "ViolationCategory"
+      },
+      "ViolationCode": {
+        "properties": {
+          "code_set": {
+            "type": "string",
+            "title": "Code Set"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "minor",
+              "unknown"
+            ],
+            "title": "Severity"
+          },
+          "default_points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Points"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "official_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official Text",
+            "description": "Exactly as the health department wrote it."
+          },
+          "plain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CodeText"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Klybite's plain-language version."
+          }
+        },
+        "type": "object",
+        "required": [
+          "code_set",
+          "code",
+          "severity",
+          "default_points",
+          "category",
+          "official_text",
+          "plain"
+        ],
+        "title": "ViolationCode"
+      },
+      "Was": {
+        "properties": {
+          "tier": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "NEW",
+              "UNRATED"
+            ],
+            "title": "Tier"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tier",
+          "as_of"
+        ],
+        "title": "Was"
+      }
+    }
+  }
+}

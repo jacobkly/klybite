@@ -1,0 +1,201 @@
+{
+  "data": {
+    "kind": "zip",
+    "key": "98101",
+    "name": "98101",
+    "basis": "address",
+    "has_boundary": true,
+    "places": 454,
+    "rated": 410,
+    "tier_counts": {
+      "A": 306,
+      "B": 68,
+      "C": 30,
+      "D": 6,
+      "NEW": 44
+    },
+    "avg_metric": 4.96,
+    "jurisdiction_avg_metric": 4.82,
+    "routine_inspections_24m": 1204,
+    "closures_12m": 2,
+    "top_rated": [
+      {
+        "id": "k3na5xsc",
+        "name": "THE RETRO",
+        "display_name": "The Retro",
+        "address": {
+          "line1": "216 STEWART ST",
+          "city": "Seattle",
+          "zip": "98101"
+        },
+        "location": {
+          "lat": 47.611137,
+          "lng": -122.34034,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2013-09-24",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": null
+      },
+      {
+        "id": "k4baxmmj",
+        "name": "CATERING BY ROSEMARY- INDEED CORPORATE OFFICE",
+        "display_name": "Catering by Rosemary- Indeed Corporate Office",
+        "address": {
+          "line1": "1201 2ND AVE",
+          "city": "Seattle",
+          "zip": "98101"
+        },
+        "location": {
+          "lat": 47.606603,
+          "lng": -122.336553,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2022-01-05",
+        "last_inspection_date": "2026-10-21",
+        "distance_m": null
+      },
+      {
+        "id": "k5t5hr2n",
+        "name": "MENDOCINO FARMS",
+        "display_name": "Mendocino Farms",
+        "address": {
+          "line1": "1350 4TH AVE",
+          "city": "Seattle",
+          "zip": "98101"
+        },
+        "location": {
+          "lat": 47.608762,
+          "lng": -122.335259,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2024-05-07",
+        "last_inspection_date": "2026-07-02",
+        "distance_m": null
+      },
+      {
+        "id": "k6yrcudg",
+        "name": "DANIEL'S BROILER",
+        "display_name": "Daniel's Broiler",
+        "address": {
+          "line1": "808 HOWELL ST, 200",
+          "city": "Seattle",
+          "zip": "98101"
+        },
+        "location": {
+          "lat": 47.614198,
+          "lng": -122.334053,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2018-12-07",
+        "last_inspection_date": "2026-11-18",
+        "distance_m": null
+      },
+      {
+        "id": "k7yw3ym4",
+        "name": "SEATTLE HYATT REGENCY",
+        "display_name": "Seattle Hyatt Regency",
+        "address": {
+          "line1": "808 HOWELL ST",
+          "city": "Seattle",
+          "zip": "98101"
+        },
+        "location": {
+          "lat": 47.614198,
+          "lng": -122.334053,
+          "source": "census"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2018-12-18",
+        "last_inspection_date": "2026-10-14",
+        "distance_m": null
+      }
+    ],
+    "common_violations": [
+      {
+        "code": "3400",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Wiping cloths properly used, stored; sanitizer concentration",
+        "share_of_inspections": 0.174
+      },
+      {
+        "code": "4100",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
+        "share_of_inspections": 0.135
+      },
+      {
+        "code": "4200",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Food-contact surfaces maintained, cleaned, sanitized",
+        "share_of_inspections": 0.093
+      },
+      {
+        "code": "2110",
+        "category": "temperature",
+        "severity": "critical",
+        "text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+        "share_of_inspections": 0.083
+      },
+      {
+        "code": "2120",
+        "category": "temperature",
+        "severity": "critical",
+        "text": "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))",
+        "share_of_inspections": 0.078
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

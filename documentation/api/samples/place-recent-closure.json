@@ -1,0 +1,125 @@
+{
+  "data": {
+    "id": "k5tbma56",
+    "name": "JERSEY MIKE'S",
+    "display_name": "Jersey Mike's",
+    "address": {
+      "line1": "17309 SE 270th PL, A119",
+      "city": "Covington",
+      "zip": "98042"
+    },
+    "location": {
+      "lat": 47.359313,
+      "lng": -122.111388,
+      "source": "census"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "D",
+      "percentile": 24
+    },
+    "native": {
+      "label": "Needs To Improve",
+      "rank": 4
+    },
+    "first_inspection_date": "2025-09-23",
+    "last_inspection_date": "2026-11-23",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": "13-50",
+    "status": "open",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Needs To Improve",
+      "label": "Needs To Improve",
+      "rank": 4,
+      "origin": "published",
+      "as_of": "2026-11-25",
+      "reproduced": "Needs To Improve"
+    },
+    "klybite_rating": {
+      "tier": "D",
+      "metric": 6.67,
+      "metric_label": "avg red points",
+      "inspections_used": 3,
+      "confidence": "medium",
+      "override_reason": "recent_closure",
+      "percentile": 24,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-11-25"
+    },
+    "trend": {
+      "direction": "not_enough_data",
+      "compared_to": "2025-11-25",
+      "history": [
+        {
+          "as_of": "2025-09-23",
+          "tier": "NEW",
+          "metric": null
+        },
+        {
+          "as_of": "2026-11-18",
+          "tier": "A",
+          "metric": 5.0
+        },
+        {
+          "as_of": "2026-11-23",
+          "tier": "D",
+          "metric": 6.67
+        },
+        {
+          "as_of": "2026-11-25",
+          "tier": "D",
+          "metric": 6.67
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 3,
+      "routine": 3,
+      "closures": 1
+    },
+    "chain": null,
+    "area": {
+      "zip": "98042",
+      "city": "Covington"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 42,
+      "rated": 38,
+      "avg_metric": 6.51,
+      "tier_counts": {
+        "A": 27,
+        "B": 6,
+        "C": 4,
+        "D": 1,
+        "NEW": 4,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-11-26T02:35:56.723848Z",
+      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/k5tbma56",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.359313,-122.111388",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.359313,-122.111388",
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-26T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}
