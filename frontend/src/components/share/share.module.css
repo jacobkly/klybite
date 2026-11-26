@@ -1,0 +1,80 @@
+/* The share page: one card, centered on bigger screens */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--gutter) var(--space-12);
+}
+
+@media (min-width: 48rem) {
+  .card {
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-12);
+    padding: var(--space-8);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.eyebrow {
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+  font-weight: var(--weight-label);
+}
+
+.name {
+  font-size: var(--text-name);
+  font-weight: var(--weight-title);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.where {
+  color: var(--text-2);
+  font-size: var(--text-secondary);
+}
+
+.last {
+  color: var(--text-2);
+  font-size: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.open {
+  justify-content: center;
+  width: 100%;
+  font-size: var(--text-body);
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+}
+
+.source p:first-child {
+  color: var(--text-2);
+  font-weight: var(--weight-label);
+}

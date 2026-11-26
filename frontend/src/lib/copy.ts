@@ -128,6 +128,12 @@ export const DIRECTIONS = {
   google: "Google Maps",
 } as const;
 
+export const SHARE = {
+  open: "See inspection history",
+  from: "Shared from Klybite",
+  image: "Health inspection ratings from public records",
+} as const;
+
 export const ACTIONS = {
   directions: "Directions",
   openIn: "Open in",

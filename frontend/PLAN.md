@@ -59,6 +59,14 @@ Each task is a vertical slice with tests and its own commit.
 | S2 Pin preview | inside `/map`. The phone sheet's full stop is `/p/{id}` | `/places/{id}/summary` (desktop card), `/places/{id}` (phone sheet) |
 | S3 Search | `/search?q=` plus the filter params. The map's search bar sends you here | `/search` (50 results, no paging), `/areas?q=` |
 | S4 Filters | a sheet on `/search` and `/map`. `filters=open` opens it on load | none, see below |
+| S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/similar` |
+| S6 Inspection | inline on S5 | from S5 |
+| S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` |
+| S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}` |
+| S9 Feeds | `/discover`, and one feed per page at `/discover/recently-inspected`, `/discover/recent-closures` and `/discover/biggest-improvements` | `/feeds` |
+| S10 About | `/about` | `/jurisdictions` |
+| S11 Report | `/p/{id}/report` | none yet, `POST /corrections` isn't built |
+| S12 Share | `/r/{id}`, plus its link preview picture at `/r/{id}/og.png` | `/places/{id}` |
 
 ### Filter params
 
@@ -73,14 +81,10 @@ Shared by `/map` and `/search`, so a filtered link can be shared or reloaded. Va
 Filtering and the counts beside each option run on the device, over the pins or the search results already loaded. `/facets` isn't used: its counts don't narrow as other filters are picked, and search results can't be filtered on the server. Each group's counts ignore that group's own picks, so you can see what adding one would show.
 
 Distance sorting on `/search` also runs on the device. Your location is never sent to the API.
-| S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/similar` |
-| S6 Inspection | inline on S5 | from S5 |
-| S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` |
-| S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}` |
-| S9 Feeds | `/discover`, and one feed per page at `/discover/recently-inspected`, `/discover/recent-closures` and `/discover/biggest-improvements` | `/feeds` |
-| S10 About | `/about` | `/jurisdictions` |
-| S11 Report | `/p/{id}/report` | none yet, `POST /corrections` isn't built |
-| S12 Share | `/r/{id}` | `/places/{id}` |
+
+### Link previews
+
+`/r/{id}` and `/p/{id}` share one set of Open Graph and Twitter tags (`placeMetadata` in `src/lib/share.ts`) and one picture, drawn on request by `next/og`: the badge, name, Klybite line, official line and last inspected, with a red strip for a recent closure. Both point search engines at `/p/{id}`, and `/r/{id}` is `noindex`. The picture is cached for an hour. Share links use `NEXT_PUBLIC_SITE_URL`, not the API's `links.share`, so previews link to the deploy you're on.
 
 ## Known gaps
 
@@ -93,6 +97,7 @@ Distance sorting on `/search` also runs on the device. Your location is never se
 - Food trucks have no pins, so they can't be filtered on the map. Home has no Food trucks tile until there's a list to send it to. They're still found by search.
 - Pins have no city or inspection date, so "last inspected" is search only.
 - Search stops at 50 results with no next page. Past that, the screen asks for a street or ZIP.
+- The link preview picture uses Geist Regular, the font `next/og` ships with, not Inter. To match the app, add Inter's TTF files (OFL) to the repo and pass them as `fonts` in `src/app/r/[id]/og.png/route.tsx`.
 
 ## Home map pictures
 
@@ -111,6 +116,6 @@ Ticked as each task lands.
 - [x] F7 Map
 - [x] F8 Phone home and sheet
 - [x] F9 Search and filters
-- [ ] F10 Share page
+- [x] F10 Share page
 - [ ] F11 Chain, area, feeds, about, report
 - [ ] F12 States and big screens

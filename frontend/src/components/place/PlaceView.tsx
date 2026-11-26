@@ -9,7 +9,7 @@ import {
   STALE_BANNER,
   attributionLine,
 } from "@/lib/copy";
-import { SITE_URL } from "@/lib/config";
+import { shareUrl } from "@/lib/share";
 import {
   areaSlug,
   cityLine,
@@ -73,7 +73,7 @@ export function PlaceView({ bundle, now }: { bundle: PlaceBundle; now?: Date }) 
 
           <div role="group" aria-label="Actions" className={actions.actions}>
             {maps && <Directions links={maps} />}
-            <ShareButton url={new URL(`/r/${place.id}`, SITE_URL).toString()} title={name} />
+            <ShareButton url={shareUrl(place.id)} title={name} />
             {place.links.official && (
               <a href={place.links.official} target="_blank" rel="noopener noreferrer" className={actions.action}>
                 <ExternalIcon />
