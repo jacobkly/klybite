@@ -52,6 +52,9 @@ async def _jurisdiction(conn, slug: str):
 
 # $2 lat, $3 lng of the place we start from
 _ORIGIN = "st_setsrid(st_makepoint($3, $2), 4326)::geography"
+# Sphere distance, the same one the <-> index order uses. The default spheroid
+# distance can differ by a few meters and put a farther place first.
+DISTANCE = f"st_distance(e.geom, {_ORIGIN}, false) as distance_m,"
 
 
 @router.get("/places/{pid}/nearby", response_model=m.SummaryListEnvelope, tags=["places"])
@@ -68,7 +71,7 @@ async def nearby(
     rows = []
     if r["lat"] is not None:
         rows = await conn.fetch(
-            _select(f"st_distance(e.geom, {_ORIGIN}) as distance_m,")
+            _select(DISTANCE)
             + f"""
             where e.geom is not null and e.id <> $4 and {OPEN}
               and ($5::text is null or e.establishment_type = $5)
@@ -97,7 +100,7 @@ async def similar(pid: str, conn: Conn, response: Response, limit: Limit = 5) ->
     better: list = []
     if r["lat"] is not None:
         base = (
-            _select(f"st_distance(e.geom, {_ORIGIN}) as distance_m,")
+            _select(DISTANCE)
             + f"""
             where e.geom is not null and e.id <> $4 and {OPEN}
               and e.establishment_type is not distinct from $5

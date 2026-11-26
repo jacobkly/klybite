@@ -312,7 +312,7 @@ async def search(
             _select(
                 """
                 case when $3::float8 is null or e.geom is null then null
-                  else st_distance(e.geom, st_setsrid(st_makepoint($4, $3), 4326)::geography)
+                  else st_distance(e.geom, st_setsrid(st_makepoint($4, $3), 4326)::geography, false)
                 end as distance_m,
                 """
             )

@@ -1,5 +1,7 @@
 """Derived endpoints against the King fixtures: nearby, similar, areas, feeds, facets."""
 
+import math
+
 import pytest
 from conftest import pid
 
@@ -50,6 +52,29 @@ async def test_nearby_sorted_by_distance(api, mapped):
         f"/v1/places/{mapped[SCOOTERS]}/nearby", params={"type": "restaurant", "limit": 2}
     )
     assert ids_of(only.json()["data"]) == [mapped[OLD_FIFTH], mapped[SEVEN_ELEVEN]]
+
+
+async def test_nearby_distances_follow_the_list_order(api, mapped, db):
+    """East-west and north-south meters differ between the sphere the index sorts on and
+    the spheroid. Two places about 2 km away in those two directions used to come back as
+    2006 m and then 2003 m."""
+    lat = 47.6 + PLACES[SCOOTERS]
+    r = 6371008.8
+    east = math.degrees(2000 / (r * math.cos(math.radians(lat))))
+    north = math.degrees(2003 / r)
+    for bid, lng, lt in ((SEVEN_ELEVEN, -122.3 + east, lat), (WIRED, -122.3, lat + north)):
+        await db.execute(
+            "update establishment set geom = st_setsrid(st_makepoint($1, $2), 4326) "
+            "where public_id = $3",
+            lng,
+            lt,
+            mapped[bid],
+        )
+    data = (await api.get(f"/v1/places/{mapped[SCOOTERS]}/nearby")).json()["data"]
+    assert ids_of(data)[-2:] == [mapped[SEVEN_ELEVEN], mapped[WIRED]]
+    dists = [x["distance_m"] for x in data]
+    assert dists == sorted(dists)
+    assert dists[-2:] == [2000, 2003]
 
 
 async def test_local_context_counts_tiers_within_500_m(api, mapped, monkeypatch):
