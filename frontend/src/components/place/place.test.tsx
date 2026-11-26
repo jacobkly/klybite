@@ -1,0 +1,263 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import page2 from "@samples/place-inspections-page-2.json";
+import nearbySample from "@samples/place-tier-a-nearby.json";
+import { createApi } from "@/lib/api";
+import { PLAIN_PENDING } from "@/lib/copy";
+import { loadPlace, type PlaceBundle } from "@/lib/place-data";
+import { sampleTransport } from "@/lib/samples-fs";
+import type { InspectionPage, SummaryListEnvelope } from "@/lib/types";
+import { History } from "./History";
+import { PlaceRow } from "./PlaceRow";
+import { PlaceView } from "./PlaceView";
+import { ShareButton } from "./ShareButton";
+
+const NOW = new Date("2026-11-25T12:00:00Z");
+const api = createApi(sampleTransport);
+
+async function bundle(id: string): Promise<PlaceBundle> {
+  const b = await loadPlace(api, id);
+  if (!b) throw new Error(`no sample for ${id}`);
+  return b;
+}
+
+const IDS = {
+  a: "k7gvt5uz",
+  b: "kkrip2ze",
+  c: "kpg2peon",
+  d: "knjlnj2l",
+  new: "ken2x35y",
+  noLocation: "klxpruaw",
+  truck: "kz5ryqnp",
+  chain: "kqbj32vq",
+  closure: "k5tbma56",
+};
+
+describe("PlaceView", () => {
+  it.each(Object.entries(IDS))("renders the %s sample", async (_, id) => {
+    const b = await bundle(id);
+    render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(b.place.display_name ?? b.place.name);
+    expect(screen.getAllByRole("img", { name: /^Klybite|Not enough|Not rated/ }).length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { name: "Inspection history" })).toBeInTheDocument();
+    expect(screen.getByText(/^Data from King County/)).toBeInTheDocument();
+  });
+
+  it("puts the closure banner above everything else", async () => {
+    const { container } = render(<PlaceView bundle={await bundle(IDS.closure)} now={NOW} />);
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Closed by the health department on Nov 23, 2026.");
+    const first = container.querySelector("article")?.firstElementChild;
+    expect(first?.contains(alert)).toBe(true);
+  });
+
+  it("shows no closure banner for an open place", async () => {
+    render(<PlaceView bundle={await bundle(IDS.a)} now={NOW} />);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("shows the address and type in the header", async () => {
+    render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
+    const header = screen.getByRole("heading", { level: 1 }).closest("header")!;
+    expect(header).toHaveTextContent("4130 Roosevelt Way NE");
+    expect(header).toHaveTextContent("Seattle, WA 98105");
+    expect(header).toHaveTextContent("Restaurant");
+    expect(header).toHaveTextContent("13 to 50 seats");
+  });
+
+  it("says when there's no map location", async () => {
+    render(<PlaceView bundle={await bundle(IDS.noLocation)} now={NOW} />);
+    expect(screen.getByText("No map location")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Food nearby" })).not.toBeInTheDocument();
+  });
+
+  it("calls a food truck a mobile food truck", async () => {
+    render(<PlaceView bundle={await bundle(IDS.truck)} now={NOW} />);
+    expect(screen.getByText("Mobile food truck")).toBeInTheDocument();
+  });
+
+  it("has the action row with share, the official record and report", async () => {
+    const b = await bundle(IDS.a);
+    render(<PlaceView bundle={b} now={NOW} />);
+    const actions = screen.getByRole("group", { name: "Actions" });
+    expect(within(actions).getByRole("button", { name: "Share" })).toBeInTheDocument();
+    expect(within(actions).getByRole("link", { name: /Official record/ })).toHaveAttribute(
+      "href",
+      b.place.links.official,
+    );
+    expect(within(actions).getByRole("link", { name: /Report a problem/ })).toHaveAttribute(
+      "href",
+      `/p/${IDS.a}/report`,
+    );
+  });
+
+  it("shows the tier mix within 500 m, with numbers and letters", async () => {
+    render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
+    const block = screen.getByRole("region", { name: "Around this place" });
+    expect(block).toHaveTextContent("85 places within 500 m");
+    expect(block).toHaveTextContent("75 rated");
+    expect(within(block).getByText("46")).toBeInTheDocument();
+    expect(block).toHaveTextContent(/Average nearby: 10\.1 red points/);
+    expect(block).toHaveTextContent(/This place: 5 red points/);
+  });
+
+  it("compares a chain location with the rest of the chain", async () => {
+    render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
+    const block = screen.getByRole("region", { name: "Portage Bay Cafe locations" });
+    expect(block).toHaveTextContent("Ranks 3 of 4 rated locations.");
+    expect(within(block).getByRole("link", { name: /See all 4 locations/ })).toHaveAttribute(
+      "href",
+      "/chains/portage-bay-cafe",
+    );
+  });
+
+  it("links to the ZIP and city pages", async () => {
+    render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
+    expect(screen.getByRole("link", { name: "ZIP 98105" })).toHaveAttribute("href", "/areas/zip/98105");
+    expect(screen.getByRole("link", { name: "Seattle" })).toHaveAttribute("href", "/areas/city/seattle");
+  });
+
+  it("lists food nearby with distances", async () => {
+    render(<PlaceView bundle={await bundle(IDS.a)} now={NOW} />);
+    const block = screen.getByRole("region", { name: "Food nearby" });
+    expect(within(block).getAllByRole("link").length).toBe(5);
+  });
+
+  it("shows the source and how fresh it is", async () => {
+    const b = await bundle(IDS.a);
+    render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByText("Data from King County, updated Nov 25, 2026")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /data\.kingcounty\.gov/ })).toHaveAttribute("href", b.place.source.url);
+  });
+
+  it("shows a calm stale banner when the source is behind", async () => {
+    const b = await bundle(IDS.a);
+    b.place.source.stale = true;
+    render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByRole("status")).toHaveTextContent("King County hasn't updated in a few days.");
+  });
+});
+
+describe("History", () => {
+  it("shows the official result, points and each violation as published", async () => {
+    const b = await bundle(IDS.a);
+    render(<History placeId={IDS.a} initial={b.inspections} />);
+    const first = screen.getAllByRole("listitem")[0]!;
+    expect(first).toHaveTextContent("Nov 18, 2026");
+    expect(first).toHaveTextContent("Routine inspection");
+    expect(first).toHaveTextContent("Unsatisfactory");
+    expect(first).toHaveTextContent("18 points");
+    expect(first).toHaveTextContent("5 red");
+    expect(first).toHaveTextContent("13 blue");
+    expect(first).toHaveTextContent("Critical · 5 points · Code 2200");
+    expect(first).toHaveTextContent("Accurate thermometer provided and used to evaluate temperature of TCS foods");
+    expect(within(first).getAllByText(PLAIN_PENDING).length).toBeGreaterThan(0);
+  });
+
+  it("opens the newest inspection and keeps older ones folded", async () => {
+    const b = await bundle(IDS.a);
+    const { container } = render(<History placeId={IDS.a} initial={b.inspections} />);
+    const details = container.querySelectorAll("details");
+    expect(details[0]).toHaveAttribute("open");
+    expect(details[1]).not.toHaveAttribute("open");
+  });
+
+  it("loads older inspections and stops when there are no more", async () => {
+    const b = await bundle(IDS.a);
+    const load = vi.fn(async () => ({ ...(page2 as unknown as InspectionPage), next_cursor: null }));
+    render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
+    await userEvent.click(screen.getByRole("button", { name: "Show older inspections" }));
+    expect(load).toHaveBeenCalledWith(b.inspections.next_cursor);
+    expect(await screen.findAllByRole("listitem", { name: /inspection|visit/i })).toHaveLength(40);
+    expect(screen.queryByRole("button", { name: "Show older inspections" })).not.toBeInTheDocument();
+  });
+
+  it("ignores rows it already has", async () => {
+    const b = await bundle(IDS.a);
+    const load = vi.fn(async () => b.inspections);
+    render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
+    await userEvent.click(screen.getByRole("button", { name: "Show older inspections" }));
+    expect(screen.getAllByRole("listitem", { name: /inspection|visit/i })).toHaveLength(20);
+    expect(screen.queryByRole("button", { name: "Show older inspections" })).not.toBeInTheDocument();
+  });
+
+  it("marks a closure in the history", async () => {
+    const b = await bundle(IDS.closure);
+    render(<History placeId={IDS.closure} initial={b.inspections} />);
+    expect(screen.getAllByRole("listitem", { name: /inspection|visit/i })[0]).toHaveTextContent("Closed");
+  });
+
+  it("shows an approved plain explanation under the official text", async () => {
+    const b = await bundle(IDS.a);
+    const [first, ...rest] = b.inspections.data;
+    const approved = {
+      ...first!,
+      violations: first!.violations.map((v) => ({
+        ...v,
+        plain: { title: "Thermometer", explanation: "Staff need a working thermometer to check food." },
+      })),
+    };
+    render(<History placeId={IDS.a} initial={{ ...b.inspections, data: [approved, ...rest] }} />);
+    const item = screen.getAllByRole("listitem")[0]!;
+    expect(item).toHaveTextContent("Thermometer");
+    expect(item).toHaveTextContent("Staff need a working thermometer to check food.");
+    expect(within(item).queryByText(PLAIN_PENDING)).not.toBeInTheDocument();
+  });
+
+  it("says so when there are no inspections", () => {
+    render(<History placeId="x" initial={{ data: [], next_cursor: null } as unknown as InspectionPage} />);
+    expect(screen.getByText("No inspections on record.")).toBeInTheDocument();
+  });
+});
+
+describe("ShareButton", () => {
+  it("copies the share link when there's no share sheet", async () => {
+    const user = userEvent.setup();
+    render(<ShareButton url="http://localhost:3001/r/k7gvt5uz" title="Tan Dinh Deli" />);
+    await user.click(screen.getByRole("button", { name: "Share" }));
+    expect(await navigator.clipboard.readText()).toBe("http://localhost:3001/r/k7gvt5uz");
+    expect(screen.getByText("Link copied")).toBeInTheDocument();
+  });
+
+  it("uses the share sheet when the device has one", async () => {
+    const share = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, "share", { value: share, configurable: true });
+    try {
+      render(<ShareButton url="http://localhost:3001/r/k7gvt5uz" title="Tan Dinh Deli" />);
+      await userEvent.click(screen.getByRole("button", { name: "Share" }));
+      expect(share).toHaveBeenCalledWith({ url: "http://localhost:3001/r/k7gvt5uz", title: "Tan Dinh Deli" });
+      expect(screen.queryByText("Link copied")).not.toBeInTheDocument();
+    } finally {
+      Reflect.deleteProperty(navigator, "share");
+    }
+  });
+});
+
+describe("PlaceRow", () => {
+  const row = (nearbySample as unknown as SummaryListEnvelope).data[0]!;
+
+  it("links to the place and reads as one sentence", () => {
+    render(<PlaceRow place={row} />);
+    const link = screen.getByRole("link");
+    expect(link).toHaveAttribute("href", `/p/${row.id}`);
+    expect(link).toHaveAccessibleName(/^La Eterna Primavera\. Klybite A\. Officially Excellent\./);
+    expect(link).toHaveAccessibleName(/160 ft away/);
+  });
+
+  it("shows the name, official line and distance", () => {
+    render(<PlaceRow place={row} />);
+    expect(screen.getByText("La Eterna Primavera")).toBeInTheDocument();
+    expect(screen.getByText("Officially Excellent")).toBeInTheDocument();
+    expect(screen.getByText("160 ft")).toBeInTheDocument();
+  });
+
+  it("tags a recent closure", () => {
+    render(<PlaceRow place={{ ...row, closed_on: "2026-11-23" }} />);
+    expect(screen.getByText("Closed")).toBeInTheDocument();
+  });
+
+  it("notes when a place has no map location", () => {
+    render(<PlaceRow place={{ ...row, location: null, distance_m: null }} />);
+    expect(screen.getByText("No map location")).toBeInTheDocument();
+  });
+});

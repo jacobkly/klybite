@@ -82,7 +82,7 @@ Ticked as each task lands.
 - [x] F2 Data layer
 - [x] F3 Theme and formatting
 - [x] F4 Rating components
-- [ ] F5 Place page
+- [x] F5 Place page
 - [ ] F6 Directions
 - [ ] F7 Map
 - [ ] F8 Phone home and sheet

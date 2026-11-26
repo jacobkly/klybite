@@ -1,5 +1,12 @@
 import {
   ageLong,
+  areaSlug,
+  cityLine,
+  formatAddress,
+  formatMonth,
+  inspectionType,
+  redPoints,
+  seatingLabel,
   ageShort,
   displayName,
   formatDate,
@@ -103,5 +110,65 @@ describe("typeLabel", () => {
     expect(typeLabel("school_lunch")).toBe("School lunch program");
     expect(typeLabel("something_new")).toBe("Something new");
     expect(typeLabel(null)).toBeNull();
+  });
+});
+
+describe("formatAddress", () => {
+  it("softens the all-caps address but keeps directions and unit numbers", () => {
+    expect(formatAddress("4130 ROOSEVELT WAY NE")).toBe("4130 Roosevelt Way NE");
+    expect(formatAddress("303 12TH AVE S")).toBe("303 12th Ave S");
+    expect(formatAddress("17313 SE 270TH PL, 102")).toBe("17313 SE 270th Pl, 102");
+    expect(formatAddress("808 HOWELL ST, STE 200")).toBe("808 Howell St, Ste 200");
+    expect(formatAddress(null)).toBeNull();
+  });
+
+  it("writes the city line with the state", () => {
+    expect(cityLine({ city: "Seattle", zip: "98105" })).toBe("Seattle, WA 98105");
+    expect(cityLine({ city: "Kent", zip: null })).toBe("Kent, WA");
+    expect(cityLine({ city: null, zip: null })).toBeNull();
+  });
+});
+
+describe("seatingLabel", () => {
+  it("names each seating band", () => {
+    expect(seatingLabel("0-12")).toBe("Up to 12 seats");
+    expect(seatingLabel("13-50")).toBe("13 to 50 seats");
+    expect(seatingLabel("151-250")).toBe("151 to 250 seats");
+    expect(seatingLabel("> 250")).toBe("More than 250 seats");
+    expect(seatingLabel(null)).toBeNull();
+  });
+});
+
+describe("redPoints", () => {
+  it("rounds to one decimal and counts singular", () => {
+    expect(redPoints(10.09)).toBe("10.1 red points");
+    expect(redPoints(5)).toBe("5 red points");
+    expect(redPoints(1)).toBe("1 red point");
+    expect(redPoints(0)).toBe("0 red points");
+    expect(redPoints(null)).toBeNull();
+  });
+});
+
+describe("inspectionType", () => {
+  it("names each kind of visit", () => {
+    expect(inspectionType("routine")).toBe("Routine inspection");
+    expect(inspectionType("follow_up")).toBe("Return inspection");
+    expect(inspectionType("educational")).toBe("Educational visit");
+    expect(inspectionType("complaint")).toBe("Complaint inspection");
+  });
+});
+
+describe("formatMonth", () => {
+  it("writes a month and year", () => {
+    expect(formatMonth("2025-07-21")).toBe("Jul 2025");
+    expect(formatMonth(null)).toBeNull();
+  });
+});
+
+describe("areaSlug", () => {
+  it("turns a city name into the area key", () => {
+    expect(areaSlug("Seattle")).toBe("seattle");
+    expect(areaSlug("Mercer Island")).toBe("mercer-island");
+    expect(areaSlug("SeaTac")).toBe("seatac");
   });
 });

@@ -14,6 +14,12 @@ describe("copy", () => {
     expect(copy.officialLine(null, null)).toBeNull();
   });
 
+  it("has a short official line for rows", () => {
+    expect(copy.officialShort("Excellent", 1)).toBe("Officially Excellent");
+    expect(copy.officialShort("Not Rated", null)).toBe("Official rating: Not Rated");
+    expect(copy.officialShort(null, null)).toBeNull();
+  });
+
   it("turns a percentile into a sentence and hides it when missing", () => {
     expect(copy.percentileLine(46)).toBe(
       "Did as well as or better than 46% of rated places in King County.",

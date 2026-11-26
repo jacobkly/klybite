@@ -34,6 +34,14 @@ export function formatDate(value: string | null | undefined): string | null {
   return ymd ? dateFormat.format(new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d))) : null;
 }
 
+const monthFormat = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", year: "numeric" });
+
+/** "Jul 2025". */
+export function formatMonth(value: string | null | undefined): string | null {
+  const ymd = parseYmd(value);
+  return ymd ? monthFormat.format(new Date(Date.UTC(ymd.y, ymd.m - 1, 1))) : null;
+}
+
 export function yearOf(value: string | null | undefined): number | null {
   return parseYmd(value)?.y ?? null;
 }
@@ -127,4 +135,58 @@ export function typeLabel(type: string | null | undefined): string | null {
   if (known) return known;
   const words = type.replace(/_/g, " ");
   return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+const DIRECTIONS = new Set(["N", "S", "E", "W", "NE", "NW", "SE", "SW"]);
+
+/** "4130 ROOSEVELT WAY NE" to "4130 Roosevelt Way NE". Directions stay in capitals. */
+export function formatAddress(line: string | null | undefined): string | null {
+  if (!line) return null;
+  return line.replace(/[A-Za-z0-9']+/g, (word) => {
+    const upper = word.toUpperCase();
+    if (DIRECTIONS.has(upper)) return upper;
+    if (/^\d/.test(word)) return word.toLowerCase();
+    return upper.charAt(0) + upper.slice(1).toLowerCase();
+  });
+}
+
+export const STATE = "WA";
+
+export function cityLine(area: { city?: string | null; zip?: string | null }): string | null {
+  if (!area.city) return null;
+  return area.zip ? `${area.city}, ${STATE} ${area.zip}` : `${area.city}, ${STATE}`;
+}
+
+export function seatingLabel(band: string | null | undefined): string | null {
+  if (!band) return null;
+  const more = band.match(/^>\s*(\d+)$/);
+  if (more) return `More than ${more[1]} seats`;
+  const range = band.match(/^(\d+)\s*-\s*(\d+)$/);
+  if (!range) return `${band} seats`;
+  return range[1] === "0" ? `Up to ${range[2]} seats` : `${range[1]} to ${range[2]} seats`;
+}
+
+/** Average red points, the number Klybite's rating is built on. */
+export function redPoints(value: number | null | undefined): string | null {
+  if (value === null || value === undefined) return null;
+  const n = Number(value.toFixed(1));
+  return `${n} red ${n === 1 ? "point" : "points"}`;
+}
+
+const INSPECTION_TYPES: Record<string, string> = {
+  routine: "Routine inspection",
+  follow_up: "Return inspection",
+  educational: "Educational visit",
+};
+
+export function inspectionType(type: string): string {
+  return INSPECTION_TYPES[type] ?? `${typeLabel(type)} inspection`;
+}
+
+/** The key the API uses for a city area page. */
+export function areaSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }

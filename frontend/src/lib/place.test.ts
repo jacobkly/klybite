@@ -3,10 +3,48 @@ import closurePlace from "@samples/place-recent-closure.json";
 import newPlace from "@samples/place-tier-new.json";
 import tierA from "@samples/place-tier-a.json";
 import search from "@samples/search.json";
-import { closureDate, ratingFromPlace, ratingFromSummary } from "./place";
+import { closureDate, placeDescription, ratingFromPlace, ratingFromSummary, tierSpans } from "./place";
 import type { InspectionPage, PlaceEnvelope, SearchEnvelope } from "./types";
 
 const a = (tierA as PlaceEnvelope).data;
+
+describe("placeDescription", () => {
+  it("sums up the rating in a sentence or three", () => {
+    expect(placeDescription(ratingFromPlace(a))).toBe(
+      "Klybite A. Officially Excellent. Last inspected Nov 18, 2026.",
+    );
+    expect(placeDescription(ratingFromPlace((newPlace as PlaceEnvelope).data))).toBe(
+      "Not enough recent inspections for a Klybite rating yet. Officially Good. Last inspected Feb 10, 2026.",
+    );
+  });
+
+  it("leads with a recent closure", () => {
+    expect(placeDescription(ratingFromPlace((closurePlace as PlaceEnvelope).data))).toMatch(
+      /^Closed by the health department recently\. Klybite D\./,
+    );
+  });
+});
+
+describe("tierSpans", () => {
+  it("folds the history into runs of the same tier, newest first", () => {
+    expect(
+      tierSpans([
+        { as_of: "2024-02-12", tier: "B", metric: 12 },
+        { as_of: "2024-06-03", tier: "B", metric: 11 },
+        { as_of: "2025-07-21", tier: "A", metric: 0 },
+        { as_of: "2026-11-19", tier: "A", metric: 5 },
+      ]),
+    ).toEqual([
+      { tier: "A", from: "2025-07-21", to: null },
+      { tier: "B", from: "2024-02-12", to: "2025-07-21" },
+    ]);
+  });
+
+  it("handles an empty or missing history", () => {
+    expect(tierSpans([])).toEqual([]);
+    expect(tierSpans(undefined)).toEqual([]);
+  });
+});
 
 describe("ratingFromPlace", () => {
   it("collects what the rating components need", () => {

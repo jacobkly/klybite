@@ -24,9 +24,14 @@ export function isLetter(tier: Tier): tier is "A" | "B" | "C" | "D" {
 
 /** "Officially Good · King County". The label is never reworded. */
 export function officialLine(label: string | null | undefined, rank: number | null | undefined): string | null {
+  const words = officialShort(label, rank);
+  return words ? `${words} · ${JURISDICTION_NAME}` : null;
+}
+
+/** "Officially Good", for rows where the county is already clear. */
+export function officialShort(label: string | null | undefined, rank: number | null | undefined): string | null {
   if (!label) return null;
-  const words = rank ? `Officially ${label}` : `Official rating: ${label}`;
-  return `${words} · ${JURISDICTION_NAME}`;
+  return rank ? `Officially ${label}` : `Official rating: ${label}`;
 }
 
 export function percentileLine(percentile: number | null | undefined): string | null {

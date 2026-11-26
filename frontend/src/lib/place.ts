@@ -1,3 +1,5 @@
+import { NEW_LINE, UNRATED_LINE, isLetter, officialShort } from "./copy";
+import { formatDate } from "./format";
 import type { Inspection, Place, PlaceSummary, Tier } from "./types";
 
 /** Everything the rating components need, from a full place or a list row. */
@@ -49,6 +51,34 @@ export function ratingFromSummary(row: PlaceSummary & { closed_on?: string | nul
     recentlyClosed: Boolean(row.closed_on),
     officialUrl: null,
   };
+}
+
+/** A plain summary for link previews and search results. */
+export function placeDescription(r: RatingInput): string {
+  const parts: string[] = [];
+  if (r.recentlyClosed) parts.push("Closed by the health department recently.");
+  parts.push(isLetter(r.tier) ? `Klybite ${r.tier}.` : r.tier === "NEW" ? NEW_LINE : UNRATED_LINE);
+  const official = officialShort(r.nativeLabel, r.nativeRank);
+  if (official) parts.push(`${official}.`);
+  const last = formatDate(r.lastInspection);
+  if (last) parts.push(`Last inspected ${last}.`);
+  return parts.join(" ");
+}
+
+export type TierSpan = { tier: Tier; from: string; to: string | null };
+
+/** Runs of the same tier from the trend history, newest first. */
+export function tierSpans(
+  history: readonly { as_of: string; tier: string; metric?: number | null }[] | null | undefined,
+): TierSpan[] {
+  const spans: TierSpan[] = [];
+  for (const point of history ?? []) {
+    const last = spans[spans.length - 1];
+    if (last && last.tier === point.tier) continue;
+    if (last) last.to = point.as_of;
+    spans.push({ tier: point.tier as Tier, from: point.as_of, to: null });
+  }
+  return spans.reverse();
 }
 
 /** The date of the newest inspection that closed the business, if any. */

@@ -1,0 +1,151 @@
+"use client";
+
+import { useId, useState } from "react";
+import { clientApi } from "@/lib/api-client";
+import { PLAIN_PENDING, SEVERITY } from "@/lib/copy";
+import { formatDate, inspectionType } from "@/lib/format";
+import type { Inspection, InspectionPage, Violation } from "@/lib/types";
+import { ChevronIcon, CriticalIcon, MinorIcon } from "../icons";
+import { ClosedTag } from "../rating/Closure";
+import styles from "./History.module.css";
+
+type Loader = (cursor: string) => Promise<InspectionPage>;
+
+/**
+ * Inspection history, newest first. Every result is shown as King County published it.
+ * The newest one starts open, the rest fold, and older pages load on request.
+ */
+export function History({
+  placeId,
+  initial,
+  load,
+}: {
+  placeId: string;
+  initial: InspectionPage;
+  load?: Loader;
+}) {
+  const [rows, setRows] = useState<Inspection[]>(initial.data);
+  const [cursor, setCursor] = useState<string | null>(initial.next_cursor);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function more() {
+    if (!cursor) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      const page = await (load ?? ((c: string) => clientApi.placeInspections(placeId, c)))(cursor);
+      const seen = new Set(rows.map((r) => r.id));
+      const fresh = page.data.filter((r) => !seen.has(r.id));
+      setRows((prev) => [...prev, ...fresh]);
+      // A page with nothing new means we've reached the end, even if it offers a cursor.
+      setCursor(fresh.length > 0 ? page.next_cursor : null);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (rows.length === 0) return <p className={styles.empty}>No inspections on record.</p>;
+
+  return (
+    <>
+      <ol className={styles.list}>
+        {rows.map((row, i) => (
+          <InspectionItem key={row.id} inspection={row} open={i === 0} />
+        ))}
+      </ol>
+      {failed && <p className={styles.error}>Couldn&apos;t load more. Try again.</p>}
+      {cursor && (
+        <button type="button" className={styles.more} onClick={more} disabled={busy} aria-busy={busy}>
+          {busy ? "Loading…" : "Show older inspections"}
+        </button>
+      )}
+    </>
+  );
+}
+
+function InspectionItem({ inspection: x, open }: { inspection: Inspection; open: boolean }) {
+  const titleId = useId();
+  const closed = x.closed_business || x.result === "closed";
+  const hasScore = x.score !== null && x.score !== undefined;
+  const pending = x.violations.some((v) => !v.plain);
+
+  return (
+    <li className={styles.item} aria-labelledby={titleId}>
+      <details open={open}>
+        <summary className={styles.summary}>
+          <span className={styles.when}>
+            <span id={titleId} className={styles.title}>
+              <span className="num">{formatDate(x.date)}</span>
+              <span className="visually-hidden">, </span>
+              <span className={styles.kind}>{inspectionType(x.type)}</span>
+            </span>
+            <span className={styles.result}>
+              {x.native_result && <span className={resultClass(x.result)}>{x.native_result}</span>}
+              {closed && <ClosedTag />}
+            </span>
+          </span>
+          <span className={`${styles.points} num`}>
+            {hasScore && (
+              <>
+                <span>{x.score} points</span>
+                <span className={styles.split}>
+                  {x.red_points ?? 0} red, {x.blue_points ?? 0} blue
+                </span>
+              </>
+            )}
+          </span>
+          <ChevronIcon size={16} className={styles.chevron} />
+        </summary>
+
+        <div className={styles.detail}>
+          <p className={styles.official}>
+            {x.native_type}
+            {x.violations.length === 0 && ". No violations recorded."}
+          </p>
+          {x.violations.length > 0 && (
+            <ul className={styles.violations}>
+              {x.violations.map((v, i) => (
+                <ViolationItem key={`${v.code}-${i}`} v={v} />
+              ))}
+            </ul>
+          )}
+          {pending && <p className={styles.pending}>{PLAIN_PENDING}</p>}
+        </div>
+      </details>
+    </li>
+  );
+}
+
+function ViolationItem({ v }: { v: Violation }) {
+  const critical = v.severity === "critical";
+  const facts = [
+    critical ? SEVERITY.critical : SEVERITY.minor,
+    v.points !== null && v.points !== undefined ? `${v.points} ${v.points === 1 ? "point" : "points"}` : null,
+    v.code ? `Code ${v.code}` : null,
+  ].filter(Boolean);
+
+  return (
+    <li className={`${styles.violation} ${critical ? styles.critical : styles.minor}`}>
+      {critical ? <CriticalIcon size={16} /> : <MinorIcon size={16} />}
+      <div>
+        <p className={styles.facts}>{facts.join(" · ")}</p>
+        <p>{v.original_text}</p>
+        {v.plain && (v.plain.title || v.plain.explanation) && (
+          <p className={styles.plain}>
+            {v.plain.title && <strong>{v.plain.title}. </strong>}
+            {v.plain.explanation}
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}
+
+function resultClass(result: string | null | undefined): string {
+  if (result === "pass") return styles.pass;
+  if (result === "fail" || result === "closed") return styles.fail;
+  return styles.neutral;
+}

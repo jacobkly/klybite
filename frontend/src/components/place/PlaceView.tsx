@@ -1,0 +1,299 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import {
+  ACTIONS,
+  FOOD_TRUCK_NO_LOCATION,
+  JURISDICTION_NAME,
+  NO_LOCATION,
+  OFFICIAL_RECORD,
+  STALE_BANNER,
+  attributionLine,
+} from "@/lib/copy";
+import { SITE_URL } from "@/lib/config";
+import {
+  areaSlug,
+  cityLine,
+  displayName,
+  formatAddress,
+  formatMonth,
+  redPoints,
+  seatingLabel,
+  typeLabel,
+} from "@/lib/format";
+import { ratingFromPlace, tierSpans } from "@/lib/place";
+import type { PlaceBundle } from "@/lib/place-data";
+import type { Tier } from "@/lib/types";
+import { ExternalIcon, FlagIcon, InfoIcon, PinIcon } from "../icons";
+import { ClosureBanner } from "../rating/Closure";
+import { Rating } from "../rating/Rating";
+import { TierBadge } from "../rating/TierBadge";
+import { History } from "./History";
+import { PlaceRow } from "./PlaceRow";
+import { ShareButton } from "./ShareButton";
+import { TierMix } from "./TierMix";
+import styles from "./place.module.css";
+
+/**
+ * The full place page (S5). Closure first, then who and where, then the rating and what to do
+ * next, then the evidence. `directions` is a slot so the platform-aware button can drop in.
+ */
+export function PlaceView({
+  bundle,
+  now,
+  directions,
+}: {
+  bundle: PlaceBundle;
+  now?: Date;
+  directions?: ReactNode;
+}) {
+  const { place, inspections, nearby, similar, area, closedOn, attribution } = bundle;
+  const rating = ratingFromPlace(place);
+  const name = displayName(place);
+  const nearbyIds = new Set(nearby.map((p) => p.id));
+  const better = (similar?.better_nearby ?? []).slice(0, 3);
+  const alike = (similar?.same_type_nearby ?? []).filter((p) => !nearbyIds.has(p.id)).slice(0, 3);
+
+  return (
+    <article className={styles.page}>
+      {rating.recentlyClosed && (
+        <div className={styles.banner}>
+          <ClosureBanner closedOn={closedOn} officialUrl={place.links.official ?? null} />
+        </div>
+      )}
+      {place.source.stale && (
+        <p role="status" className={styles.stale}>
+          <InfoIcon size={16} />
+          {STALE_BANNER}
+        </p>
+      )}
+
+      <div className={styles.layout}>
+        <div className={styles.main}>
+          <Header bundle={bundle} name={name} />
+
+          <section aria-label="Rating" className={styles.ratingBlock}>
+            <Rating rating={rating} variant="hero" now={now} />
+          </section>
+
+          <div role="group" aria-label="Actions" className={styles.actions}>
+            {directions}
+            <ShareButton url={new URL(`/r/${place.id}`, SITE_URL).toString()} title={name} />
+            {place.links.official && (
+              <a href={place.links.official} target="_blank" rel="noopener noreferrer" className={styles.action}>
+                <ExternalIcon />
+                {ACTIONS.official}
+              </a>
+            )}
+            <Link href={`/p/${place.id}/report`} className={styles.action}>
+              <FlagIcon />
+              {ACTIONS.report}
+            </Link>
+          </div>
+
+          <Block title="Inspection history" wide>
+            <History placeId={place.id} initial={inspections} />
+          </Block>
+        </div>
+
+        <div className={styles.side}>
+          {place.local_context && (
+            <Block title="Around this place">
+              <p className={styles.lead}>
+                <span className="num">{place.local_context.places}</span> places within{" "}
+                <span className="num">{place.local_context.radius_m}</span> m.{" "}
+                <span className="num">{place.local_context.rated}</span> rated.
+              </p>
+              <TierMix counts={place.local_context.tier_counts as Partial<Record<Tier, number>>} />
+              {place.local_context.enough_data && place.local_context.avg_metric !== null ? (
+                <dl className={styles.compare}>
+                  <div>
+                    <dt>Average nearby:</dt> <dd>{redPoints(place.local_context.avg_metric)}</dd>
+                  </div>
+                  {rating.metric !== null && (
+                    <div>
+                      <dt>This place:</dt> <dd>{redPoints(rating.metric)}</dd>
+                    </div>
+                  )}
+                </dl>
+              ) : (
+                <p className={styles.muted}>Not enough rated places nearby to compare.</p>
+              )}
+            </Block>
+          )}
+
+          <RatingOverTime history={place.trend?.history} />
+
+          {place.chain && (
+            <Block title={`${place.chain.name} locations`}>
+              {place.chain.rank !== null && place.chain.rank !== undefined && (
+                <p className={styles.lead}>
+                  Ranks {place.chain.rank} of {place.chain.rated_locations} rated locations.
+                </p>
+              )}
+              <dl className={styles.compare}>
+                {place.chain.avg_metric !== null && (
+                  <div>
+                    <dt>Chain average:</dt> <dd>{redPoints(place.chain.avg_metric)}</dd>
+                  </div>
+                )}
+                {rating.metric !== null && (
+                  <div>
+                    <dt>This location:</dt> <dd>{redPoints(rating.metric)}</dd>
+                  </div>
+                )}
+              </dl>
+              <Link href={`/chains/${place.chain.id}`} className={styles.more}>
+                See all {place.chain.locations} locations
+              </Link>
+            </Block>
+          )}
+
+          {(place.area.zip || place.area.city) && (
+            <Block title="The area">
+              {area && (
+                <>
+                  <p className={styles.lead}>
+                    ZIP {area.name} has <span className="num">{area.places}</span> places.
+                  </p>
+                  <TierMix counts={area.tier_counts as Partial<Record<Tier, number>>} />
+                  <dl className={styles.compare}>
+                    <div>
+                      <dt>Average here:</dt> <dd>{redPoints(area.avg_metric)}</dd>
+                    </div>
+                    <div>
+                      <dt>{JURISDICTION_NAME}:</dt> <dd>{redPoints(area.jurisdiction_avg_metric)}</dd>
+                    </div>
+                  </dl>
+                </>
+              )}
+              <p className={styles.areaLinks}>
+                {place.area.zip && <Link href={`/areas/zip/${place.area.zip}`}>ZIP {place.area.zip}</Link>}
+                {place.area.city && (
+                  <Link href={`/areas/city/${areaSlug(place.area.city)}`}>{place.area.city}</Link>
+                )}
+              </p>
+            </Block>
+          )}
+
+          {better.length > 0 && (
+            <Block title="Better rated nearby">
+              <ul>
+                {better.map((p) => (
+                  <li key={p.id}>
+                    <PlaceRow place={p} now={now} />
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
+
+          {alike.length > 0 && (
+            <Block title="Similar places nearby">
+              <ul>
+                {alike.map((p) => (
+                  <li key={p.id}>
+                    <PlaceRow place={p} now={now} />
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
+        </div>
+      </div>
+
+      {nearby.length > 0 && (
+        <Block title="Food nearby" wide>
+          <ul className={styles.nearby}>
+            {nearby.map((p) => (
+              <li key={p.id}>
+                <PlaceRow place={p} now={now} />
+              </li>
+            ))}
+          </ul>
+        </Block>
+      )}
+
+      <footer className={styles.source}>
+        <p className={styles.updated}>{attributionLine(place.source.last_source_data_at)}</p>
+        <p>{attribution}</p>
+        <p className={styles.sourceLinks}>
+          {place.source.url && (
+            <a href={place.source.url} target="_blank" rel="noopener noreferrer">
+              {hostOf(place.source.url)}
+            </a>
+          )}
+          {place.links.official && (
+            <a href={place.links.official} target="_blank" rel="noopener noreferrer">
+              {OFFICIAL_RECORD}
+            </a>
+          )}
+          <Link href="/about">How Klybite rates places</Link>
+        </p>
+      </footer>
+    </article>
+  );
+}
+
+function Header({ bundle, name }: { bundle: PlaceBundle; name: string }) {
+  const { place } = bundle;
+  const meta = [typeLabel(place.type), seatingLabel(place.seating)].filter(Boolean);
+  const street = formatAddress(place.address.line1);
+  const city = cityLine(place.address);
+  const note = place.location ? null : place.type === "food_truck" ? FOOD_TRUCK_NO_LOCATION : NO_LOCATION;
+
+  return (
+    <header className={styles.header}>
+      <h1 className={styles.name}>{name}</h1>
+      {meta.length > 0 && <p className={styles.meta}>{meta.join(" · ")}</p>}
+      <address className={styles.address}>
+        {street && <span>{street}</span>}
+        {city && <span>{city}</span>}
+      </address>
+      {note && (
+        <p className={styles.note}>
+          <PinIcon size={14} />
+          {note}
+        </p>
+      )}
+    </header>
+  );
+}
+
+function RatingOverTime({ history }: { history: { as_of: string; tier: string }[] | null | undefined }) {
+  const spans = tierSpans(history);
+  if (spans.length === 0) return null;
+  return (
+    <Block title="Rating over time">
+      <ol className={styles.spans}>
+        {spans.map((s) => (
+          <li key={s.from}>
+            <TierBadge tier={s.tier} size="row" />
+            <span>
+              {s.to ? `${formatMonth(s.from)} to ${formatMonth(s.to)}` : `Since ${formatMonth(s.from)}`}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </Block>
+  );
+}
+
+function Block({ title, wide, children }: { title: string; wide?: boolean; children: ReactNode }) {
+  const id = `block-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  return (
+    <section aria-labelledby={id} className={wide ? `${styles.block} ${styles.wide}` : styles.block}>
+      <h2 id={id} className={styles.blockTitle}>
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+}
