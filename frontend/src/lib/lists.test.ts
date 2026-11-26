@@ -1,5 +1,20 @@
 import { createApi, type Transport } from "./api";
-import { CHAIN_PAGE_SIZE, chainHref, chainQuery, isAreaKind, loadArea, loadChain, pageRange } from "./lists";
+import {
+  CHAIN_PAGE_SIZE,
+  FEED_MAX,
+  FEED_SLUGS,
+  chainHref,
+  chainQuery,
+  feedCount,
+  feedItems,
+  feedNote,
+  isAreaKind,
+  isFeedSlug,
+  loadArea,
+  loadChain,
+  loadFeeds,
+  pageRange,
+} from "./lists";
 import { sampleTransport } from "./samples-fs";
 
 const api = createApi(sampleTransport);
@@ -71,6 +86,38 @@ describe("loadArea", () => {
 
   it("is null for an area that doesn't exist", async () => {
     expect(await loadArea(api, "city", "atlantis")).toBeNull();
+  });
+});
+
+describe("feeds", () => {
+  it("knows the three feed pages", () => {
+    expect(FEED_SLUGS.every(isFeedSlug)).toBe(true);
+    expect(isFeedSlug("food-trucks")).toBe(false);
+  });
+
+  it("loads every feed in one call", async () => {
+    const { api, calls } = spyApi();
+    const { feeds, attribution } = await loadFeeds(api, FEED_MAX);
+    expect(calls).toEqual([`/feeds?jurisdiction=us-wa-king&limit=${FEED_MAX}`]);
+    expect(feedItems(feeds, "recently-inspected")).toHaveLength(10);
+    expect(feedItems(feeds, "recent-closures")[0]?.closed_on).toBe("2026-11-23");
+    expect(feedItems(feeds, "biggest-improvements")[0]?.was?.tier).toBe("D");
+    expect(attribution).toMatch(/King County/);
+  });
+
+  it("gives each row the fact that put it in the feed", async () => {
+    const { feeds } = await loadFeeds(api);
+    const first = (slug: (typeof FEED_SLUGS)[number]) => feedItems(feeds, slug)[0]!;
+    expect(feedNote("recently-inspected", first("recently-inspected"))).toBe("Inspected Nov 23, 2026");
+    expect(feedNote("recent-closures", first("recent-closures"))).toBe("Closed Nov 23, 2026");
+    expect(feedNote("biggest-improvements", first("biggest-improvements"))).toBe("Up from a D in Nov 2025");
+  });
+
+  it("puts the count with the feed it belongs to", async () => {
+    const { feeds } = await loadFeeds(api);
+    expect(feedCount("recent-closures", feeds)).toBe("6 closures in the last 30 days.");
+    expect(feedCount("biggest-improvements", feeds)).toBe("307 places moved up to an A or B in the last 12 months.");
+    expect(feedCount("recently-inspected", feeds)).toBeNull();
   });
 });
 

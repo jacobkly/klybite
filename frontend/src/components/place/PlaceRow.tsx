@@ -11,7 +11,18 @@ import styles from "./PlaceRow.module.css";
 export type RowPlace = PlaceSummary & { closed_on?: string | null; recently_closed?: boolean };
 
 /** One place in a list. The whole row is the link, and it reads as one sentence. */
-export function PlaceRow({ place, now, withCity = false }: { place: RowPlace; now?: Date; withCity?: boolean }) {
+export function PlaceRow({
+  place,
+  now,
+  withCity = false,
+  extra,
+}: {
+  place: RowPlace;
+  now?: Date;
+  withCity?: boolean;
+  /** One more fact, like when it was inspected. Shows on its own line. */
+  extra?: string | null;
+}) {
   const r = ratingFromSummary(place);
   const name = displayName(place);
   const distance = formatDistance(place.distance_m);
@@ -28,6 +39,7 @@ export function PlaceRow({ place, now, withCity = false }: { place: RowPlace; no
   const sentence = [
     ratingSentence({ name, ...r, now }),
     distance ? `${distance} away.` : null,
+    extra ? `${extra}.` : null,
   ]
     .filter(Boolean)
     .join(" ");
@@ -41,6 +53,7 @@ export function PlaceRow({ place, now, withCity = false }: { place: RowPlace; no
           {official && <span>{official}</span>}
           {where && <span className={place.location ? undefined : styles.note}>{where}</span>}
         </span>
+        {extra && <span className={styles.extra}>{extra}</span>}
       </span>
       {r.recentlyClosed && <ClosedTag />}
       {distance && <span className={`${styles.distance} num`}>{distance}</span>}

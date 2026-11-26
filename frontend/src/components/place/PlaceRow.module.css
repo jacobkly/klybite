@@ -62,6 +62,16 @@
   color: var(--text-3);
 }
 
+/* The fact a feed is about, like the inspection date. */
+.extra {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+  font-weight: var(--weight-label);
+}
+
 .distance {
   color: var(--text-2);
   font-size: var(--text-footnote);

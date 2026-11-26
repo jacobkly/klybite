@@ -129,6 +129,15 @@ describe("copy", () => {
     expect(copy.showingLine(1, 100, 1291)).toBe("Showing 1 to 100 of 1,291");
   });
 
+  it("writes the feed lines", () => {
+    expect(copy.inspectedOn("2026-11-23")).toBe("Inspected Nov 23, 2026");
+    expect(copy.closedOnLine(null)).toBeNull();
+    expect(copy.upFrom("C", "2025-11-19")).toBe("Up from a C in Nov 2025");
+    expect(copy.upFrom("NEW", "2025-11-19")).toBe("Up from no rating in Nov 2025");
+    expect(copy.closuresCount(1)).toBe("1 closure in the last 30 days.");
+    expect(copy.improvedCount(307)).toBe("307 places moved up to an A or B in the last 12 months.");
+  });
+
   it("sums up an area", () => {
     expect(copy.areaTitle("zip", "98101")).toBe("ZIP 98101");
     expect(copy.areaTitle("city", "Seattle")).toBe("Seattle");
@@ -164,6 +173,9 @@ describe("copy", () => {
       copy.showingLine(1, 100, 291),
       copy.areaLead(4902, 4223),
       copy.violationShare(0.078),
+      copy.upFrom("D", "2025-11-19"),
+      copy.closuresCount(6),
+      copy.improvedCount(307),
       copy.showPlaces(0),
       copy.showPlaces(7553),
       copy.activeFilters(2),

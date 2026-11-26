@@ -1,6 +1,8 @@
 // Data for the list pages: chains, areas and feeds.
 import { ApiError, type Api } from "./api";
-import type { AreaKind, AreaStats, Chain, ChainPlace } from "./types";
+import { JURISDICTION } from "./config";
+import { closedOnLine, closuresCount, improvedCount, inspectedOn, upFrom } from "./copy";
+import type { AreaKind, AreaStats, Chain, ChainPlace, Feeds, PlaceSummary } from "./types";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -45,6 +47,51 @@ export async function loadArea(api: Api, kind: AreaKind, key: string): Promise<A
     if (err instanceof ApiError && (err.status === 404 || err.status === 422)) return null;
     throw err;
   }
+}
+
+// Feeds (S9)
+
+export const FEED_SLUGS = ["recently-inspected", "recent-closures", "biggest-improvements"] as const;
+export type FeedSlug = (typeof FEED_SLUGS)[number];
+
+export function isFeedSlug(slug: string): slug is FeedSlug {
+  return FEED_SLUGS.includes(slug as FeedSlug);
+}
+
+/** The API caps a feed at 20. Discover shows the first few of each. */
+export const FEED_MAX = 20;
+export const FEED_PREVIEW = 5;
+
+export type FeedItem = PlaceSummary & {
+  closed_on?: string | null;
+  was?: { tier: string; as_of: string } | null;
+};
+
+export type FeedsBundle = { feeds: Feeds; attribution: string };
+
+export async function loadFeeds(api: Api, limit?: number): Promise<FeedsBundle> {
+  const env = await api.feeds(JURISDICTION, limit);
+  return { feeds: env.data, attribution: env.meta.attribution };
+}
+
+export function feedItems(feeds: Feeds, slug: FeedSlug): FeedItem[] {
+  if (slug === "recently-inspected") return feeds.recently_inspected;
+  if (slug === "recent-closures") return feeds.recent_closures;
+  return feeds.biggest_improvements;
+}
+
+/** The one fact that put a place in a feed, for its row. */
+export function feedNote(slug: FeedSlug, item: FeedItem): string | null {
+  if (slug === "recently-inspected") return inspectedOn(item.last_inspection_date);
+  if (slug === "recent-closures") return closedOnLine(item.closed_on);
+  return item.was ? upFrom(item.was.tier, item.was.as_of) : null;
+}
+
+/** The count that goes with a feed, when it has one. */
+export function feedCount(slug: FeedSlug, feeds: Feeds): string | null {
+  if (slug === "recent-closures") return closuresCount(feeds.counts.closures_30d);
+  if (slug === "biggest-improvements") return improvedCount(feeds.counts.improved_to_a_or_b_12m);
+  return null;
 }
 
 // Chains (S7)

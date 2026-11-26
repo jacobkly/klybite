@@ -1,6 +1,6 @@
 // Every user-facing sentence that depends on data lives here, so the tone stays consistent.
 // Rules: plain and short, no em dashes, no semicolons, never oversell, point to the official record.
-import { ageLong, formatDate, isAgeFlagged, yearOf } from "./format";
+import { ageLong, formatDate, formatMonth, isAgeFlagged, yearOf } from "./format";
 import type { Tier } from "./types";
 
 export const JURISDICTION_NAME = "King County";
@@ -187,6 +187,51 @@ export function areaLead(places: number, rated: number): string {
 export function violationShare(share: number): string {
   const pct = Math.round(share * 100);
   return pct < 1 ? "Cited in less than 1% of inspections" : `Cited in ${pct}% of inspections`;
+}
+
+export const FEEDS = {
+  title: "Discover",
+  lead: `What changed lately at places in ${JURISDICTION_NAME}.`,
+  seeAll: "See all",
+  empty: "Nothing here right now.",
+  navLabel: "Discover lists",
+  "recently-inspected": {
+    title: "Recently inspected",
+    about: "The newest inspections first.",
+  },
+  "recent-closures": {
+    title: "Recent closures",
+    about: "Places the health department closed lately. The official record says if they have reopened.",
+  },
+  "biggest-improvements": {
+    title: "Biggest improvements",
+    about: "Places whose Klybite rating went up the most since a year ago.",
+  },
+} as const;
+
+export function inspectedOn(date: string | null | undefined): string | null {
+  const d = formatDate(date);
+  return d ? `Inspected ${d}` : null;
+}
+
+export function closedOnLine(date: string | null | undefined): string | null {
+  const d = formatDate(date);
+  return d ? `Closed ${d}` : null;
+}
+
+/** Where an improved place stood a year ago. */
+export function upFrom(tier: string, asOf: string): string {
+  const month = formatMonth(asOf);
+  const from = ["A", "B", "C", "D"].includes(tier) ? `a ${tier}` : "no rating";
+  return month ? `Up from ${from} in ${month}` : `Up from ${from}`;
+}
+
+export function closuresCount(n: number): string {
+  return `${n.toLocaleString("en-US")} ${n === 1 ? "closure" : "closures"} in the last 30 days.`;
+}
+
+export function improvedCount(n: number): string {
+  return `${n.toLocaleString("en-US")} ${n === 1 ? "place" : "places"} moved up to an A or B in the last 12 months.`;
 }
 
 export const PAGER = { label: "Pages", prev: "Previous", next: "Next", first: "Go to the first page" } as const;

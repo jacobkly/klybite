@@ -9,18 +9,23 @@ import styles from "./lists.module.css";
 
 export function ListHeader({
   eyebrow,
+  eyebrowHref,
   title,
   lead,
   note,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
+  /** Makes the eyebrow a link up a level, like a feed back to Discover. */
+  eyebrowHref?: string;
   title: string;
   lead?: ReactNode;
   note?: string | null;
 }) {
   return (
     <header className={styles.header}>
-      <p className={styles.eyebrow}>{eyebrow}</p>
+      {eyebrow && (
+        <p className={styles.eyebrow}>{eyebrowHref ? <Link href={eyebrowHref}>{eyebrow}</Link> : eyebrow}</p>
+      )}
       <h1 className={styles.title}>{title}</h1>
       {lead && <p className={styles.lead}>{lead}</p>}
       {note && (
@@ -33,12 +38,21 @@ export function ListHeader({
   );
 }
 
-export function Rows({ places, now }: { places: (PlaceSummary | RowPlace)[]; now?: Date }) {
+export function Rows<P extends PlaceSummary | RowPlace>({
+  places,
+  now,
+  extra,
+}: {
+  places: P[];
+  now?: Date;
+  /** An extra line for each row, like the date a feed is about. */
+  extra?: (place: P) => string | null;
+}) {
   return (
     <ul className={styles.rows}>
       {places.map((p) => (
         <li key={p.id}>
-          <PlaceRow place={p} now={now} withCity />
+          <PlaceRow place={p} now={now} withCity extra={extra?.(p)} />
         </li>
       ))}
     </ul>
