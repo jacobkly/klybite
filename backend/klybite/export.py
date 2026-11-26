@@ -126,6 +126,47 @@ class _Zip:
         self.zf.close()
 
 
+async def open_locations(
+    conn: asyncpg.Connection, rows: list[asyncpg.Record]
+) -> dict[str, tuple[float, float, str, str | None]]:
+    """The coordinate each place may carry in open data: lat, lng, source and quality,
+    by public ID.
+
+    Source, manual and Census coordinates are used as they are. King County GIS ones can
+    be shared but not resold, so they're swapped for the Census match of the same address
+    when there is one. A place missing from the result has no open coordinate.
+
+    Rows need public_id, address_line1, locality, region, postal_code, geocode_source,
+    geocode_quality, lat and lng.
+    """
+
+    def addr(r) -> Address:
+        return Address(r["address_line1"], r["locality"], r["region"], r["postal_code"])
+
+    limited = {addr(r).key for r in rows if r["geocode_source"] in RESALE_LIMITED}
+    open_hits = {
+        h["address_hash"]: h
+        for h in await conn.fetch(
+            """
+            select address_hash, st_y(geom::geometry) as lat, st_x(geom::geometry) as lng,
+              match_quality
+            from geocode_cache
+            where provider = $2 and geom is not null and address_hash = any($1::text[])
+            """,
+            list(limited),
+            OPEN_PROVIDER,
+        )
+    }
+    out = {}
+    for r in rows:
+        src = r["geocode_source"]
+        if src in OPEN_AS_IS and r["lat"] is not None:
+            out[r["public_id"]] = (r["lat"], r["lng"], src, r["geocode_quality"])
+        elif src in RESALE_LIMITED and (h := open_hits.get(addr(r).key)):
+            out[r["public_id"]] = (h["lat"], h["lng"], OPEN_PROVIDER, h["match_quality"])
+    return out
+
+
 async def _places(conn: asyncpg.Connection, jid) -> tuple[list[list[str]], dict]:
     rows = await conn.fetch(
         """
@@ -154,33 +195,11 @@ async def _places(conn: asyncpg.Connection, jid) -> tuple[list[list[str]], dict]
         kly_wa.VERSION,
     )
 
-    def addr(r) -> Address:
-        return Address(r["address_line1"], r["locality"], r["region"], r["postal_code"])
-
-    limited = {addr(r).key for r in rows if r["geocode_source"] in RESALE_LIMITED}
-    open_hits = {
-        h["address_hash"]: h
-        for h in await conn.fetch(
-            """
-            select address_hash, st_y(geom::geometry) as lat, st_x(geom::geometry) as lng,
-              match_quality
-            from geocode_cache
-            where provider = $2 and geom is not null and address_hash = any($1::text[])
-            """,
-            list(limited),
-            OPEN_PROVIDER,
-        )
-    }
-
+    opens = await open_locations(conn, rows)
     out = []
     stats = {"places": len(rows), "with_coordinates": 0, "coordinates_left_out": 0}
     for r in rows:
-        src = r["geocode_source"]
-        lat = lng = loc_src = quality = None
-        if src in OPEN_AS_IS and r["lat"] is not None:
-            lat, lng, loc_src, quality = r["lat"], r["lng"], src, r["geocode_quality"]
-        elif src in RESALE_LIMITED and (h := open_hits.get(addr(r).key)):
-            lat, lng, loc_src, quality = h["lat"], h["lng"], OPEN_PROVIDER, h["match_quality"]
+        lat, lng, loc_src, quality = opens.get(r["public_id"], (None, None, None, None))
         if lat is not None:
             stats["with_coordinates"] += 1
         elif r["lat"] is not None:
