@@ -1,0 +1,79 @@
+.badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--badge-radius);
+  color: var(--on-tier);
+  font-weight: var(--weight-tier);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.row {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.9375rem;
+}
+
+.card {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.375rem;
+}
+
+.hero {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: var(--text-hero);
+  box-shadow: var(--shadow-md);
+}
+
+.tierA {
+  background: var(--tier-a);
+}
+
+.tierB {
+  background: var(--tier-b);
+}
+
+.tierC {
+  background: var(--tier-c);
+}
+
+.tierD {
+  background: var(--tier-d);
+}
+
+.neutral {
+  background: var(--tier-neutral-soft);
+  border: 2px solid var(--tier-neutral);
+  box-shadow: none;
+}
+
+/* A short bar in the middle, so the hollow mark doesn't look empty or broken */
+.hollow {
+  display: block;
+  width: 38%;
+  height: 0.125rem;
+  border-radius: 1px;
+  background: var(--tier-neutral);
+}
+
+.hero .hollow {
+  height: 0.25rem;
+}
+
+.labelled {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-footnote);
+  font-weight: var(--weight-label);
+  color: var(--text-2);
+  letter-spacing: 0.01em;
+}

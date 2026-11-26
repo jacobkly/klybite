@@ -81,7 +81,7 @@ Ticked as each task lands.
 - [x] F1 Scaffold
 - [x] F2 Data layer
 - [x] F3 Theme and formatting
-- [ ] F4 Rating components
+- [x] F4 Rating components
 - [ ] F5 Place page
 - [ ] F6 Directions
 - [ ] F7 Map
