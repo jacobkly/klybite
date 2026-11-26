@@ -92,12 +92,19 @@ Distance sorting on `/search` also runs on the device. Your location is never se
 - No "permanently closed" status in the data yet. Flag `2` is hidden if it ever shows up.
 - The server deploy (T32) hasn't started. Vercel previews use `samples`.
 - Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.
-- The chain page has no map of every location yet (S7 asks for one). It waits for F12's big-screen layout.
+- The chain page has no map of every location yet (S7 asks for one).
 - A chain's `other_jurisdictions` isn't shown. Every chain is King County only for now.
 - No list by type. A type filter works on the map and inside search results, but there's no "every bakery" list. Home's type tiles open the map filtered instead.
 - Food trucks have no pins, so they can't be filtered on the map. Home has no Food trucks tile until there's a list to send it to. They're still found by search.
-- Pins have no city or inspection date, so "last inspected" is search only.
+- Pins have no city or inspection date, so "last inspected" is search only and the desktop map has no "recently inspected" chip.
 - Search stops at 50 results with no next page. Past that, the screen asks for a street or ZIP.
+- The web server renders pages from one IP, so the API's per-IP rate limit needs to exempt it once both are deployed. Otherwise busy hours turn into 429s for everyone.
+- "Search this area" on the desktop map sends the map's center to the API, rounded to 3 decimals (about 100 m). It's where the map is, not where the person is, but it's still a location. The search screen keeps its promise that your own location never leaves the device. Drop the button if that line should cover the map too.
+- The desktop search panel lists places only. Areas (cities, ZIPs) that search returns aren't shown there yet.
+- When a desktop search finds nothing, the map keeps showing every pin behind the "no results" note.
+- On a tablet, `/map?q=` puts the query in the search box but doesn't run it. Only a desktop searches on the map.
+- The split view keeps the map's left edge when it opens, so search results on the right side of the map can end up under the place.
+- With `samples`, only the sampled places have a page. Most pins open "We couldn't find that place" in the split or on `/p/{id}`.
 - The link preview picture uses Geist Regular, the font `next/og` ships with, not Inter. To match the app, add Inter's TTF files (OFL) to the repo and pass them as `fonts` in `src/app/r/[id]/og.png/route.tsx`.
 
 ## Home map pictures
@@ -119,4 +126,4 @@ Ticked as each task lands.
 - [x] F9 Search and filters
 - [x] F10 Share page
 - [x] F11 Chain, area, feeds, about, report
-- [ ] F12 States and big screens
+- [x] F12 States and big screens
