@@ -25,7 +25,7 @@ What to know:
 - Some results (Complete, Not Accessible, Baseline Data) aren't health outcomes. We keep them as published and map them to a neutral result.
 - Some inspections have no risk category or grade. Those places can't be compared with the placard and get medium confidence.
 - The `grade` column is King County's placard. We store it as published and reproduce it as a data check (see [methodology](methodology.md)).
-- Sync is incremental on Socrata's `:updated_at`, so corrections to old rows are picked up.
+- Every refresh gives all rows the same `:updated_at`, so there's nothing to sync by. When the dataset has changed we fetch all of it and compare each row by hash, which also picks up corrections to old rows.
 - A free Socrata app token raises the rate limit. It's optional. Set `SOCRATA_APP_TOKEN` in `.env`.
 
 ### King County history, 2006 to 2020
@@ -83,10 +83,11 @@ The Washington State 4-digit report items (code set `us-wa-2024`) are copied exa
 
 After King, the most efficient path is shared platforms:
 
-1. **Snohomish and Pierce.** Both on EnvisionConnect, so one adapter covers two large counties. Pierce only shows 2 years of history. Snohomish goes back to 2016.
+1. **Snohomish.** [EnvisionConnect](https://snohomishonline.envisionconnect.com/#/pa1/search), checked December 2026. The site loads JSON with each inspection's total score, violation codes and the inspector's notes. There's no placard, and red and blue points aren't split out. History goes back to 2016.
 2. **Thurston.** A plain HTML table with red, blue and total points.
 3. **Clark, Benton-Franklin and Clallam.** One MyHealthDepartment adapter.
 4. **Kitsap.** An ArcGIS map with an official placard since July 2025.
-5. **Spokane.** Large but PDF only.
+5. **Pierce.** Moved to [Accela](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO), checked December 2026. Each place has its official score and grade, but an inspection's points and violations are only in a PDF. Ask the health department for a data file before parsing those.
+6. **Spokane.** Large but PDF only.
 
 See [adding a jurisdiction](adding-a-jurisdiction.md) for the steps.

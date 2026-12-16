@@ -47,7 +47,7 @@ export async function mockFetch(url: string) {
 }
 ```
 
-When you want live data, run the API locally (see the main README) and point the app at `http://localhost:8000`.
+When you want live data, run the API locally (see the main README) and point the app at `http://localhost:8000/v1`.
 
 ## How they differ from the live API
 
