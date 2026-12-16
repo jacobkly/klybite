@@ -13,7 +13,17 @@ from fastapi import APIRouter, HTTPException, Path, Query, Response
 
 from klybite.api import models as m
 from klybite.api.derived import OPEN, RATED, TIER_RANK
-from klybite.api.v1 import CACHE, METHOD, Conn, _meta, _num, _select, _sources, summary
+from klybite.api.v1 import (
+    CACHE,
+    METHOD,
+    Conn,
+    _meta,
+    _num,
+    _select,
+    _sources,
+    jurisdiction_ref,
+    summary,
+)
 
 router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"model": m.Problem}})
 
@@ -23,7 +33,8 @@ JurisdictionQ = Annotated[str | None, Query(max_length=40, examples=["us-wa-king
 
 # $1 method version. Callers add a where clause and use $2 onward.
 _STATS = f"""
-select c.id, c.slug, c.name, c.match, c.jurisdiction_id, j.slug as jurisdiction,
+select c.id, c.slug, c.name, c.match, c.jurisdiction_id,
+  j.slug as j_slug, j.name as j_name, j.admin_area as j_short,
   count(e.id) as locations,
   count(*) filter (where k.tier = any(array{RATED})) as rated,
   avg(k.metric) filter (where k.tier = any(array{RATED})) as avg_metric,
@@ -40,7 +51,7 @@ join establishment e on e.id = cm.establishment_id and {OPEN}
 left join klybite_rating k
   on k.establishment_id = e.id and k.is_current and k.method_version = $1
 """
-_GROUP = " group by c.id, j.slug "
+_GROUP = " group by c.id, j.id "
 
 
 def _chain(r: asyncpg.Record) -> dict:
@@ -48,7 +59,7 @@ def _chain(r: asyncpg.Record) -> dict:
         "id": r["slug"],
         "name": r["name"],
         "match": r["match"],
-        "jurisdiction": r["jurisdiction"],
+        "jurisdiction": jurisdiction_ref(r),
         "locations": r["locations"],
         "rated_locations": r["rated"],
         "tier_counts": {
@@ -63,18 +74,18 @@ def _chain(r: asyncpg.Record) -> dict:
     }
 
 
-async def _find(conn, slug: str, jurisdiction: str | None) -> tuple[asyncpg.Record, list[str]]:
+async def _find(conn, slug: str, jurisdiction: str | None) -> tuple[asyncpg.Record, list[dict]]:
     """The chain in the asked jurisdiction, or else the one with the most locations."""
     rows = await conn.fetch(
         _STATS + " where c.slug = $2 " + _GROUP + " order by count(e.id) desc, j.slug",
         METHOD,
         slug,
     )
-    pick = next((r for r in rows if jurisdiction in (None, r["jurisdiction"])), None)
+    pick = next((r for r in rows if jurisdiction in (None, r["j_slug"])), None)
     if pick is None:
         where = f" in {jurisdiction}" if jurisdiction else ""
         raise HTTPException(404, f"No chain {slug}{where}")
-    return pick, [r["jurisdiction"] for r in rows if r is not pick]
+    return pick, [jurisdiction_ref(r) for r in rows if r is not pick]
 
 
 @router.get("/chains", response_model=m.ChainListEnvelope, tags=["chains"])

@@ -13,6 +13,11 @@
       "lng": -122.316609,
       "source": "census"
     },
+    "jurisdiction": {
+      "slug": "us-wa-king",
+      "name": "King County, Washington",
+      "short_name": "King County"
+    },
     "type": "restaurant",
     "klybite": {
       "tier": "C",
@@ -23,7 +28,7 @@
       "rank": 3
     },
     "first_inspection_date": "2006-02-14",
-    "last_inspection_date": "2026-11-05",
+    "last_inspection_date": "2026-12-15",
     "distance_m": null,
     "risk_level": "high",
     "seating": "0-12",
@@ -87,7 +92,7 @@
       ]
     },
     "counts": {
-      "inspections": 84,
+      "inspections": 86,
       "routine": 37,
       "closures": 1
     },
@@ -98,13 +103,13 @@
     },
     "local_context": {
       "radius_m": 500,
-      "places": 67,
-      "rated": 53,
-      "avg_metric": 6.05,
+      "places": 66,
+      "rated": 52,
+      "avg_metric": 6.13,
       "tier_counts": {
-        "A": 38,
-        "B": 8,
-        "C": 7,
+        "A": 37,
+        "B": 7,
+        "C": 8,
         "D": 0,
         "NEW": 14,
         "UNRATED": 0
@@ -115,8 +120,8 @@
       "slug": "us-wa-king-socrata-r878",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-      "last_success_at": "2026-11-26T02:35:56.723848Z",
-      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "last_success_at": "2026-12-16T22:19:54.054316Z",
+      "last_source_data_at": "2026-12-16T15:15:41Z",
       "stale": false,
       "stale_reason": null
     },
@@ -128,7 +133,7 @@
     }
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

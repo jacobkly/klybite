@@ -24,6 +24,8 @@ from klybite.api.v1 import (
     SEVERITY,
     Conn,
     _city,
+    _closures,
+    _loaded,
     _meta,
     _place_row,
     _round,
@@ -153,8 +155,8 @@ async def area(
     conn: Conn,
     response: Response,
 ) -> dict:
-    """Stats for an area: tier mix, average red points against the whole jurisdiction,
-    top rated places and the most common violations.
+    """Stats for an area: tier mix, average red points against the jurisdiction most of
+    its places are in, top rated places and the most common violations.
 
     Cities, CDPs and neighborhoods count the places inside their outline. A city with
     no outline loaded falls back to the city in the address. ZIP codes always use the
@@ -182,8 +184,7 @@ async def area(
         f"""
         select count(*) filter (where {OPEN}) as places,
           count(*) filter (where {OPEN} and k.tier = any($3::text[])) as rated,
-          avg(k.metric) filter (where {OPEN} and k.tier = any($3::text[])) as avg_metric,
-          array_agg(distinct e.jurisdiction_id) as jurisdictions
+          avg(k.metric) filter (where {OPEN} and k.tier = any($3::text[])) as avg_metric
         from establishment e
         left join klybite_rating k
           on k.establishment_id = e.id and k.is_current and k.method_version = $1
@@ -195,8 +196,19 @@ async def area(
     )
     if not stats["places"]:
         raise HTTPException(404, f"No places in {kind} {key}")
-    jids = stats["jurisdictions"]
-    tz = await conn.fetchval("select timezone from jurisdiction where id = $1", jids[0])
+    refs = await conn.fetch(
+        f"""
+        select j.id, j.slug, j.name, j.admin_area as short_name, j.timezone
+        from jurisdiction j
+        join establishment e on e.jurisdiction_id = j.id
+        where {cond.format(1)}
+        group by j.id
+        order by count(*) filter (where {OPEN}) desc, j.slug
+        """,
+        value,
+    )
+    jids = [r["id"] for r in refs]
+    main, tz = refs[0]["id"], refs[0]["timezone"]
 
     tiers = await conn.fetch(
         f"""
@@ -217,11 +229,11 @@ async def area(
         select avg(k.metric) from klybite_rating k
         join establishment e on e.id = k.establishment_id
         where k.is_current and k.method_version = $1 and k.tier = any($2::text[])
-          and e.jurisdiction_id = any($3::uuid[]) and {OPEN}
+          and e.jurisdiction_id = $3 and {OPEN}
         """,
         METHOD,
         RATED,
-        jids,
+        main,
     )
     counts = await conn.fetchrow(
         f"""
@@ -281,8 +293,9 @@ async def area(
             "tier_counts": tier_counts,
             "avg_metric": _round(stats["avg_metric"], 2),
             "jurisdiction_avg_metric": _round(j_avg, 2),
+            "jurisdictions": [dict(x) for x in refs],
             "routine_inspections_24m": routine_24m,
-            "closures_12m": counts["closures_12m"],
+            "closures_12m": _closures(sources, counts["closures_12m"]),
             "top_rated": [summary(x) for x in top],
             "common_violations": [
                 {
@@ -303,12 +316,16 @@ async def area(
 
 
 @router.get("/feeds", response_model=m.FeedsEnvelope, tags=["discover"])
-async def feeds(jurisdiction: str, conn: Conn, response: Response, limit: Limit = 10) -> dict:
+async def feeds(
+    conn: Conn, response: Response, jurisdiction: str | None = None, limit: Limit = 10
+) -> dict:
     """Recently inspected places, recent closures by the health department, and the
-    biggest improvements over the last 12 months."""
-    j = await _jurisdiction(conn, jurisdiction)
-    today = "(now() at time zone $4)::date"
-    args = (METHOD, j["id"], limit, j["timezone"])
+    biggest improvements over the last 12 months. Leave out `jurisdiction` for all of
+    them together."""
+    jid = (await _jurisdiction(conn, jurisdiction))["id"] if jurisdiction else None
+    here = "($2::uuid is null or {}.jurisdiction_id = $2)"
+    today = "(now() at time zone j2.timezone)::date"
+    args = (METHOD, jid, limit)
 
     recent = await conn.fetch(
         _select("x.d,")
@@ -316,7 +333,8 @@ async def feeds(jurisdiction: str, conn: Conn, response: Response, limit: Limit 
         join (
           select i.establishment_id, max(i.inspection_date) as d
           from inspection i join establishment e2 on e2.id = i.establishment_id
-          where e2.jurisdiction_id = $2 and i.inspection_type = 'routine'
+          join jurisdiction j2 on j2.id = e2.jurisdiction_id
+          where {here.format("e2")} and i.inspection_type = 'routine'
             and i.inspection_date >= {today} - 60
           group by 1
         ) x on x.establishment_id = e.id
@@ -332,7 +350,8 @@ async def feeds(jurisdiction: str, conn: Conn, response: Response, limit: Limit 
         join (
           select i.establishment_id, max(i.inspection_date) as closed_on
           from inspection i join establishment e2 on e2.id = i.establishment_id
-          where e2.jurisdiction_id = $2 and i.closed_business
+          join jurisdiction j2 on j2.id = e2.jurisdiction_id
+          where {here.format("e2")} and i.closed_business
             and i.inspection_date >= {today} - 90
           group by 1
         ) c on c.establishment_id = e.id
@@ -346,7 +365,7 @@ async def feeds(jurisdiction: str, conn: Conn, response: Response, limit: Limit 
         _select("t.past_tier, t.compared_to,")
         + f"""
         join klybite_trend t on t.establishment_id = e.id and t.method_version = $1
-        where e.jurisdiction_id = $2 and {OPEN}
+        where {here.format("e")} and {OPEN}
           and k.tier = any(array['A','B','C','D'])
           and t.past_tier = any(array['A','B','C','D'])
           and {TIER_RANK.format("k.tier")} < {TIER_RANK.format("t.past_tier")}
@@ -354,26 +373,27 @@ async def feeds(jurisdiction: str, conn: Conn, response: Response, limit: Limit 
           t.past_metric - k.metric desc, e.public_id
         limit $3
         """,
-        *args[:3],
+        *args,
     )
     counts = await conn.fetchrow(
         f"""
         select
           (select count(distinct i.establishment_id) from inspection i
            join establishment e on e.id = i.establishment_id
-           where e.jurisdiction_id = $2 and {OPEN} and i.closed_business
-             and i.inspection_date >= (now() at time zone $3)::date - 30) as closures_30d,
+           join jurisdiction j2 on j2.id = e.jurisdiction_id
+           where {here.format("e")} and {OPEN} and i.closed_business
+             and i.inspection_date >= {today} - 30) as closures_30d,
           (select count(*) from klybite_trend t
            join klybite_rating k on k.establishment_id = t.establishment_id
              and k.is_current and k.method_version = t.method_version
            join establishment e on e.id = t.establishment_id
-           where t.method_version = $1 and e.jurisdiction_id = $2 and {OPEN}
+           where t.method_version = $1 and {here.format("e")} and {OPEN}
              and k.tier in ('A', 'B') and t.past_tier in ('C', 'D')) as improved
         """,
         METHOD,
-        j["id"],
-        j["timezone"],
+        jid,
     )
+    sources = _loaded(await _sources(conn, jid))
     response.headers["Cache-Control"] = CACHE
     return {
         "data": {
@@ -384,11 +404,11 @@ async def feeds(jurisdiction: str, conn: Conn, response: Response, limit: Limit 
                 for x in improved
             ],
             "counts": {
-                "closures_30d": counts["closures_30d"],
+                "closures_30d": _closures(sources, counts["closures_30d"]),
                 "improved_to_a_or_b_12m": counts["improved"],
             },
         },
-        "meta": _meta(await _sources(conn, j["id"])),
+        "meta": _meta(sources),
     }
 
 
@@ -427,6 +447,7 @@ async def facets(jurisdiction: str, conn: Conn, response: Response) -> dict:
     today = await conn.fetchval("select (now() at time zone $1)::date", j["timezone"])
     within = {"6m": 182, "12m": 365}
     cities = Counter(_city(r["city"]) for r in rows if r["city"])
+    sources = await _sources(conn, j["id"])
     response.headers["Cache-Control"] = CACHE
     return {
         "data": {
@@ -441,10 +462,10 @@ async def facets(jurisdiction: str, conn: Conn, response: Response) -> dict:
                 )
                 for k, d in within.items()
             },
-            "recent_closure": sum(1 for r in rows if r["closed_recently"]),
+            "recent_closure": _closures(sources, sum(1 for r in rows if r["closed_recently"])),
             "city_top": dict(cities.most_common(8)),
         },
-        "meta": _meta(await _sources(conn, j["id"])),
+        "meta": _meta(sources),
     }
 
 

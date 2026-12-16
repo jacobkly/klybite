@@ -1,18 +1,23 @@
 {
   "data": [
     {
-      "id": "k5u6wefo",
-      "name": "STARBUCKS COFFEE",
-      "display_name": "Starbucks Coffee",
+      "id": "kthzsb7w",
+      "name": "CHIPOTLE MEXICAN GRILL #2228",
+      "display_name": "Chipotle Mexican Grill #2228",
       "address": {
-        "line1": "17313 SE 270TH PL, 102",
-        "city": "Covington",
-        "zip": "98042"
+        "line1": "212 WESTLAKE AVE N, 101",
+        "city": "Seattle",
+        "zip": "98109"
       },
       "location": {
-        "lat": 47.35931,
-        "lng": -122.111299,
+        "lat": 47.61989,
+        "lng": -122.33839,
         "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
       },
       "type": "restaurant",
       "klybite": {
@@ -23,104 +28,92 @@
         "label": "Excellent",
         "rank": 1
       },
-      "first_inspection_date": "2006-09-25",
-      "last_inspection_date": "2026-09-09",
-      "distance_m": 7
+      "first_inspection_date": "2014-07-25",
+      "last_inspection_date": "2026-06-08",
+      "distance_m": 2
     },
     {
-      "id": "kvegamge",
-      "name": "GYROS HOUSE MEDITERRANEAN CUISINE",
-      "display_name": "Gyros House Mediterranean Cuisine",
+      "id": "kicol27j",
+      "name": "AMAZON ROXANNE CAFE",
+      "display_name": "Amazon Roxanne Cafe",
       "address": {
-        "line1": "17313 SE 270TH PL, C110",
-        "city": "Covington",
-        "zip": "98042"
+        "line1": "202 WESTLAKE AVE N",
+        "city": "Seattle",
+        "zip": "98109"
       },
       "location": {
-        "lat": 47.35931,
-        "lng": -122.111299,
+        "lat": 47.619782,
+        "lng": -122.338391,
         "source": "census"
       },
-      "type": "restaurant",
-      "klybite": {
-        "tier": "NEW",
-        "percentile": null
-      },
-      "native": {
-        "label": "Excellent",
-        "rank": 1
-      },
-      "first_inspection_date": "2017-08-22",
-      "last_inspection_date": "2026-03-18",
-      "distance_m": 7
-    },
-    {
-      "id": "kwjij5cx",
-      "name": "PANDA EXPRESS , #1161",
-      "display_name": "Panda Express , #1161",
-      "address": {
-        "line1": "17335 SE 270TH PL",
-        "city": "Covington",
-        "zip": "98042"
-      },
-      "location": {
-        "lat": 47.359306,
-        "lng": -122.110806,
-        "source": "census"
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
       },
       "type": "restaurant",
       "klybite": {
         "tier": "A",
-        "percentile": 50
+        "percentile": 39
       },
       "native": {
         "label": "Excellent",
         "rank": 1
       },
-      "first_inspection_date": "2006-11-02",
-      "last_inspection_date": "2026-10-19",
-      "distance_m": 44
+      "first_inspection_date": "2019-08-27",
+      "last_inspection_date": "2026-06-08",
+      "distance_m": 10
     },
     {
-      "id": "kimjjpfy",
-      "name": "WALGREEN'S #7908",
-      "display_name": "Walgreen's #7908",
+      "id": "ktyesvnx",
+      "name": "citizenM HOTEL SEATTLE @ SOUTH LAKE UNION",
+      "display_name": "citizenM HOTEL SEATTLE @ SOUTH LAKE UNION",
       "address": {
-        "line1": "27130 172ND AVE SE",
-        "city": "Covington",
-        "zip": "98042"
+        "line1": "201 WESTLAKE AVE N",
+        "city": "Seattle",
+        "zip": "98109"
       },
       "location": {
-        "lat": 47.358952,
-        "lng": -122.112332,
+        "lat": 47.619762,
+        "lng": -122.338562,
         "source": "census"
       },
-      "type": "grocery",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "restaurant",
       "klybite": {
-        "tier": "B",
-        "percentile": 18
+        "tier": "A",
+        "percentile": 39
       },
       "native": {
-        "label": "Not Rated",
-        "rank": null
+        "label": "Excellent",
+        "rank": 1
       },
-      "first_inspection_date": "2006-04-18",
-      "last_inspection_date": "2026-11-19",
-      "distance_m": 82
+      "first_inspection_date": "2021-11-17",
+      "last_inspection_date": "2026-06-10",
+      "distance_m": 17
     },
     {
-      "id": "k7epwffh",
-      "name": "SUBWAY AT WALMART #5073",
-      "display_name": "Subway at Walmart #5073",
+      "id": "k3j7a4j7",
+      "name": "HEYTEA SOUTH LAKE UNION",
+      "display_name": "Heytea South Lake Union",
       "address": {
-        "line1": "17432 SE 270TH PL",
-        "city": "Covington",
-        "zip": "98042"
+        "line1": "910 John ST, 100",
+        "city": "Seattle",
+        "zip": "98109"
       },
       "location": {
-        "lat": 47.359427,
-        "lng": -122.110132,
+        "lat": 47.619766,
+        "lng": -122.339579,
         "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
       },
       "type": "restaurant",
       "klybite": {
@@ -131,13 +124,45 @@
         "label": "Excellent",
         "rank": 1
       },
-      "first_inspection_date": "2015-03-25",
-      "last_inspection_date": "2026-09-15",
-      "distance_m": 95
+      "first_inspection_date": "2025-05-13",
+      "last_inspection_date": "2026-12-14",
+      "distance_m": 90
+    },
+    {
+      "id": "kozrufjj",
+      "name": "JACK'S BBQ",
+      "display_name": "Jack's BBQ",
+      "address": {
+        "line1": "228 9TH AVE N",
+        "city": "Seattle",
+        "zip": "98109"
+      },
+      "location": {
+        "lat": 47.620067,
+        "lng": -122.339692,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2019-09-21",
+      "last_inspection_date": "2026-06-04",
+      "distance_m": 100
     }
   ],
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

@@ -15,6 +15,11 @@
           "lng": -122.317282,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -41,6 +46,11 @@
           "lat": 47.59995,
           "lng": -122.315996,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -69,10 +79,15 @@
           "lng": -122.315996,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
-          "percentile": 50
+          "percentile": 49
         },
         "native": {
           "label": "Excellent",
@@ -96,6 +111,11 @@
           "lng": -122.315996,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "NEW",
@@ -110,18 +130,23 @@
         "distance_m": 52
       },
       {
-        "id": "k62ghtyg",
-        "name": "MI LA CAY RESTAURANT",
-        "display_name": "Mi la Cay Restaurant",
+        "id": "kssk7mnj",
+        "name": "JUCIVANA COFFEE & SMOOTHIES",
+        "display_name": "Jucivana Coffee & Smoothies",
         "address": {
-          "line1": "212 12TH AVE S",
+          "line1": "110 BOREN AVE S",
           "city": "Seattle",
           "zip": "98144"
         },
         "location": {
-          "lat": 47.600693,
-          "lng": -122.31694,
+          "lat": 47.600798,
+          "lng": -122.316804,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -132,9 +157,9 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2016-06-23",
-        "last_inspection_date": "2026-09-30",
-        "distance_m": 73
+        "first_inspection_date": "2012-05-07",
+        "last_inspection_date": "2026-10-14",
+        "distance_m": 82
       }
     ],
     "better_nearby": [
@@ -152,6 +177,11 @@
           "lng": -122.317282,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -166,33 +196,6 @@
         "distance_m": 48
       },
       {
-        "id": "k62ghtyg",
-        "name": "MI LA CAY RESTAURANT",
-        "display_name": "Mi la Cay Restaurant",
-        "address": {
-          "line1": "212 12TH AVE S",
-          "city": "Seattle",
-          "zip": "98144"
-        },
-        "location": {
-          "lat": 47.600693,
-          "lng": -122.31694,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2016-06-23",
-        "last_inspection_date": "2026-09-30",
-        "distance_m": 73
-      },
-      {
         "id": "kssk7mnj",
         "name": "JUCIVANA COFFEE & SMOOTHIES",
         "display_name": "Jucivana Coffee & Smoothies",
@@ -205,6 +208,11 @@
           "lat": 47.600798,
           "lng": -122.316804,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -233,6 +241,11 @@
           "lng": -122.317093,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -260,6 +273,11 @@
           "lng": -122.316758,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -272,11 +290,43 @@
         "first_inspection_date": "2025-12-11",
         "last_inspection_date": "2026-10-06",
         "distance_m": 91
+      },
+      {
+        "id": "kg4ib7ju",
+        "name": "HUONG BINH RESTAURANT",
+        "display_name": "Huong Binh Restaurant",
+        "address": {
+          "line1": "1207 S JACKSON ST, 104",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599131,
+          "lng": -122.317051,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2019-06-07",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": 108
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

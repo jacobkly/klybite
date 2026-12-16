@@ -1,0 +1,137 @@
+{
+  "data": {
+    "id": "kd5wx6rz",
+    "name": "THAI WISDOM EDMONDS",
+    "display_name": "Thai Wisdom Edmonds",
+    "address": {
+      "line1": "22814 100TH AVE",
+      "city": "Edmonds",
+      "zip": "98020"
+    },
+    "location": {
+      "lat": 47.792364,
+      "lng": -122.366878,
+      "source": "census"
+    },
+    "jurisdiction": {
+      "slug": "us-wa-snohomish",
+      "name": "Snohomish County, Washington",
+      "short_name": "Snohomish County"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "D",
+      "percentile": 2
+    },
+    "native": {
+      "label": null,
+      "rank": null
+    },
+    "first_inspection_date": "2024-05-28",
+    "last_inspection_date": "2026-12-02",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": "51-150",
+    "status": "open",
+    "phone": null,
+    "native_rating": null,
+    "klybite_rating": {
+      "tier": "D",
+      "metric": 56.25,
+      "metric_label": "avg red points",
+      "inspections_used": 4,
+      "confidence": "high",
+      "override_reason": null,
+      "percentile": 2,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-12-16"
+    },
+    "trend": {
+      "direction": "declining",
+      "compared_to": "2025-12-16",
+      "history": [
+        {
+          "as_of": "2024-05-28",
+          "tier": "NEW",
+          "metric": null
+        },
+        {
+          "as_of": "2024-10-25",
+          "tier": "A",
+          "metric": 2.5
+        },
+        {
+          "as_of": "2025-04-17",
+          "tier": "C",
+          "metric": 28.33
+        },
+        {
+          "as_of": "2025-10-24",
+          "tier": "D",
+          "metric": 38.75
+        },
+        {
+          "as_of": "2026-05-07",
+          "tier": "D",
+          "metric": 47.5
+        },
+        {
+          "as_of": "2026-12-02",
+          "tier": "D",
+          "metric": 56.25
+        },
+        {
+          "as_of": "2026-12-16",
+          "tier": "D",
+          "metric": 56.25
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 11,
+      "routine": 6,
+      "closures": null
+    },
+    "chain": null,
+    "area": {
+      "zip": "98020",
+      "city": "Edmonds"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 12,
+      "rated": 10,
+      "avg_metric": 12.12,
+      "tier_counts": {
+        "A": 3,
+        "B": 4,
+        "C": 3,
+        "D": 0,
+        "NEW": 2,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-snohomish-envision",
+      "attribution_text": "Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com).",
+      "url": "https://snohomishonline.envisionconnect.com",
+      "last_success_at": "2026-12-16T23:28:42.590228Z",
+      "last_source_data_at": "2026-12-04T08:00:00Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/kd5wx6rz",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.792364,-122.366878",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.792364,-122.366878",
+      "official": "https://snohomishonline.envisionconnect.com/#/pa1/search"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-12-16T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com)."
+  }
+}

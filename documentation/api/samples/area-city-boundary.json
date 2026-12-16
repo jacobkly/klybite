@@ -1042,20 +1042,20 @@
     "source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/Generalized_ACS2025/Places_CouSub_ConCity_SubMCD/MapServer/10",
     "source_id": "5363000",
     "vintage": "ACS2025",
-    "places": 4902,
-    "rated": 4223,
-    "avg_metric": 4.95,
+    "places": 4938,
+    "rated": 4273,
+    "avg_metric": 5.01,
     "tier_counts": {
-      "A": 3087,
-      "B": 754,
-      "C": 327,
-      "D": 55,
-      "NEW": 679,
+      "A": 3107,
+      "B": 778,
+      "C": 326,
+      "D": 62,
+      "NEW": 665,
       "UNRATED": 0
     }
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "U.S. Census Bureau, TIGERweb / Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

@@ -14,6 +14,11 @@
         "lng": -122.323673,
         "source": "census"
       },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "type": "grocery",
       "klybite": {
         "tier": "A",
@@ -41,17 +46,22 @@
         "lng": -122.323673,
         "source": "census"
       },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "type": "market",
       "klybite": {
-        "tier": "A",
-        "percentile": 100
+        "tier": "B",
+        "percentile": 24
       },
       "native": {
-        "label": "Excellent",
-        "rank": 1
+        "label": "Good",
+        "rank": 2
       },
       "first_inspection_date": "2025-04-07",
-      "last_inspection_date": "2026-04-01",
+      "last_inspection_date": "2026-12-04",
       "distance_m": 13
     },
     {
@@ -67,6 +77,11 @@
         "lat": 47.597422,
         "lng": -122.323844,
         "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
       },
       "type": "restaurant",
       "klybite": {
@@ -95,6 +110,11 @@
         "lng": -122.324238,
         "source": "census"
       },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "type": "restaurant",
       "klybite": {
         "tier": "NEW",
@@ -122,6 +142,11 @@
         "lng": -122.324266,
         "source": "census"
       },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "type": "restaurant",
       "klybite": {
         "tier": "B",
@@ -137,7 +162,7 @@
     }
   ],
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

@@ -2,126 +2,23 @@
   "data": {
     "recently_inspected": [
       {
-        "id": "k2cnhp4x",
-        "name": "AFC ZENSHI @ SAFEWAY #423",
-        "display_name": "Afc Zenshi @ Safeway #423",
+        "id": "k23q3jok",
+        "name": "PHO U PLUS BURGER",
+        "display_name": "Pho U Plus Burger",
         "address": {
-          "line1": "7340 35TH AVE NE",
-          "city": "Seattle",
-          "zip": "98115"
+          "line1": "12722 SE 312TH ST, UNIT E",
+          "city": "Auburn",
+          "zip": "98092"
         },
         "location": {
-          "lat": 47.68237,
-          "lng": -122.290376,
+          "lat": 47.322495,
+          "lng": -122.172447,
           "source": "census"
         },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 46
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2018-10-01",
-        "last_inspection_date": "2026-11-23",
-        "distance_m": null
-      },
-      {
-        "id": "k2cpbho6",
-        "name": "SAFEWAY INC #792",
-        "display_name": "Safeway INC #792",
-        "address": {
-          "line1": "17051 SE 272ND ST",
-          "city": "Covington",
-          "zip": "98042"
-        },
-        "location": {
-          "lat": 47.358122,
-          "lng": -122.114168,
-          "source": "census"
-        },
-        "type": "market",
-        "klybite": {
-          "tier": "A",
-          "percentile": 39
-        },
-        "native": {
-          "label": "Good",
-          "rank": 2
-        },
-        "first_inspection_date": "2006-03-29",
-        "last_inspection_date": "2026-11-23",
-        "distance_m": null
-      },
-      {
-        "id": "k3o7cdab",
-        "name": "ABBOUD'S MCDONALDS, LLC",
-        "display_name": "Abboud's McDonalds, LLC",
-        "address": {
-          "line1": "3003 CALIFORNIA AVE SW",
-          "city": "Seattle",
-          "zip": "98116"
-        },
-        "location": {
-          "lat": 47.576923,
-          "lng": -122.386802,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 51
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2006-03-13",
-        "last_inspection_date": "2026-11-23",
-        "distance_m": null
-      },
-      {
-        "id": "k4whziia",
-        "name": "DUKE'S BELLEVUE CHOWDER HOUSE LLC",
-        "display_name": "Duke's Bellevue Chowder House LLC",
-        "address": {
-          "line1": "500 BELLEVUE WAY NE, 212",
-          "city": "Bellevue",
-          "zip": "98004"
-        },
-        "location": {
-          "lat": 47.614716,
-          "lng": -122.201569,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 46
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2017-11-09",
-        "last_inspection_date": "2026-11-23",
-        "distance_m": null
-      },
-      {
-        "id": "k577qquq",
-        "name": "InReach",
-        "display_name": "InReach",
-        "address": {
-          "line1": "9521 WILLOWS RD NE",
-          "city": "Redmond",
-          "zip": "98052"
-        },
-        "location": {
-          "lat": 47.685966,
-          "lng": -122.14627,
-          "source": "census"
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -132,129 +29,122 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2026-11-23",
-        "last_inspection_date": "2026-11-23",
+        "first_inspection_date": "2026-12-15",
+        "last_inspection_date": "2026-12-15",
         "distance_m": null
       },
       {
-        "id": "k5sgr7pi",
-        "name": "PIZZA HUT #13905",
-        "display_name": "Pizza Hut #13905",
+        "id": "k27ur2z4",
+        "name": "Bong Bong Bar",
+        "display_name": "Bong Bong Bar",
         "address": {
-          "line1": "17636 108TH AVE SE",
-          "city": "Renton",
-          "zip": "98055"
-        },
-        "location": {
-          "lat": 47.44489,
-          "lng": -122.19684,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2006-01-06",
-        "last_inspection_date": "2026-11-23",
-        "distance_m": null
-      },
-      {
-        "id": "k5sy3col",
-        "name": "MELROSE GRILL",
-        "display_name": "Melrose Grill",
-        "address": {
-          "line1": "819 HOUSER WAY S",
-          "city": "Renton",
-          "zip": "98057"
-        },
-        "location": {
-          "lat": 47.478639,
-          "lng": -122.206361,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2009-12-15",
-        "last_inspection_date": "2026-11-23",
-        "distance_m": null
-      },
-      {
-        "id": "k5tbma56",
-        "name": "JERSEY MIKE'S",
-        "display_name": "Jersey Mike's",
-        "address": {
-          "line1": "17309 SE 270th PL, A119",
-          "city": "Covington",
-          "zip": "98042"
-        },
-        "location": {
-          "lat": 47.359313,
-          "lng": -122.111388,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "D",
-          "percentile": 24
-        },
-        "native": {
-          "label": "Needs To Improve",
-          "rank": 4
-        },
-        "first_inspection_date": "2025-09-23",
-        "last_inspection_date": "2026-11-23",
-        "distance_m": null
-      },
-      {
-        "id": "k6pmnosj",
-        "name": "ABBOUD'S MCDONALD'S, LLC",
-        "display_name": "Abboud's McDonald's, LLC",
-        "address": {
-          "line1": "6546 CALIFORNIA AVE SW",
-          "city": "Seattle",
-          "zip": "98136"
-        },
-        "location": {
-          "lat": 47.544421,
-          "lng": -122.387134,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 51
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2006-02-17",
-        "last_inspection_date": "2026-11-23",
-        "distance_m": null
-      },
-      {
-        "id": "k6qk2lbg",
-        "name": "LEVANTINE CUISINE (KC850)",
-        "display_name": "Levantine Cuisine (KC850)",
-        "address": {
-          "line1": "11099 EASTRIDGE DR NE, B203",
-          "city": "Redmond",
-          "zip": "98053"
+          "line1": "14484 147th PL NE, Suite F15",
+          "city": "Woodinville",
+          "zip": "98072"
         },
         "location": null,
-        "type": "food_truck",
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "NEW",
+          "percentile": null
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2026-12-15",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k2iebs4f",
+        "name": "MASTER BING",
+        "display_name": "Master Bing",
+        "address": {
+          "line1": "4537 UNIVERSITY WAY NE, #A",
+          "city": "Seattle",
+          "zip": "98105"
+        },
+        "location": {
+          "lat": 47.662238,
+          "lng": -122.313201,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 15
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2023-02-14",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k2kevo6e",
+        "name": "GM BURIEN LLC",
+        "display_name": "Gm Burien LLC",
+        "address": {
+          "line1": "105 S 156TH ST",
+          "city": "Burien",
+          "zip": "98148"
+        },
+        "location": {
+          "lat": 47.463223,
+          "lng": -122.331277,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "grocery",
+        "klybite": {
+          "tier": "A",
+          "percentile": 34
+        },
+        "native": {
+          "label": "Not Rated",
+          "rank": null
+        },
+        "first_inspection_date": "2024-01-24",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k2nvdb65",
+        "name": "JULIA'S ON BROADWAY",
+        "display_name": "Julia's on Broadway",
+        "address": {
+          "line1": "300 BROADWAY E",
+          "city": "Seattle",
+          "zip": "98102"
+        },
+        "location": {
+          "lat": 47.621132,
+          "lng": -122.320809,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
         "klybite": {
           "tier": "A",
           "percentile": 100
@@ -263,13 +153,268 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2025-09-12",
-        "last_inspection_date": "2026-11-23",
+        "first_inspection_date": "2018-06-09",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k2xbiw45",
+        "name": "M&M CATERING LLC",
+        "display_name": "M&m Catering LLC",
+        "address": {
+          "line1": "501 2ND AVE W, 100",
+          "city": "Seattle",
+          "zip": "98119"
+        },
+        "location": {
+          "lat": 47.623342,
+          "lng": -122.359418,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "caterer",
+        "klybite": {
+          "tier": "NEW",
+          "percentile": null
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2026-12-15",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k35anvcg",
+        "name": "TERIYAKI MADNESS",
+        "display_name": "Teriyaki Madness",
+        "address": {
+          "line1": "111 15TH AVE E",
+          "city": "Seattle",
+          "zip": "98112"
+        },
+        "location": {
+          "lat": 47.618682,
+          "lng": -122.312826,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 18
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2024-01-02",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k3ggmtti",
+        "name": "CRAB SEASON LLC",
+        "display_name": "Crab Season LLC",
+        "address": {
+          "line1": "3303 156TH AVE SE",
+          "city": "Bellevue",
+          "zip": "98007"
+        },
+        "location": {
+          "lat": 47.580756,
+          "lng": -122.136319,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 23
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2021-03-03",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k3kjou2w",
+        "name": "Hangry Cafe",
+        "display_name": "Hangry Cafe",
+        "address": {
+          "line1": "1214 GRIFFIN AVE",
+          "city": "Enumclaw",
+          "zip": "98022"
+        },
+        "location": {
+          "lat": 47.203659,
+          "lng": -121.990025,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "NEW",
+          "percentile": null
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2026-10-02",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k3zgd3uf",
+        "name": "GERALDINE'S COUNTER",
+        "display_name": "Geraldine's Counter",
+        "address": {
+          "line1": "4872 RAINIER AVE S",
+          "city": "Seattle",
+          "zip": "98118"
+        },
+        "location": {
+          "lat": 47.558298,
+          "lng": -122.285178,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 23
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2008-06-13",
+        "last_inspection_date": "2026-12-15",
         "distance_m": null
       }
     ],
     "recent_closures": [
       {
+        "id": "kzdugh5b",
+        "name": "THE COFFEE POT SEATTLE - KC1176",
+        "display_name": "The Coffee Pot Seattle - KC1176",
+        "address": {
+          "line1": "5604 DELRIDGE WAY SW",
+          "city": "Seattle",
+          "zip": "98106"
+        },
+        "location": null,
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "food_truck",
+        "klybite": {
+          "tier": "D",
+          "percentile": 18
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2025-10-29",
+        "last_inspection_date": "2026-12-03",
+        "distance_m": null,
+        "closed_on": "2026-12-03"
+      },
+      {
+        "id": "kl6wogrg",
+        "name": "BB'S TERIYAKI GRILL",
+        "display_name": "Bb's Teriyaki Grill",
+        "address": {
+          "line1": "210 WESTLAKE AVE N",
+          "city": "Seattle",
+          "zip": "98109"
+        },
+        "location": {
+          "lat": 47.619868,
+          "lng": -122.338391,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 9
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2019-12-12",
+        "last_inspection_date": "2026-12-02",
+        "distance_m": null,
+        "closed_on": "2026-12-02"
+      },
+      {
+        "id": "k2lap4vj",
+        "name": "SUGO HANDROLL",
+        "display_name": "Sugo Handroll",
+        "address": {
+          "line1": "2001 WESTERN AVE, #110",
+          "city": "Seattle",
+          "zip": "98121"
+        },
+        "location": {
+          "lat": 47.610659,
+          "lng": -122.344034,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 19
+        },
+        "native": {
+          "label": "Needs To Improve",
+          "rank": 4
+        },
+        "first_inspection_date": "2022-09-08",
+        "last_inspection_date": "2026-12-04",
+        "distance_m": null,
+        "closed_on": "2026-11-30"
+      },
+      {
         "id": "k5tbma56",
         "name": "JERSEY MIKE'S",
         "display_name": "Jersey Mike's",
@@ -283,6 +428,11 @@
           "lng": -122.111388,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "D",
@@ -293,7 +443,7 @@
           "rank": 4
         },
         "first_inspection_date": "2025-09-23",
-        "last_inspection_date": "2026-11-23",
+        "last_inspection_date": "2026-11-25",
         "distance_m": null,
         "closed_on": "2026-11-23"
       },
@@ -307,6 +457,11 @@
           "zip": "98107"
         },
         "location": null,
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "food_truck",
         "klybite": {
           "tier": "D",
@@ -317,7 +472,7 @@
           "rank": 4
         },
         "first_inspection_date": "2020-10-12",
-        "last_inspection_date": "2026-11-20",
+        "last_inspection_date": "2026-12-01",
         "distance_m": null,
         "closed_on": "2026-11-20"
       },
@@ -334,6 +489,11 @@
           "lat": 47.610295,
           "lng": -122.339931,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -363,6 +523,11 @@
           "lng": -122.347258,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "D",
@@ -378,34 +543,6 @@
         "closed_on": "2026-11-05"
       },
       {
-        "id": "kb6z5z5d",
-        "name": "ANGRY BEAVER",
-        "display_name": "Angry Beaver",
-        "address": {
-          "line1": "8412 GREENWOOD AVE N",
-          "city": "Seattle",
-          "zip": "98103"
-        },
-        "location": {
-          "lat": 47.689972,
-          "lng": -122.355218,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "D",
-          "percentile": 1
-        },
-        "native": {
-          "label": "Needs To Improve",
-          "rank": 4
-        },
-        "first_inspection_date": "2026-05-05",
-        "last_inspection_date": "2026-10-29",
-        "distance_m": null,
-        "closed_on": "2026-10-28"
-      },
-      {
         "id": "k2yymrfo",
         "name": "SCOOTER'S BURGERS",
         "display_name": "Scooter's Burgers",
@@ -418,6 +555,11 @@
           "lat": 47.670985,
           "lng": -122.387504,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -447,6 +589,11 @@
           "lng": -122.306336,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "D",
@@ -471,6 +618,11 @@
           "zip": "98108"
         },
         "location": null,
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "food_truck",
         "klybite": {
           "tier": "D",
@@ -484,62 +636,6 @@
         "last_inspection_date": "2026-10-08",
         "distance_m": null,
         "closed_on": "2026-10-05"
-      },
-      {
-        "id": "kknsiyoc",
-        "name": "BALLARD MANDARIN CHINESE RESTAURANT",
-        "display_name": "Ballard Mandarin Chinese Restaurant",
-        "address": {
-          "line1": "5500 8TH AVE NW",
-          "city": "Seattle",
-          "zip": "98107"
-        },
-        "location": {
-          "lat": 47.669044,
-          "lng": -122.366094,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "D",
-          "percentile": 4
-        },
-        "native": {
-          "label": "Needs To Improve",
-          "rank": 4
-        },
-        "first_inspection_date": "2008-03-25",
-        "last_inspection_date": "2026-10-05",
-        "distance_m": null,
-        "closed_on": "2026-10-02"
-      },
-      {
-        "id": "ke4xgpwj",
-        "name": "BENJARONG THAI",
-        "display_name": "Benjarong Thai",
-        "address": {
-          "line1": "17017 SE 270TH PL",
-          "city": "Covington",
-          "zip": "98042"
-        },
-        "location": {
-          "lat": 47.359025,
-          "lng": -122.113698,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "D",
-          "percentile": 1
-        },
-        "native": {
-          "label": "Needs To Improve",
-          "rank": 4
-        },
-        "first_inspection_date": "2006-05-04",
-        "last_inspection_date": "2026-11-17",
-        "distance_m": null,
-        "closed_on": "2026-09-29"
       }
     ],
     "biggest_improvements": [
@@ -556,6 +652,11 @@
           "lat": 47.601619,
           "lng": -122.334266,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -575,6 +676,42 @@
         }
       },
       {
+        "id": "k64lppn3",
+        "name": "GOR GAI THAI STREET FOOD",
+        "display_name": "Gor Gai Thai Street Food",
+        "address": {
+          "line1": "614 E MAIN ST",
+          "city": "Auburn",
+          "zip": "98002"
+        },
+        "location": {
+          "lat": 47.307628,
+          "lng": -122.221547,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2022-10-19",
+        "last_inspection_date": "2026-12-09",
+        "distance_m": null,
+        "was": {
+          "tier": "D",
+          "as_of": "2025-12-16"
+        }
+      },
+      {
         "id": "k2l6xzru",
         "name": "DUKEM MARKET",
         "display_name": "Dukem Market",
@@ -587,6 +724,11 @@
           "lat": 47.466805,
           "lng": -122.33679,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -615,6 +757,11 @@
           "zip": "98146"
         },
         "location": null,
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "food_truck",
         "klybite": {
           "tier": "A",
@@ -626,6 +773,42 @@
         },
         "first_inspection_date": "2022-08-19",
         "last_inspection_date": "2026-10-15",
+        "distance_m": null,
+        "was": {
+          "tier": "D",
+          "as_of": "2025-11-19"
+        }
+      },
+      {
+        "id": "kks3v4qu",
+        "name": "Q BAKERY SANDWICHES",
+        "display_name": "Q Bakery Sandwiches",
+        "address": {
+          "line1": "3818 S GRAHAM ST, B",
+          "city": "Seattle",
+          "zip": "98118"
+        },
+        "location": {
+          "lat": 47.546089,
+          "lng": -122.284233,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 23
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2025-04-25",
+        "last_inspection_date": "2026-11-25",
         "distance_m": null,
         "was": {
           "tier": "D",
@@ -645,6 +828,11 @@
           "lat": 47.634054,
           "lng": -122.325604,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -677,6 +865,11 @@
           "lng": -122.132092,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "B",
@@ -695,37 +888,6 @@
         }
       },
       {
-        "id": "kmmpm3vo",
-        "name": "GOLDEN PEACOCK",
-        "display_name": "Golden Peacock",
-        "address": {
-          "line1": "14412 SE PETROVITSKY RD",
-          "city": "Renton",
-          "zip": "98058"
-        },
-        "location": {
-          "lat": 47.444307,
-          "lng": -122.149106,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "B",
-          "percentile": 10
-        },
-        "native": {
-          "label": "Okay",
-          "rank": 3
-        },
-        "first_inspection_date": "2006-05-16",
-        "last_inspection_date": "2026-07-22",
-        "distance_m": null,
-        "was": {
-          "tier": "D",
-          "as_of": "2025-11-19"
-        }
-      },
-      {
         "id": "kox6wqgs",
         "name": "BUCKS TERIYAKI  WOK",
         "display_name": "Bucks Teriyaki Wok",
@@ -738,6 +900,11 @@
           "lat": 47.462369,
           "lng": -122.203702,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -757,6 +924,42 @@
         }
       },
       {
+        "id": "k5kryvex",
+        "name": "SUPREME DUMPLINGS",
+        "display_name": "Supreme Dumplings",
+        "address": {
+          "line1": "14603 NE 20TH ST, 4B",
+          "city": "Bellevue",
+          "zip": "98007"
+        },
+        "location": {
+          "lat": 47.627828,
+          "lng": -122.145617,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 18
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2022-04-27",
+        "last_inspection_date": "2026-10-14",
+        "distance_m": null,
+        "was": {
+          "tier": "D",
+          "as_of": "2025-11-19"
+        }
+      },
+      {
         "id": "kgd5qrhc",
         "name": "SAFFRON SPICE",
         "display_name": "Saffron Spice",
@@ -766,6 +969,11 @@
           "zip": "98144"
         },
         "location": null,
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "food_truck",
         "klybite": {
           "tier": "A",
@@ -782,78 +990,16 @@
           "tier": "C",
           "as_of": "2025-11-23"
         }
-      },
-      {
-        "id": "k35anvcg",
-        "name": "TERIYAKI MADNESS",
-        "display_name": "Teriyaki Madness",
-        "address": {
-          "line1": "111 15TH AVE E",
-          "city": "Seattle",
-          "zip": "98112"
-        },
-        "location": {
-          "lat": 47.618682,
-          "lng": -122.312826,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 39
-        },
-        "native": {
-          "label": "Good",
-          "rank": 2
-        },
-        "first_inspection_date": "2024-01-02",
-        "last_inspection_date": "2026-01-29",
-        "distance_m": null,
-        "was": {
-          "tier": "C",
-          "as_of": "2025-11-19"
-        }
-      },
-      {
-        "id": "k5iurga6",
-        "name": "CARDAMON INDIAN CUISINE",
-        "display_name": "Cardamon Indian Cuisine",
-        "address": {
-          "line1": "3840 A ST SE, 103",
-          "city": "Auburn",
-          "zip": "98002"
-        },
-        "location": {
-          "lat": 47.274441,
-          "lng": -122.228802,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2024-09-19",
-        "last_inspection_date": "2026-01-26",
-        "distance_m": null,
-        "was": {
-          "tier": "C",
-          "as_of": "2025-11-19"
-        }
       }
     ],
     "counts": {
-      "closures_30d": 6,
-      "improved_to_a_or_b_12m": 307
+      "closures_30d": null,
+      "improved_to_a_or_b_12m": 313
     }
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
-    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain. / Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com)."
   }
 }

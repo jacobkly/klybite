@@ -15,6 +15,11 @@
           "lng": -122.316552,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -41,6 +46,11 @@
           "lat": 47.599247,
           "lng": -122.316758,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -69,6 +79,11 @@
           "lng": -122.317051,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -95,6 +110,11 @@
           "lat": 47.599131,
           "lng": -122.317051,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -123,6 +143,11 @@
           "lng": -122.317051,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -133,7 +158,7 @@
           "rank": 1
         },
         "first_inspection_date": "2024-01-17",
-        "last_inspection_date": "2026-11-04",
+        "last_inspection_date": "2026-12-10",
         "distance_m": 33
       }
     ],
@@ -151,6 +176,11 @@
           "lat": 47.599247,
           "lng": -122.316758,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -179,6 +209,11 @@
           "lng": -122.317051,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -205,6 +240,11 @@
           "lat": 47.599131,
           "lng": -122.317051,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -233,6 +273,11 @@
           "lng": -122.31626,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -260,6 +305,11 @@
           "lng": -122.316776,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -276,7 +326,7 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

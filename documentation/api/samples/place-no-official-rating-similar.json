@@ -1,0 +1,333 @@
+{
+  "data": {
+    "same_type_nearby": [
+      {
+        "id": "k2tzom6q",
+        "name": "QFC #851",
+        "display_name": "QFC #851",
+        "address": {
+          "line1": "22828 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.792067,
+          "lng": -122.366872,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "NEW",
+          "percentile": null
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": null,
+        "last_inspection_date": null,
+        "distance_m": 33
+      },
+      {
+        "id": "k453w4na",
+        "name": "YUMMI SUSHI @ QFC #851",
+        "display_name": "Yummi Sushi @ QFC #851",
+        "address": {
+          "line1": "22828 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.792067,
+          "lng": -122.366872,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": "2024-02-27",
+        "last_inspection_date": "2026-10-08",
+        "distance_m": 33
+      },
+      {
+        "id": "k66juumx",
+        "name": "QFC #851",
+        "display_name": "QFC #851",
+        "address": {
+          "line1": "22828 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.792067,
+          "lng": -122.366872,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 10
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": "2025-02-14",
+        "last_inspection_date": "2026-08-05",
+        "distance_m": 33
+      },
+      {
+        "id": "k5vjlwnc",
+        "name": "EDWAY TAPHOUSE",
+        "display_name": "Edway Taphouse",
+        "address": {
+          "line1": "22811 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.791506,
+          "lng": -122.366698,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 25
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": "2024-07-09",
+        "last_inspection_date": "2026-10-02",
+        "distance_m": 96
+      },
+      {
+        "id": "kgxvtcdy",
+        "name": "CHOPSTICKS IN EDMONDS",
+        "display_name": "Chopsticks in Edmonds",
+        "address": {
+          "line1": "23025 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.78977,
+          "lng": -122.366661,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 12
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": "2024-04-03",
+        "last_inspection_date": "2026-08-21",
+        "distance_m": 289
+      }
+    ],
+    "better_nearby": [
+      {
+        "id": "k453w4na",
+        "name": "YUMMI SUSHI @ QFC #851",
+        "display_name": "Yummi Sushi @ QFC #851",
+        "address": {
+          "line1": "22828 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.792067,
+          "lng": -122.366872,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": "2024-02-27",
+        "last_inspection_date": "2026-10-08",
+        "distance_m": 33
+      },
+      {
+        "id": "k5vjlwnc",
+        "name": "EDWAY TAPHOUSE",
+        "display_name": "Edway Taphouse",
+        "address": {
+          "line1": "22811 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.791506,
+          "lng": -122.366698,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 25
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": "2024-07-09",
+        "last_inspection_date": "2026-10-02",
+        "distance_m": 96
+      },
+      {
+        "id": "kb33auos",
+        "name": "CVS PHARMACY #11667",
+        "display_name": "Cvs Pharmacy #11667",
+        "address": {
+          "line1": "23028 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.789744,
+          "lng": -122.366831,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 25
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": "2025-08-18",
+        "last_inspection_date": "2026-10-05",
+        "distance_m": 291
+      },
+      {
+        "id": "kgxvtcdy",
+        "name": "CHOPSTICKS IN EDMONDS",
+        "display_name": "Chopsticks in Edmonds",
+        "address": {
+          "line1": "23025 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.78977,
+          "lng": -122.366661,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 12
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": "2024-04-03",
+        "last_inspection_date": "2026-08-21",
+        "distance_m": 289
+      },
+      {
+        "id": "k66juumx",
+        "name": "QFC #851",
+        "display_name": "QFC #851",
+        "address": {
+          "line1": "22828 100TH AVE",
+          "city": "Edmonds",
+          "zip": "98020"
+        },
+        "location": {
+          "lat": 47.792067,
+          "lng": -122.366872,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 10
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "first_inspection_date": "2025-02-14",
+        "last_inspection_date": "2026-08-05",
+        "distance_m": 33
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-16T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com)."
+  }
+}

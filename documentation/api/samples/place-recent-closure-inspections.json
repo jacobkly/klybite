@@ -1,17 +1,26 @@
 {
   "data": [
     {
-      "id": "PFE-RT-184749-2026",
-      "date": "2026-11-23",
+      "id": "PFE-RT-124867-2026",
+      "date": "2026-12-02",
       "type": "routine",
       "native_type": "Routine Inspection/Field Review",
-      "score": 10.0,
-      "red_points": 10.0,
-      "blue_points": 0.0,
+      "score": 40.0,
+      "red_points": 35.0,
+      "blue_points": 5.0,
       "result": "closed",
       "native_result": "Unsatisfactory",
       "closed_business": true,
       "violations": [
+        {
+          "code": "1710",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper hot holding temperatures; less than 130 degrees Fahrenheit (F) (54 degrees Celsius (C))",
+          "plain": null
+        },
         {
           "code": "2600",
           "code_set": "us-wa-2024",
@@ -20,12 +29,138 @@
           "points": 10.0,
           "original_text": "Compliance with valid permit; operating and risk control plans, and required written procedures",
           "plain": null
+        },
+        {
+          "code": "4500",
+          "code_set": "us-wa-2024",
+          "category": "facilities",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Sewage, wastewater properly disposed",
+          "plain": null
         }
       ]
     },
     {
-      "id": "PFE-RT-0462679-2026",
-      "date": "2026-11-18",
+      "id": "PFE-RT-0467565-2026",
+      "date": "2026-03-25",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 30.0,
+      "red_points": 30.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "0400",
+          "code_set": "us-wa-2024",
+          "category": "staff_hygiene",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Hands washed as required",
+          "plain": null
+        },
+        {
+          "code": "1720",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper hot holding temperatures; between 130 to 134 degrees Fahrenheit (F) (54 to 56 degrees Celsius (C))",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAGW9HY1P",
+      "date": "2025-11-04",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-DAKOPYMO2",
+      "date": "2025-01-31",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-DAKDABMRX",
+      "date": "2024-10-29",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 25.0,
+      "red_points": 25.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1600",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper cooling procedure",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DANAZUHIM",
+      "date": "2024-05-29",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 5.0,
+      "red_points": 0.0,
+      "blue_points": 5.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored; sanitizer concentration",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAFKCRFNP",
+      "date": "2023-08-02",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-DARLZB06O",
+      "date": "2023-03-13",
       "type": "routine",
       "native_type": "Routine Inspection/Field Review",
       "score": 10.0,
@@ -36,43 +171,124 @@
       "closed_business": false,
       "violations": [
         {
-          "code": "0600",
+          "code": "2110",
           "code_set": "us-wa-2024",
-          "category": "staff_hygiene",
+          "category": "temperature",
           "severity": "critical",
           "points": 10.0,
-          "original_text": "Adequate handwashing facilities",
+          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
           "plain": null
         }
       ]
     },
     {
-      "id": "PFE-DAIODBGYH",
-      "date": "2025-09-23",
+      "id": "PFE-DAIABAKSZ",
+      "date": "2022-09-13",
       "type": "routine",
       "native_type": "Routine Inspection/Field Review",
-      "score": 2.0,
-      "red_points": 0.0,
-      "blue_points": 2.0,
-      "result": "pass",
-      "native_result": "Satisfactory",
+      "score": 10.0,
+      "red_points": 10.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
       "closed_business": false,
       "violations": [
         {
-          "code": "5000",
+          "code": "2110",
           "code_set": "us-wa-2024",
-          "category": "permits",
-          "severity": "minor",
-          "points": 2.0,
-          "original_text": "Posting of permit; mobile establishment name easily visible",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
           "plain": null
         }
       ]
+    },
+    {
+      "id": "PFE-DAZS080ZT",
+      "date": "2022-04-26",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 27.0,
+      "red_points": 25.0,
+      "blue_points": 2.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1710",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper hot holding temperatures; less than 130 degrees Fahrenheit (F) (54 degrees Celsius (C))",
+          "plain": null
+        },
+        {
+          "code": "4900",
+          "code_set": "us-wa-2024",
+          "category": "facilities",
+          "severity": "minor",
+          "points": 2.0,
+          "original_text": "Adequate ventilation; lighting; designated areas used",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DA6PEP3Z5",
+      "date": "2021-09-15",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 5.0,
+      "red_points": 5.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "2120",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DA31MA241",
+      "date": "2020-02-07",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAZTH7PSO",
+      "date": "2019-12-12",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "not_applicable",
+      "native_result": "Incomplete",
+      "closed_business": false,
+      "violations": []
     }
   ],
   "next_cursor": null,
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

@@ -5,18 +5,25 @@
     "name": "Seattle",
     "basis": "boundary",
     "has_boundary": true,
-    "places": 4902,
-    "rated": 4223,
+    "places": 4938,
+    "rated": 4273,
     "tier_counts": {
-      "A": 3087,
-      "B": 754,
-      "C": 327,
-      "D": 55,
-      "NEW": 679
+      "A": 3107,
+      "B": 778,
+      "C": 326,
+      "D": 62,
+      "NEW": 665
     },
-    "avg_metric": 4.95,
-    "jurisdiction_avg_metric": 4.82,
-    "routine_inspections_24m": 12553,
+    "avg_metric": 5.01,
+    "jurisdiction_avg_metric": 4.81,
+    "jurisdictions": [
+      {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      }
+    ],
+    "routine_inspections_24m": 12756,
     "closures_12m": 19,
     "top_rated": [
       {
@@ -32,6 +39,11 @@
           "lat": 47.734072,
           "lng": -122.355324,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -60,6 +72,11 @@
           "lng": -122.38155,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "market",
         "klybite": {
           "tier": "A",
@@ -86,6 +103,11 @@
           "lat": 47.607017,
           "lng": -122.32908,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -114,6 +136,11 @@
           "lng": -122.364626,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "A",
@@ -141,6 +168,11 @@
           "lng": -122.26385,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "school_lunch",
         "klybite": {
           "tier": "A",
@@ -157,25 +189,25 @@
     ],
     "common_violations": [
       {
-        "code": "4100",
-        "category": "cleaning",
-        "severity": "minor",
-        "text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
-        "share_of_inspections": 0.078
-      },
-      {
         "code": "3400",
         "category": "cleaning",
         "severity": "minor",
         "text": "Wiping cloths properly used, stored; sanitizer concentration",
-        "share_of_inspections": 0.078
+        "share_of_inspections": 0.079
+      },
+      {
+        "code": "4100",
+        "category": "cleaning",
+        "severity": "minor",
+        "text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
+        "share_of_inspections": 0.077
       },
       {
         "code": "2110",
         "category": "temperature",
         "severity": "critical",
         "text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
-        "share_of_inspections": 0.061
+        "share_of_inspections": 0.062
       },
       {
         "code": "0600",
@@ -194,7 +226,7 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

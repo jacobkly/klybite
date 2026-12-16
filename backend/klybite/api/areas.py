@@ -37,8 +37,7 @@ Key = Annotated[str, Path(max_length=60, examples=["federal-way"])]
 def members(b: str = "b") -> str:
     """SQL condition: establishment `e` belongs to boundary row `b`."""
     return f"""(case {b}.kind
-      when 'zip' then e.jurisdiction_id = {b}.jurisdiction_id
-        and left(e.postal_code, 5) = {b}.key
+      when 'zip' then left(e.postal_code, 5) = {b}.key
       when 'county' then e.jurisdiction_id = {b}.jurisdiction_id
       else st_covers({b}.geom, e.geom::geometry) end)"""
 
@@ -95,6 +94,8 @@ async def search(
     response.headers["Cache-Control"] = CACHE
     if not needle:
         return {"data": [], "meta": _attribution([], await _sources(conn))}
+    # A city or ZIP code across a county line has an outline in both. They're the same one,
+    # so it's listed once.
     rows = await conn.fetch(
         """
         select b.kind, b.key, b.name, b.district, j.slug as jurisdiction,
@@ -105,6 +106,10 @@ async def search(
         join jurisdiction j on j.id = b.jurisdiction_id
         where ($2::text is null or j.slug = $2) and ($3::text is null or b.kind = $3)
           and (lower(b.name) like '%' || $1 || '%' or b.key like $1 || '%')
+          and ($2::text is not null or not exists (
+            select 1 from area_boundary o join jurisdiction oj on oj.id = o.jurisdiction_id
+            where o.kind = b.kind and o.source = b.source and o.source_id = b.source_id
+              and oj.slug < j.slug))
         order by
           case when lower(b.name) = $1 or b.key = $1 then 0
                when lower(b.name) like $1 || '%' then 1

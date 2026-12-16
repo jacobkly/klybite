@@ -9,6 +9,11 @@
       "zip": "98126"
     },
     "location": null,
+    "jurisdiction": {
+      "slug": "us-wa-king",
+      "name": "King County, Washington",
+      "short_name": "King County"
+    },
     "type": "restaurant",
     "klybite": {
       "tier": "A",
@@ -97,8 +102,8 @@
       "slug": "us-wa-king-socrata-r878",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-      "last_success_at": "2026-11-26T02:35:56.723848Z",
-      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "last_success_at": "2026-12-16T22:19:54.054316Z",
+      "last_source_data_at": "2026-12-16T15:15:41Z",
       "stale": false,
       "stale_reason": null
     },
@@ -110,7 +115,7 @@
     }
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

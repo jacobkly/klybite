@@ -48,12 +48,19 @@ class NativeBrief(BaseModel):
     rank: int | None = Field(description="1 is best. Null when the label isn't ranked.")
 
 
+class JurisdictionRef(BaseModel):
+    slug: str = Field(examples=["us-wa-king"])
+    name: str = Field(examples=["King County, Washington"])
+    short_name: str = Field(examples=["King County"])
+
+
 class PlaceSummary(BaseModel):
     id: str
     name: str = Field(description="As published by the source. Often ALL CAPS.")
     display_name: str | None = Field(description="Friendlier casing. Best effort.")
     address: Address
     location: Location | None
+    jurisdiction: JurisdictionRef = Field(description="Whose inspections these are.")
     type: str | None
     klybite: KlybiteBrief
     native: NativeBrief
@@ -107,7 +114,9 @@ class Trend(BaseModel):
 class Counts(BaseModel):
     inspections: int
     routine: int
-    closures: int
+    closures: int | None = Field(
+        description="Null when the health department doesn't publish closures."
+    )
 
 
 class SourceInfo(BaseModel):
@@ -196,7 +205,9 @@ class Inspection(BaseModel):
     blue_points: float | None
     result: Literal["pass", "conditional", "fail", "closed", "not_applicable", "unknown"] | None
     native_result: str | None
-    closed_business: bool | None
+    closed_business: bool | None = Field(
+        description="Null when the health department doesn't publish closures."
+    )
     violations: list[Violation]
 
 
@@ -223,15 +234,17 @@ class Strictness(BaseModel):
     share_zero_red: float | None
 
 
-class Jurisdiction(BaseModel):
-    slug: str
-    name: str
+class Jurisdiction(JurisdictionRef):
     country_code: str
     timezone: str
     rating_system: RatingSystem | None
     places: int
     rated_places: int
     strictness: Strictness
+    publishes_closures: bool = Field(
+        description="False when the health department doesn't say which places it closed. "
+        "Every count of closures here is null then."
+    )
     sources: list[SourceInfo]
 
 
@@ -312,9 +325,17 @@ class AreaStats(BaseModel):
     rated: int
     tier_counts: dict[str, int]
     avg_metric: float | None = Field(description="Average red points of rated places.")
-    jurisdiction_avg_metric: float | None
+    jurisdiction_avg_metric: float | None = Field(
+        description="The same average across the whole of the first of `jurisdictions`."
+    )
+    jurisdictions: list[JurisdictionRef] = Field(
+        description="Whose inspections these are, most places first. A city on a county line "
+        "has more than one."
+    )
     routine_inspections_24m: int
-    closures_12m: int
+    closures_12m: int | None = Field(
+        description="Null when a health department here doesn't publish closures."
+    )
     top_rated: list[PlaceSummary]
     common_violations: list[AreaViolation]
 
@@ -338,7 +359,9 @@ class ImprovedSummary(PlaceSummary):
 
 
 class FeedCounts(BaseModel):
-    closures_30d: int
+    closures_30d: int | None = Field(
+        description="Null when the health department doesn't publish closures."
+    )
     improved_to_a_or_b_12m: int
 
 
@@ -359,7 +382,9 @@ class Facets(BaseModel):
     native: dict[str, int]
     type: dict[str, int]
     inspected_within: dict[str, int]
-    recent_closure: int
+    recent_closure: int | None = Field(
+        description="Null when the health department doesn't publish closures."
+    )
     city_top: dict[str, int]
 
 
@@ -409,7 +434,7 @@ class ChainSummary(BaseModel):
     id: str = Field(description="Slug. Unique within a jurisdiction.")
     name: str
     match: ChainMatch = Field(description=_MATCH)
-    jurisdiction: str
+    jurisdiction: JurisdictionRef
     locations: int = Field(description="Open locations in this jurisdiction.")
     rated_locations: int
     tier_counts: dict[str, int]
@@ -421,7 +446,7 @@ class Chain(ChainSummary):
         description="Did as well as or better than this share of chains in the same "
         "jurisdiction, by average red points. Null under 3 rated locations."
     )
-    other_jurisdictions: list[str] = Field(
+    other_jurisdictions: list[JurisdictionRef] = Field(
         description="Other jurisdictions with a chain of the same id."
     )
     best: list[PlaceSummary]

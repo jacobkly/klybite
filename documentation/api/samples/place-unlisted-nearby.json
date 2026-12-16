@@ -1,0 +1,169 @@
+{
+  "data": [
+    {
+      "id": "kv4bb3nl",
+      "name": "CIRCA",
+      "display_name": "Circa",
+      "address": {
+        "line1": "2605 CALIFORNIA AVE SW",
+        "city": "Seattle",
+        "zip": "98116"
+      },
+      "location": {
+        "lat": 47.581066,
+        "lng": -122.386638,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 39
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2016-02-17",
+      "last_inspection_date": "2026-10-22",
+      "distance_m": 23
+    },
+    {
+      "id": "kckkeg3v",
+      "name": "BAKED",
+      "display_name": "Baked",
+      "address": {
+        "line1": "2604 CALIFORNIA AVE SW",
+        "city": "Seattle",
+        "zip": "98116"
+      },
+      "location": {
+        "lat": 47.581063,
+        "lng": -122.386468,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "bakery",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2012-01-31",
+      "last_inspection_date": "2026-05-05",
+      "distance_m": 31
+    },
+    {
+      "id": "kurgamm4",
+      "name": "TADAH",
+      "display_name": "Tadah",
+      "address": {
+        "line1": "2604 CALIFORNIA AVE SW",
+        "city": "Seattle",
+        "zip": "98116"
+      },
+      "location": {
+        "lat": 47.581063,
+        "lng": -122.386468,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "caterer",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2013-12-10",
+      "last_inspection_date": "2025-05-20",
+      "distance_m": 31
+    },
+    {
+      "id": "k265zdqw",
+      "name": "MENCHIE'S ADMIRAL",
+      "display_name": "Menchie's Admiral",
+      "address": {
+        "line1": "2620 CALIFORNIA AVE SW, #400",
+        "city": "Seattle",
+        "zip": "98116"
+      },
+      "location": {
+        "lat": 47.580774,
+        "lng": -122.38648,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "first_inspection_date": "2011-11-29",
+      "last_inspection_date": "2026-10-28",
+      "distance_m": 58
+    },
+    {
+      "id": "k62cluh3",
+      "name": "SAFEWAY  #2932",
+      "display_name": "Safeway #2932",
+      "address": {
+        "line1": "2622 CALIFORNIA AVE SW",
+        "city": "Seattle",
+        "zip": "98116"
+      },
+      "location": {
+        "lat": 47.580738,
+        "lng": -122.386481,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "C",
+        "percentile": 6
+      },
+      "native": {
+        "label": "Okay",
+        "rank": 3
+      },
+      "first_inspection_date": "2011-08-18",
+      "last_inspection_date": "2026-11-16",
+      "distance_m": 61
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-12-16T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

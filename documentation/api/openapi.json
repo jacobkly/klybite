@@ -48,6 +48,48 @@
         }
       }
     },
+    "/v1/pins": {
+      "get": {
+        "tags": [
+          "map"
+        ],
+        "summary": "All Pins",
+        "description": "Every place with coordinates, in every jurisdiction. Rows are the same as\n`/pins/{jurisdiction}`.",
+        "operationId": "all_pins_v1_pins_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pins"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/pins/{jurisdiction}": {
       "get": {
         "tags": [
@@ -899,7 +941,7 @@
           "areas"
         ],
         "summary": "Area",
-        "description": "Stats for an area: tier mix, average red points against the whole jurisdiction,\ntop rated places and the most common violations.\n\nCities, CDPs and neighborhoods count the places inside their outline. A city with\nno outline loaded falls back to the city in the address. ZIP codes always use the\naddress. `seattle`, `Seattle` and `federal-way` all work as keys.",
+        "description": "Stats for an area: tier mix, average red points against the jurisdiction most of\nits places are in, top rated places and the most common violations.\n\nCities, CDPs and neighborhoods count the places inside their outline. A city with\nno outline loaded falls back to the city in the address. ZIP codes always use the\naddress. `seattle`, `Seattle` and `federal-way` all work as keys.",
         "operationId": "area_v1_areas__kind___key__get",
         "parameters": [
           {
@@ -969,15 +1011,22 @@
           "discover"
         ],
         "summary": "Feeds",
-        "description": "Recently inspected places, recent closures by the health department, and the\nbiggest improvements over the last 12 months.",
+        "description": "Recently inspected places, recent closures by the health department, and the\nbiggest improvements over the last 12 months. Leave out `jurisdiction` for all of\nthem together.",
         "operationId": "feeds_v1_feeds_get",
         "parameters": [
           {
             "name": "jurisdiction",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "title": "Jurisdiction"
             }
           },
@@ -2169,15 +2218,32 @@
                 "type": "null"
               }
             ],
-            "title": "Jurisdiction Avg Metric"
+            "title": "Jurisdiction Avg Metric",
+            "description": "The same average across the whole of the first of `jurisdictions`."
+          },
+          "jurisdictions": {
+            "items": {
+              "$ref": "#/components/schemas/JurisdictionRef"
+            },
+            "type": "array",
+            "title": "Jurisdictions",
+            "description": "Whose inspections these are, most places first. A city on a county line has more than one."
           },
           "routine_inspections_24m": {
             "type": "integer",
             "title": "Routine Inspections 24M"
           },
           "closures_12m": {
-            "type": "integer",
-            "title": "Closures 12M"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closures 12M",
+            "description": "Null when a health department here doesn't publish closures."
           },
           "top_rated": {
             "items": {
@@ -2206,6 +2272,7 @@
           "tier_counts",
           "avg_metric",
           "jurisdiction_avg_metric",
+          "jurisdictions",
           "routine_inspections_24m",
           "closures_12m",
           "top_rated",
@@ -2459,8 +2526,7 @@
             "description": "How locations were grouped. curated: a hand-made list of brand names. name: places that share a name at three or more addresses."
           },
           "jurisdiction": {
-            "type": "string",
-            "title": "Jurisdiction"
+            "$ref": "#/components/schemas/JurisdictionRef"
           },
           "locations": {
             "type": "integer",
@@ -2504,7 +2570,7 @@
           },
           "other_jurisdictions": {
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/JurisdictionRef"
             },
             "type": "array",
             "title": "Other Jurisdictions",
@@ -2669,6 +2735,10 @@
               }
             ]
           },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/JurisdictionRef",
+            "description": "Whose inspections these are."
+          },
           "type": {
             "anyOf": [
               {
@@ -2754,6 +2824,7 @@
           "display_name",
           "address",
           "location",
+          "jurisdiction",
           "type",
           "klybite",
           "native",
@@ -2810,8 +2881,7 @@
             "description": "How locations were grouped. curated: a hand-made list of brand names. name: places that share a name at three or more addresses."
           },
           "jurisdiction": {
-            "type": "string",
-            "title": "Jurisdiction"
+            "$ref": "#/components/schemas/JurisdictionRef"
           },
           "locations": {
             "type": "integer",
@@ -2891,6 +2961,10 @@
               }
             ]
           },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/JurisdictionRef",
+            "description": "Whose inspections these are."
+          },
           "type": {
             "anyOf": [
               {
@@ -2957,6 +3031,7 @@
           "display_name",
           "address",
           "location",
+          "jurisdiction",
           "type",
           "klybite",
           "native",
@@ -3019,8 +3094,16 @@
             "title": "Routine"
           },
           "closures": {
-            "type": "integer",
-            "title": "Closures"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closures",
+            "description": "Null when the health department doesn't publish closures."
           }
         },
         "type": "object",
@@ -3077,8 +3160,16 @@
             "title": "Inspected Within"
           },
           "recent_closure": {
-            "type": "integer",
-            "title": "Recent Closure"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recent Closure",
+            "description": "Null when the health department doesn't publish closures."
           },
           "city_top": {
             "additionalProperties": {
@@ -3118,8 +3209,16 @@
       "FeedCounts": {
         "properties": {
           "closures_30d": {
-            "type": "integer",
-            "title": "Closures 30D"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closures 30D",
+            "description": "Null when the health department doesn't publish closures."
           },
           "improved_to_a_or_b_12m": {
             "type": "integer",
@@ -3372,6 +3471,10 @@
               }
             ]
           },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/JurisdictionRef",
+            "description": "Whose inspections these are."
+          },
           "type": {
             "anyOf": [
               {
@@ -3436,6 +3539,7 @@
           "display_name",
           "address",
           "location",
+          "jurisdiction",
           "type",
           "klybite",
           "native",
@@ -3551,7 +3655,8 @@
                 "type": "null"
               }
             ],
-            "title": "Closed Business"
+            "title": "Closed Business",
+            "description": "Null when the health department doesn't publish closures."
           },
           "violations": {
             "items": {
@@ -3613,11 +3718,24 @@
         "properties": {
           "slug": {
             "type": "string",
-            "title": "Slug"
+            "title": "Slug",
+            "examples": [
+              "us-wa-king"
+            ]
           },
           "name": {
             "type": "string",
-            "title": "Name"
+            "title": "Name",
+            "examples": [
+              "King County, Washington"
+            ]
+          },
+          "short_name": {
+            "type": "string",
+            "title": "Short Name",
+            "examples": [
+              "King County"
+            ]
           },
           "country_code": {
             "type": "string",
@@ -3648,6 +3766,11 @@
           "strictness": {
             "$ref": "#/components/schemas/Strictness"
           },
+          "publishes_closures": {
+            "type": "boolean",
+            "title": "Publishes Closures",
+            "description": "False when the health department doesn't say which places it closed. Every count of closures here is null then."
+          },
           "sources": {
             "items": {
               "$ref": "#/components/schemas/SourceInfo"
@@ -3660,12 +3783,14 @@
         "required": [
           "slug",
           "name",
+          "short_name",
           "country_code",
           "timezone",
           "rating_system",
           "places",
           "rated_places",
           "strictness",
+          "publishes_closures",
           "sources"
         ],
         "title": "Jurisdiction"
@@ -3689,6 +3814,38 @@
           "meta"
         ],
         "title": "JurisdictionList"
+      },
+      "JurisdictionRef": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug",
+            "examples": [
+              "us-wa-king"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "King County, Washington"
+            ]
+          },
+          "short_name": {
+            "type": "string",
+            "title": "Short Name",
+            "examples": [
+              "King County"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "short_name"
+        ],
+        "title": "JurisdictionRef"
       },
       "KlybiteBrief": {
         "properties": {
@@ -4225,6 +4382,10 @@
               }
             ]
           },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/JurisdictionRef",
+            "description": "Whose inspections these are."
+          },
           "type": {
             "anyOf": [
               {
@@ -4392,6 +4553,7 @@
           "display_name",
           "address",
           "location",
+          "jurisdiction",
           "type",
           "klybite",
           "native",
@@ -4464,6 +4626,10 @@
               }
             ]
           },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/JurisdictionRef",
+            "description": "Whose inspections these are."
+          },
           "type": {
             "anyOf": [
               {
@@ -4525,6 +4691,7 @@
           "display_name",
           "address",
           "location",
+          "jurisdiction",
           "type",
           "klybite",
           "native",

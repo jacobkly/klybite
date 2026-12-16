@@ -1,0 +1,152 @@
+{
+  "data": {
+    "id": "kzlclibk",
+    "name": "7-ELEVEN 14436E",
+    "display_name": "7-Eleven 14436E",
+    "address": {
+      "line1": "4312 SW ADMIRAL WAY SW",
+      "city": "Seattle",
+      "zip": "98116"
+    },
+    "location": {
+      "lat": 47.581253,
+      "lng": -122.386772,
+      "source": "census"
+    },
+    "jurisdiction": {
+      "slug": "us-wa-king",
+      "name": "King County, Washington",
+      "short_name": "King County"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "C",
+      "percentile": null
+    },
+    "native": {
+      "label": "Okay",
+      "rank": 3
+    },
+    "first_inspection_date": "2006-01-11",
+    "last_inspection_date": "2026-10-22",
+    "distance_m": null,
+    "risk_level": "high",
+    "seating": "0-12",
+    "status": "unknown",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Okay",
+      "label": "Okay",
+      "rank": 3,
+      "origin": "published",
+      "as_of": "2026-11-19",
+      "reproduced": "Okay"
+    },
+    "klybite_rating": {
+      "tier": "C",
+      "metric": 21.25,
+      "metric_label": "avg red points",
+      "inspections_used": 4,
+      "confidence": "high",
+      "override_reason": null,
+      "percentile": null,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v1",
+      "as_of": "2026-12-16"
+    },
+    "trend": {
+      "direction": "steady",
+      "compared_to": "2025-12-16",
+      "history": [
+        {
+          "as_of": "2024-03-20",
+          "tier": "C",
+          "metric": 26.67
+        },
+        {
+          "as_of": "2024-09-09",
+          "tier": "C",
+          "metric": 20.0
+        },
+        {
+          "as_of": "2025-04-23",
+          "tier": "C",
+          "metric": 23.75
+        },
+        {
+          "as_of": "2025-10-27",
+          "tier": "C",
+          "metric": 23.75
+        },
+        {
+          "as_of": "2026-02-12",
+          "tier": "B",
+          "metric": 12.5
+        },
+        {
+          "as_of": "2026-10-22",
+          "tier": "C",
+          "metric": 21.25
+        },
+        {
+          "as_of": "2026-12-16",
+          "tier": "C",
+          "metric": 21.25
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 53,
+      "routine": 38,
+      "closures": 0
+    },
+    "chain": {
+      "id": "7-eleven",
+      "name": "7-Eleven",
+      "locations": 84,
+      "rated_locations": 79,
+      "rank": null,
+      "avg_metric": 8.3
+    },
+    "area": {
+      "zip": "98116",
+      "city": "Seattle"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 55,
+      "rated": 51,
+      "avg_metric": 4.38,
+      "tier_counts": {
+        "A": 36,
+        "B": 11,
+        "C": 3,
+        "D": 1,
+        "NEW": 4,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-12-16T22:19:54.054316Z",
+      "last_source_data_at": "2026-12-16T15:15:41Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/kzlclibk",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.581253,-122.386772",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.581253,-122.386772",
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-12-16T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

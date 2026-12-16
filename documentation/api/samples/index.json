@@ -18,14 +18,14 @@
     },
     {
       "name": "pins",
-      "url": "/v1/pins/us-wa-king",
+      "url": "/v1/pins",
       "status": 200,
       "about": "Every map pin, as columns and rows",
       "file": "pins.json"
     },
     {
       "name": "feeds",
-      "url": "/v1/feeds?jurisdiction=us-wa-king",
+      "url": "/v1/feeds",
       "status": 200,
       "about": "Recently inspected, recent closures, most improved",
       "file": "feeds.json"
@@ -263,28 +263,28 @@
     },
     {
       "name": "place-tier-d",
-      "url": "/v1/places/knjlnj2l",
+      "url": "/v1/places/k63od7q6",
       "status": 200,
       "about": "Place page: tier d",
       "file": "place-tier-d.json"
     },
     {
       "name": "place-tier-d-inspections",
-      "url": "/v1/places/knjlnj2l/inspections",
+      "url": "/v1/places/k63od7q6/inspections",
       "status": 200,
       "about": "Its inspections",
       "file": "place-tier-d-inspections.json"
     },
     {
       "name": "place-tier-d-nearby",
-      "url": "/v1/places/knjlnj2l/nearby",
+      "url": "/v1/places/k63od7q6/nearby",
       "status": 200,
       "about": "Places nearby",
       "file": "place-tier-d-nearby.json"
     },
     {
       "name": "place-tier-d-similar",
-      "url": "/v1/places/knjlnj2l/similar",
+      "url": "/v1/places/k63od7q6/similar",
       "status": 200,
       "about": "Similar places",
       "file": "place-tier-d-similar.json"
@@ -403,31 +403,87 @@
     },
     {
       "name": "place-recent-closure",
-      "url": "/v1/places/k5tbma56",
+      "url": "/v1/places/kl6wogrg",
       "status": 200,
       "about": "Place page: recent closure",
       "file": "place-recent-closure.json"
     },
     {
       "name": "place-recent-closure-inspections",
-      "url": "/v1/places/k5tbma56/inspections",
+      "url": "/v1/places/kl6wogrg/inspections",
       "status": 200,
       "about": "Its inspections",
       "file": "place-recent-closure-inspections.json"
     },
     {
       "name": "place-recent-closure-nearby",
-      "url": "/v1/places/k5tbma56/nearby",
+      "url": "/v1/places/kl6wogrg/nearby",
       "status": 200,
       "about": "Places nearby",
       "file": "place-recent-closure-nearby.json"
     },
     {
       "name": "place-recent-closure-similar",
-      "url": "/v1/places/k5tbma56/similar",
+      "url": "/v1/places/kl6wogrg/similar",
       "status": 200,
       "about": "Similar places",
       "file": "place-recent-closure-similar.json"
+    },
+    {
+      "name": "place-unlisted",
+      "url": "/v1/places/kzlclibk",
+      "status": 200,
+      "about": "Place page: unlisted",
+      "file": "place-unlisted.json"
+    },
+    {
+      "name": "place-unlisted-inspections",
+      "url": "/v1/places/kzlclibk/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-unlisted-inspections.json"
+    },
+    {
+      "name": "place-unlisted-nearby",
+      "url": "/v1/places/kzlclibk/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-unlisted-nearby.json"
+    },
+    {
+      "name": "place-unlisted-similar",
+      "url": "/v1/places/kzlclibk/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-unlisted-similar.json"
+    },
+    {
+      "name": "place-no-official-rating",
+      "url": "/v1/places/kd5wx6rz",
+      "status": 200,
+      "about": "Place page: no official rating",
+      "file": "place-no-official-rating.json"
+    },
+    {
+      "name": "place-no-official-rating-inspections",
+      "url": "/v1/places/kd5wx6rz/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-no-official-rating-inspections.json"
+    },
+    {
+      "name": "place-no-official-rating-nearby",
+      "url": "/v1/places/kd5wx6rz/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-no-official-rating-nearby.json"
+    },
+    {
+      "name": "place-no-official-rating-similar",
+      "url": "/v1/places/kd5wx6rz/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-no-official-rating-similar.json"
     },
     {
       "name": "error-not-found",

@@ -13,6 +13,11 @@
       "lng": -122.316662,
       "source": "census"
     },
+    "jurisdiction": {
+      "slug": "us-wa-king",
+      "name": "King County, Washington",
+      "short_name": "King County"
+    },
     "type": "restaurant",
     "klybite": {
       "tier": "A",
@@ -48,11 +53,11 @@
       "percentile": 46,
       "percentile_scope": "rated places in the same jurisdiction, last 24 months",
       "method_version": "kly-wa-v1",
-      "as_of": "2026-11-25"
+      "as_of": "2026-12-16"
     },
     "trend": {
       "direction": "steady",
-      "compared_to": "2025-11-25",
+      "compared_to": "2025-12-16",
       "history": [
         {
           "as_of": "2024-03-28",
@@ -75,7 +80,7 @@
           "metric": 2.5
         },
         {
-          "as_of": "2026-11-25",
+          "as_of": "2026-12-16",
           "tier": "A",
           "metric": 2.5
         }
@@ -93,13 +98,13 @@
     },
     "local_context": {
       "radius_m": 500,
-      "places": 67,
-      "rated": 54,
-      "avg_metric": 6.38,
+      "places": 66,
+      "rated": 53,
+      "avg_metric": 6.47,
       "tier_counts": {
-        "A": 38,
-        "B": 8,
-        "C": 8,
+        "A": 37,
+        "B": 7,
+        "C": 9,
         "D": 0,
         "NEW": 13,
         "UNRATED": 0
@@ -110,8 +115,8 @@
       "slug": "us-wa-king-socrata-r878",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-      "last_success_at": "2026-11-26T02:35:56.723848Z",
-      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "last_success_at": "2026-12-16T22:19:54.054316Z",
+      "last_source_data_at": "2026-12-16T15:15:41Z",
       "stale": false,
       "stale_reason": null
     },
@@ -123,7 +128,7 @@
     }
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

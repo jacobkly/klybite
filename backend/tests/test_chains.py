@@ -149,7 +149,7 @@ async def test_chain_endpoint(api, starbucks):
     assert r.status_code == 200
     d = r.json()["data"]
     assert d["name"] == "Starbucks" and d["match"] == "curated"
-    assert d["jurisdiction"] == "us-wa-king" and d["other_jurisdictions"] == []
+    assert d["jurisdiction"]["slug"] == "us-wa-king" and d["other_jurisdictions"] == []
     assert d["locations"] == 4 and d["rated_locations"] == 3
     assert d["tier_counts"] == {"A": 2, "B": 0, "C": 0, "D": 1, "NEW": 1, "UNRATED": 0}
     assert d["best"][0]["id"] == starbucks[OLD_FIFTH]

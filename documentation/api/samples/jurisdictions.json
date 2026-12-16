@@ -3,6 +3,7 @@
     {
       "slug": "us-wa-king",
       "name": "King County, Washington",
+      "short_name": "King County",
       "country_code": "US",
       "timezone": "America/Los_Angeles",
       "rating_system": {
@@ -48,23 +49,24 @@
         ],
         "source_url": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/inspection-rating-system/rating-system"
       },
-      "places": 12463,
-      "rated_places": 10146,
+      "places": 12535,
+      "rated_places": 10490,
       "strictness": {
         "window": "24 months",
-        "routine_inspections": 30457,
-        "avg_violations": 0.97,
-        "avg_critical_violations": 0.46,
-        "avg_red_points": 4.75,
-        "share_zero_red": 0.7
+        "routine_inspections": 31081,
+        "avg_violations": 0.98,
+        "avg_critical_violations": 0.47,
+        "avg_red_points": 4.79,
+        "share_zero_red": 0.698
       },
+      "publishes_closures": true,
       "sources": [
         {
           "slug": "us-wa-king-socrata-r878",
           "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
           "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-          "last_success_at": "2026-11-26T02:35:56.723848Z",
-          "last_source_data_at": "2026-11-25T15:16:32Z",
+          "last_success_at": "2026-12-16T22:19:54.054316Z",
+          "last_source_data_at": "2026-12-16T15:15:41Z",
           "stale": false,
           "stale_reason": null
         },
@@ -72,8 +74,38 @@
           "slug": "us-wa-king-socrata-vbyt",
           "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain.",
           "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspections-spatial-/vbyt-shxd",
-          "last_success_at": "2026-11-26T02:36:33.338470Z",
+          "last_success_at": "2026-12-16T21:15:22.289095Z",
           "last_source_data_at": "2026-07-15T08:10:07Z",
+          "stale": false,
+          "stale_reason": null
+        }
+      ]
+    },
+    {
+      "slug": "us-wa-snohomish",
+      "name": "Snohomish County, Washington",
+      "short_name": "Snohomish County",
+      "country_code": "US",
+      "timezone": "America/Los_Angeles",
+      "rating_system": null,
+      "places": 75,
+      "rated_places": 52,
+      "strictness": {
+        "window": "24 months",
+        "routine_inspections": 172,
+        "avg_violations": 0.74,
+        "avg_critical_violations": 0.58,
+        "avg_red_points": 7.3,
+        "share_zero_red": 0.651
+      },
+      "publishes_closures": false,
+      "sources": [
+        {
+          "slug": "us-wa-snohomish-envision",
+          "attribution_text": "Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com).",
+          "url": "https://snohomishonline.envisionconnect.com",
+          "last_success_at": "2026-12-16T23:28:42.590228Z",
+          "last_source_data_at": "2026-12-04T08:00:00Z",
           "stale": false,
           "stale_reason": null
         }
@@ -81,8 +113,8 @@
     }
   ],
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
-    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain. / Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com)."
   }
 }

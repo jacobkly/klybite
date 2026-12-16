@@ -1,29 +1,34 @@
 {
   "data": {
-    "id": "k5tbma56",
-    "name": "JERSEY MIKE'S",
-    "display_name": "Jersey Mike's",
+    "id": "kl6wogrg",
+    "name": "BB'S TERIYAKI GRILL",
+    "display_name": "Bb's Teriyaki Grill",
     "address": {
-      "line1": "17309 SE 270th PL, A119",
-      "city": "Covington",
-      "zip": "98042"
+      "line1": "210 WESTLAKE AVE N",
+      "city": "Seattle",
+      "zip": "98109"
     },
     "location": {
-      "lat": 47.359313,
-      "lng": -122.111388,
+      "lat": 47.619868,
+      "lng": -122.338391,
       "source": "census"
+    },
+    "jurisdiction": {
+      "slug": "us-wa-king",
+      "name": "King County, Washington",
+      "short_name": "King County"
     },
     "type": "restaurant",
     "klybite": {
       "tier": "D",
-      "percentile": 24
+      "percentile": 9
     },
     "native": {
       "label": "Needs To Improve",
       "rank": 4
     },
-    "first_inspection_date": "2025-09-23",
-    "last_inspection_date": "2026-11-23",
+    "first_inspection_date": "2019-12-12",
+    "last_inspection_date": "2026-12-02",
     "distance_m": null,
     "risk_level": "high",
     "seating": "13-50",
@@ -35,68 +40,83 @@
       "label": "Needs To Improve",
       "rank": 4,
       "origin": "published",
-      "as_of": "2026-11-25",
+      "as_of": "2026-12-16",
       "reproduced": "Needs To Improve"
     },
     "klybite_rating": {
       "tier": "D",
-      "metric": 6.67,
+      "metric": 16.25,
       "metric_label": "avg red points",
-      "inspections_used": 3,
-      "confidence": "medium",
+      "inspections_used": 4,
+      "confidence": "high",
       "override_reason": "recent_closure",
-      "percentile": 24,
+      "percentile": 9,
       "percentile_scope": "rated places in the same jurisdiction, last 24 months",
       "method_version": "kly-wa-v1",
-      "as_of": "2026-11-25"
+      "as_of": "2026-12-16"
     },
     "trend": {
-      "direction": "not_enough_data",
-      "compared_to": "2025-11-25",
+      "direction": "declining",
+      "compared_to": "2025-12-16",
       "history": [
         {
-          "as_of": "2025-09-23",
-          "tier": "NEW",
-          "metric": null
-        },
-        {
-          "as_of": "2026-11-18",
+          "as_of": "2024-05-29",
           "tier": "A",
           "metric": 5.0
         },
         {
-          "as_of": "2026-11-23",
-          "tier": "D",
-          "metric": 6.67
+          "as_of": "2024-10-29",
+          "tier": "B",
+          "metric": 8.75
         },
         {
-          "as_of": "2026-11-25",
+          "as_of": "2025-01-31",
+          "tier": "B",
+          "metric": 6.25
+        },
+        {
+          "as_of": "2025-11-04",
+          "tier": "B",
+          "metric": 6.25
+        },
+        {
+          "as_of": "2026-03-25",
+          "tier": "B",
+          "metric": 13.75
+        },
+        {
+          "as_of": "2026-12-02",
           "tier": "D",
-          "metric": 6.67
+          "metric": 16.25
+        },
+        {
+          "as_of": "2026-12-16",
+          "tier": "D",
+          "metric": 16.25
         }
       ]
     },
     "counts": {
-      "inspections": 3,
-      "routine": 3,
+      "inspections": 13,
+      "routine": 13,
       "closures": 1
     },
     "chain": null,
     "area": {
-      "zip": "98042",
-      "city": "Covington"
+      "zip": "98109",
+      "city": "Seattle"
     },
     "local_context": {
       "radius_m": 500,
-      "places": 42,
-      "rated": 38,
-      "avg_metric": 6.51,
+      "places": 165,
+      "rated": 145,
+      "avg_metric": 4.35,
       "tier_counts": {
-        "A": 27,
-        "B": 6,
-        "C": 4,
+        "A": 112,
+        "B": 22,
+        "C": 10,
         "D": 1,
-        "NEW": 4,
+        "NEW": 20,
         "UNRATED": 0
       },
       "enough_data": true
@@ -105,20 +125,20 @@
       "slug": "us-wa-king-socrata-r878",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-      "last_success_at": "2026-11-26T02:35:56.723848Z",
-      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "last_success_at": "2026-12-16T22:19:54.054316Z",
+      "last_source_data_at": "2026-12-16T15:15:41Z",
       "stale": false,
       "stale_reason": null
     },
     "links": {
-      "share": "https://klybite.com/r/k5tbma56",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.359313,-122.111388",
-      "apple_maps": "https://maps.apple.com/directions?destination=47.359313,-122.111388",
+      "share": "https://klybite.com/r/kl6wogrg",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.619868,-122.338391",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.619868,-122.338391",
       "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
     }
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

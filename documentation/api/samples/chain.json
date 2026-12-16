@@ -3,19 +3,23 @@
     "id": "safeway",
     "name": "Safeway",
     "match": "curated",
-    "jurisdiction": "us-wa-king",
+    "jurisdiction": {
+      "slug": "us-wa-king",
+      "name": "King County, Washington",
+      "short_name": "King County"
+    },
     "locations": 291,
-    "rated_locations": 284,
+    "rated_locations": 290,
     "tier_counts": {
-      "A": 248,
-      "B": 26,
-      "C": 10,
+      "A": 254,
+      "B": 24,
+      "C": 12,
       "D": 0,
-      "NEW": 7,
+      "NEW": 1,
       "UNRATED": 0
     },
     "avg_metric": 2.4,
-    "chain_percentile": 50,
+    "chain_percentile": 53,
     "other_jurisdictions": [],
     "best": [
       {
@@ -31,6 +35,11 @@
           "lat": 47.486997,
           "lng": -121.792717,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "grocery",
         "klybite": {
@@ -59,6 +68,11 @@
           "lng": -122.268554,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "bakery",
         "klybite": {
           "tier": "A",
@@ -85,6 +99,11 @@
           "lat": 47.415532,
           "lng": -122.196961,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "bakery",
         "klybite": {
@@ -115,6 +134,11 @@
           "lng": -122.081182,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "C",
@@ -141,6 +165,11 @@
           "lat": 47.540446,
           "lng": -122.019182,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -169,6 +198,11 @@
           "lng": -122.345124,
           "source": "census"
         },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
         "type": "restaurant",
         "klybite": {
           "tier": "C",
@@ -185,7 +219,7 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

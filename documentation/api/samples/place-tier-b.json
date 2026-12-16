@@ -13,6 +13,11 @@
       "lng": -122.323673,
       "source": "census"
     },
+    "jurisdiction": {
+      "slug": "us-wa-king",
+      "name": "King County, Washington",
+      "short_name": "King County"
+    },
     "type": "restaurant",
     "klybite": {
       "tier": "B",
@@ -98,15 +103,15 @@
     },
     "local_context": {
       "radius_m": 500,
-      "places": 110,
-      "rated": 94,
-      "avg_metric": 11.46,
+      "places": 114,
+      "rated": 93,
+      "avg_metric": 11.81,
       "tier_counts": {
-        "A": 47,
-        "B": 19,
-        "C": 24,
-        "D": 4,
-        "NEW": 16,
+        "A": 43,
+        "B": 22,
+        "C": 23,
+        "D": 5,
+        "NEW": 21,
         "UNRATED": 0
       },
       "enough_data": true
@@ -115,8 +120,8 @@
       "slug": "us-wa-king-socrata-r878",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-      "last_success_at": "2026-11-26T02:35:56.723848Z",
-      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "last_success_at": "2026-12-16T22:19:54.054316Z",
+      "last_source_data_at": "2026-12-16T15:15:41Z",
       "stale": false,
       "stale_reason": null
     },
@@ -128,7 +133,7 @@
     }
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

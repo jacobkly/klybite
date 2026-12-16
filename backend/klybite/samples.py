@@ -6,7 +6,8 @@ running API.
 
 Samples go through the app itself, for a list of URLs picked to cover every response
 shape: a place of each tier, one with no map location, a food truck, a chain location,
-one with a recent closure, plus the lists, map layers, areas and errors. index.json maps
+one with a recent closure, one in a county that publishes no closures or official rating,
+plus the lists, map layers, areas and errors. index.json maps
 each URL to its file. Picks are made the same way on every run, so a rebuild only
 changes what the data changed.
 
@@ -29,7 +30,8 @@ import httpx
 from klybite import export
 
 OUT = Path(__file__).resolve().parents[2] / "documentation" / "api"
-JURISDICTION = "us-wa-king"
+JURISDICTION = "us-wa-king"  # where the places come from
+NO_OFFICIAL_RATING = "us-wa-snohomish"  # one more place comes from here, if it's loaded
 PRETTY_UP_TO = 50_000  # bigger files (pins, boundaries) are written compact
 # When a response was made. Set to the capture day, so a rebuild only shows data changes.
 FROZEN = ("generated_at", "checked_at")
@@ -131,6 +133,18 @@ async def _places(conn: asyncpg.Connection, jid) -> dict[str, str]:
         )
         if pid is not None:
             picks[name] = pid
+    pid = await conn.fetchval(
+        f"""
+        select e.public_id from establishment e join jurisdiction j on j.id = e.jurisdiction_id
+        where j.slug = $1 and e.status = 'active' and {mapped} and exists (
+          select 1 from klybite_rating k
+          where k.establishment_id = e.id and k.is_current and k.tier = any('{{A,B,C,D}}'))
+        order by {most}, e.public_id limit 1
+        """,
+        NO_OFFICIAL_RATING,
+    )
+    if pid is not None:
+        picks["no-official-rating"] = pid
     return picks
 
 
@@ -161,8 +175,8 @@ async def _urls(conn: asyncpg.Connection, j: str) -> list[tuple[str, str, int, s
     urls = [
         ("jurisdictions", "/v1/jurisdictions", 200, "Every jurisdiction Klybite covers"),
         ("status", "/v1/status", 200, "Freshness of every source"),
-        ("pins", f"/v1/pins/{j}", 200, "Every map pin, as columns and rows"),
-        ("feeds", f"/v1/feeds?{q}", 200, "Recently inspected, recent closures, most improved"),
+        ("pins", "/v1/pins", 200, "Every map pin, as columns and rows"),
+        ("feeds", "/v1/feeds", 200, "Recently inspected, recent closures, most improved"),
         ("facets", f"/v1/facets?{q}", 200, "Counts for every filter"),
         ("grid", f"/v1/grid?{q}", 200, "Hex grid for the zoomed out map"),
         ("search", "/v1/search?q=pho", 200, "Name search"),

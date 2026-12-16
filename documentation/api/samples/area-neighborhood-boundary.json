@@ -1026,20 +1026,20 @@
     "source_url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/nma_nhoods_sub/FeatureServer/0",
     "source_id": "Central Business District",
     "vintage": "Neighborhood Map Atlas",
-    "places": 310,
-    "rated": 267,
-    "avg_metric": 4.59,
+    "places": 314,
+    "rated": 270,
+    "avg_metric": 4.46,
     "tier_counts": {
-      "A": 209,
-      "B": 35,
-      "C": 22,
+      "A": 211,
+      "B": 37,
+      "C": 21,
       "D": 1,
-      "NEW": 43,
+      "NEW": 44,
       "UNRATED": 0
     }
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "City of Seattle GIS / Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

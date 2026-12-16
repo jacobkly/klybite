@@ -2,45 +2,119 @@
   "data": {
     "same_type_nearby": [
       {
-        "id": "kjagf56f",
-        "name": "Raising Cane's #1110",
-        "display_name": "Raising Cane's #1110",
+        "id": "kwi3oq5d",
+        "name": "K STREET KBBQ",
+        "display_name": "K Street Kbbq",
         "address": {
-          "line1": "4345 UNIVERSITY WAY NE",
-          "city": "Seattle",
-          "zip": "98105"
+          "line1": "7430 164TH AVE NE, B103",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.660662,
-          "lng": -122.313232,
+          "lat": 47.670996,
+          "lng": -122.121393,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
-          "tier": "NEW",
-          "percentile": null
+          "tier": "A",
+          "percentile": 46
         },
         "native": {
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2026-03-25",
-        "last_inspection_date": "2026-03-25",
-        "distance_m": 1
+        "first_inspection_date": "2023-01-19",
+        "last_inspection_date": "2026-11-09",
+        "distance_m": 0
       },
       {
-        "id": "kjtq7icv",
-        "name": "JUST POKE",
-        "display_name": "Just Poke",
+        "id": "kzvd7igs",
+        "name": "FROGLEGS COOKING SCHOOL",
+        "display_name": "Froglegs Cooking School",
         "address": {
-          "line1": "4339 UNIVERSITY WAY NE",
-          "city": "Seattle",
-          "zip": "98105"
+          "line1": "7430 164TH AVE NE, B240",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.66064,
-          "lng": -122.313232,
+          "lat": 47.670996,
+          "lng": -122.121393,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2023-12-27",
+        "last_inspection_date": "2026-10-14",
+        "distance_m": 0
+      },
+      {
+        "id": "ku3aw7tx",
+        "name": "SEATTLE MARRIOTT REDMOND",
+        "display_name": "Seattle Marriott Redmond",
+        "address": {
+          "line1": "7401 164TH AVE NE",
+          "city": "Redmond",
+          "zip": "98052"
+        },
+        "location": {
+          "lat": 47.670787,
+          "lng": -122.121564,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "B",
+          "percentile": 10
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2018-04-27",
+        "last_inspection_date": "2026-06-30",
+        "distance_m": 27
+      },
+      {
+        "id": "kgthwmop",
+        "name": "KITANDA ACAI & ESPRESSO",
+        "display_name": "Kitanda Acai & Espresso",
+        "address": {
+          "line1": "16349 NE 74TH ST",
+          "city": "Redmond",
+          "zip": "98052"
+        },
+        "location": {
+          "lat": 47.670673,
+          "lng": -122.122148,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -51,23 +125,28 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2024-11-15",
-        "last_inspection_date": "2026-09-30",
-        "distance_m": 2
+        "first_inspection_date": "2013-11-13",
+        "last_inspection_date": "2026-10-14",
+        "distance_m": 67
       },
       {
-        "id": "kn6uzqzt",
-        "name": "SHAWARMA KING",
-        "display_name": "Shawarma King",
+        "id": "kdnfik6c",
+        "name": "FLATSTICK PUB",
+        "display_name": "Flatstick Pub",
         "address": {
-          "line1": "4337 UNIVERSITY WAY NE",
-          "city": "Seattle",
-          "zip": "98105"
+          "line1": "7530 164TH AVE NE, A108",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.660633,
-          "lng": -122.313232,
+          "lat": 47.671693,
+          "lng": -122.121389,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -78,79 +157,30 @@
           "label": "Good",
           "rank": 2
         },
-        "first_inspection_date": "2014-05-28",
-        "last_inspection_date": "2026-05-12",
-        "distance_m": 2
-      },
-      {
-        "id": "kixu2xlj",
-        "name": "EARL'S ON THE AVE",
-        "display_name": "Earl's on the Ave",
-        "address": {
-          "line1": "4333 UNIVERSITY WAY NE",
-          "city": "Seattle",
-          "zip": "98105"
-        },
-        "location": {
-          "lat": 47.660619,
-          "lng": -122.313233,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2006-02-23",
-        "last_inspection_date": "2026-05-21",
-        "distance_m": 4
-      },
-      {
-        "id": "k22ikwz5",
-        "name": "BOON BOONA COFFEE",
-        "display_name": "Boon Boona Coffee",
-        "address": {
-          "line1": "4326 UNIVERSITY WAY NE",
-          "city": "Seattle",
-          "zip": "98105"
-        },
-        "location": {
-          "lat": 47.660474,
-          "lng": -122.313067,
-          "source": "census"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2023-02-28",
-        "last_inspection_date": "2026-05-26",
-        "distance_m": 24
+        "first_inspection_date": "2023-05-18",
+        "last_inspection_date": "2026-11-17",
+        "distance_m": 78
       }
     ],
     "better_nearby": [
       {
-        "id": "kixu2xlj",
-        "name": "EARL'S ON THE AVE",
-        "display_name": "Earl's on the Ave",
+        "id": "kzvd7igs",
+        "name": "FROGLEGS COOKING SCHOOL",
+        "display_name": "Froglegs Cooking School",
         "address": {
-          "line1": "4333 UNIVERSITY WAY NE",
-          "city": "Seattle",
-          "zip": "98105"
+          "line1": "7430 164TH AVE NE, B240",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.660619,
-          "lng": -122.313233,
+          "lat": 47.670996,
+          "lng": -122.121393,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -161,23 +191,28 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2006-02-23",
-        "last_inspection_date": "2026-05-21",
-        "distance_m": 4
+        "first_inspection_date": "2023-12-27",
+        "last_inspection_date": "2026-10-14",
+        "distance_m": 0
       },
       {
-        "id": "k22ikwz5",
-        "name": "BOON BOONA COFFEE",
-        "display_name": "Boon Boona Coffee",
+        "id": "k2yqxuyl",
+        "name": "PINKABELLA CUPCAKES - REDMOND",
+        "display_name": "Pinkabella Cupcakes - Redmond",
         "address": {
-          "line1": "4326 UNIVERSITY WAY NE",
-          "city": "Seattle",
-          "zip": "98105"
+          "line1": "7330 164th AVE NE",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.660474,
-          "lng": -122.313067,
+          "lat": 47.670051,
+          "lng": -122.121397,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -188,23 +223,28 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2023-02-28",
-        "last_inspection_date": "2026-05-26",
-        "distance_m": 24
+        "first_inspection_date": "2009-11-09",
+        "last_inspection_date": "2026-02-23",
+        "distance_m": 105
       },
       {
-        "id": "kw5mkngo",
-        "name": "Seattle Best Tea",
-        "display_name": "Seattle Best Tea",
+        "id": "k6xkotyy",
+        "name": "MIDNIGHT COOKIE CO",
+        "display_name": "Midnight Cookie Co",
         "address": {
-          "line1": "4505 University WAY NE",
-          "city": "Seattle",
-          "zip": "98105"
+          "line1": "7330 164TH AVE NE, E100",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.661427,
-          "lng": -122.313214,
+          "lat": 47.670051,
+          "lng": -122.121397,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -215,23 +255,28 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2023-12-15",
-        "last_inspection_date": "2026-04-02",
-        "distance_m": 86
+        "first_inspection_date": "2023-07-07",
+        "last_inspection_date": "2026-01-13",
+        "distance_m": 105
       },
       {
-        "id": "kqeqpvmg",
-        "name": "SWEET ALCHEMY ICE CREAMERY",
-        "display_name": "Sweet Alchemy Ice Creamery",
+        "id": "kmw6ihdb",
+        "name": "FRENCH BAKERY, THE - REDMOND",
+        "display_name": "French Bakery, the - Redmond",
         "address": {
-          "line1": "4301 UNIVERSITY WAY NE",
-          "city": "Seattle",
-          "zip": "98105"
+          "line1": "7330 164TH AVE NE, E110A",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.659851,
-          "lng": -122.313254,
+          "lat": 47.670051,
+          "lng": -122.121397,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -242,23 +287,28 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2006-07-05",
-        "last_inspection_date": "2026-07-09",
-        "distance_m": 89
+        "first_inspection_date": "2026-02-23",
+        "last_inspection_date": "2026-11-25",
+        "distance_m": 105
       },
       {
-        "id": "keagvlap",
-        "name": "LEON COFFEE HOUSE",
-        "display_name": "Leon Coffee House",
+        "id": "klf3455s",
+        "name": "Dave's Hot Chicken",
+        "display_name": "Dave's Hot Chicken",
         "address": {
-          "line1": "1309 NE 45TH ST",
-          "city": "Seattle",
-          "zip": "98105"
+          "line1": "16502 Cleveland ST",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.661217,
-          "lng": -122.314122,
+          "lat": 47.672473,
+          "lng": -122.120192,
           "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
         },
         "type": "restaurant",
         "klybite": {
@@ -269,14 +319,14 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2023-03-01",
-        "last_inspection_date": "2026-11-17",
-        "distance_m": 91
+        "first_inspection_date": "2025-11-21",
+        "last_inspection_date": "2026-05-07",
+        "distance_m": 187
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

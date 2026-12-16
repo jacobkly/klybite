@@ -4,15 +4,19 @@
       "id": "safeway",
       "name": "Safeway",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 291,
-      "rated_locations": 284,
+      "rated_locations": 290,
       "tier_counts": {
-        "A": 248,
-        "B": 26,
-        "C": 10,
+        "A": 254,
+        "B": 24,
+        "C": 12,
         "D": 0,
-        "NEW": 7,
+        "NEW": 1,
         "UNRATED": 0
       },
       "avg_metric": 2.4
@@ -21,15 +25,19 @@
       "id": "qfc",
       "name": "QFC",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 212,
-      "rated_locations": 203,
+      "rated_locations": 211,
       "tier_counts": {
-        "A": 194,
+        "A": 202,
         "B": 9,
         "C": 0,
         "D": 0,
-        "NEW": 9,
+        "NEW": 1,
         "UNRATED": 0
       },
       "avg_metric": 1.0
@@ -38,15 +46,19 @@
       "id": "starbucks",
       "name": "Starbucks",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 133,
-      "rated_locations": 118,
+      "rated_locations": 123,
       "tier_counts": {
-        "A": 118,
+        "A": 123,
         "B": 0,
         "C": 0,
         "D": 0,
-        "NEW": 15,
+        "NEW": 10,
         "UNRATED": 0
       },
       "avg_metric": 0.7
@@ -55,15 +67,19 @@
       "id": "subway",
       "name": "Subway",
       "match": "name",
-      "jurisdiction": "us-wa-king",
-      "locations": 100,
-      "rated_locations": 87,
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 101,
+      "rated_locations": 89,
       "tier_counts": {
-        "A": 54,
-        "B": 20,
+        "A": 55,
+        "B": 22,
         "C": 12,
-        "D": 1,
-        "NEW": 13,
+        "D": 0,
+        "NEW": 12,
         "UNRATED": 0
       },
       "avg_metric": 6.2
@@ -72,15 +88,19 @@
       "id": "canteen",
       "name": "Canteen",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
-      "locations": 90,
-      "rated_locations": 53,
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 92,
+      "rated_locations": 66,
       "tier_counts": {
-        "A": 53,
+        "A": 66,
         "B": 0,
         "C": 0,
         "D": 0,
-        "NEW": 37,
+        "NEW": 26,
         "UNRATED": 0
       },
       "avg_metric": 0.1
@@ -89,66 +109,82 @@
       "id": "7-eleven",
       "name": "7-Eleven",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
-      "locations": 86,
-      "rated_locations": 80,
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 84,
+      "rated_locations": 79,
       "tier_counts": {
-        "A": 39,
-        "B": 22,
-        "C": 19,
+        "A": 40,
+        "B": 23,
+        "C": 16,
         "D": 0,
-        "NEW": 6,
+        "NEW": 5,
         "UNRATED": 0
       },
-      "avg_metric": 8.9
+      "avg_metric": 8.3
     },
     {
       "id": "fred-meyer",
       "name": "Fred Meyer",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
-      "locations": 82,
-      "rated_locations": 78,
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 80,
+      "rated_locations": 79,
       "tier_counts": {
-        "A": 75,
-        "B": 1,
-        "C": 2,
+        "A": 76,
+        "B": 2,
+        "C": 1,
         "D": 0,
-        "NEW": 4,
+        "NEW": 1,
         "UNRATED": 0
       },
-      "avg_metric": 1.2
+      "avg_metric": 1.1
     },
     {
       "id": "afc-sushi",
       "name": "AFC Sushi",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 64,
-      "rated_locations": 60,
+      "rated_locations": 61,
       "tier_counts": {
-        "A": 53,
-        "B": 5,
-        "C": 2,
+        "A": 54,
+        "B": 6,
+        "C": 1,
         "D": 0,
-        "NEW": 4,
+        "NEW": 3,
         "UNRATED": 0
       },
-      "avg_metric": 2.3
+      "avg_metric": 2.2
     },
     {
       "id": "mcdonalds",
       "name": "McDonald's",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
-      "locations": 59,
-      "rated_locations": 54,
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 58,
+      "rated_locations": 52,
       "tier_counts": {
-        "A": 50,
+        "A": 48,
         "B": 4,
         "C": 0,
         "D": 0,
-        "NEW": 5,
+        "NEW": 6,
         "UNRATED": 0
       },
       "avg_metric": 1.5
@@ -157,7 +193,11 @@
       "id": "inreach",
       "name": "InReach",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 51,
       "rated_locations": 0,
       "tier_counts": {
@@ -174,24 +214,53 @@
       "id": "costco",
       "name": "Costco",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 50,
-      "rated_locations": 42,
+      "rated_locations": 46,
       "tier_counts": {
-        "A": 39,
-        "B": 3,
+        "A": 44,
+        "B": 2,
         "C": 0,
         "D": 0,
-        "NEW": 8,
+        "NEW": 4,
         "UNRATED": 0
       },
-      "avg_metric": 0.9
+      "avg_metric": 0.7
+    },
+    {
+      "id": "pcc-community-markets",
+      "name": "PCC Community Markets",
+      "match": "curated",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 46,
+      "rated_locations": 41,
+      "tier_counts": {
+        "A": 40,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "NEW": 5,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.8
     },
     {
       "id": "whole-foods-market",
       "name": "Whole Foods Market",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 43,
       "rated_locations": 43,
       "tier_counts": {
@@ -205,44 +274,35 @@
       "avg_metric": 0.8
     },
     {
-      "id": "pcc-community-markets",
-      "name": "PCC Community Markets",
-      "match": "curated",
-      "jurisdiction": "us-wa-king",
-      "locations": 42,
-      "rated_locations": 41,
-      "tier_counts": {
-        "A": 40,
-        "B": 1,
-        "C": 0,
-        "D": 0,
-        "NEW": 1,
-        "UNRATED": 0
-      },
-      "avg_metric": 0.8
-    },
-    {
       "id": "dominos",
       "name": "Domino's",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 39,
-      "rated_locations": 30,
+      "rated_locations": 32,
       "tier_counts": {
         "A": 27,
-        "B": 3,
-        "C": 0,
+        "B": 4,
+        "C": 1,
         "D": 0,
-        "NEW": 9,
+        "NEW": 7,
         "UNRATED": 0
       },
-      "avg_metric": 2.2
+      "avg_metric": 2.8
     },
     {
       "id": "metropolitan-market",
       "name": "Metropolitan Market",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 37,
       "rated_locations": 37,
       "tier_counts": {
@@ -259,32 +319,40 @@
       "id": "yummi-sushi",
       "name": "Yummi Sushi",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 35,
-      "rated_locations": 34,
+      "rated_locations": 35,
       "tier_counts": {
         "A": 31,
-        "B": 3,
+        "B": 4,
         "C": 0,
         "D": 0,
-        "NEW": 1,
+        "NEW": 0,
         "UNRATED": 0
       },
-      "avg_metric": 1.3
+      "avg_metric": 1.6
     },
     {
       "id": "walgreens",
       "name": "Walgreens",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 34,
-      "rated_locations": 27,
+      "rated_locations": 30,
       "tier_counts": {
-        "A": 26,
+        "A": 29,
         "B": 1,
         "C": 0,
         "D": 0,
-        "NEW": 7,
+        "NEW": 4,
         "UNRATED": 0
       },
       "avg_metric": 1.3
@@ -293,49 +361,82 @@
       "id": "jack-in-the-box",
       "name": "Jack in the Box",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 32,
-      "rated_locations": 31,
+      "rated_locations": 32,
       "tier_counts": {
         "A": 23,
-        "B": 7,
+        "B": 8,
         "C": 1,
         "D": 0,
-        "NEW": 1,
+        "NEW": 0,
         "UNRATED": 0
       },
-      "avg_metric": 4.0
+      "avg_metric": 3.9
     },
     {
       "id": "taco-time",
       "name": "Taco Time",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 31,
-      "rated_locations": 30,
+      "rated_locations": 31,
       "tier_counts": {
-        "A": 27,
+        "A": 28,
         "B": 3,
         "C": 0,
         "D": 0,
-        "NEW": 1,
+        "NEW": 0,
         "UNRATED": 0
       },
       "avg_metric": 1.3
     },
     {
+      "id": "sodexo",
+      "name": "Sodexo",
+      "match": "curated",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 30,
+      "rated_locations": 5,
+      "tier_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 25,
+        "UNRATED": 0
+      },
+      "avg_metric": 4.3
+    },
+    {
       "id": "chipotle",
       "name": "Chipotle",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 29,
-      "rated_locations": 25,
+      "rated_locations": 26,
       "tier_counts": {
-        "A": 21,
-        "B": 4,
-        "C": 0,
+        "A": 22,
+        "B": 3,
+        "C": 1,
         "D": 0,
-        "NEW": 4,
+        "NEW": 3,
         "UNRATED": 0
       },
       "avg_metric": 2.1
@@ -344,15 +445,19 @@
       "id": "papa-murphys",
       "name": "Papa Murphy's",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 27,
-      "rated_locations": 22,
+      "rated_locations": 24,
       "tier_counts": {
-        "A": 20,
+        "A": 22,
         "B": 2,
         "C": 0,
         "D": 0,
-        "NEW": 5,
+        "NEW": 3,
         "UNRATED": 0
       },
       "avg_metric": 1.6
@@ -361,32 +466,40 @@
       "id": "jimmy-johns",
       "name": "Jimmy John's",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 25,
-      "rated_locations": 22,
+      "rated_locations": 24,
       "tier_counts": {
-        "A": 21,
+        "A": 23,
         "B": 0,
         "C": 1,
         "D": 0,
-        "NEW": 3,
+        "NEW": 1,
         "UNRATED": 0
       },
-      "avg_metric": 1.7
+      "avg_metric": 1.6
     },
     {
       "id": "supreme-produce",
       "name": "Supreme Produce",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 25,
-      "rated_locations": 12,
+      "rated_locations": 13,
       "tier_counts": {
-        "A": 12,
+        "A": 13,
         "B": 0,
         "C": 0,
         "D": 0,
-        "NEW": 13,
+        "NEW": 12,
         "UNRATED": 0
       },
       "avg_metric": 0.8
@@ -395,7 +508,11 @@
       "id": "taco-bell",
       "name": "Taco Bell",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 25,
       "rated_locations": 24,
       "tier_counts": {
@@ -409,18 +526,43 @@
       "avg_metric": 1.0
     },
     {
+      "id": "cvs",
+      "name": "CVS",
+      "match": "curated",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 24,
+      "rated_locations": 10,
+      "tier_counts": {
+        "A": 10,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 14,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.5
+    },
+    {
       "id": "dollar-tree",
       "name": "Dollar Tree",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 24,
-      "rated_locations": 21,
+      "rated_locations": 22,
       "tier_counts": {
-        "A": 20,
+        "A": 21,
         "B": 1,
         "C": 0,
         "D": 0,
-        "NEW": 3,
+        "NEW": 2,
         "UNRATED": 0
       },
       "avg_metric": 1.2
@@ -429,24 +571,32 @@
       "id": "mod-pizza",
       "name": "MOD Pizza",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 24,
       "rated_locations": 24,
       "tier_counts": {
-        "A": 22,
-        "B": 2,
+        "A": 21,
+        "B": 3,
         "C": 0,
         "D": 0,
         "NEW": 0,
         "UNRATED": 0
       },
-      "avg_metric": 1.9
+      "avg_metric": 2.0
     },
     {
       "id": "albertsons",
       "name": "Albertsons",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 23,
       "rated_locations": 18,
       "tier_counts": {
@@ -463,109 +613,116 @@
       "id": "pagliacci-pizza",
       "name": "Pagliacci Pizza",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 22,
-      "rated_locations": 21,
+      "rated_locations": 22,
       "tier_counts": {
-        "A": 19,
+        "A": 20,
         "B": 2,
         "C": 0,
         "D": 0,
-        "NEW": 1,
+        "NEW": 0,
         "UNRATED": 0
       },
       "avg_metric": 1.3
     },
     {
-      "id": "cvs",
-      "name": "CVS",
-      "match": "curated",
-      "jurisdiction": "us-wa-king",
-      "locations": 21,
-      "rated_locations": 8,
-      "tier_counts": {
-        "A": 8,
-        "B": 0,
-        "C": 0,
-        "D": 0,
-        "NEW": 13,
-        "UNRATED": 0
-      },
-      "avg_metric": 0.6
-    },
-    {
-      "id": "sodexo",
-      "name": "Sodexo",
-      "match": "curated",
-      "jurisdiction": "us-wa-king",
-      "locations": 21,
-      "rated_locations": 5,
-      "tier_counts": {
-        "A": 5,
-        "B": 0,
-        "C": 0,
-        "D": 0,
-        "NEW": 16,
-        "UNRATED": 0
-      },
-      "avg_metric": 4.3
-    },
-    {
       "id": "wendys",
       "name": "Wendy's",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 21,
+      "rated_locations": 19,
+      "tier_counts": {
+        "A": 18,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "NEW": 2,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.2
+    },
+    {
+      "id": "emerald-city-smoothie",
+      "name": "Emerald City Smoothie",
+      "match": "name",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 20,
       "rated_locations": 18,
       "tier_counts": {
         "A": 16,
         "B": 2,
         "C": 0,
         "D": 0,
-        "NEW": 3,
+        "NEW": 2,
         "UNRATED": 0
       },
-      "avg_metric": 1.6
+      "avg_metric": 2.2
     },
     {
       "id": "jacksons",
       "name": "Jacksons",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 20,
-      "rated_locations": 18,
+      "rated_locations": 19,
       "tier_counts": {
-        "A": 14,
+        "A": 15,
         "B": 3,
         "C": 1,
         "D": 0,
-        "NEW": 2,
+        "NEW": 1,
         "UNRATED": 0
       },
-      "avg_metric": 2.7
+      "avg_metric": 2.5
     },
     {
       "id": "arco-am-pm",
       "name": "Arco Am/Pm",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 19,
-      "rated_locations": 17,
+      "rated_locations": 18,
       "tier_counts": {
         "A": 14,
-        "B": 3,
+        "B": 4,
         "C": 0,
         "D": 0,
-        "NEW": 2,
+        "NEW": 1,
         "UNRATED": 0
       },
-      "avg_metric": 3.0
+      "avg_metric": 3.2
     },
     {
       "id": "burger-king",
       "name": "Burger King",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 19,
       "rated_locations": 19,
       "tier_counts": {
@@ -579,35 +736,22 @@
       "avg_metric": 3.8
     },
     {
-      "id": "emerald-city-smoothie",
-      "name": "Emerald City Smoothie",
-      "match": "name",
-      "jurisdiction": "us-wa-king",
-      "locations": 19,
-      "rated_locations": 18,
-      "tier_counts": {
-        "A": 16,
-        "B": 2,
-        "C": 0,
-        "D": 0,
-        "NEW": 1,
-        "UNRATED": 0
-      },
-      "avg_metric": 2.4
-    },
-    {
       "id": "target",
       "name": "Target",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 19,
-      "rated_locations": 17,
+      "rated_locations": 19,
       "tier_counts": {
-        "A": 17,
+        "A": 19,
         "B": 0,
         "C": 0,
         "D": 0,
-        "NEW": 2,
+        "NEW": 0,
         "UNRATED": 0
       },
       "avg_metric": 0.3
@@ -616,7 +760,11 @@
       "id": "panda-express",
       "name": "Panda Express",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 18,
       "rated_locations": 18,
       "tier_counts": {
@@ -630,10 +778,35 @@
       "avg_metric": 1.8
     },
     {
+      "id": "winco-foods",
+      "name": "Winco Foods",
+      "match": "name",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 18,
+      "rated_locations": 7,
+      "tier_counts": {
+        "A": 7,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "NEW": 11,
+        "UNRATED": 0
+      },
+      "avg_metric": 0.2
+    },
+    {
       "id": "chevron",
       "name": "Chevron",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 17,
       "rated_locations": 17,
       "tier_counts": {
@@ -650,41 +823,32 @@
       "id": "trader-joes",
       "name": "Trader Joes",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 17,
-      "rated_locations": 11,
+      "rated_locations": 13,
       "tier_counts": {
-        "A": 10,
+        "A": 12,
         "B": 1,
         "C": 0,
         "D": 0,
-        "NEW": 6,
+        "NEW": 4,
         "UNRATED": 0
       },
-      "avg_metric": 1.4
-    },
-    {
-      "id": "winco-foods",
-      "name": "Winco Foods",
-      "match": "name",
-      "jurisdiction": "us-wa-king",
-      "locations": 17,
-      "rated_locations": 6,
-      "tier_counts": {
-        "A": 6,
-        "B": 0,
-        "C": 0,
-        "D": 0,
-        "NEW": 11,
-        "UNRATED": 0
-      },
-      "avg_metric": 0.2
+      "avg_metric": 1.2
     },
     {
       "id": "h-mart",
       "name": "H Mart",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 16,
       "rated_locations": 16,
       "tier_counts": {
@@ -701,7 +865,11 @@
       "id": "just-poke",
       "name": "Just Poke",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 15,
       "rated_locations": 14,
       "tier_counts": {
@@ -718,41 +886,53 @@
       "id": "rocket",
       "name": "Rocket",
       "match": "name",
-      "jurisdiction": "us-wa-king",
-      "locations": 15,
-      "rated_locations": 12,
-      "tier_counts": {
-        "A": 9,
-        "B": 3,
-        "C": 0,
-        "D": 0,
-        "NEW": 3,
-        "UNRATED": 0
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
       },
-      "avg_metric": 4.0
-    },
-    {
-      "id": "wingstop",
-      "name": "Wingstop",
-      "match": "name",
-      "jurisdiction": "us-wa-king",
       "locations": 15,
       "rated_locations": 14,
       "tier_counts": {
-        "A": 13,
-        "B": 1,
+        "A": 10,
+        "B": 4,
         "C": 0,
         "D": 0,
         "NEW": 1,
         "UNRATED": 0
       },
-      "avg_metric": 1.5
+      "avg_metric": 3.9
+    },
+    {
+      "id": "wingstop",
+      "name": "Wingstop",
+      "match": "name",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "locations": 15,
+      "rated_locations": 15,
+      "tier_counts": {
+        "A": 14,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "NEW": 0,
+        "UNRATED": 0
+      },
+      "avg_metric": 1.4
     },
     {
       "id": "caffe-ladro",
       "name": "Caffe Ladro",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 14,
       "rated_locations": 13,
       "tier_counts": {
@@ -769,7 +949,11 @@
       "id": "dough-zone",
       "name": "Dough Zone",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 14,
       "rated_locations": 13,
       "tier_counts": {
@@ -786,15 +970,19 @@
       "id": "little-caesars",
       "name": "Little Caesars",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 14,
-      "rated_locations": 11,
+      "rated_locations": 12,
       "tier_counts": {
-        "A": 9,
+        "A": 10,
         "B": 2,
         "C": 0,
         "D": 0,
-        "NEW": 3,
+        "NEW": 2,
         "UNRATED": 0
       },
       "avg_metric": 2.8
@@ -803,56 +991,68 @@
       "id": "mercurys-coffee",
       "name": "Mercurys Coffee Co",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 13,
-      "rated_locations": 12,
+      "rated_locations": 13,
       "tier_counts": {
-        "A": 10,
+        "A": 11,
         "B": 2,
         "C": 0,
         "D": 0,
-        "NEW": 1,
+        "NEW": 0,
         "UNRATED": 0
       },
-      "avg_metric": 2.7
+      "avg_metric": 2.2
     },
     {
       "id": "amazon",
       "name": "Amazon",
       "match": "name",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 12,
-      "rated_locations": 4,
+      "rated_locations": 5,
       "tier_counts": {
-        "A": 4,
+        "A": 5,
         "B": 0,
         "C": 0,
         "D": 0,
-        "NEW": 8,
+        "NEW": 7,
         "UNRATED": 0
       },
-      "avg_metric": 3.3
+      "avg_metric": 2.7
     },
     {
       "id": "ivars",
       "name": "Ivar's",
       "match": "curated",
-      "jurisdiction": "us-wa-king",
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
       "locations": 12,
-      "rated_locations": 11,
+      "rated_locations": 12,
       "tier_counts": {
         "A": 9,
-        "B": 2,
+        "B": 3,
         "C": 0,
         "D": 0,
-        "NEW": 1,
+        "NEW": 0,
         "UNRATED": 0
       },
-      "avg_metric": 2.5
+      "avg_metric": 2.4
     }
   ],
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

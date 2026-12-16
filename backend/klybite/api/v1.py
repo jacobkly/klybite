@@ -14,6 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
 from klybite.api import models as m
 from klybite.api.db import get_conn
+from klybite.ingest.geocode import RESALE_LIMITED
 from klybite.ingest.text import display_name, normalize_name
 from klybite.ratings import Insp, kly_wa, routine
 
@@ -27,7 +28,7 @@ STATUS = {"active": "open", "closed_permanently": "closed", "unknown": "unknown"
 # the status `unknown`. It keeps its own page and nothing else.
 OPEN = "e.status = 'active'"
 CACHE = "public, max-age=300, stale-while-revalidate=86400"
-_CODE_PREFIX = re.compile(r"^\d{3,4}\s*-\s*")
+_CODE_PREFIX = re.compile(r"^\d{2,4}\s*-\s*")
 _params: dict[str, kly_wa.Params] = {}
 
 
@@ -37,12 +38,14 @@ def _select(extra: str = "") -> str:
       e.postal_code, st_y(e.geom::geometry) as lat, st_x(e.geom::geometry) as lng,
       e.geocode_source,
       e.establishment_type, e.risk_level, e.native_attributes, e.status, e.phone,
-      e.jurisdiction_id, (e.first_seen_at at time zone 'UTC')::date as first_inspection_date,
+      e.jurisdiction_id, ju.slug as j_slug, ju.name as j_name, ju.admin_area as j_short,
+      (e.first_seen_at at time zone 'UTC')::date as first_inspection_date,
       (e.last_seen_at at time zone 'UTC')::date as last_inspection_date,
       k.tier, k.metric, k.percentile, k.confidence, k.override_reason, k.as_of as k_as_of,
       cardinality(k.inspections_used) as k_used, n.value as native_label,
       n.value_rank as native_rank, n.as_of as native_as_of, n.rating_system_id
     from establishment e
+    join jurisdiction ju on ju.id = e.jurisdiction_id
     left join klybite_rating k
       on k.establishment_id = e.id and k.is_current and k.method_version = $1
     left join lateral (
@@ -61,14 +64,18 @@ def _int(v) -> int | None:
     return None if v is None else int(round(v))
 
 
-# Where map coordinates come from. Shown next to the inspection source's credit.
-LOCATION_CREDIT = (
-    "Locations from King County GIS address points and parcels and the U.S. Census Bureau geocoder."
-)
+def _location_credit(king_gis: bool) -> str:
+    """Where map coordinates come from. Shown next to the inspection source's credit."""
+    king = "King County GIS address points and parcels and " if king_gis else ""
+    return f"Locations from {king}the U.S. Census Bureau geocoder."
 
 
 def _city(s: str | None) -> str | None:
     return display_name(s) if s else None
+
+
+def jurisdiction_ref(r: asyncpg.Record) -> dict:
+    return {"slug": r["j_slug"], "name": r["j_name"], "short_name": r["j_short"]}
 
 
 def summary(r: asyncpg.Record) -> dict:
@@ -89,6 +96,7 @@ def summary(r: asyncpg.Record) -> dict:
             "zip": r["postal_code"],
         },
         "location": loc,
+        "jurisdiction": jurisdiction_ref(r),
         "type": r["establishment_type"],
         "klybite": {"tier": r["tier"], "percentile": _int(r["percentile"])},
         "native": {"label": r["native_label"], "rank": r["native_rank"]},
@@ -105,6 +113,7 @@ async def _sources(conn: asyncpg.Connection, jurisdiction_id: UUID | None = None
         """
         select s.slug, s.attribution_text, coalesce(s.terms_url, s.base_url) as url,
           s.attribution_url, s.last_success_at, s.last_source_data_at, s.jurisdiction_id,
+          coalesce((s.capabilities ->> 'closures')::boolean, true) as closures,
           case
             when s.last_success_at is null then 'never_ingested'
             when s.last_success_at < now() - interval '2 days' then 'ingest_behind'
@@ -127,6 +136,17 @@ def _source_info(s: dict) -> dict:
         "stale": s["stale_reason"] is not None,
         "stale_reason": s["stale_reason"],
     }
+
+
+def _loaded(sources: list[dict]) -> list[dict]:
+    """The sources with data behind them. A new one has none until its first run ends."""
+    return [s for s in sources if s["last_success_at"]]
+
+
+def _closures(sources: list[dict], n: int) -> int | None:
+    """A count of closures, or null when a source here doesn't publish them. 0 would claim
+    there weren't any."""
+    return n if all(s["closures"] for s in sources) else None
 
 
 def _meta(sources: list[dict]) -> dict:
@@ -211,6 +231,7 @@ async def jurisdictions(conn: Conn, response: Response) -> dict:
             {
                 "slug": j["slug"],
                 "name": j["name"],
+                "short_name": j["admin_area"],
                 "country_code": j["country_code"],
                 "timezone": j["timezone"],
                 "rating_system": rs
@@ -230,6 +251,7 @@ async def jurisdictions(conn: Conn, response: Response) -> dict:
                     "avg_red_points": _round(strict["avg_red"], 2),
                     "share_zero_red": _round(strict["zero_red"], 3),
                 },
+                "publishes_closures": all(s["closures"] for s in js),
                 "sources": [_source_info(s) for s in js],
             }
         )
@@ -244,6 +266,13 @@ def _round(v, n: int) -> float | None:
 # --- pins ----------------------------------------------------------------------------
 
 
+@router.get("/pins", response_model=m.Pins, tags=["map"])
+async def all_pins(conn: Conn, response: Response) -> dict:
+    """Every place with coordinates, in every jurisdiction. Rows are the same as
+    `/pins/{jurisdiction}`."""
+    return await _pins(conn, response, None)
+
+
 @router.get("/pins/{jurisdiction}", response_model=m.Pins, tags=["map"])
 async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
     """Every place with coordinates, as compact rows for the map. Leaves out places the
@@ -252,9 +281,13 @@ async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
     `flags` is a bitmask: 1 = closed by the health department in the last 90 days,
     2 = permanently closed. `native_rank` is 0 when the official label has no rank.
     """
-    j = await conn.fetchrow("select id, timezone from jurisdiction where slug = $1", jurisdiction)
-    if j is None:
+    jid = await conn.fetchval("select id from jurisdiction where slug = $1", jurisdiction)
+    if jid is None:
         raise HTTPException(404, f"No jurisdiction {jurisdiction}")
+    return await _pins(conn, response, jid)
+
+
+async def _pins(conn: asyncpg.Connection, response: Response, jid: UUID | None) -> dict:
     rows = await conn.fetch(
         """
         select e.public_id, round(st_y(e.geom::geometry)::numeric, 5)::float8 as lat,
@@ -262,11 +295,12 @@ async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
           coalesce(k.tier, 'UNRATED') as tier, coalesce(n.value_rank, 0) as native_rank,
           (case when exists (
              select 1 from inspection i where i.establishment_id = e.id and i.closed_business
-               and i.inspection_date >= (now() at time zone $3)::date - 90)
+               and i.inspection_date >= (now() at time zone j.timezone)::date - 90)
            then 1 else 0 end)
           | (case when e.status = 'closed_permanently' then 2 else 0 end) as flags,
           e.establishment_type
         from establishment e
+        join jurisdiction j on j.id = e.jurisdiction_id
         left join klybite_rating k
           on k.establishment_id = e.id and k.is_current and k.method_version = $1
         left join lateral (
@@ -274,14 +308,20 @@ async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
           where establishment_id = e.id and origin = 'published'
           order by as_of desc limit 1
         ) n on true
-        where e.jurisdiction_id = $2 and e.geom is not null and e.status <> 'unknown'
+        where ($2::uuid is null or e.jurisdiction_id = $2)
+          and e.geom is not null and e.status <> 'unknown'
         order by e.public_id
         """,
         METHOD,
-        j["id"],
-        j["timezone"],
+        jid,
     )
-    sources = await _sources(conn, j["id"])
+    king_gis = await conn.fetchval(
+        "select exists (select 1 from establishment "
+        "where ($1::uuid is null or jurisdiction_id = $1) and geocode_source = any($2::text[]))",
+        jid,
+        list(RESALE_LIMITED),
+    )
+    sources = _loaded(await _sources(conn, jid))
     response.headers["Cache-Control"] = CACHE
     return {
         "fields": ["id", "lat", "lng", "tier", "native_rank", "flags", "type"],
@@ -289,7 +329,7 @@ async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
         "count": len(rows),
         "generated_at": datetime.now(UTC),
         "method_version": METHOD,
-        "attribution": f"{_meta(sources)['attribution']} {LOCATION_CREDIT}",
+        "attribution": f"{_meta(sources)['attribution']} {_location_credit(king_gis)}",
     }
 
 
@@ -470,7 +510,7 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
         "counts": {
             "inspections": len(history),
             "routine": sum(i.type == "routine" for i in history),
-            "closures": sum(i.closed for i in history),
+            "closures": _closures(sources, sum(i.closed for i in history)),
         },
         "chain": await chains.brief(conn, r["id"]),
         "area": {"zip": r["postal_code"], "city": _city(r["locality"])},

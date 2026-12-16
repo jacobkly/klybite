@@ -1,6 +1,42 @@
 {
   "data": [
     {
+      "id": "PFE-RT-181001-2026",
+      "date": "2026-12-15",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 5.0,
+      "red_points": 0.0,
+      "blue_points": 5.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "3100",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Food properly labeled; proper date marking",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-EDU-170776-2026",
+      "date": "2026-12-07",
+      "type": "educational",
+      "native_type": "Educational Inspection",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "not_applicable",
+      "native_result": "Complete",
+      "closed_business": false,
+      "violations": []
+    },
+    {
       "id": "PFE-RT-126900-2026",
       "date": "2026-11-05",
       "type": "routine",
@@ -640,37 +676,11 @@
           "plain": null
         }
       ]
-    },
-    {
-      "id": "DA2IZSX0N",
-      "date": "2016-10-14",
-      "type": "educational",
-      "native_type": "Consultation/Education - Field",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "not_applicable",
-      "native_result": "Complete",
-      "closed_business": false,
-      "violations": []
-    },
-    {
-      "id": "DATX4BB8I",
-      "date": "2016-07-14",
-      "type": "follow_up",
-      "native_type": "Return Inspection",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "pass",
-      "native_result": "Satisfactory",
-      "closed_business": false,
-      "violations": []
     }
   ],
-  "next_cursor": "eyJkIjoiMjAxNi0wNy0xNCIsImkiOiJEQVRYNEJCOEkifQ",
+  "next_cursor": "eyJkIjoiMjAxNy0wMi0wOSIsImkiOiJEQVQwRUlQQUkifQ",
   "meta": {
-    "generated_at": "2026-11-26T00:00:00Z",
+    "generated_at": "2026-12-16T00:00:00Z",
     "method_version": "kly-wa-v1",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }

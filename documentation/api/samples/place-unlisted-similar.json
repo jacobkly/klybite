@@ -1,0 +1,333 @@
+{
+  "data": {
+    "same_type_nearby": [
+      {
+        "id": "kv4bb3nl",
+        "name": "CIRCA",
+        "display_name": "Circa",
+        "address": {
+          "line1": "2605 CALIFORNIA AVE SW",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.581066,
+          "lng": -122.386638,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 39
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2016-02-17",
+        "last_inspection_date": "2026-10-22",
+        "distance_m": 23
+      },
+      {
+        "id": "k265zdqw",
+        "name": "MENCHIE'S ADMIRAL",
+        "display_name": "Menchie's Admiral",
+        "address": {
+          "line1": "2620 CALIFORNIA AVE SW, #400",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.580774,
+          "lng": -122.38648,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2011-11-29",
+        "last_inspection_date": "2026-10-28",
+        "distance_m": 58
+      },
+      {
+        "id": "k62cluh3",
+        "name": "SAFEWAY  #2932",
+        "display_name": "Safeway #2932",
+        "address": {
+          "line1": "2622 CALIFORNIA AVE SW",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.580738,
+          "lng": -122.386481,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 6
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "first_inspection_date": "2011-08-18",
+        "last_inspection_date": "2026-11-16",
+        "distance_m": 61
+      },
+      {
+        "id": "kku2goks",
+        "name": "AFC ZENSHI @ SAFEWAY #2932",
+        "display_name": "Afc Zenshi @ Safeway #2932",
+        "address": {
+          "line1": "2622 CALIFORNIA AVE SW",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.580738,
+          "lng": -122.386481,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2011-08-18",
+        "last_inspection_date": "2026-01-09",
+        "distance_m": 61
+      },
+      {
+        "id": "kvz35ul6",
+        "name": "SAFEWAY  #2932",
+        "display_name": "Safeway #2932",
+        "address": {
+          "line1": "2622 CALIFORNIA AVE SW",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.580738,
+          "lng": -122.386481,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2011-08-18",
+        "last_inspection_date": "2026-01-09",
+        "distance_m": 61
+      }
+    ],
+    "better_nearby": [
+      {
+        "id": "k265zdqw",
+        "name": "MENCHIE'S ADMIRAL",
+        "display_name": "Menchie's Admiral",
+        "address": {
+          "line1": "2620 CALIFORNIA AVE SW, #400",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.580774,
+          "lng": -122.38648,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2011-11-29",
+        "last_inspection_date": "2026-10-28",
+        "distance_m": 58
+      },
+      {
+        "id": "kku2goks",
+        "name": "AFC ZENSHI @ SAFEWAY #2932",
+        "display_name": "Afc Zenshi @ Safeway #2932",
+        "address": {
+          "line1": "2622 CALIFORNIA AVE SW",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.580738,
+          "lng": -122.386481,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2011-08-18",
+        "last_inspection_date": "2026-01-09",
+        "distance_m": 61
+      },
+      {
+        "id": "kvz35ul6",
+        "name": "SAFEWAY  #2932",
+        "display_name": "Safeway #2932",
+        "address": {
+          "line1": "2622 CALIFORNIA AVE SW",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.580738,
+          "lng": -122.386481,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2011-08-18",
+        "last_inspection_date": "2026-01-09",
+        "distance_m": 61
+      },
+      {
+        "id": "kdx66ybh",
+        "name": "BENBOW ROOM",
+        "display_name": "Benbow Room",
+        "address": {
+          "line1": "4210 SW ADMIRAL WAY, A",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.581243,
+          "lng": -122.385381,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2023-06-21",
+        "last_inspection_date": "2026-11-18",
+        "distance_m": 104
+      },
+      {
+        "id": "kszvnttp",
+        "name": "ADMIRAL CHEVRON",
+        "display_name": "Admiral Chevron",
+        "address": {
+          "line1": "2347 CALIFORNIA AVE SW",
+          "city": "Seattle",
+          "zip": "98116"
+        },
+        "location": {
+          "lat": 47.582678,
+          "lng": -122.386578,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2006-01-31",
+        "last_inspection_date": "2026-05-26",
+        "distance_m": 159
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-16T00:00:00Z",
+    "method_version": "kly-wa-v1",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

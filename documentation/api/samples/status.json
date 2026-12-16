@@ -1,20 +1,20 @@
 {
   "ok": true,
-  "checked_at": "2026-11-26T00:00:00Z",
+  "checked_at": "2026-12-16T00:00:00Z",
   "sources": [
     {
       "slug": "us-wa-king-socrata-r878",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-      "last_success_at": "2026-11-26T02:35:56.723848Z",
-      "last_source_data_at": "2026-11-25T15:16:32Z",
+      "last_success_at": "2026-12-16T22:19:54.054316Z",
+      "last_source_data_at": "2026-12-16T15:15:41Z",
       "stale": false,
       "stale_reason": null,
       "jurisdiction": "us-wa-king",
       "last_run": {
         "status": "success",
-        "started_at": "2026-11-26T02:35:55.564034Z",
-        "finished_at": "2026-11-26T02:36:30.172240Z",
+        "started_at": "2026-12-16T22:19:52.874025Z",
+        "finished_at": "2026-12-16T22:20:28.500325Z",
         "error": null
       }
     },
@@ -22,15 +22,31 @@
       "slug": "us-wa-king-socrata-vbyt",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspections-spatial-/vbyt-shxd",
-      "last_success_at": "2026-11-26T02:36:33.338470Z",
+      "last_success_at": "2026-12-16T21:15:22.289095Z",
       "last_source_data_at": "2026-07-15T08:10:07Z",
       "stale": false,
       "stale_reason": null,
       "jurisdiction": "us-wa-king",
       "last_run": {
         "status": "success",
-        "started_at": "2026-11-26T02:36:30.359945Z",
-        "finished_at": "2026-11-26T02:36:33.348579Z",
+        "started_at": "2026-12-16T21:15:21.125313Z",
+        "finished_at": "2026-12-16T21:15:22.292272Z",
+        "error": null
+      }
+    },
+    {
+      "slug": "us-wa-snohomish-envision",
+      "attribution_text": "Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com).",
+      "url": "https://snohomishonline.envisionconnect.com",
+      "last_success_at": "2026-12-16T23:28:42.590228Z",
+      "last_source_data_at": "2026-12-04T08:00:00Z",
+      "stale": false,
+      "stale_reason": null,
+      "jurisdiction": "us-wa-snohomish",
+      "last_run": {
+        "status": "success",
+        "started_at": "2026-12-16T23:28:42.568990Z",
+        "finished_at": "2026-12-16T23:28:42.952990Z",
         "error": null
       }
     }

@@ -382,12 +382,15 @@ async def build(
 
 
 async def build_all(conn: asyncpg.Connection, out_dir: Path | None = None) -> list[dict]:
-    """An export for every jurisdiction with at least one successful ingest."""
+    """An export for every jurisdiction with at least one successful ingest, where every
+    source lets people reuse its data for anything. The export is CC BY 4.0, so a source
+    that hasn't said so yet stays out of it."""
     slugs = await conn.fetch(
         """
-        select j.slug from jurisdiction j
-        where exists (select 1 from source s
-                      where s.jurisdiction_id = j.id and s.last_success_at is not null)
+        select j.slug from jurisdiction j join source s on s.jurisdiction_id = j.id
+        where s.active
+        group by j.slug
+        having bool_and(s.commercial_ok) and bool_or(s.last_success_at is not null)
         order by j.slug
         """
     )
