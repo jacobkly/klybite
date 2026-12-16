@@ -321,8 +321,8 @@
   padding: 0 var(--space-4);
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: #fff;
+  background: var(--primary);
+  color: var(--on-primary);
   font: inherit;
   font-weight: var(--weight-label);
   cursor: pointer;
@@ -448,14 +448,14 @@
   gap: var(--space-1);
   min-height: var(--tap);
   border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: #fff;
+  background: var(--primary);
+  color: var(--on-primary);
   font-weight: var(--weight-label);
 }
 
 .details:hover {
   text-decoration: none;
-  filter: brightness(1.05);
+  opacity: 0.9;
 }
 
 .stackList {

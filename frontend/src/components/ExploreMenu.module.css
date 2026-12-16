@@ -67,9 +67,9 @@
   }
 }
 
-/* The whole menu on one row */
+/* The whole menu on one row at home. Search is a narrower column, so it keeps two rows. */
 @media (min-width: 48rem) {
-  .menu {
+  .menu[data-glass] {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
