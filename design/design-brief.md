@@ -331,6 +331,7 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-11-19 | Directions button hands off to Apple Maps or Google Maps on phone and desktop | 9, 12 |
 | 2026-11-19 | Brief agreed and locked. Directions wait until the backend and data are more concrete | all |
 | 2026-12-16 | A place the county stops listing comes off the map, lists and search. Its page stays, with a calm gray note under any closure banner, and without Directions or the map views | 9, 12 |
+| 2026-12-16 | With a second county loaded, copy about a place takes the county's name from the data instead of saying King County. Where a county publishes no official rating, the official line is left out and the link to the official record stays | 5, 12 |
 
 ---
 

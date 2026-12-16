@@ -65,10 +65,18 @@ Change the default `klybite` password before putting the database on a shared ma
 
 ```sh
 docker compose run --rm ingest klybite-ingest boundaries us-wa-king
+docker compose run --rm ingest klybite-ingest boundaries us-wa-snohomish
+docker compose run --rm ingest klybite-ingest run us-wa-king-socrata-r878
 docker compose run --rm ingest
 ```
 
-The first full run fetches the whole King County dataset and geocodes every address, so it takes a while. Later runs fetch it again but only write what changed, which takes about a minute. Check the result at http://localhost:8000/v1/status.
+The third command gets King County's current inspections on the site first. It fetches the whole dataset and geocodes every address, so it takes a while. Later runs fetch it again but only write what changed, which takes about a minute.
+
+The last command loads everything else, and **Snohomish County takes hours the first time**. Its site has no file to download, so the ingest job reads it page by page with a pause between requests. Expect 4 to 6 hours. If it stops, run it again and it picks up where it left off. After that, Snohomish is pulled once a week and only for places that changed.
+
+Let the first load finish before you turn on the daily job below. Two runs at once would hit the county's site twice as fast.
+
+Check the result at http://localhost:8000/v1/status.
 
 ## Daily ingest
 
@@ -167,7 +175,8 @@ docker compose down -v
 docker compose up -d db
 npx supabase@3.2.0 db push --remote="postgresql://klybite:klybite@localhost:5433/klybite?sslmode=disable" --yes
 docker compose run --rm ingest klybite-ingest boundaries us-wa-king
+docker compose run --rm ingest klybite-ingest boundaries us-wa-snohomish
 docker compose run --rm ingest
 ```
 
-The geocode cache lives in the database, so a rebuild geocodes everything again.
+The geocode cache lives in the database, so a rebuild geocodes everything again. Keep `data/raw` unless you have a reason not to. Snohomish places already fetched are read from there instead of from the county's site.

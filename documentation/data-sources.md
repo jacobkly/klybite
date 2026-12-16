@@ -52,13 +52,37 @@ How we use it:
 - **Kept as published.** Old results like `Incomplete` or `Not Accessible` are stored as is and treated as neutral. Violations from 2006 to 2008 have no code in their text, so they get no category.
 - Its `grade` column isn't the placard, so it isn't used.
 
+### Snohomish County, Washington
+
+Snohomish County Health Department, [food inspection results](https://snohomishonline.envisionconnect.com/#/pa1/search).
+
+| | |
+| --- | --- |
+| Source slug | `us-wa-snohomish-envision` |
+| Platform | EnvisionConnect, `snohomishonline.envisionconnect.com` |
+| Coverage | About the last 3 years, one record per inspection |
+| Updates | The county adds inspections every working day. Klybite pulls once a week |
+| License | None stated. Attribute the Snohomish County Health Department and link back |
+| Adapter | `backend/klybite/ingest/envision/`, field notes in `SCHEMA.md` there |
+
+What to know:
+
+- There's no file to download. The site has a search that returns JSON, so we read that slowly, one request every 2 seconds, and keep what we've already fetched.
+- A search shows 50 places at most and doesn't say when it was cut. We split searches until none come back full, then check the list a second way. The December 2026 check found 3,088 places and no gaps.
+- The county gives each inspection a score and the place no grade, so these places have no official rating to show. We never fill one in.
+- Only the total score is published, not the points for each violation. The points come from the state inspection form, and we use them only when they add up to the published score. See [methodology](methodology.md#red-points-where-a-county-only-publishes-a-total).
+- It doesn't say when a place was closed. Closures are left out, not counted as zero.
+- Inspectors' notes can name people. We keep them in the raw store and don't publish them.
+- With no license stated, there's no bulk export for this county. The site and the API link to the county's own record instead.
+- Every place is geocoded with the Census. The county often leaves the direction out of a street ("100th Ave" for 100th Ave W), so some can't be placed.
+
 ## Coordinates
 
 | Provider | Used for | License |
 | --- | --- | --- |
-| [King County GIS address points](https://gis-kingcounty.opendata.arcgis.com/) | First choice for geocoding. The pin sits on the building | May be copied and shared, not sold ([terms](https://kingcounty.gov/en/dept/kcit/data-information-services/gis-center/about/terms-conditions-copyrights)) |
-| [U.S. Census batch geocoder](https://geocoding.geo.census.gov/) | Second choice, and the coordinate used in the open export | Public domain |
-| King County GIS parcels | Last resort, the middle of the parcel | Same as address points |
+| [King County GIS address points](https://gis-kingcounty.opendata.arcgis.com/) | First choice in King County. The pin sits on the building | May be copied and shared, not sold ([terms](https://kingcounty.gov/en/dept/kcit/data-information-services/gis-center/about/terms-conditions-copyrights)) |
+| [U.S. Census batch geocoder](https://geocoding.geo.census.gov/) | Second choice in King County and the only one elsewhere. Also the coordinate used in the open export | Public domain |
+| King County GIS parcels | Last resort in King County, the middle of the parcel | Same as address points |
 
 Because King County GIS data can't be resold, those coordinates are left out of the bulk export, which is CC BY 4.0. The export uses source or Census coordinates instead and leaves the rest blank.
 
@@ -69,26 +93,25 @@ Because King County GIS data can't be resold, those coordinates are left out of 
 | [Census TIGERweb](https://tigerweb.geo.census.gov/), 1:500,000 cartographic layers | County, cities, census designated places, ZIP code areas (ZCTAs) | Public domain |
 | [Seattle Neighborhood Map Atlas](https://data.seattle.gov/) | Seattle neighborhoods | Public domain (PDDL) |
 
-An area is kept if at least 2% of it falls inside the county. Boundaries are loaded on demand with `klybite-ingest boundaries us-wa-king`, since they change once a year at most.
+An area is kept if at least 2% of it falls inside the county. Boundaries are loaded on demand, one county at a time, with `klybite-ingest boundaries us-wa-king` or `us-wa-snohomish`, since they change once a year at most.
 
 ## Violation codes
 
-The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
+The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish County uses the same state form with 2-digit item numbers, so its violations map to the same codes. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
 
 ## What we publish
 
 - The **API** returns attribution for every source behind a response in `meta.sources`.
-- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms.
+- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish.
 
 ## Next jurisdictions in Washington
 
-After King, the most efficient path is shared platforms:
+After King and Snohomish, the most efficient path is shared platforms:
 
-1. **Snohomish.** [EnvisionConnect](https://snohomishonline.envisionconnect.com/#/pa1/search), checked December 2026. The site loads JSON with each inspection's total score, violation codes and the inspector's notes. There's no placard, and red and blue points aren't split out. History goes back to 2016.
-2. **Thurston.** A plain HTML table with red, blue and total points.
-3. **Clark, Benton-Franklin and Clallam.** One MyHealthDepartment adapter.
-4. **Kitsap.** An ArcGIS map with an official placard since July 2025.
-5. **Pierce.** Moved to [Accela](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO), checked December 2026. Each place has its official score and grade, but an inspection's points and violations are only in a PDF. Ask the health department for a data file before parsing those.
-6. **Spokane.** Large but PDF only.
+1. **Thurston.** A plain HTML table with red, blue and total points.
+2. **Clark, Benton-Franklin and Clallam.** One MyHealthDepartment adapter.
+3. **Kitsap.** An ArcGIS map with an official placard since July 2025.
+4. **Pierce.** Moved to [Accela](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO), checked December 2026. Each place has its official score and grade, but an inspection's points and violations are only in a PDF. Ask the health department for a data file before parsing those.
+5. **Spokane.** Large but PDF only.
 
 See [adding a jurisdiction](adding-a-jurisdiction.md) for the steps.

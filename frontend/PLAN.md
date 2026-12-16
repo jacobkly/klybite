@@ -55,14 +55,14 @@ Each task is a vertical slice with tests and its own commit.
 | Screen | Route | Endpoints |
 | --- | --- | --- |
 | S1 Home (phone, tablet) | `/` | none, it's static |
-| S1 Map | `/map` | `/pins/us-wa-king`, `/jurisdictions` |
+| S1 Map | `/map` | `/pins`, `/jurisdictions` |
 | S2 Pin preview | inside `/map`. The phone sheet's full stop is `/p/{id}` | `/places/{id}/summary` (desktop card), `/places/{id}` (phone sheet) |
 | S3 Search | `/search?q=` plus the filter params. The map's search bar sends you here | `/search` (50 results, no paging), `/areas?q=` |
 | S4 Filters | a sheet on `/search` and `/map`. `filters=open` opens it on load | none, see below |
 | S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/similar` |
 | S6 Inspection | inline on S5 | from S5 |
 | S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` (the map asks for up to 500 at once) |
-| S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}`, plus its boundary and `/pins/us-wa-king` for the map |
+| S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}`, plus its boundary and `/pins` for the map |
 | S9 Feeds | `/discover`, and one feed per page at `/discover/recently-inspected`, `/discover/recent-closures` and `/discover/biggest-improvements` | `/feeds` |
 | S10 About | `/about` | `/jurisdictions` |
 | S11 Report | `/p/{id}/report` | none yet, `POST /corrections` isn't built |
@@ -73,7 +73,7 @@ Each task is a vertical slice with tests and its own commit.
 Shared by `/map` and `/search`, so a filtered link can be shared or reloaded. Values repeat. OR inside a group, AND across groups.
 
 - `tier`: `A`, `B`, `C`, `D`, `NEW`, `UNRATED`
-- `official`: the official rank (`1` to `4` in King County) or `none`
+- `official`: the official rank (`1` to `4` in King County) or `none`, which is every place in Snohomish County
 - `type`: the API's place type, like `restaurant` or `grocery`
 - `closed=1`: recent closures only. Map only, since search results don't carry a closure flag
 - `within=6m` or `12m`: last inspected. Search only, since pins don't carry a date
@@ -88,11 +88,13 @@ Distance sorting on `/search` also runs on the device. Your location is never se
 
 ## Known gaps
 
-- `GET /v1/pins?bbox`, `/v1/methodology` and `POST /v1/corrections` aren't built. The map uses the snapshot, About uses the repo docs and the method version from `meta`. Report sends inspection problems to King County's ratings search and Klybite problems to a GitHub issue. Swap in the form once `POST /corrections` exists.
+- `GET /v1/pins?bbox`, `/v1/methodology` and `POST /v1/corrections` aren't built. The map uses the snapshot, About uses the repo docs and the method version from `meta`. Report sends inspection problems to the county's own inspection search and Klybite problems to a GitHub issue. Swap in the form once `POST /corrections` exists.
 - No "permanently closed" status in the data yet. Flag `2` is hidden if it ever shows up.
 - The server deploy (T32) hasn't started. Vercel previews use `samples`.
 - Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.
-- A chain's `other_jurisdictions` isn't shown. Every chain is King County only for now.
+- Chains are per county. A chain in both has one page each (`/chains/{id}?county=us-wa-king`), linked to each other, and no combined page.
+- Several permits at one address can share a name, like the counters inside a supermarket, so a list can show the same name and address more than once.
+- The "closures in the last 30 days" line on Discover is hidden while any loaded county doesn't publish closures. Snohomish doesn't. The closures list stays.
 - No list by type. A type filter works on the map and inside search results, but there's no "every bakery" list. Home's type tiles open the map filtered instead.
 - Food trucks have no pins, so they can't be filtered on the map. Home has no Food trucks tile until there's a list to send it to. They're still found by search.
 - Pins have no city or inspection date, so "last inspected" is search only and the desktop map has no "recently inspected" chip.

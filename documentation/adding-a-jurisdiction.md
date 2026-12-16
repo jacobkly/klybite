@@ -4,7 +4,7 @@ A repeatable checklist for bringing a new county or city into Klybite. A model c
 
 Target: a jurisdiction on a platform we already support in under a day. A brand-new platform in a few days.
 
-King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`.
+King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`. For a source with no download, look at Snohomish County in `backend/klybite/ingest/envision/`.
 
 ## 1. Discover
 
@@ -19,7 +19,10 @@ Use an official API if there is one. Respect rate limits. Government sources onl
 
 ## 2. Reuse first
 
-If an adapter for the platform already exists, add a config entry for the new jurisdiction instead of writing new code. Adapters are built per platform and take the jurisdiction as a parameter. `backend/klybite/ingest/socrata.py` is the shared Socrata client, with paging, retries and the app token.
+If an adapter for the platform already exists, add a config entry for the new jurisdiction instead of writing new code. Adapters are built per platform and take the jurisdiction as a parameter. Two platforms are covered so far:
+
+- **Socrata.** `backend/klybite/ingest/socrata.py` is the shared client, with paging, retries and the app token. Every dataset has its own columns, so each one still needs a mapper.
+- **EnvisionConnect.** `backend/klybite/ingest/envision/` handles the whole site, from the search to the mapping. A new county is a new `Portal` in `__init__.py` with its address, its search id and the code set it uses. Check its permit types and services against `SCHEMA.md` there, since each county names its own.
 
 ## 3. Register
 
@@ -29,9 +32,9 @@ Add a migration in `supabase/migrations/` (`npx supabase@3.2.0 migration new <na
 - Capabilities: coordinates, points, violations, native grade
 - Attribution text exactly as the source asks for it, license and terms URL
 - Expected update interval, which drives freshness monitoring
-- Whether commercial reuse is allowed
+- Whether commercial reuse is allowed. If the source states no license, say no. The county still shows in the app and the API, and it just gets no bulk export
 
-Migrations are append-only. `20261119234801_king_county_reference.sql` is the King County example.
+Migrations are append-only. `20261119234801_king_county_reference.sql` and `20261216230000_snohomish_county_reference.sql` are examples.
 
 ## 4. Describe the rating system
 

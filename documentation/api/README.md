@@ -1,6 +1,6 @@
 # API files for frontend work
 
-Everything here is generated from the real API and King County data. You can build and test the web app with these files, without a running API.
+Everything here is generated from the real API and real data: all of King County, and a set of 60 places in Snohomish County. You can build and test the web app with these files, without a running API.
 
 | File | What it is |
 | --- | --- |
@@ -15,6 +15,7 @@ The live API also serves these docs at `/docs` and `/openapi.json` when it's run
 - Every map layer: all pins, the hex grid, and city, ZIP and neighborhood outlines
 - A place page for each Klybite tier (A, B, C, D and New), plus its inspections, nearby and similar places
 - A place we couldn't map, a food truck, a chain location and a place with a recent closure
+- A place with no official rating (Snohomish County doesn't publish one) and a place the county no longer lists
 - Search by name, search near a point, a search with no matches, and area search
 - Feeds, facets, chains, one chain in detail, area stats, violation codes and source status
 - The second page of an inspection list, from `next_cursor`
@@ -57,6 +58,8 @@ When you want live data, run the API locally (see the main README) and point the
 - Places only King County GIS could place have no location here and no pin. That's why the samples have about 11,100 pins and the live API has about 11,700.
 
 The live API shows every coordinate as normal. Design for `location: null` either way, since food trucks and some places never get one.
+
+**Snohomish County is only a sample.** Its 60 places are enough to build and test two counties side by side. Counts and averages for that county mean nothing here.
 
 **Times are frozen.** Fields like `generated_at`, `checked_at` and the freshness in `status.json` are from the day the samples were made.
 

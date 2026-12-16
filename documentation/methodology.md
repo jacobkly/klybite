@@ -16,12 +16,12 @@ The tier is one letter, A to D, so places can be compared on one scale. Code: `b
 2. If there are **fewer than 2**, the place is **NEW**. Not enough to say.
 3. Otherwise take the newest few, based on the place's risk level from the health department:
 
-| Risk level | King County name | Inspections used |
-| --- | --- | --- |
-| High | Risk III (scratch cooking) | 4 |
-| Medium | Risk II (assembly) | 2 |
-| Low | Risk I (grab and go) | 2 |
-| Unknown | none published | 3 |
+| Risk level | King County name | Snohomish County name | Inspections used |
+| --- | --- | --- | --- |
+| High | Risk III (scratch cooking) | High risk | 4 |
+| Medium | Risk II (assembly) | Medium risk | 2 |
+| Low | Risk I (grab and go) | Low risk | 2 |
+| Unknown | none published | none published | 3 |
 
 ### The metric
 
@@ -34,9 +34,17 @@ The metric is the **average red (critical) points** over those inspections. Red 
 | C | over 15, up to 35 |
 | D | over 35 |
 
+### Red points where a county only publishes a total
+
+Washington counties use the same state inspection form, and the form sets the severity and points of every item. Snohomish County publishes the violations and the total score but not the points for each one. So we take the points from the form and check them against the score:
+
+- If they add up exactly, we use them.
+- Two items, hot holding and cold holding, carry more or fewer points depending on how far off the temperature was. The score tells us which.
+- If nothing adds up, the red points stay empty and that inspection doesn't count toward the tier. It still shows on the place page with its official score.
+
 ### Overrides
 
-- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`).
+- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`). Snohomish County doesn't publish closures, so this can't apply there.
 - **Repeat follow-ups.** If a counted inspection was followed by **2 or more follow-up inspections within 90 days**, the tier is capped at **C** (`repeat_followups`). Needing several return visits to fix a problem is a signal on its own.
 
 The override that applied is stored with the rating and returned by the API.
@@ -94,8 +102,9 @@ These help explain a rating. None of them change it.
 - **Similar.** Places of the same establishment type within 1.5 km, and those that rate better.
 - **Local mix.** Tier counts for open places within 500 m. The average is only shown with at least 5 rated places nearby.
 - **Chains.** Places are grouped by brand from their names. Store numbers and filler like "inc" or "store" are dropped, so "SAFEWAY INC #494" and "Safeway Store 1966" are both "safeway". A brand needs 3 or more addresses (2 for a short curated list of known brands). Chains are per jurisdiction. The chain average and each location's percentile within the chain need at least 3 rated locations.
-- **Areas.** Cities, census places and neighborhoods count places whose pin is inside the outline. ZIP codes use the ZIP in the address, since a census ZIP outline only approximates a ZIP code. A city with no outline falls back to the city in the address. Each area says which basis it used. An area's average is hidden with fewer than 3 rated places.
+- **Areas.** Cities, census places and neighborhoods count places whose pin is inside the outline. ZIP codes use the ZIP in the address, since a census ZIP outline only approximates a ZIP code. A city with no outline falls back to the city in the address. Each area says which basis it used. An area's average is hidden with fewer than 3 rated places. It's compared with the average of the county most of its places are in.
 - **Common violations.** The most frequent violations in an area over the last 24 months, grouped into categories.
+- **Closure counts.** Left out wherever a health department doesn't publish closures, since a count would miss some.
 - **Strictness profile.** Per jurisdiction, over routine inspections in the last 24 months: average violations, average critical violations, average red points and the share with zero red points. Departments inspect and score differently, and this shows how.
 
 ## Violations and plain language
@@ -113,6 +122,8 @@ If the source has coordinates we use them. Otherwise we geocode the address with
 1. King County address points. The point for that house number, so the pin sits on the building.
 2. U.S. Census batch geocoder. Interpolated along the street.
 3. King County parcel centroid. The middle of the parcel.
+
+Outside King County only the Census is used, so pins there can sit a little way along the street, and more places have no pin.
 
 Food trucks have no fixed location and are never put on the map. Every answer is cached, so a re-run only asks about new or changed addresses.
 
