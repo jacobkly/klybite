@@ -236,7 +236,11 @@
   line-height: 1;
 }
 
-.map {
+/*
+ * MapLibre's stylesheet sets its own position on this box, and a production build can load it after
+ * this file. So these rules are written to win in any order. Without that the map has no height.
+ */
+.frame .map {
   position: absolute;
   inset: 0;
 }
@@ -271,7 +275,7 @@
   left: var(--bar-inset);
 }
 
-.map :global(.maplibregl-ctrl-group) {
+.frame .map :global(.maplibregl-ctrl-group) {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
   overflow: hidden;
