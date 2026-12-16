@@ -17,10 +17,12 @@ backend/
   tests/
 supabase/
   migrations/       plain SQL migrations, applied with the Supabase CLI
-frontend/           Next.js + TypeScript web app (not started)
+frontend/           Next.js + TypeScript web app
 documentation/      public docs: methodology, data sources, adding a jurisdiction, self-hosting
 docker-compose.yml  local Postgres/PostGIS plus the API
 ```
+
+Each half has its own guide: `backend/CLAUDE.md` and `frontend/CLAUDE.md`. Those two and this file are the only agent files we keep.
 
 ## Commands
 

@@ -1,6 +1,6 @@
 # Klybite web
 
-The Next.js site lives here. It gets built once the design brief is done, mobile first, then tablet, desktop and ultrawide.
+The Next.js site lives here. Run `npm install` and `npm run dev`, then open http://localhost:3001.
 
 It reads everything from the Klybite API in `../backend`.
 

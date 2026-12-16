@@ -7,6 +7,8 @@ const repoRoot = path.join(__dirname, "..");
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Stops `next dev` from writing an AGENTS.md. Our agent rules live in CLAUDE.md.
+  agentRules: false,
   turbopack: { root: repoRoot },
   outputFileTracingRoot: repoRoot,
   outputFileTracingIncludes: {

@@ -28,7 +28,7 @@ Every formula is public and every number links back to its source. See the [meth
 ```
 backend/    API and ingestion pipeline
 supabase/   database migrations
-frontend/   web app (coming soon)
+frontend/   web app
 documentation/   methodology, data sources and guides
 ```
 
