@@ -1,7 +1,8 @@
 """Klybite tier, method kly-wa-v1. The parameters live in the rating_method row,
 the rule lives here and in the methodology doc.
 
-- Take scored routine inspections from the last 24 months, newest first.
+- Take scored routine inspections from the last 24 months, newest first. One whose red
+  points we don't know is left out, never counted as 0.
 - Fewer than 2 gives NEW.
 - Use the newest N (by risk: high 4, medium 2, low 2, unknown 3). The metric is
   their average red (critical) points.
@@ -69,13 +70,13 @@ def months_ago(d: date, months: int) -> date:
 def rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
     history = [i for i in history if i.date <= as_of]
     start = months_ago(as_of, p.window_months)
-    recent = [i for i in routine(history) if i.date >= start]
+    recent = [i for i in routine(history) if i.date >= start and i.red_points is not None]
     n = p.inspections_by_risk.get(risk_level, p.inspections_by_risk["unknown"])
     if len(recent) < p.min_routine_inspections:
         return Tier("NEW", None, [i.id for i in recent], "low", None)
 
     used = recent[:n]
-    metric = sum((i.red_points or 0 for i in used), Decimal(0)) / len(used)
+    metric = sum((i.red_points for i in used), Decimal(0)) / len(used)
     metric = metric.quantize(Decimal("0.01"), ROUND_HALF_UP)
     tier = next((t for t in TIER_ORDER[:-1] if metric <= Decimal(str(p.tier_max_metric[t]))), "D")
 

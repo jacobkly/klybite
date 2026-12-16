@@ -33,7 +33,7 @@ class StagedInspection:
     blue_points: Decimal | None
     native_result: str | None
     result_normalized: str
-    closed_business: bool
+    closed_business: bool | None  # None when the source doesn't publish closures
     record_ids: tuple[str, ...]
     violations: tuple[StagedViolation, ...] = ()
 

@@ -2,14 +2,11 @@
 
 from __future__ import annotations
 
-import time
-from collections.abc import Callable
 from dataclasses import dataclass, field
 
-import httpx
+from klybite.ingest.polite import PoliteClient
 
 PAGE_SIZE = 50_000
-RETRY_STATUSES = {429, 500, 502, 503, 504}
 
 
 def columns_url(domain: str, dataset_id: str) -> str:
@@ -28,48 +25,13 @@ class SourceChanged(Exception):
     """The dataset was refreshed while we were paging through it."""
 
 
-class SocrataClient:
+class SocrataClient(PoliteClient):
     """A polite SODA client: one request a second (robots.txt crawl delay), retries
     with backoff on 429 and 5xx, and an optional app token for higher limits."""
 
-    def __init__(
-        self,
-        domain: str,
-        *,
-        app_token: str | None = None,
-        client: httpx.Client | None = None,
-        delay: float = 1.0,
-        retries: int = 5,
-        sleep: Callable[[float], None] = time.sleep,
-    ):
+    def __init__(self, domain: str, *, app_token: str | None = None, **kw):
+        super().__init__(headers={"X-App-Token": app_token} if app_token else None, **kw)
         self.domain = domain
-        headers = {"User-Agent": "klybite-ingest (+https://github.com/jacobkly/klybite)"}
-        if app_token:
-            headers["X-App-Token"] = app_token
-        self.client = client or httpx.Client(timeout=120)
-        self.client.headers.update(headers)
-        self.delay, self.retries, self.sleep = delay, retries, sleep
-        self._last = 0.0
-
-    def get_json(self, url: str, params: dict | None = None):
-        for attempt in range(self.retries):
-            wait = self._last + self.delay - time.monotonic()
-            if wait > 0:
-                self.sleep(wait)
-            self._last = time.monotonic()
-            try:
-                r = self.client.get(url, params=params)
-            except httpx.TransportError:
-                if attempt == self.retries - 1:
-                    raise
-            else:
-                if r.status_code not in RETRY_STATUSES:
-                    r.raise_for_status()
-                    return r.json()
-                if attempt == self.retries - 1:
-                    r.raise_for_status()
-            self.sleep(2**attempt)
-        raise AssertionError("unreachable")
 
     def metadata(self, dataset_id: str) -> dict:
         return self.get_json(metadata_url(self.domain, dataset_id))

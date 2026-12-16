@@ -6,10 +6,14 @@
 # Text drafted with a model has status = "llm_draft". A maintainer reviews it and
 # changes the status to "approved". Only approved text is served as final.
 #
+# Sources under item_sources publish the two-digit item and not the full code, so "21" is
+# 2110 or 2120, depending on the points.
+#
 # Loaded by `klybite-ingest violation-codes` and by every `run`.
 
 code_set = "us-wa-2024"
 sources = ["us-wa-king-socrata-r878", "us-wa-king-socrata-vbyt"]
+item_sources = ["us-wa-snohomish-envision"]
 
 [[code]]
 code = "0100"

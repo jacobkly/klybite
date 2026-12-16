@@ -118,6 +118,7 @@ SEATTLE_NEIGHBORHOODS = Layer(
 # jurisdiction slug -> (state FIPS, county FIPS, extra layers)
 JURISDICTIONS: dict[str, tuple[str, str, tuple[Layer, ...]]] = {
     "us-wa-king": ("53", "033", (SEATTLE_NEIGHBORHOODS,)),
+    "us-wa-snohomish": ("53", "061", ()),
 }
 
 

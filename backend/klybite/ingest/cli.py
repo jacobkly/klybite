@@ -1,6 +1,7 @@
 """Command line entry point.
 
 klybite-ingest run us-wa-king-socrata-r878 [--force]
+klybite-ingest run us-wa-snohomish-envision
 klybite-ingest run --all
 klybite-ingest geocode
 klybite-ingest export [us-wa-king]
@@ -18,6 +19,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import logging
 import os
 import sys
 from pathlib import Path
@@ -120,6 +122,9 @@ def main() -> None:
     args = p.parse_args()
     if args.cmd == "run" and not args.all and not args.source:
         p.error("give a source slug or --all")
+    # Progress goes to stderr, results to stdout.
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # it logs every request
     sys.exit(asyncio.run(_main(args)))
 
 

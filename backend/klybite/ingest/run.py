@@ -11,7 +11,8 @@ import json
 import os
 import subprocess
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta
+from functools import partial
 from pathlib import Path
 from uuid import UUID
 from zoneinfo import ZoneInfo
@@ -19,7 +20,10 @@ from zoneinfo import ZoneInfo
 import asyncpg
 
 from klybite import chains
-from klybite.ingest import king, raw, violation_codes
+from klybite.ingest import envision, king, raw, violation_codes
+from klybite.ingest.envision import adapter as envision_adapter
+from klybite.ingest.envision import crawl
+from klybite.ingest.envision.client import EnvisionClient
 from klybite.ingest.king import adapter as king_adapter
 from klybite.ingest.king import legacy
 from klybite.ingest.normalize import normalize
@@ -31,6 +35,7 @@ MIN_ROW_RATIO = 0.5  # a pull with under half the rows of the last good one fail
 # King County drops about 4 places a day, so a catch-up after months still passes.
 MAX_UNLISTED_RATIO = 0.1
 MIN_UNLISTED_ALARM = 50
+ENVISION_PULL_EVERY = timedelta(days=7)
 
 
 class RunFailed(Exception):
@@ -135,12 +140,16 @@ def _fetch(client: SocrataClient, dataset_id: str, watermark: str) -> tuple[list
     return rows, watermark
 
 
+def _check_drop(rows: int, last_rows: int) -> None:
+    if last_rows and rows < MIN_ROW_RATIO * last_rows:
+        raise RunFailed(f"row count fell from {last_rows} to {rows}")
+
+
 def _check_count(client: SocrataClient, dataset_id: str, rows: list, last_rows: int) -> None:
     expected = client.count(dataset_id)
     if expected != len(rows):
         raise RunFailed(f"got {len(rows)} rows, source says {expected}")
-    if last_rows and len(rows) < MIN_ROW_RATIO * last_rows:
-        raise RunFailed(f"row count fell from {last_rows} to {len(rows)}")
+    _check_drop(len(rows), last_rows)
 
 
 def _check_unlisted(counts: dict) -> None:
@@ -380,5 +389,110 @@ async def run_king_legacy(
     return await _finish_run(conn, run_id, status, watermark, counts, quality)
 
 
-# Order matters for `run --all`: the legacy history attaches to the current source's places.
-ADAPTERS = {king.SOURCE_SLUG: run_king, legacy.SOURCE_SLUG: run_king_legacy}
+async def run_envision(
+    conn: asyncpg.Connection,
+    *,
+    portal: envision.Portal,
+    force: bool = False,
+    client: EnvisionClient | None = None,
+    root: Path | None = None,
+    today: date | None = None,
+) -> dict:
+    """A county whose site runs on EnvisionConnect. See envision/SCHEMA.md.
+
+    The site has no file to download, so a pull walks the search. It runs once a week,
+    and the days between only rebuild the ratings. Each place is saved as it's fetched,
+    so a pull that stops partway picks up where it left off next time.
+    """
+    src = await _source(conn, portal.source_slug)
+    client = client or EnvisionClient(portal)
+    root = root or raw.raw_dir()
+    as_of = today or local_today(src["timezone"])
+    last = await _last_success(conn, src["id"])
+    last_rows = json.loads(last["counts"])["rows"] if last else 0
+
+    run_id = await _start_run(conn, src["id"], last)
+    counts: dict = {}
+    quality: dict = {}
+    watermark = last["watermark_to"] if last else None  # the day of the last pull
+    try:
+        recent = (
+            not force
+            and last is not None
+            and as_of < date.fromisoformat(watermark) + ENVISION_PULL_EVERY
+        )
+        if recent:
+            counts["skipped"] = f"pulled on {watermark}, next pull is a week later"
+        else:
+            # All the slow requests happen before the transaction opens.
+            listing = crawl.list_places(client)
+            places, fetched = crawl.fetch_places(
+                client, listing.places.values(), root / src["slug"] / "places", as_of
+            )
+            counts |= {
+                "facilities": len(places),
+                "facilities_fetched": fetched,
+                "searches": listing.searches,
+            }
+            quality["listing_gaps"] = len(listing.gaps)
+
+        async with conn.transaction():
+            if not recent:
+                staged, found = envision_adapter.parse(places, portal)
+                quality |= found.as_dict()
+                counts["rows"] = counts["establishments"] = len(staged)
+                _check_drop(len(staged), last_rows)
+                raw_ids, counts["raw_new"] = await raw.store(
+                    conn,
+                    root=root,
+                    source_id=src["id"],
+                    source_slug=src["slug"],
+                    run_id=run_id,
+                    run_date=as_of.isoformat(),
+                    records=envision_adapter.raw_records(places),
+                )
+                counts |= await normalize(
+                    conn,
+                    source_id=src["id"],
+                    jurisdiction_id=src["jurisdiction_id"],
+                    jurisdiction_slug=src["jurisdiction_slug"],
+                    rating_system_id=src["native_rating_system_id"],
+                    as_of=as_of,
+                    staged=staged,
+                    raw_ids=raw_ids,
+                )
+                if not force:
+                    _check_unlisted(counts)
+                watermark = as_of.isoformat()
+                newest = max(
+                    (i.inspection_date for e in staged for i in e.inspections), default=None
+                )
+                await _mark_success(conn, src["id"], _epoch(newest, as_of, src["timezone"]))
+
+            status = await _rate(conn, src, as_of, counts, quality)
+            counts |= await chains.assign(conn, src["jurisdiction_id"])
+            quality["violation_codes"] = await violation_codes.load(conn)
+            if recent:
+                await conn.execute(
+                    "update source set last_success_at = now() where id = $1", src["id"]
+                )
+    except Exception as e:
+        await _fail_run(conn, run_id, e, counts, quality)
+        raise
+    return await _finish_run(conn, run_id, status, watermark, counts, quality)
+
+
+def _epoch(day: date | None, today: date, tz: str) -> str | None:
+    """The start of the newest inspection day, as the source's own "last updated"."""
+    if day is None:
+        return None
+    return str(int(datetime.combine(min(day, today), time(), ZoneInfo(tz)).timestamp()))
+
+
+# Order matters for `run --all`: the legacy history attaches to the current source's places,
+# and a first load from an EnvisionConnect site takes hours, so those go last.
+ADAPTERS = {
+    king.SOURCE_SLUG: run_king,
+    legacy.SOURCE_SLUG: run_king_legacy,
+    envision.SNOHOMISH.source_slug: partial(run_envision, portal=envision.SNOHOMISH),
+}

@@ -51,7 +51,8 @@ class Code:
 @dataclass(frozen=True)
 class CodeSet:
     code_set: str
-    sources: tuple[str, ...]
+    sources: tuple[str, ...]  # publish the full codes, like "2120"
+    item_sources: tuple[str, ...]  # publish only the item on the form, like "21"
     codes: tuple[Code, ...]
 
 
@@ -99,7 +100,9 @@ def read(root: Path = CONTENT) -> Catalog:
                 raise ValueError(f"{where}: unknown status {c.status}")
             if c.severity not in SEVERITIES:
                 raise ValueError(f"{where}: unknown severity {c.severity}")
-        sets.append(CodeSet(d["code_set"], tuple(d["sources"]), codes))
+        sets.append(
+            CodeSet(d["code_set"], tuple(d["sources"]), tuple(d.get("item_sources", ())), codes)
+        )
     return Catalog(cats, tuple(sets))
 
 
@@ -202,6 +205,27 @@ async def link(conn: asyncpg.Connection, catalog: Catalog) -> dict:
                 list(s.sources),
             )
         )
+        # An item number is the first two digits of the code. Items with two codes (one for
+        # each size of temperature problem) are told apart by their points.
+        linked += _n(
+            await conn.execute(
+                """
+                with c as (
+                  select id, left(code, 2) as item, default_points,
+                    count(*) over (partition by left(code, 2)) as codes
+                  from violation_code where code_set = $1
+                )
+                update violation x set violation_code_id = c.id
+                from inspection i, source src, c
+                where x.inspection_id = i.id and i.source_id = src.id
+                  and src.slug = any($2::text[])
+                  and c.item = x.native_code and (c.codes = 1 or c.default_points = x.points)
+                  and x.violation_code_id is distinct from c.id
+                """,
+                s.code_set,
+                list(s.item_sources),
+            )
+        )
         rows = await conn.fetch(
             """
             select x.native_code, count(*) as n,
@@ -211,7 +235,7 @@ async def link(conn: asyncpg.Connection, catalog: Catalog) -> dict:
             join source src on src.id = i.source_id and src.slug = any($1::text[])
             group by x.native_code
             """,
-            list(s.sources),
+            [*s.sources, *s.item_sources],
         )
         for r in rows:
             total += r["n"]

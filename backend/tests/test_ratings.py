@@ -1,6 +1,7 @@
 """Rating engines, table driven. Pure functions, no database."""
 
 import json
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -110,6 +111,14 @@ def test_new_when_too_few_inspections_in_window():
     history = [ins("2024-01-01", 0), ins("2026-01-01", 0)]  # first is outside 24 months
     t = kly_wa.rate(history, "high", AS_OF, params())
     assert (t.tier, t.metric, t.confidence) == ("NEW", None, "low")
+
+
+def test_unknown_red_points_are_left_out_and_never_count_as_zero():
+    known = [ins("2026-06-01", 30), ins("2026-01-01", 30)]
+    unknown = replace(ins("2026-09-01", 0, score=Decimal(45)), red_points=None)
+    t = kly_wa.rate([unknown, *known], "medium", AS_OF, params())
+    assert t.metric == Decimal("30.00") and unknown.id not in t.used
+    assert kly_wa.rate([unknown, known[0]], "medium", AS_OF, params()).tier == "NEW"
 
 
 def test_window_edge_is_inclusive():

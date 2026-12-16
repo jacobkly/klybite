@@ -20,6 +20,7 @@ def test_content_files_are_valid():
         "us-wa-king-socrata-r878",
         "us-wa-king-socrata-vbyt",
     )
+    assert wa.item_sources == ("us-wa-snohomish-envision",)
     assert len(wa.codes) == 53
     assert {c.category for c in wa.codes} == keys  # every category is used
     by_code = {c.code: c for c in wa.codes}
