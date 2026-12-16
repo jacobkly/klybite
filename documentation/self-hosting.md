@@ -29,6 +29,7 @@ Edit `.env`:
 | `SOCRATA_APP_TOKEN` | no | Raises Socrata rate limits. Free from your profile at data.kingcounty.gov (Developer settings) |
 | `DATABASE_URL_DOCKER` | no | The same database as the containers see it. Set it when you change the database password |
 | `KLYBITE_DB_PORT` | no | Host port for Postgres. Set it to `127.0.0.1:5433` on a server so only the machine itself can reach it |
+| `KLYBITE_API_PORT` | no | Host port for the API. Set it to `127.0.0.1:8000` on a server, so it's only reachable through the tunnel |
 | `KLYBITE_RAW_HOST_DIR` | no | Where raw source pages are kept. Default `./data/raw` |
 | `KLYBITE_EXPORT_HOST_DIR` | no | Where export zips are written. Default `./data/export` |
 | `KLYBITE_CODE_VERSION` | no | Recorded on every run, for example the git commit |
@@ -56,6 +57,8 @@ npx supabase@3.2.0 db push --remote="postgresql://klybite:klybite@localhost:5433
 docker compose up -d --build api
 ```
 
+Both start again on their own after a reboot, as long as Docker itself starts with the machine.
+
 Change the default `klybite` password before putting the database on a shared machine, in both `docker-compose.yml` and your connection strings.
 
 ## First load
@@ -65,7 +68,7 @@ docker compose run --rm ingest klybite-ingest boundaries us-wa-king
 docker compose run --rm ingest
 ```
 
-The first full run fetches the whole King County dataset and geocodes every address, so it takes a while. Later runs only fetch what changed. Check the result at http://localhost:8000/v1/status.
+The first full run fetches the whole King County dataset and geocodes every address, so it takes a while. Later runs fetch it again but only write what changed, which takes about a minute. Check the result at http://localhost:8000/v1/status.
 
 ## Daily ingest
 
