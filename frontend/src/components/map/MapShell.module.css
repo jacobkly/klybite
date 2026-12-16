@@ -3,6 +3,14 @@
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
+  /* Phones and tablets have no bar on top, so what comes first keeps clear of the notch */
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+@media (min-width: 64rem) {
+  .shell {
+    --safe-top: 0px;
+  }
 }
 
 .main {
@@ -23,9 +31,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--gutter);
+  padding: calc(var(--space-2) + var(--safe-top)) var(--gutter) var(--space-2);
   background: var(--age-soft);
   color: var(--age);
   font-size: var(--text-footnote);
   font-weight: var(--weight-label);
+}
+
+.stale ~ * {
+  --safe-top: 0px;
 }

@@ -1,8 +1,9 @@
 .frame {
   --bar-height: 3rem;
   --bar-inset: var(--space-3);
+  --bar-top: calc(var(--bar-inset) + var(--safe-top, 0px));
   /* Where things can sit without going under the search bar */
-  --below-bar: calc(var(--bar-inset) + var(--bar-height) + var(--space-2));
+  --below-bar: calc(var(--bar-top) + var(--bar-height) + var(--space-2));
   position: relative;
   flex: 1;
   min-height: 0;
@@ -21,9 +22,11 @@
 /* A desktop has room for the grade chips under search */
 @media (min-width: 64rem) {
   .frame {
+    /* In line with the name in the site header */
+    --bar-inset: var(--gutter);
     --panel-width: 24rem;
     --chips-height: 2.5rem;
-    --below-bar: calc(var(--bar-inset) + var(--bar-height) + var(--space-2) + var(--chips-height) + var(--space-2));
+    --below-bar: calc(var(--bar-top) + var(--bar-height) + var(--space-2) + var(--chips-height) + var(--space-2));
   }
 }
 
@@ -32,7 +35,7 @@
 .bar {
   position: absolute;
   z-index: var(--z-map-chrome);
-  top: var(--bar-inset);
+  top: var(--bar-top);
   left: var(--bar-inset);
   right: var(--bar-inset);
   display: flex;
@@ -53,15 +56,18 @@
 
 .glass {
   border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
+  background: var(--glass-bg-solid);
   box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass {
-    background: var(--glass-bg-solid);
+/* Blurring a live map is slow on phones and tablets, so only desktops get it */
+@media (min-width: 64rem) {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .glass {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+      backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+    }
   }
 }
 
@@ -235,13 +241,20 @@
   inset: 0;
 }
 
-/* MapLibre's own controls, made calmer */
-.map :global(.maplibregl-ctrl-attrib) {
-  max-width: calc(100vw - var(--space-4));
-  padding: 1px var(--space-2);
-  border-radius: var(--radius-sm) 0 0 0;
-  background: rgb(255 255 255 / 0.85);
+/* MapLibre's own controls, made calmer. The credit sits above the pill nav on phones and tablets. */
+.map :global(.maplibregl-ctrl-bottom-right) {
+  right: var(--bar-inset);
+  bottom: max(var(--nav-space), var(--space-2));
+}
+
+.map :global(.maplibregl-ctrl-attrib.maplibregl-ctrl) {
+  max-width: calc(100vw - var(--bar-inset) * 2);
+  margin: 0;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.9);
   color: var(--text-2);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   line-height: 1.5;
 }
@@ -255,11 +268,7 @@
   top: var(--below-bar);
   right: auto;
   bottom: auto;
-  left: 0;
-}
-
-.frame[data-sheet] .map :global(.maplibregl-ctrl-attrib) {
-  border-radius: 0 0 var(--radius-sm) 0;
+  left: var(--bar-inset);
 }
 
 .map :global(.maplibregl-ctrl-group) {
@@ -326,7 +335,7 @@
   z-index: var(--z-map-chrome);
   left: var(--space-3);
   right: var(--space-3);
-  bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  bottom: var(--nav-space);
   padding: var(--space-4);
   border-radius: var(--radius-xl);
   background: var(--surface-raised);
@@ -347,10 +356,10 @@
   }
 }
 
-/* Phone: the attribution stays visible under the card */
+/* Phone: the credit stays visible under the card */
 .preview,
 .stack {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-6);
 }
 
 .stack {
@@ -372,7 +381,7 @@
 
   /* Grows with its list, up to the bottom of the map */
   .stack {
-    max-height: calc(100% - var(--below-bar) - var(--space-8));
+    max-height: calc(100% - var(--below-bar) - var(--nav-space) - var(--space-8));
   }
 }
 
@@ -524,6 +533,14 @@
   overscroll-behavior: contain;
 }
 
+/* A slim scrollbar, so long lists stay calm */
+.resultsBody,
+.stackList,
+.splitBody {
+  scrollbar-color: var(--hairline-strong) transparent;
+  scrollbar-width: thin;
+}
+
 /* The old list stays while the same search loads for a new area */
 .results[aria-busy="true"] .resultsList {
   opacity: 0.55;
@@ -566,7 +583,7 @@
 .thisArea {
   position: absolute;
   z-index: var(--z-map-chrome);
-  top: var(--bar-inset);
+  top: var(--bar-top);
   left: calc(50% + (var(--panel-width) + var(--bar-inset)) / 2);
   display: inline-flex;
   align-items: center;

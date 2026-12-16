@@ -48,8 +48,9 @@ export function settle(top: number, velocity: number, frameHeight: number): Stop
 
 /**
  * The vertical offset to pass to MapLibre's easeTo so the pin lands in the middle
- * of the map still showing above the sheet.
+ * of the map still showing above the sheet. `covered` is how much of the top is under
+ * the search bar and the map credit.
  */
-export function pinOffset(frameHeight: number, sheetTop: number): number {
-  return sheetTop / 2 - frameHeight / 2;
+export function pinOffset(frameHeight: number, sheetTop: number, covered = 0): number {
+  return (Math.min(covered, sheetTop) + sheetTop) / 2 - frameHeight / 2;
 }

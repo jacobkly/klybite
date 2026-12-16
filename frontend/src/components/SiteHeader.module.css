@@ -25,6 +25,11 @@
   min-height: 3.5rem;
 }
 
+/* The map fills the window, so its bar does too. The name lines up with search. */
+.bar[data-map] .inner {
+  max-width: none;
+}
+
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -39,20 +44,26 @@
   text-decoration: none;
 }
 
-.nav {
+.links {
   display: flex;
   align-items: center;
   gap: var(--space-1);
 }
 
+/* The pill at the bottom has these on phones and tablets */
+.nav {
+  display: none;
+}
+
 .link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: var(--tap);
-  min-width: var(--tap);
   justify-content: center;
-  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   color: var(--text-2);
   font-size: var(--text-secondary);
@@ -65,14 +76,69 @@
   text-decoration: none;
 }
 
-/* Icons only on small phones, words come back with room */
-@media (max-width: 30rem) {
-  .link:not(.text) span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+.link:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+/* Lines the word up with the page's right edge */
+.search {
+  margin-right: calc(var(--space-4) * -1);
+}
+
+.pill {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  left: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+
+.pillNav {
+  width: 100%;
+  max-width: 22rem;
+  pointer-events: auto;
+}
+
+@media (max-width: 63.99rem) {
+  /* The end of the page can always scroll clear of the pill */
+  body:has(.pill:not([data-map])) {
+    padding-bottom: var(--nav-space);
+  }
+
+  .bar[data-map] {
+    display: none;
+  }
+
+  /* The search page is already search */
+  .search[aria-current] {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .nav {
+    display: flex;
+    gap: var(--space-1);
+    margin-right: calc(var(--space-4) * -1);
+  }
+
+  .search {
+    margin-right: 0;
+  }
+
+  .link[aria-current="page"] {
+    background:
+      linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box,
+      var(--iridescent) border-box;
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+  }
+
+  .pill {
+    display: none;
   }
 }

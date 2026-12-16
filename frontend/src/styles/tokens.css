@@ -25,6 +25,8 @@
   --glass-bg-solid: rgba(255, 255, 255, 0.96);
   --glass-border: rgba(255, 255, 255, 0.6);
   --glass-blur: 18px;
+  /* The soft edge around the current page in the nav */
+  --iridescent: linear-gradient(135deg, #cfe0ff, #f1dcff 50%, #d4f3e6);
   --glass-shadow: 0 8px 32px rgba(17, 20, 24, 0.12), 0 1px 2px rgba(17, 20, 24, 0.06);
 
   /* Klybite tiers */
@@ -84,6 +86,9 @@
   --gutter: 1rem;
   --reading-width: 42rem;
   --tap: 2.75rem; /* 44 px */
+  /* The floating nav at the bottom of phones and tablets, and the room to leave for it */
+  --nav-height: 3.875rem;
+  --nav-space: calc(var(--nav-height) + var(--space-3) * 2 + env(safe-area-inset-bottom, 0px));
 
   /* Shape. Soft and rounded. */
   --radius-sm: 0.5rem;
@@ -109,8 +114,8 @@
   --hover-delay: 100ms;
 
   --z-map-chrome: 10;
-  --z-sheet: 30;
-  --z-nav: 40;
+  --z-nav: 20;
+  --z-sheet: 30; /* Over the nav, so a place covers it */
   --z-overlay: 50;
   --z-toast: 60;
 }
@@ -122,6 +127,7 @@
     --text-name: 2.5rem;
     --text-hero: 3.5rem;
     --gutter: 1.5rem;
+    --nav-space: 0px;
   }
 }
 

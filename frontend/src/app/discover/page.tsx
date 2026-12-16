@@ -18,7 +18,7 @@ export default async function DiscoverPage() {
   const bundle = await loadFeeds(api);
   return (
     <>
-      <SiteHeader />
+      <SiteHeader current="discover" />
       <main id="main">
         <DiscoverView bundle={bundle} />
       </main>

@@ -490,6 +490,7 @@ export function resultCount(count: number): string {
 export const NAV = {
   label: "Main",
   home: "Home",
+  search: "Search",
   map: "Map",
   discover: "Discover",
   about: "About",

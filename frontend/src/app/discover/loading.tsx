@@ -1,5 +1,5 @@
 import { LoadingPage } from "@/components/LoadingPage";
 
 export default function Loading() {
-  return <LoadingPage variant="feeds" />;
+  return <LoadingPage current="discover" variant="feeds" />;
 }

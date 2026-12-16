@@ -57,6 +57,8 @@ type Hover = { pin: Pin; x: number; y: number };
 /** Taps get a little slack around each pin, so small dots are easy to hit. */
 const TAP_SLACK = 6;
 const CREDIT = `<a href="/about">${MAP.credit.replace("&", "&amp;")}</a>`;
+/** The credit on a phone, in px. It wraps to two lines. */
+const CREDIT_HEIGHT = 40;
 const WORKER_URL = "/vendor/maplibre-gl-worker.mjs";
 /** How close a new search can zoom in to fit its results. */
 const RESULTS_MAX_ZOOM = 15;
@@ -355,10 +357,15 @@ export function MapView({
   useEffect(() => {
     const m = mapRef.current;
     if (status !== "ready" || !phone || !selected || !m) return;
-    const height = m.getContainer().clientHeight;
+    const frame = m.getContainer();
+    const height = frame.clientHeight;
+    // The credit sits under the search bar while the sheet is open, so it's the lowest thing on top.
+    // It can still be empty on a shared link, so leave room for its two lines.
+    const credit = frame.querySelector(".maplibregl-ctrl-bottom-right");
+    const covered = credit ? credit.getBoundingClientRect().top - frame.getBoundingClientRect().top + CREDIT_HEIGHT : 0;
     m.easeTo({
       center: [selected.lng, selected.lat],
-      offset: [0, pinOffset(height, detentTop("half", height))],
+      offset: [0, pinOffset(height, detentTop("half", height), covered)],
       duration: 350,
     });
   }, [selected, status, phone]);

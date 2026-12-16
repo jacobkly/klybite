@@ -11,7 +11,7 @@ import styles from "./MapShell.module.css";
 export function MapShell({ title, stale, children }: { title: string; stale: boolean; children: ReactNode }) {
   return (
     <div className={styles.shell}>
-      <SiteHeader />
+      <SiteHeader current="map" map />
       <main id="main" className={styles.main}>
         <h1 className="visually-hidden">{title}</h1>
         {stale && (

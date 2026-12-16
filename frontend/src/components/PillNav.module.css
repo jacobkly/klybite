@@ -11,6 +11,12 @@
   backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
 }
 
+.nav[data-solid] {
+  background: var(--glass-bg-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .nav {
     background: var(--glass-bg-solid);
@@ -41,7 +47,7 @@
 .item[aria-current="page"] {
   background:
     linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box,
-    linear-gradient(135deg, #cfe0ff, #f1dcff 50%, #d4f3e6) border-box;
+    var(--iridescent) border-box;
   box-shadow: var(--shadow-sm);
   color: var(--text);
 }

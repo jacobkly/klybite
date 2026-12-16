@@ -54,6 +54,12 @@ describe("pinOffset", () => {
     expect(pinOffset(H, 240)).toBe(-280);
   });
 
+  it("keeps the pin clear of the search bar and the credit", () => {
+    // 100px covered on top leaves 100 to 240, so the middle is 170.
+    expect(pinOffset(H, 240, 100)).toBe(-230);
+    expect(pinOffset(H, 240, 700)).toBe(-160);
+  });
+
   it("doesn't move anything when no sheet covers the map", () => {
     expect(pinOffset(H, H)).toBe(0);
   });

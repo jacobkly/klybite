@@ -1,29 +1,52 @@
 import Link from "next/link";
-import { MapIcon, SearchIcon } from "./icons";
+import { NAV } from "@/lib/copy";
+import { PillNav, type NavItem } from "./PillNav";
+import { SearchIcon } from "./icons";
 import styles from "./SiteHeader.module.css";
 
-/** The bar on content pages. The map has its own floating chrome instead. */
-export function SiteHeader() {
+export type SitePage = NavItem | "search";
+
+const LINKS = [
+  { key: "map", href: "/map" },
+  { key: "discover", href: "/discover" },
+  { key: "about", href: "/about" },
+] as const;
+
+/**
+ * The site's navigation. Desktops get a bar with every link. Phones and tablets get a bar with
+ * the name and search, and the pill nav floating at the bottom.
+ *
+ * `map` is for pages filled by the live map. The bar runs the full width there, and smaller
+ * screens drop it so the map gets the whole screen.
+ */
+export function SiteHeader({ current, map = false }: { current?: SitePage; map?: boolean }) {
+  const page = (key: SitePage) => (key === current ? "page" : undefined);
+
   return (
-    <header className={styles.bar}>
-      <div className={styles.inner}>
-        <Link href="/" className={styles.wordmark}>
-          Klybite
-        </Link>
-        <nav aria-label="Main" className={styles.nav}>
-          <Link href="/search" className={styles.link}>
-            <SearchIcon />
-            <span>Search</span>
+    <>
+      <header className={styles.bar} data-map={map || undefined}>
+        <div className={styles.inner}>
+          <Link href="/" className={styles.wordmark}>
+            Klybite
           </Link>
-          <Link href="/map" className={styles.link}>
-            <MapIcon />
-            <span>Map</span>
-          </Link>
-          <Link href="/about" className={`${styles.link} ${styles.text}`}>
-            About
-          </Link>
-        </nav>
+          <div className={styles.links}>
+            <Link href="/search" className={`${styles.link} ${styles.search}`} aria-current={page("search")}>
+              <SearchIcon />
+              {NAV.search}
+            </Link>
+            <nav aria-label={NAV.label} className={styles.nav}>
+              {LINKS.map(({ key, href }) => (
+                <Link key={key} href={href} className={styles.link} aria-current={page(key)}>
+                  {NAV[key]}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </header>
+      <div className={styles.pill} data-map={map || undefined}>
+        <PillNav current={current === "search" ? undefined : current} solid={map} className={styles.pillNav} />
       </div>
-    </header>
+    </>
   );
 }

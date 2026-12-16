@@ -24,7 +24,7 @@ export default async function FeedPage({ params }: Props) {
   const bundle = await loadFeeds(api, FEED_MAX);
   return (
     <>
-      <SiteHeader />
+      <SiteHeader current="discover" />
       <main id="main">
         <FeedView bundle={bundle} slug={feed} />
       </main>

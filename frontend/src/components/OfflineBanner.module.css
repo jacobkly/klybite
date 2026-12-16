@@ -2,7 +2,7 @@
 .region {
   position: fixed;
   right: 0;
-  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  bottom: calc(var(--nav-space) + var(--space-4));
   left: 0;
   z-index: var(--z-toast);
   display: flex;

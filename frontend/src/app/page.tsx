@@ -43,7 +43,7 @@ export default function HomePage() {
       <PhoneHome />
       {/* What a desktop sees until the script swaps the map in. The phone home is hidden there. */}
       <div className={styles.desktopWait} inert aria-hidden="true">
-        <SiteHeader />
+        <SiteHeader current="map" map />
         <MapPlaceholder />
       </div>
     </HomeSwitch>

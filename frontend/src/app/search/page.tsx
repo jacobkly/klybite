@@ -43,7 +43,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader current="search" />
       <main id="main">
         <h1 className="visually-hidden">{SEARCH.title}</h1>
         <SearchView

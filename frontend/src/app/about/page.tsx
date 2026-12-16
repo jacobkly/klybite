@@ -19,7 +19,7 @@ export default async function AboutPage() {
   const bundle = await loadAbout(api, JURISDICTION);
   return (
     <>
-      <SiteHeader />
+      <SiteHeader current="about" />
       <main id="main">
         <AboutView bundle={bundle} />
       </main>
