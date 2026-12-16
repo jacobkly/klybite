@@ -1,4 +1,4 @@
-import { NEW_LINE, UNRATED_LINE, isLetter, officialShort } from "./copy";
+import { NEW_LINE, UNLISTED_TITLE, UNRATED_LINE, isLetter, officialShort } from "./copy";
 import { formatDate } from "./format";
 import type { Inspection, Place, PlaceSummary, Tier } from "./types";
 
@@ -15,6 +15,8 @@ export type RatingInput = {
   trend: string | null;
   overrideReason: string | null;
   recentlyClosed: boolean;
+  /** The health department took it out of its data. Lists never have these places. */
+  unlisted: boolean;
   officialUrl: string | null;
 };
 
@@ -32,6 +34,7 @@ export function ratingFromPlace(place: Place): RatingInput {
     trend: place.trend?.direction ?? null,
     overrideReason: k?.override_reason ?? null,
     recentlyClosed: k?.override_reason === "recent_closure",
+    unlisted: place.status === "unknown",
     officialUrl: place.links.official ?? null,
   };
 }
@@ -52,6 +55,7 @@ export function ratingFromSummary(
     overrideReason: null,
     // Feeds carry the closure date. On the map the pin's closure flag says it instead.
     recentlyClosed: Boolean(row.closed_on) || Boolean(row.recently_closed),
+    unlisted: false,
     officialUrl: null,
   };
 }
@@ -60,6 +64,7 @@ export function ratingFromSummary(
 export function placeDescription(r: RatingInput): string {
   const parts: string[] = [];
   if (r.recentlyClosed) parts.push("Closed by the health department recently.");
+  if (r.unlisted) parts.push(UNLISTED_TITLE);
   parts.push(isLetter(r.tier) ? `Klybite ${r.tier}.` : r.tier === "NEW" ? NEW_LINE : UNRATED_LINE);
   const official = officialShort(r.nativeLabel, r.nativeRank);
   if (official) parts.push(`${official}.`);

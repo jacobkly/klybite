@@ -110,6 +110,9 @@ export function closureLine(closedOn: string | null | undefined): string {
 
 export const CLOSURE_ADVICE = "Check the official record before you go.";
 export const CLOSED_TAG = "Closed";
+/** The county took the place out of its data and doesn't say why, so we don't guess. */
+export const UNLISTED_TITLE = `${JURISDICTION_NAME} no longer lists this place.`;
+export const UNLISTED_DETAIL = "It may have closed, moved or changed its permit. This is the last record we have.";
 export const OFFICIAL_RECORD = "See the official record on King County's site.";
 export const PLAIN_PENDING = "A plain-language explanation is on the way.";
 export const STALE_BANNER = "King County hasn't updated in a few days. Ratings may be behind.";

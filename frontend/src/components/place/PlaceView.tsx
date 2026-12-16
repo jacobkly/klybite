@@ -31,6 +31,7 @@ import { ExternalIcon, InfoIcon, PinIcon } from "../icons";
 import { ClosureBanner } from "../rating/Closure";
 import { Rating } from "../rating/Rating";
 import { TierBadge } from "../rating/TierBadge";
+import { UnlistedNote } from "../rating/UnlistedNote";
 import { Block } from "./Block";
 import { History } from "./History";
 import { LocalContext } from "./LocalContext";
@@ -53,7 +54,8 @@ type Props = {
 export function PlaceView({ bundle, now, condensed = false }: Props) {
   const { place, inspections, nearby, similar, area, closedOn, attribution } = bundle;
   const rating = ratingFromPlace(place);
-  const maps = mapsLinks(place);
+  // It may not be there any more, so don't send anyone
+  const maps = rating.unlisted ? null : mapsLinks(place);
   const name = displayName(place);
   const nearbyIds = new Set(nearby.map((p) => p.id));
   const better = (similar?.better_nearby ?? []).slice(0, 3);
@@ -66,8 +68,9 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
           <ClosureBanner closedOn={closedOn} officialUrl={place.links.official ?? null} />
         </div>
       )}
-      {/* After the closure banner, which always comes first */}
-      {!condensed && <ViewSwitch id={place.id} current="page" />}
+      {rating.unlisted && <UnlistedNote />}
+      {/* After the closure banner, which always comes first. An unlisted place isn't on the map. */}
+      {!condensed && !rating.unlisted && <ViewSwitch id={place.id} current="page" />}
       {place.source.stale && (
         <p role="status" className={styles.stale}>
           <InfoIcon size={16} />

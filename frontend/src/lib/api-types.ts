@@ -34,7 +34,8 @@ export interface paths {
         };
         /**
          * Pins
-         * @description Every place with coordinates, as compact rows for the map.
+         * @description Every place with coordinates, as compact rows for the map. Leaves out places the
+         *     health department no longer lists.
          *
          *     `flags` is a bitmask: 1 = closed by the health department in the last 90 days,
          *     2 = permanently closed. `native_rank` is 0 when the official label has no rank.
@@ -57,8 +58,8 @@ export interface paths {
         };
         /**
          * Search
-         * @description Search names and street addresses. Sorted by match, then distance when you send
-         *     `lat` and `lng`.
+         * @description Search names and street addresses of the places the health department still lists.
+         *     Sorted by match, then distance when you send `lat` and `lng`.
          */
         get: operations["search_v1_search_get"];
         put?: never;
@@ -304,7 +305,8 @@ export interface paths {
         /**
          * Nearby
          * @description The closest places to this one, with their ratings and distance in meters.
-         *     Leaves out permanently closed places. Empty when this place has no map location.
+         *     Leaves out permanently closed places and ones the health department no longer lists.
+         *     Empty when this place has no map location.
          */
         get: operations["nearby_v1_places__pid__nearby_get"];
         put?: never;
@@ -390,7 +392,7 @@ export interface paths {
         };
         /**
          * Facets
-         * @description Counts for every map filter. Leaves out permanently closed places.
+         * @description Counts for every map filter, over the places the health department still lists.
          */
         get: operations["facets_v1_facets_get"];
         put?: never;
@@ -1517,6 +1519,7 @@ export interface components {
             seating: string | null;
             /**
              * Status
+             * @description `unknown` means the health department no longer lists this place, and doesn't say if it closed or moved. It's left out of every list, map and count.
              * @enum {string}
              */
             status: "open" | "closed" | "unknown";

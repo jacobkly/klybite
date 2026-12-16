@@ -10,6 +10,7 @@ const CARD: ShareCard = {
   official: "Officially Excellent · King County",
   last: "Last inspected Nov 18, 2026",
   closed: false,
+  unlisted: false,
 };
 
 describe("ShareImage", () => {
@@ -24,6 +25,15 @@ describe("ShareImage", () => {
   it("leads with a closure", () => {
     render(<ShareImage card={{ ...CARD, tier: "D", tierLine: "Klybite D", closed: true }} />);
     expect(screen.getByText("Closed by the health department recently.")).toBeInTheDocument();
+  });
+
+  it("says when the county dropped the place, unless a closure comes first", () => {
+    const { unmount } = render(<ShareImage card={{ ...CARD, unlisted: true }} />);
+    expect(screen.getByText("King County no longer lists this place.")).toBeInTheDocument();
+    unmount();
+    render(<ShareImage card={{ ...CARD, unlisted: true, closed: true }} />);
+    expect(screen.getByText("Closed by the health department recently.")).toBeInTheDocument();
+    expect(screen.queryByText("King County no longer lists this place.")).not.toBeInTheDocument();
   });
 
   it("never draws a letter for NEW", () => {

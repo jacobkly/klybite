@@ -330,6 +330,7 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-11-19 | R7 is a weak reference, not leaned on | 2 |
 | 2026-11-19 | Directions button hands off to Apple Maps or Google Maps on phone and desktop | 9, 12 |
 | 2026-11-19 | Brief agreed and locked. Directions wait until the backend and data are more concrete | all |
+| 2026-12-16 | A place the county stops listing comes off the map, lists and search. Its page stays, with a calm gray note under any closure banner, and without Directions or the map views | 9, 12 |
 
 ---
 

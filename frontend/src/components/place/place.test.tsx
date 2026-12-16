@@ -162,6 +162,23 @@ describe("PlaceView", () => {
     expect(screen.getByRole("link", { name: /data\.kingcounty\.gov/ })).toHaveAttribute("href", b.place.source.url);
   });
 
+  it("says when the county dropped the place, and takes away the map and directions", async () => {
+    const b = await bundle(IDS.a);
+    const { unmount } = render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByRole("link", { name: /Directions/ })).toBeInTheDocument();
+    expect(screen.queryByText("King County no longer lists this place.")).not.toBeInTheDocument();
+    unmount();
+
+    b.place.status = "unknown";
+    render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByRole("status")).toHaveTextContent("King County no longer lists this place.");
+    expect(screen.queryByRole("link", { name: /Directions/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Place view" })).not.toBeInTheDocument();
+    // Its record is still the point of the page
+    expect(screen.getByRole("heading", { name: "Inspection history" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Official record/ })).toBeInTheDocument();
+  });
+
   it("shows a calm stale banner when the source is behind", async () => {
     const b = await bundle(IDS.a);
     b.place.source.stale = true;

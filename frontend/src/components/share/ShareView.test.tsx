@@ -52,6 +52,14 @@ describe("ShareView", () => {
     expect(screen.getByRole("link", { name: "See inspection history" })).toBeInTheDocument();
   });
 
+  it("says when the county dropped the place and doesn't send anyone there", async () => {
+    const s = (await loadShare(api, "k7gvt5uz"))!;
+    render(<ShareView place={{ ...s.place, status: "unknown" }} attribution={s.attribution} now={NOW} />);
+    expect(screen.getByRole("status")).toHaveTextContent("King County no longer lists this place.");
+    expect(screen.queryByRole("link", { name: /Directions/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Klybite A" })).toBeInTheDocument();
+  });
+
   it("says what NEW means and never shows a letter for it", async () => {
     await show("ken2x35y");
     expect(screen.getByRole("img", { name: "Not enough recent inspections" })).toBeInTheDocument();

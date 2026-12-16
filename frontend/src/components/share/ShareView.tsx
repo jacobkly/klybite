@@ -9,6 +9,7 @@ import actions from "../actions/actions.module.css";
 import { ChevronIcon, ExternalIcon } from "../icons";
 import { ClosureBanner } from "../rating/Closure";
 import { Rating } from "../rating/Rating";
+import { UnlistedNote } from "../rating/UnlistedNote";
 import styles from "./share.module.css";
 
 /**
@@ -18,11 +19,13 @@ import styles from "./share.module.css";
 export function ShareView({ place, attribution, now }: { place: Place; attribution: string; now?: Date }) {
   const rating = ratingFromPlace(place);
   const card = shareCard(place);
-  const maps = mapsLinks(place);
+  // It may not be there any more, so don't send anyone
+  const maps = rating.unlisted ? null : mapsLinks(place);
 
   return (
     <article className={styles.card}>
       {rating.recentlyClosed && <ClosureBanner closedOn={null} officialUrl={rating.officialUrl} />}
+      {rating.unlisted && <UnlistedNote />}
 
       <header className={styles.header}>
         <p className={styles.eyebrow}>{SHARE.from}</p>

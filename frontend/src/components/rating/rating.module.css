@@ -142,6 +142,24 @@ a.official:hover {
   font-size: var(--text-secondary);
 }
 
+.unlisted {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  color: var(--text-2);
+  font-size: var(--text-secondary);
+}
+
+.unlistedTitle {
+  margin-bottom: var(--space-1);
+  color: var(--text);
+  font-size: var(--text-body);
+  font-weight: var(--weight-title);
+}
+
 .closedTag {
   display: inline-flex;
   align-items: center;

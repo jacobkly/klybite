@@ -111,6 +111,7 @@ describe("shareCard", () => {
       official: "Officially Excellent · King County",
       last: "Last inspected Nov 18, 2026",
       closed: false,
+      unlisted: false,
     });
   });
 

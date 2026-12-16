@@ -60,8 +60,15 @@ describe("ratingFromPlace", () => {
       trend: "steady",
       overrideReason: null,
       recentlyClosed: false,
+      unlisted: false,
       officialUrl: a.links.official,
     });
+  });
+
+  it("marks a place the county dropped, and the preview text says so first", () => {
+    const r = ratingFromPlace({ ...a, status: "unknown" });
+    expect(r.unlisted).toBe(true);
+    expect(placeDescription(r)).toMatch(/^King County no longer lists this place\. Klybite A\./);
   });
 
   it("marks a recent closure from the override", () => {

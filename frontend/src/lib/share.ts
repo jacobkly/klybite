@@ -63,6 +63,7 @@ export type ShareCard = {
   official: string | null;
   last: string | null;
   closed: boolean;
+  unlisted: boolean;
 };
 
 /** What the social image shows, in the same order as the page: closure, who, Klybite, official. */
@@ -77,5 +78,6 @@ export function shareCard(place: Place): ShareCard {
     official: officialLine(r.nativeLabel, r.nativeRank),
     last: lastInspectedLine(r.lastInspection),
     closed: r.recentlyClosed,
+    unlisted: r.unlisted,
   };
 }

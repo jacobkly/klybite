@@ -2,7 +2,7 @@
 // since that's all the renderer supports. Colors match tokens.css.
 import type { ReactNode } from "react";
 import { DEFAULT_COLORS } from "@/components/map/layers";
-import { SHARE, attributionLine, closureLine, isLetter } from "@/lib/copy";
+import { SHARE, UNLISTED_TITLE, attributionLine, closureLine, isLetter } from "@/lib/copy";
 import type { ShareCard } from "@/lib/share";
 
 const INK = "#111418";
@@ -43,22 +43,31 @@ function Badge({ tier }: { tier: ShareCard["tier"] }) {
   );
 }
 
-function Frame({ children, closed = false }: { children: ReactNode; closed?: boolean }) {
+type Banner = { text: string; background: string; color: string };
+
+/** One line across the top. A closure always wins. */
+function bannerFor(card: ShareCard): Banner | null {
+  if (card.closed) return { text: closureLine(null), background: DEFAULT_COLORS.closure, color: "#ffffff" };
+  if (card.unlisted) return { text: UNLISTED_TITLE, background: DEFAULT_COLORS.neutralSoft, color: INK };
+  return null;
+}
+
+function Frame({ children, banner = null }: { children: ReactNode; banner?: Banner | null }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: "#ffffff" }}>
-      {closed && (
+      {banner && (
         <div
           style={{
             display: "flex",
             alignItems: "center",
             height: 76,
             padding: `0 ${SIDE}px`,
-            background: DEFAULT_COLORS.closure,
-            color: "#ffffff",
+            background: banner.background,
+            color: banner.color,
             fontSize: 32,
           }}
         >
-          {closureLine(null)}
+          {banner.text}
         </div>
       )}
       <div style={{ display: "flex", flex: 1, alignItems: "center", gap: 64, padding: `0 ${SIDE}px` }}>{children}</div>
@@ -85,7 +94,7 @@ export function ShareImage({ card }: { card: ShareCard }) {
   const name = fitName(card.name);
   const tierColor = isLetter(card.tier) ? DEFAULT_COLORS[card.tier] : INK_2;
   return (
-    <Frame closed={card.closed}>
+    <Frame banner={bannerFor(card)}>
       <Badge tier={card.tier} />
       <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: name.size, lineHeight: 1.1, color: INK, letterSpacing: -1 }}>{name.text}</div>
