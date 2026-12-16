@@ -214,6 +214,20 @@ async def test_chain_list_and_place_brief(api, starbucks, db):
     assert d["locations"] == 3 and d["tier_counts"]["D"] == 0
 
 
+@pytest.mark.anyio
+async def test_chain_average_needs_three_rated(api, starbucks, db):
+    assert (await api.get("/v1/chains/starbucks")).json()["data"]["avg_metric"] is not None
+    await db.execute(
+        "update establishment set status = 'closed_permanently' where public_id = $1",
+        starbucks[OLD_FIFTH],
+    )
+    d = (await api.get("/v1/chains/starbucks")).json()["data"]
+    assert d["rated_locations"] == 2
+    assert d["avg_metric"] is None and d["chain_percentile"] is None
+    brief = (await api.get(f"/v1/places/{starbucks[SEVEN_ELEVEN]}")).json()["data"]["chain"]
+    assert (brief["rated_locations"], brief["rank"], brief["avg_metric"]) == (2, 1, None)
+
+
 def test_name_only_chain_drops_legal_suffix_and_skips_schools():
     found, _ = group(
         [Place(uuid4(), "pagliacci pizza inc", "Pagliacci Pizza INC", f"{i} A ST") for i in "123"]

@@ -762,7 +762,7 @@ export interface components {
             };
             /**
              * Avg Metric
-             * @description Average red points of rated places.
+             * @description Average red points of rated places. Null under 3 rated places.
              */
             avg_metric: number | null;
             /**
@@ -910,7 +910,7 @@ export interface components {
             };
             /**
              * Avg Metric
-             * @description Average red points of rated locations.
+             * @description Average red points of rated locations. Null under 3 rated locations.
              */
             avg_metric: number | null;
             /**
@@ -948,7 +948,7 @@ export interface components {
             rank: number | null;
             /**
              * Avg Metric
-             * @description Average red points of rated locations.
+             * @description Average red points of rated locations. Null under 3 rated locations.
              */
             avg_metric: number | null;
         };
@@ -1042,7 +1042,7 @@ export interface components {
             };
             /**
              * Avg Metric
-             * @description Average red points of rated locations.
+             * @description Average red points of rated locations. Null under 3 rated locations.
              */
             avg_metric: number | null;
         };

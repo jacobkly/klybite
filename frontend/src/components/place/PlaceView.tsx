@@ -158,12 +158,17 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
                   </p>
                   <TierMix counts={area.tier_counts as Partial<Record<Tier, number>>} />
                   <dl className={styles.compare}>
-                    <div>
-                      <dt>Average here:</dt> <dd>{redPoints(area.avg_metric)}</dd>
-                    </div>
-                    <div>
-                      <dt>{area.jurisdictions[0]!.short_name}:</dt> <dd>{redPoints(area.jurisdiction_avg_metric)}</dd>
-                    </div>
+                    {area.avg_metric !== null && (
+                      <div>
+                        <dt>Average here:</dt> <dd>{redPoints(area.avg_metric)}</dd>
+                      </div>
+                    )}
+                    {area.jurisdiction_avg_metric !== null && (
+                      <div>
+                        <dt>{area.jurisdictions[0]!.short_name}:</dt>{" "}
+                        <dd>{redPoints(area.jurisdiction_avg_metric)}</dd>
+                      </div>
+                    )}
                   </dl>
                 </>
               )}

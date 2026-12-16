@@ -324,7 +324,9 @@ class AreaStats(BaseModel):
     places: int = Field(description="Places not permanently closed.")
     rated: int
     tier_counts: dict[str, int]
-    avg_metric: float | None = Field(description="Average red points of rated places.")
+    avg_metric: float | None = Field(
+        description="Average red points of rated places. Null under 3 rated places."
+    )
     jurisdiction_avg_metric: float | None = Field(
         description="The same average across the whole of the first of `jurisdictions`."
     )
@@ -427,7 +429,9 @@ class ChainBrief(BaseModel):
         description="Where this location stands among the chain's rated locations. 1 is "
         "best. Null when it isn't rated."
     )
-    avg_metric: float | None = Field(description="Average red points of rated locations.")
+    avg_metric: float | None = Field(
+        description="Average red points of rated locations. Null under 3 rated locations."
+    )
 
 
 class ChainSummary(BaseModel):
@@ -438,7 +442,9 @@ class ChainSummary(BaseModel):
     locations: int = Field(description="Open locations in this jurisdiction.")
     rated_locations: int
     tier_counts: dict[str, int]
-    avg_metric: float | None = Field(description="Average red points of rated locations.")
+    avg_metric: float | None = Field(
+        description="Average red points of rated locations. Null under 3 rated locations."
+    )
 
 
 class Chain(ChainSummary):

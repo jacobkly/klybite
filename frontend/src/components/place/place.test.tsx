@@ -136,6 +136,15 @@ describe("PlaceView", () => {
     expect(screen.getByRole("region", { name: "The area" })).toHaveTextContent(/has 1 place\./);
   });
 
+  it("leaves out an average the API hides", async () => {
+    const b = await bundle(IDS.chain);
+    const area = { ...(await api.area("zip", "98101")).data, avg_metric: null };
+    render(<PlaceView bundle={{ ...b, area }} now={NOW} />);
+    const block = screen.getByRole("region", { name: "The area" });
+    expect(block).not.toHaveTextContent("Average here");
+    expect(within(block).getByText("King County:")).toBeInTheDocument();
+  });
+
   it("compares a ZIP across a county line with the county most of it is in", async () => {
     const b = await bundle(IDS.snohomish);
     const zip = (await api.area("zip", "98101")).data;

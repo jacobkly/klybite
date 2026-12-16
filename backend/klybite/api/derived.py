@@ -291,7 +291,9 @@ async def area(
             "places": stats["places"],
             "rated": stats["rated"],
             "tier_counts": tier_counts,
-            "avg_metric": _round(stats["avg_metric"], 2),
+            "avg_metric": _round(stats["avg_metric"], 2)
+            if stats["rated"] >= areas.MIN_RATED_FOR_AVG
+            else None,
             "jurisdiction_avg_metric": _round(j_avg, 2),
             "jurisdictions": [dict(x) for x in refs],
             "routine_inspections_24m": routine_24m,

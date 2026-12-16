@@ -27,7 +27,7 @@ from klybite.api.v1 import (
 
 router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"model": m.Problem}})
 
-MIN_RATED_FOR_PERCENTILE = 3
+MIN_RATED = 3  # fewer rated locations than this: no average, no percentile
 Slug = Annotated[str, Path(pattern=r"^[a-z0-9-]{1,80}$", examples=["starbucks"])]
 JurisdictionQ = Annotated[str | None, Query(max_length=40, examples=["us-wa-king"])]
 
@@ -54,6 +54,10 @@ left join klybite_rating k
 _GROUP = " group by c.id, j.id "
 
 
+def _avg(r: asyncpg.Record) -> float | None:
+    return round(float(r["avg_metric"]), 1) if r["rated"] >= MIN_RATED else None
+
+
 def _chain(r: asyncpg.Record) -> dict:
     return {
         "id": r["slug"],
@@ -70,7 +74,7 @@ def _chain(r: asyncpg.Record) -> dict:
             "NEW": r["t_new"],
             "UNRATED": r["t_unrated"],
         },
-        "avg_metric": None if r["avg_metric"] is None else round(float(r["avg_metric"]), 1),
+        "avg_metric": _avg(r),
     }
 
 
@@ -153,7 +157,7 @@ async def chain(slug: Slug, conn: Conn, response: Response, jurisdiction: Jurisd
     locations, and `other_jurisdictions` lists the rest."""
     r, others = await _find(conn, slug, jurisdiction)
     pct = None
-    if r["rated"] >= MIN_RATED_FOR_PERCENTILE:
+    if r["rated"] >= MIN_RATED:
         pct = await conn.fetchval(
             f"""
             with avgs as (
@@ -165,7 +169,7 @@ async def chain(slug: Slug, conn: Conn, response: Response, jurisdiction: Jurisd
                 and k.method_version = $1 and k.tier = any(array{RATED})
               where c.jurisdiction_id = $2
               group by cm.chain_id
-              having count(*) >= {MIN_RATED_FOR_PERCENTILE}
+              having count(*) >= {MIN_RATED}
             )
             select round(100.0 * count(*) filter (
                      where a >= (select a from avgs where chain_id = $3)) / count(*))::int
@@ -252,5 +256,5 @@ async def brief(conn: asyncpg.Connection, establishment_id) -> dict | None:
         "locations": r["locations"],
         "rated_locations": r["rated"],
         "rank": r["chain_rank"],
-        "avg_metric": None if r["avg_metric"] is None else round(float(r["avg_metric"]), 1),
+        "avg_metric": _avg(r),
     }

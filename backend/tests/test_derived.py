@@ -192,7 +192,7 @@ async def test_area_zip(api, mapped):
     a = r.json()["data"]
     assert (a["kind"], a["key"], a["places"], a["rated"]) == ("zip", "98115", 2, 1)
     assert a["tier_counts"] == {"A": 1, "B": 0, "C": 0, "D": 0, "NEW": 1}
-    assert a["avg_metric"] == 0.0
+    assert a["avg_metric"] is None  # fewer than three rated places
     assert a["jurisdiction_avg_metric"] is not None
     assert ids_of(a["top_rated"]) == [mapped[OLD_FIFTH]]
     for v in a["common_violations"]:
@@ -204,6 +204,8 @@ async def test_area_city_and_misses(api):
     a = (await api.get("/v1/areas/city/lake-forest-park")).json()["data"]
     assert (a["key"], a["name"], a["places"]) == ("lake-forest-park", "Lake Forest Park", 1)
     assert (a["basis"], a["has_boundary"]) == ("address", False)  # no outlines loaded
+    seattle = (await api.get("/v1/areas/city/seattle")).json()["data"]
+    assert seattle["rated"] >= 3 and seattle["avg_metric"] is not None
     assert (await api.get("/v1/areas/zip/99999")).status_code == 404
     hood = await api.get("/v1/areas/neighborhood/wallingford")
     assert hood.status_code == 404

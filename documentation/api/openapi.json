@@ -2207,7 +2207,7 @@
               }
             ],
             "title": "Avg Metric",
-            "description": "Average red points of rated places."
+            "description": "Average red points of rated places. Null under 3 rated places."
           },
           "jurisdiction_avg_metric": {
             "anyOf": [
@@ -2554,7 +2554,7 @@
               }
             ],
             "title": "Avg Metric",
-            "description": "Average red points of rated locations."
+            "description": "Average red points of rated locations. Null under 3 rated locations."
           },
           "chain_percentile": {
             "anyOf": [
@@ -2649,7 +2649,7 @@
               }
             ],
             "title": "Avg Metric",
-            "description": "Average red points of rated locations."
+            "description": "Average red points of rated locations. Null under 3 rated locations."
           }
         },
         "type": "object",
@@ -2909,7 +2909,7 @@
               }
             ],
             "title": "Avg Metric",
-            "description": "Average red points of rated locations."
+            "description": "Average red points of rated locations. Null under 3 rated locations."
           }
         },
         "type": "object",
