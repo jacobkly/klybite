@@ -92,7 +92,7 @@ Distance sorting on `/search` also runs on the device. Your location is never se
 - No "permanently closed" status in the data yet. Flag `2` is hidden if it ever shows up.
 - The server deploy (T32) hasn't started. Vercel previews use `samples`.
 - Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.
-- The chain page has no map of every location yet (S7 asks for one).
+- Chain, area and feed pages have no map beside the list on big screens yet (S7, S8 and S9 ask for one).
 - A chain's `other_jurisdictions` isn't shown. Every chain is King County only for now.
 - No list by type. A type filter works on the map and inside search results, but there's no "every bakery" list. Home's type tiles open the map filtered instead.
 - Food trucks have no pins, so they can't be filtered on the map. Home has no Food trucks tile until there's a list to send it to. They're still found by search.
@@ -104,7 +104,7 @@ Distance sorting on `/search` also runs on the device. Your location is never se
 - When a desktop search finds nothing, the map keeps showing every pin behind the "no results" note.
 - On a tablet, `/map?q=` puts the query in the search box but doesn't run it. Only a desktop searches on the map.
 - The split view keeps the map's left edge when it opens, so search results on the right side of the map can end up under the place.
-- With `samples`, only the sampled places have a page. Most pins open "We couldn't find that place" in the split or on `/p/{id}`.
+- With `samples`, only the sampled places have a page. Most pins open "We couldn't find that place" in the split or on `/p/{id}`. Only Tan Dinh Deli (`k7gvt5uz`) has a summary, so the map card for any other pin says its details aren't available.
 - The link preview picture uses Geist Regular, the font `next/og` ships with, not Inter. To match the app, add Inter's TTF files (OFL) to the repo and pass them as `fonts` in `src/app/r/[id]/og.png/route.tsx`.
 
 ## Home map pictures
