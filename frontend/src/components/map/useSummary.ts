@@ -54,12 +54,17 @@ function createLoader<T>(fetchOne: (id: string) => Promise<{ data: T }>) {
     return place ? { state: "ok", place } : { state: "missing", place: null };
   }
 
+  /** Keeps what a list already loaded, so its cards open at once and without a request. */
+  function seed(all: readonly (T & { id: string })[]) {
+    for (const one of all) if (!done.get(one.id)) done.set(one.id, one);
+  }
+
   function reset() {
     done.clear();
     pending.clear();
   }
 
-  return { load, useLoaded, reset };
+  return { load, useLoaded, seed, reset };
 }
 
 const summaries = createLoader<PlaceSummary>((id) => clientApi.placeSummary(id));
@@ -68,6 +73,7 @@ const places = createLoader<Place>((id) => clientApi.place(id));
 export type SummaryState = Loaded<PlaceSummary>;
 
 export const loadSummary = summaries.load;
+export const seedSummaries = summaries.seed;
 
 /** The summary for a pin, loaded on demand. */
 export const useSummary = summaries.useLoaded;

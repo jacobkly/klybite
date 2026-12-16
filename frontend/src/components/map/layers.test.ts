@@ -5,10 +5,12 @@ import {
   CLOSED_IMAGE,
   CLOSED_SELECTED_IMAGE,
   DOT_RADIUS,
+  FULL_MAP,
   LAYER,
   SOURCE,
   imageName,
   inView,
+  pinDetail,
   pinImages,
   pinLayers,
   selectedFeature,
@@ -56,6 +58,21 @@ describe("pin sources", () => {
     { id: "x", lat: 2, lng: 2, tier: "D", nativeRank: 4, type: null, recentlyClosed: true },
   ]);
   const s = sources(data, "King County");
+
+  it("draws each place on its own when a map only has a list's worth", () => {
+    const few = pinDetail(24);
+    expect(sources(data, "", few)[SOURCE.places]?.cluster).toBeFalsy();
+    const at = (id: string) => pinLayers(undefined, few).find((l) => l.id === id);
+    // Letters from the start, so nothing relies on color
+    expect(at(LAYER.badges)?.minzoom).toBe(0);
+    expect(at(LAYER.dots)?.maxzoom).toBe(0);
+    // A chain: dots, then letters. A city: clusters, like the full map.
+    expect(pinDetail(291)).toEqual({ cluster: false, badgeZoom: BADGE_ZOOM });
+    expect(pinDetail(4902)).toEqual(FULL_MAP);
+    // A tablet's small map has no room for a whole chain, but a short list still fits.
+    expect(pinDetail(291, true)).toEqual(FULL_MAP);
+    expect(pinDetail(24, true)).toEqual(few);
+  });
 
   it("clusters places but never closures", () => {
     expect(s[SOURCE.places]?.cluster).toBe(true);

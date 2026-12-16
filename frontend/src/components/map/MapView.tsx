@@ -1,8 +1,7 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { GeoJSONSource, Map as MapLibre, MapGeoJSONFeature, PointLike, StyleSpecification } from "maplibre-gl";
-import type { FeatureCollection, Point } from "geojson";
+import type { Map as MapLibre } from "maplibre-gl";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { isBusy } from "@/lib/api";
 import { clientApi } from "@/lib/api-client";
@@ -19,32 +18,20 @@ import {
   filterEntries,
   writeFilters,
 } from "@/lib/filters";
+import { boundsOf } from "@/lib/geo";
 import { type MapData, buildMapData } from "@/lib/map-data";
-import { BASEMAP_URL, type Style, quietStyle } from "@/lib/map-style";
 import { type Pin, decodePins } from "@/lib/pins";
 import { placeLinkId } from "@/lib/place-link";
 import { MAX_QUERY, cleanQuery } from "@/lib/search";
 import type { PlaceSummary } from "@/lib/types";
 import { DESKTOP, PHONE, WIDE, useMedia } from "@/lib/use-media";
 import { detentTop, pinOffset } from "@/lib/sheet";
-import {
-  DEFAULT_COLORS,
-  DEFAULT_VIEW,
-  INTERACTIVE,
-  LAYER,
-  NO_SELECTION,
-  PLACE_ZOOM,
-  SOURCE,
-  inView,
-  pinLayers,
-  selectedFeature,
-  sources,
-} from "./layers";
+import { DEFAULT_VIEW, LAYER, PLACE_ZOOM, inView } from "./layers";
+import { addPinLayers, createMap, drawPins, featureAt, loadMapKit, openCluster, raisePin } from "./live-map";
 import { FilterSheet } from "../filters/FilterSheet";
 import { FilterIcon, SearchIcon } from "../icons";
 import { FilterChips } from "./FilterChips";
 import { HoverCard, PinPreview, StackPanel } from "./MapPanels";
-import { addPinImages, bodyFont, readPinColors } from "./pin-images";
 import { PlaceSheet } from "./PlaceSheet";
 import { RESULTS_LIST, ResultsPanel } from "./ResultsPanel";
 import { SplitPlace } from "./SplitPlace";
@@ -54,12 +41,8 @@ import styles from "./map.module.css";
 type Status = "loading" | "ready" | "error" | "busy";
 type Hover = { pin: Pin; x: number; y: number };
 
-/** Taps get a little slack around each pin, so small dots are easy to hit. */
-const TAP_SLACK = 6;
-const CREDIT = `<a href="/about">${MAP.credit.replace("&", "&amp;")}</a>`;
 /** The credit on a phone, in px. It wraps to two lines. */
 const CREDIT_HEIGHT = 40;
-const WORKER_URL = "/vendor/maplibre-gl-worker.mjs";
 /** How close a new search can zoom in to fit its results. */
 const RESULTS_MAX_ZOOM = 15;
 
@@ -157,53 +140,25 @@ export function MapView({
     let cancelled = false;
 
     async function start(container: HTMLDivElement) {
-      const font = bodyFont();
-      const [maplibre, style, pins] = await Promise.all([
-        import("maplibre-gl"),
-        fetch(BASEMAP_URL).then((r) => {
-          if (!r.ok) throw new Error(`Basemap style failed with ${r.status}`);
-          return r.json() as Promise<Style>;
-        }),
-        clientApi.pins(JURISDICTION),
-        // The letters on the badges are drawn with Inter, so wait for it.
-        document.fonts?.load(`700 16px ${font}`).catch(() => undefined),
-      ]);
+      const [kit, pins] = await Promise.all([loadMapKit(), clientApi.pins(JURISDICTION)]);
       if (cancelled) return;
 
-      // scripts/copy-map-worker.mjs puts this file in public/ before dev and build.
-      maplibre.setWorkerUrl(WORKER_URL);
       const all = decodePins(pins);
       // A shared link opens on its place even when the filters would hide it.
       const initial = initialRef.current ? all.find((p) => p.id === initialRef.current) : undefined;
       setPins(all);
 
-      const m = new maplibre.Map({
-        container,
-        style: quietStyle(style) as unknown as StyleSpecification,
+      const m = createMap(kit, container, {
         center: initial ? [initial.lng, initial.lat] : DEFAULT_VIEW.center,
         zoom: initial ? PLACE_ZOOM : DEFAULT_VIEW.zoom,
-        minZoom: 8,
-        maxZoom: 19,
-        attributionControl: false,
-        dragRotate: false,
-        pitchWithRotate: false,
-        touchPitch: false,
       });
       map = m;
       mapRef.current = m;
-      m.touchZoomRotate.disableRotation();
-      m.keyboard.disableRotation();
-      // Never compact: "© OpenStreetMap" stays visible on every screen size.
-      m.addControl(new maplibre.AttributionControl({ compact: false }), "bottom-right");
-      m.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
 
       // Pins go on as soon as the style is ready, not after every basemap tile has loaded.
+      // Empty to start. The filter effect fills them as soon as the map is ready.
       m.once("style.load", () => {
-        const colors = readPinColors(DEFAULT_COLORS);
-        addPinImages(m, colors, font);
-        // Empty to start. The filter effect fills them as soon as the map is ready.
-        for (const [id, source] of Object.entries(sources(buildMapData([]), CREDIT))) m.addSource(id, source);
-        for (const layer of pinLayers(colors)) m.addLayer(layer);
+        addPinLayers(m, kit.font);
         setStatus("ready");
       });
 
@@ -212,16 +167,8 @@ export function MapView({
 
     // Reads the data through a ref, so taps always see what the filters left on the map.
     function wire(m: MapLibre) {
-      const pick = (p: { x: number; y: number }): MapGeoJSONFeature | null => {
-        const box: [PointLike, PointLike] = [
-          [p.x - TAP_SLACK, p.y - TAP_SLACK],
-          [p.x + TAP_SLACK, p.y + TAP_SLACK],
-        ];
-        return m.queryRenderedFeatures(box, { layers: INTERACTIVE })[0] ?? null;
-      };
-
       m.on("click", (e) => {
-        const hit = pick(e.point);
+        const hit = featureAt(m, e.point);
         const props = hit?.properties ?? {};
         const data = dataRef.current;
         if (!hit || !data) {
@@ -231,12 +178,7 @@ export function MapView({
           setSelectedId(null);
           setStack(data.stacks.get(String(props.stack)) ?? null);
         } else if (hit.layer.id === LAYER.clusters) {
-          // Zoom in until the cluster splits apart.
-          const center = (hit.geometry as Point).coordinates as [number, number];
-          m.getSource<GeoJSONSource>(SOURCE.places)
-            ?.getClusterExpansionZoom(Number(props.cluster_id))
-            .then((zoom) => m.easeTo({ center, zoom: zoom + 0.25 }))
-            .catch(() => m.easeTo({ center, zoom: m.getZoom() + 2 }));
+          openCluster(m, hit);
         } else {
           const pin = data.byId.get(String(props.pid));
           if (pin) {
@@ -249,7 +191,7 @@ export function MapView({
       // The hover card is for mouse and trackpad. Touch gets the tap card only.
       const hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       m.on("mousemove", (e) => {
-        const hit = pick(e.point);
+        const hit = featureAt(m, e.point);
         m.getCanvas().style.cursor = hit ? "pointer" : "";
         if (!hoverable) return;
         const pin = hit?.properties?.pid ? dataRef.current?.byId.get(String(hit.properties.pid)) : undefined;
@@ -298,8 +240,7 @@ export function MapView({
     if (status !== "ready" || !m) return;
     const data = buildMapData(visible);
     dataRef.current = data;
-    m.getSource<GeoJSONSource>(SOURCE.places)?.setData(data.places as FeatureCollection);
-    m.getSource<GeoJSONSource>(SOURCE.closures)?.setData(data.closures as FeatureCollection);
+    drawPins(m, data);
   }, [visible, status]);
 
   // The URL keeps the filters, so the map can be shared or reloaded as it is.
@@ -313,9 +254,7 @@ export function MapView({
 
   // The map draws whatever React says is selected.
   useEffect(() => {
-    if (status !== "ready") return;
-    const source = mapRef.current?.getSource<GeoJSONSource>(SOURCE.selected);
-    source?.setData(selected ? selectedFeature(selected) : NO_SELECTION);
+    if (status === "ready" && mapRef.current) raisePin(mapRef.current, "selected", selected);
   }, [selected, status]);
 
   // The URL keeps the open place, and map only on a wide screen. A place with no pin and no
@@ -389,9 +328,7 @@ export function MapView({
 
   // Hovering or focusing a result lifts its pin.
   useEffect(() => {
-    if (status !== "ready") return;
-    const pin = lifted ? byId.get(lifted) : undefined;
-    mapRef.current?.getSource<GeoJSONSource>(SOURCE.lifted)?.setData(pin ? selectedFeature(pin) : NO_SELECTION);
+    if (status === "ready" && mapRef.current) raisePin(mapRef.current, "lifted", byId.get(lifted ?? ""));
   }, [lifted, byId, status]);
 
   // A new search brings its results into view, to the right of the panel. Once per search.
@@ -400,19 +337,15 @@ export function MapView({
     if (status !== "ready" || !m || searching?.status !== "ready" || !searching.fit) return;
     if (fitted.current === searching) return;
     fitted.current = searching;
-    const spots = searching.places.flatMap((r) => (r.location ? [r.location] : []));
-    if (!spots.length) return;
-    const lngs = spots.map((l) => l.lng);
-    const lats = spots.map((l) => l.lat);
+    const bounds = boundsOf(searching.places.flatMap((r) => (r.location ? [r.location] : [])));
+    if (!bounds) return;
     const frame = m.getContainer().getBoundingClientRect();
     const right = panel.current ? panel.current.getBoundingClientRect().right - frame.left : 0;
-    m.fitBounds(
-      [
-        [Math.min(...lngs), Math.min(...lats)],
-        [Math.max(...lngs), Math.max(...lats)],
-      ],
-      { padding: { top: 80, bottom: 48, left: right + 48, right: 64 }, maxZoom: RESULTS_MAX_ZOOM, duration: 600 },
-    );
+    m.fitBounds(bounds, {
+      padding: { top: 80, bottom: 48, left: right + 48, right: 64 },
+      maxZoom: RESULTS_MAX_ZOOM,
+      duration: 600,
+    });
   }, [searching, status]);
 
   const submit = useCallback(

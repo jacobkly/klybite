@@ -1,10 +1,13 @@
-/* Chain, area and feed pages. One column on phones, list left and summary right from 48rem. */
+/*
+ * Chain, area and feed pages. One column on phones, list left and summary right from 48rem.
+ * With a map, everything goes on the left from 64rem and the map stays on the right.
+ */
 .page {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   width: 100%;
-  max-width: 76rem;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: var(--space-4) var(--gutter) var(--space-12);
 }
@@ -54,7 +57,8 @@
 
 .layout {
   display: grid;
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 
 .side,
@@ -68,9 +72,15 @@
 @media (min-width: 48rem) {
   .layout {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    grid-template-areas: "main side";
+    grid-template-areas:
+      "head head"
+      "main side";
     align-items: start;
-    gap: var(--space-10);
+    column-gap: var(--space-10);
+  }
+
+  .header {
+    grid-area: head;
   }
 
   .main {
@@ -87,13 +97,21 @@
   max-width: 48rem;
 }
 
+/* Discover and the feeds have a list and no summary */
+.single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "main";
+}
+
 .list {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 
-/* Discover: the three feeds stack, then sit side by side from 64rem. */
+/* Discover: the feeds stack on phones, two fit side by side from 48rem and all three from 64rem. */
 .feeds {
   display: grid;
   /* minmax(0) so one-line rows shrink and ellipsize instead of widening the page. */
@@ -101,11 +119,96 @@
   gap: var(--space-10);
 }
 
+@media (min-width: 48rem) {
+  .feeds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
 @media (min-width: 64rem) {
   .feeds {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
     gap: var(--space-8);
+  }
+}
+
+/* ---- The map beside a list ---- */
+
+.map {
+  display: none;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--map-land);
+}
+
+/* Tablets get a small one above the summary, on chain pages only */
+@media (min-width: 48rem) {
+  .page[data-map="chain"] .layout {
+    grid-template-areas:
+      "head head"
+      "main map"
+      "main side";
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .page[data-map="chain"] .map {
+    display: block;
+    grid-area: map;
+    height: 22rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+@media (min-width: 64rem) {
+  .page[data-map] {
+    max-width: var(--page-width);
+  }
+
+  .page[data-map] .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "head map"
+      "main map"
+      "side map";
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-8);
+  }
+
+  .page[data-map] .single {
+    grid-template-areas:
+      "head map"
+      "main map";
+    grid-template-rows: auto 1fr;
+  }
+
+  /* A chain's summary comes before its long list, like on a phone */
+  .page[data-map="chain"] .layout {
+    grid-template-areas:
+      "head map"
+      "side map"
+      "main map";
+  }
+
+  .page[data-map] .feeds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Stays in view while the list scrolls */
+  .page[data-map] .map {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    display: block;
+    grid-area: map;
+    height: calc(100dvh - var(--header-height) - var(--space-4) * 2);
+    min-height: 20rem;
+    border-radius: var(--radius-xl);
+  }
+}
+
+@media (min-width: 96rem) {
+  .page[data-map] {
+    max-width: var(--page-width-map);
   }
 }
 

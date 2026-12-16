@@ -5,26 +5,35 @@ import { ChevronIcon } from "../icons";
 import { Block } from "../place/Block";
 import place from "../place/place.module.css";
 import { ListFooter, ListHeader, Rows } from "./ListParts";
+import { FeedMap } from "./ListMaps";
 import styles from "./lists.module.css";
 
-/** Discover (S9). The first few places of each feed, side by side on wide screens. */
+/** Discover (S9). The first few places of each feed, with a map of them all on desktops. */
 export function DiscoverView({ bundle, now }: { bundle: FeedsBundle; now?: Date }) {
+  const shown = FEED_SLUGS.flatMap((slug) => preview(bundle, slug));
+  const located = shown.some((p) => p.location);
+
   return (
-    <article className={styles.page}>
-      <ListHeader title={FEEDS.title} lead={FEEDS.lead} />
-      <div className={styles.feeds}>
-        {FEED_SLUGS.map((slug) => (
-          <FeedPreview key={slug} slug={slug} bundle={bundle} now={now} />
-        ))}
+    <article className={styles.page} data-map={located ? "feed" : undefined}>
+      <div className={`${styles.layout} ${styles.single}`}>
+        <ListHeader title={FEEDS.title} lead={FEEDS.lead} />
+        <div className={`${styles.main} ${styles.feeds}`}>
+          {FEED_SLUGS.map((slug) => (
+            <FeedPreview key={slug} slug={slug} bundle={bundle} now={now} />
+          ))}
+        </div>
+        {located && <FeedMap label={FEEDS.mapAll} places={shown} />}
       </div>
       <ListFooter attribution={bundle.attribution} />
     </article>
   );
 }
 
+const preview = (bundle: FeedsBundle, slug: FeedSlug) => feedItems(bundle.feeds, slug).slice(0, FEED_PREVIEW);
+
 function FeedPreview({ slug, bundle, now }: { slug: FeedSlug; bundle: FeedsBundle; now?: Date }) {
   const { title, about } = FEEDS[slug];
-  const items = feedItems(bundle.feeds, slug).slice(0, FEED_PREVIEW);
+  const items = preview(bundle, slug);
   const count = feedCount(slug, bundle.feeds);
 
   return (

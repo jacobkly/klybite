@@ -4,6 +4,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 /** The CSS breakpoints, for code that has to know them. Keep in step with the stylesheets. */
 export const PHONE = "(max-width: 47.99rem)";
+export const TABLET = "(min-width: 48rem)";
 export const DESKTOP = "(min-width: 64rem)";
 /** Wide enough to put a place beside the map: a 1080p screen, even at 125% scaling. */
 export const WIDE = "(min-width: 96rem)";

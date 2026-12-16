@@ -57,12 +57,12 @@ export function PinPreview({ pin, onClose, now }: { pin: Pin; onClose: () => voi
 }
 
 /** A quick look when the pointer rests on a pin. Desktop only, and the tap card says the same. */
-export function HoverCard({ pin, x, y }: { pin: Pin; x: number; y: number }) {
+export function HoverCard({ pin, x, y, below = false }: { pin: Pin; x: number; y: number; below?: boolean }) {
   const { state, place } = useSummary(pin.id);
   const official = place ? officialShort(place.native.label, place.native.rank) : null;
 
   return (
-    <div className={styles.hover} style={{ left: x, top: y }} aria-hidden="true">
+    <div className={styles.hover} data-below={below || undefined} style={{ left: x, top: y }} aria-hidden="true">
       <TierBadge tier={place ? ratingFromSummary(place).tier : pin.tier} size="row" />
       <span className={styles.hoverBody}>
         {state === "ok" ? (
@@ -83,21 +83,34 @@ export function HoverCard({ pin, x, y }: { pin: Pin; x: number; y: number }) {
 
 const PAGE = 20;
 
-/** Every place at one spot, like the 88 stands at Lumen Field. */
+/**
+ * Every place at one spot, like the 88 stands at Lumen Field. The small maps beside lists use it
+ * for a single place too, where it's just that place's row.
+ */
 export function StackPanel({ pins, onClose, now }: { pins: Pin[]; onClose: () => void; now?: Date }) {
   const [shown, setShown] = useState(PAGE);
   const first = useSummary(pins[0]?.id ?? null);
   const titleId = `stack-${pins[0]?.id ?? "none"}`;
+  const single = pins.length === 1;
 
   return (
-    <section aria-labelledby={titleId} className={`${styles.panel} ${styles.stack}`}>
+    <section
+      aria-label={single ? MAP.selected : undefined}
+      aria-labelledby={single ? undefined : titleId}
+      data-single={single || undefined}
+      className={`${styles.panel} ${styles.stack}`}
+    >
       <button type="button" className={styles.close} aria-label={MAP.close} onClick={onClose}>
         <CloseIcon size={18} />
       </button>
-      <h2 id={titleId} className={styles.name}>
-        {stackTitle(pins.length)}
-      </h2>
-      {first.place && <p className={styles.meta}>{formatAddress(first.place.address.line1)}</p>}
+      {!single && (
+        <>
+          <h2 id={titleId} className={styles.name}>
+            {stackTitle(pins.length)}
+          </h2>
+          {first.place && <p className={styles.meta}>{formatAddress(first.place.address.line1)}</p>}
+        </>
+      )}
       <ul className={styles.stackList}>
         {pins.slice(0, shown).map((p) => (
           <li key={p.id}>

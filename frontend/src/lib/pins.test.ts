@@ -1,6 +1,7 @@
 import pinsSample from "@samples/pins.json";
-import { decodePins } from "./pins";
-import type { Pins } from "./types";
+import feedsSample from "@samples/feeds.json";
+import { decodePins, pinsFromPlaces } from "./pins";
+import type { FeedsEnvelope, Pins } from "./types";
 
 const sample = pinsSample as unknown as Pins;
 
@@ -54,5 +55,35 @@ describe("decodePins", () => {
       count: 2,
     });
     expect(pins.map((p) => p.id)).toEqual(["khere"]);
+  });
+});
+
+describe("pinsFromPlaces", () => {
+  const { recent_closures: closures, recently_inspected: inspected } = (feedsSample as unknown as FeedsEnvelope).data;
+
+  it("makes a pin for each place that has a spot on the map", () => {
+    const pins = pinsFromPlaces(inspected);
+    expect(pins).toHaveLength(inspected.filter((p) => p.location).length);
+    const first = inspected.find((p) => p.location)!;
+    expect(pins[0]).toEqual({
+      id: first.id,
+      lat: first.location!.lat,
+      lng: first.location!.lng,
+      tier: first.klybite.tier,
+      nativeRank: first.native.rank,
+      type: first.type,
+      recentlyClosed: false,
+    });
+  });
+
+  it("marks places from the closures feed as recently closed", () => {
+    expect(pinsFromPlaces(closures).every((p) => p.recentlyClosed)).toBe(true);
+  });
+
+  it("gives a place in two lists one pin, and keeps its closure", () => {
+    const shut = closures.find((p) => p.location)!;
+    const pins = pinsFromPlaces([{ ...shut, closed_on: null }, shut]);
+    expect(pins).toHaveLength(1);
+    expect(pins[0]!.recentlyClosed).toBe(true);
   });
 });

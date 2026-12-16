@@ -61,8 +61,8 @@ Each task is a vertical slice with tests and its own commit.
 | S4 Filters | a sheet on `/search` and `/map`. `filters=open` opens it on load | none, see below |
 | S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/similar` |
 | S6 Inspection | inline on S5 | from S5 |
-| S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` |
-| S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}` |
+| S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` (the map asks for up to 500 at once) |
+| S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}`, plus its boundary and `/pins/us-wa-king` for the map |
 | S9 Feeds | `/discover`, and one feed per page at `/discover/recently-inspected`, `/discover/recent-closures` and `/discover/biggest-improvements` | `/feeds` |
 | S10 About | `/about` | `/jurisdictions` |
 | S11 Report | `/p/{id}/report` | none yet, `POST /corrections` isn't built |
@@ -92,7 +92,6 @@ Distance sorting on `/search` also runs on the device. Your location is never se
 - No "permanently closed" status in the data yet. Flag `2` is hidden if it ever shows up.
 - The server deploy (T32) hasn't started. Vercel previews use `samples`.
 - Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.
-- Chain, area and feed pages have no map beside the list on big screens yet (S7, S8 and S9 ask for one).
 - A chain's `other_jurisdictions` isn't shown. Every chain is King County only for now.
 - No list by type. A type filter works on the map and inside search results, but there's no "every bakery" list. Home's type tiles open the map filtered instead.
 - Food trucks have no pins, so they can't be filtered on the map. Home has no Food trucks tile until there's a list to send it to. They're still found by search.
@@ -106,6 +105,16 @@ Distance sorting on `/search` also runs on the device. Your location is never se
 - The split view keeps the map's left edge when it opens, so search results on the right side of the map can end up under the place.
 - With `samples`, only the sampled places have a page. Most pins open "We couldn't find that place" in the split or on `/p/{id}`. Only Tan Dinh Deli (`k7gvt5uz`) has a summary, so the map card for any other pin says its details aren't available.
 - The link preview picture uses Geist Regular, the font `next/og` ships with, not Inter. To match the app, add Inter's TTF files (OFL) to the repo and pass them as `fonts` in `src/app/r/[id]/og.png/route.tsx`.
+
+## Maps beside a list
+
+Chain, area and feed pages show a map next to the list from 64rem up. Chains also get a small one on tablets, as the brief asks. Phones never download it.
+
+- `ListMaps.tsx` gets each page's places, and `LiveListMap.tsx` draws them. The start-up code in `live-map.ts`, the pins and the cards are shared with `/map`.
+- A chain map shows every location with coordinates, not just the page of the list you're on. With `samples` that's the first 100.
+- An area map shows the area's outline and the pins inside it. The page counts places by the city or ZIP in their address, so the two numbers can differ a little.
+- Up to 40 places are letter badges. More than that are dots until you zoom in. They cluster past 400 places, or past 40 on a narrow map (`pinDetail` in `layers.ts`).
+- MapLibre's stylesheet can load after ours in a production build. Any rule that overrides it needs a stronger selector, like `.frame .map`, so check map styling in `npm run build`, not only in dev.
 
 ## Home map pictures
 

@@ -11,6 +11,8 @@ import type { FeatureCollection, Point } from "geojson";
 import type { MapData } from "@/lib/map-data";
 
 export const SOURCE = {
+  /** An area's outline, on its own page. */
+  area: "kly-area",
   places: "kly-places",
   closures: "kly-closures",
   /** The pin of the search result under the mouse or keyboard (desktop). */
@@ -19,6 +21,8 @@ export const SOURCE = {
 } as const;
 
 export const LAYER = {
+  areaFill: "kly-area-fill",
+  areaLine: "kly-area-line",
   clusters: "kly-clusters",
   clusterCount: "kly-cluster-count",
   dots: "kly-dots",
@@ -36,6 +40,21 @@ export const BADGE_ZOOM = 14;
 /** Past this zoom every place stands on its own. */
 export const CLUSTER_MAX_ZOOM = 12;
 export const CLUSTER_RADIUS = 36;
+
+/** How much the pins simplify when the map is zoomed out. */
+export type PinDetail = { cluster: boolean; badgeZoom: number };
+/** The full map, with every place in the county. */
+export const FULL_MAP: PinDetail = { cluster: true, badgeZoom: BADGE_ZOOM };
+
+/**
+ * The map beside a list has far fewer places, so it can show more of each one. A short list is
+ * all letter badges, a few hundred are dots until you zoom in, and a city clusters. A narrow map
+ * has no room for a few hundred, so it clusters those too.
+ */
+export function pinDetail(places: number, narrow = false): PinDetail {
+  const few = places <= 40;
+  return { cluster: narrow ? !few : places > 400, badgeZoom: few ? 0 : BADGE_ZOOM };
+}
 
 /** Seattle, the contract's default view when we don't know where someone is. */
 export const DEFAULT_VIEW = { center: [-122.3321, 47.6062] as [number, number], zoom: 12 };
@@ -127,16 +146,22 @@ export function pinImages(): PinImage[] {
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 
-export function sources(data: MapData, attribution: string): Record<string, GeoJSONSourceSpecification> {
+export function sources(
+  data: MapData,
+  attribution: string,
+  { cluster }: PinDetail = FULL_MAP,
+): Record<string, GeoJSONSourceSpecification> {
   return {
     [SOURCE.places]: {
       type: "geojson",
       data: data.places as FeatureCollection,
-      cluster: true,
-      clusterRadius: CLUSTER_RADIUS,
-      clusterMaxZoom: CLUSTER_MAX_ZOOM,
-      // A stack counts as every place in it, so the bubble shows real numbers.
-      clusterProperties: { n: ["+", ["get", "n"]] },
+      ...(cluster && {
+        cluster,
+        clusterRadius: CLUSTER_RADIUS,
+        clusterMaxZoom: CLUSTER_MAX_ZOOM,
+        // A stack counts as every place in it, so the bubble shows real numbers.
+        clusterProperties: { n: ["+", ["get", "n"]] },
+      }),
       attribution,
     },
     [SOURCE.closures]: { type: "geojson", data: data.closures as FeatureCollection },
@@ -166,7 +191,7 @@ const countLabel = [
   ["to-string", n],
 ] as ExpressionSpecification;
 
-export function pinLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[] {
+export function pinLayers(c: PinColors = DEFAULT_COLORS, { badgeZoom }: PinDetail = FULL_MAP): LayerSpecification[] {
   const hollow = ["match", tier, ["NEW", "UNRATED"], true, false] as ExpressionSpecification;
   return [
     {
@@ -200,7 +225,7 @@ export function pinLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[] {
       type: "circle",
       source: SOURCE.places,
       filter: isPlace,
-      maxzoom: BADGE_ZOOM,
+      maxzoom: badgeZoom,
       layout: { "circle-sort-key": ["get", "order"] },
       paint: {
         "circle-radius": byTier(DOT_RADIUS, 3.5),
@@ -214,7 +239,7 @@ export function pinLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[] {
       type: "symbol",
       source: SOURCE.places,
       filter: isPlace,
-      minzoom: BADGE_ZOOM,
+      minzoom: badgeZoom,
       layout: {
         "icon-image": ["concat", "kly-pin-", tier],
         "icon-allow-overlap": true,
@@ -253,6 +278,25 @@ export function pinLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[] {
         "icon-allow-overlap": true,
         "icon-ignore-placement": true,
       },
+    },
+  ];
+}
+
+/** An area's outline. Gray, so the pins keep the color. Sits under every pin. */
+export function outlineLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[] {
+  return [
+    {
+      id: LAYER.areaFill,
+      type: "fill",
+      source: SOURCE.area,
+      paint: { "fill-color": c.clusterText, "fill-opacity": 0.05 },
+    },
+    {
+      id: LAYER.areaLine,
+      type: "line",
+      source: SOURCE.area,
+      layout: { "line-join": "round" },
+      paint: { "line-color": c.clusterText, "line-opacity": 0.55, "line-width": 1.5 },
     },
   ];
 }

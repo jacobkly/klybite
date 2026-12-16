@@ -1,4 +1,5 @@
-import type { Pins, Tier } from "./types";
+import { ratingFromSummary } from "./place";
+import type { PlaceSummary, Pins, Tier } from "./types";
 
 export type Pin = {
   id: string;
@@ -41,4 +42,25 @@ export function decodePins(pins: Pins): Pin[] {
     });
   }
   return out;
+}
+
+/** A place from a list. Feeds say when it closed, other lists don't know. */
+type ListPlace = PlaceSummary & { closed_on?: string | null; recently_closed?: boolean };
+
+/** Pins for the places in a list. One each, and none for a place we couldn't put on the map. */
+export function pinsFromPlaces(places: readonly ListPlace[]): Pin[] {
+  const out = new Map<string, Pin>();
+  for (const p of places) {
+    if (!p.location) continue;
+    const { recentlyClosed, tier, nativeRank } = ratingFromSummary(p);
+    const seen = out.get(p.id);
+    if (seen) {
+      // The same place can be in two feeds, and only one of them knows it closed.
+      seen.recentlyClosed ||= recentlyClosed;
+      continue;
+    }
+    const { lat, lng } = p.location;
+    out.set(p.id, { id: p.id, lat, lng, tier, nativeRank, type: p.type ?? null, recentlyClosed });
+  }
+  return [...out.values()];
 }

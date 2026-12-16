@@ -212,6 +212,8 @@ export const FEEDS = {
   seeAll: "See all",
   empty: "Nothing here right now.",
   navLabel: "Discover lists",
+  mapAll: "the places in these lists",
+  mapOne: "the places in this list",
   "recently-inspected": {
     title: "Recently inspected",
     about: "The newest inspections first.",
@@ -372,6 +374,11 @@ export const MAP = {
   /** Short credit on the map. The full source list is on the About page. */
   credit: "Inspections: Public Health - Seattle & King County",
 } as const;
+
+/** Names the map beside a list, for screen readers. */
+export function mapOf(what: string): string {
+  return `Map of ${what}`;
+}
 
 /** The switch between map only, split and the full place page, on wide screens. */
 export const VIEWS = {

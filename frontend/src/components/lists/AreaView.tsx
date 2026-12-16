@@ -1,32 +1,34 @@
 import { AREA, AREA_KINDS, JURISDICTION_NAME, SEVERITY, areaLead, areaTitle, violationShare } from "@/lib/copy";
 import { redPoints } from "@/lib/format";
 import type { AreaBundle } from "@/lib/lists";
-import type { Tier } from "@/lib/types";
+import type { AreaKind, Tier } from "@/lib/types";
 import { CriticalIcon, MinorIcon } from "../icons";
 import { Block } from "../place/Block";
 import hist from "../place/History.module.css";
 import { TierMix } from "../place/TierMix";
 import place from "../place/place.module.css";
 import { ListFooter, ListHeader, Rows } from "./ListParts";
+import { AreaMap } from "./ListMaps";
 import styles from "./lists.module.css";
 
 /**
  * An area's page (S8): a city, ZIP or neighborhood. The summary and top rated places first,
- * then what inspectors cite most here.
+ * then what inspectors cite most here. Desktops get a map of every place in it.
  */
 export function AreaView({ bundle, now }: { bundle: AreaBundle; now?: Date }) {
   const { area, attribution } = bundle;
   const kind = AREA_KINDS[area.kind as keyof typeof AREA_KINDS] ?? null;
+  const title = areaTitle(area.kind, area.name);
 
   return (
-    <article className={styles.page}>
-      <ListHeader
-        eyebrow={kind ?? ""}
-        title={areaTitle(area.kind, area.name)}
-        lead={areaLead(area.places, area.rated)}
-      />
-
+    <article className={styles.page} data-map={area.has_boundary ? "area" : undefined}>
       <div className={styles.layout}>
+        <ListHeader
+          eyebrow={kind ?? ""}
+          title={title}
+          lead={areaLead(area.places, area.rated)}
+        />
+
         <div className={styles.main}>
           <Block title={AREA.summary}>
             <TierMix counts={area.tier_counts as Partial<Record<Tier, number>>} />
@@ -80,6 +82,10 @@ export function AreaView({ bundle, now }: { bundle: AreaBundle; now?: Date }) {
               </ol>
             </Block>
           </div>
+        )}
+
+        {area.has_boundary && (
+          <AreaMap kind={area.kind as AreaKind} areaKey={area.key} name={title} top={area.top_rated} />
         )}
       </div>
 

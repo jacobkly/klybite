@@ -4,6 +4,9 @@ import styles from "./PageSkeleton.module.css";
 
 export type SkeletonVariant = "place" | "list" | "narrow" | "feeds" | "search";
 
+/** Which list page a map sits on. Chains get one on tablets too. */
+export type ListMapKind = "chain" | "area" | "feed";
+
 type ShapeProps = { shape: "line" | "title" | "card" | "pill" | "row" | "block" | "search"; width?: string };
 
 /** One gray shape. The width is a percentage so lines read as text of different lengths. */
@@ -35,7 +38,7 @@ function Body({ variant }: { variant: SkeletonVariant }) {
   switch (variant) {
     case "place":
       return (
-        <div className={lists.layout}>
+        <>
           <div className={lists.main}>
             <Shape shape="card" />
             <div className={styles.pills}>
@@ -49,22 +52,22 @@ function Body({ variant }: { variant: SkeletonVariant }) {
             <Shape shape="block" />
             <Shape shape="block" />
           </div>
-        </div>
+        </>
       );
     case "list":
       return (
-        <div className={lists.layout}>
+        <>
           <div className={lists.main}>
             <Rows />
           </div>
           <div className={lists.side}>
             <Shape shape="block" />
           </div>
-        </div>
+        </>
       );
     case "feeds":
       return (
-        <div className={lists.feeds}>
+        <div className={`${lists.main} ${lists.feeds}`}>
           {[0, 1, 2].map((i) => (
             <div key={i} data-shape="column" className={lists.list}>
               <Shape shape="line" width="50%" />
@@ -74,20 +77,25 @@ function Body({ variant }: { variant: SkeletonVariant }) {
         </div>
       );
     default:
-      return <Rows />;
+      return (
+        <div className={lists.main}>
+          <Rows />
+        </div>
+      );
   }
 }
 
 /**
  * Gray shapes in the real page's layout while it loads, so nothing jumps when it arrives.
- * Screen readers hear "Loading" once and skip the shapes.
+ * Screen readers hear "Loading" once and skip the shapes. `map` holds the spot of the map
+ * beside a list, the same way the page does.
  */
-export function PageSkeleton({ variant }: { variant: SkeletonVariant }) {
+export function PageSkeleton({ variant, map }: { variant: SkeletonVariant; map?: ListMapKind }) {
   const outer =
     variant === "search" ? styles.searchPage : `${lists.page} ${variant === "narrow" ? lists.narrow : ""}`;
 
   return (
-    <div className={outer} aria-busy="true" data-variant={variant}>
+    <div className={outer} aria-busy="true" data-variant={variant} data-map={map}>
       <p role="status" className="visually-hidden">
         {LOADING}
       </p>
@@ -98,10 +106,11 @@ export function PageSkeleton({ variant }: { variant: SkeletonVariant }) {
             <Rows />
           </>
         ) : (
-          <>
+          <div className={`${lists.layout} ${variant === "feeds" || variant === "narrow" ? lists.single : ""}`}>
             <Header />
             <Body variant={variant} />
-          </>
+            {map && <div data-shape="map" className={lists.map} />}
+          </div>
         )}
       </div>
     </div>

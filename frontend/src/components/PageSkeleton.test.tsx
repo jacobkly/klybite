@@ -22,6 +22,12 @@ describe("PageSkeleton", () => {
     expect(shapes("feeds").querySelectorAll("[data-shape=column]")).toHaveLength(3);
   });
 
+  it("holds the map's spot on pages that have one", () => {
+    const { container } = render(<PageSkeleton variant="list" map="chain" />);
+    expect(container.querySelector("[data-map=chain] [data-shape=map]")).not.toBeNull();
+    expect(shapes("list").querySelector("[data-shape=map]")).toBeNull();
+  });
+
   it("draws the search bar above the rows", () => {
     const el = shapes("search");
     expect(el.firstElementChild).toHaveAttribute("data-shape", "search");

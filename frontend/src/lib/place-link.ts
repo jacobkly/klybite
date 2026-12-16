@@ -12,8 +12,22 @@ const PLACE_PATH = /^\/p\/([^/?#]+)$/;
  */
 export function placeLinkId(e: Click): string | null {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
-  const link = e.target instanceof Element ? e.target.closest("a[href]") : null;
+  const link = linkAt(e.target);
   if (!link || link.hasAttribute("data-full-page") || link.getAttribute("target")) return null;
+  return linkedPlace(link);
+}
+
+/** The place a row is about, from whatever part of it is under the mouse or has focus. */
+export function placeAt(target: EventTarget | null): string | null {
+  const link = linkAt(target);
+  return link && linkedPlace(link);
+}
+
+function linkAt(target: EventTarget | null): Element | null {
+  return target instanceof Element ? target.closest("a[href]") : null;
+}
+
+function linkedPlace(link: Element): string | null {
   const match = PLACE_PATH.exec(link.getAttribute("href") ?? "");
-  return match ? decodeURIComponent(match[1]) : null;
+  return match ? decodeURIComponent(match[1]!) : null;
 }

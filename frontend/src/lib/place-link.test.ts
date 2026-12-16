@@ -1,4 +1,4 @@
-import { placeLinkId } from "./place-link";
+import { placeAt, placeLinkId } from "./place-link";
 
 function clickOn(html: string, init: Partial<MouseEvent> = {}) {
   document.body.innerHTML = html;
@@ -29,5 +29,17 @@ describe("placeLinkId", () => {
     expect(placeLinkId(clickOn(link, { shiftKey: true }))).toBeNull();
     expect(placeLinkId(clickOn(link, { button: 1 }))).toBeNull();
     expect(placeLinkId(clickOn('<a href="/p/kyzbevsj" target="_blank"><span>Pho 7</span></a>'))).toBeNull();
+  });
+});
+
+describe("placeAt", () => {
+  it("finds the place from any part of its row", () => {
+    expect(placeAt(clickOn('<a href="/p/kyzbevsj"><b><span>Pho 7</span></b></a>').target)).toBe("kyzbevsj");
+  });
+
+  it("finds nothing on other links, between rows or off the page", () => {
+    expect(placeAt(clickOn('<a href="/chains/k1"><span>Chain</span></a>').target)).toBeNull();
+    expect(placeAt(clickOn("<li><span>Gap</span></li>").target)).toBeNull();
+    expect(placeAt(null)).toBeNull();
   });
 });

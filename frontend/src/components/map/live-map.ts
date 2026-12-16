@@ -1,0 +1,116 @@
+// What every live map shares: loading MapLibre, the quiet basemap, the controls and the pins.
+// Browser only.
+import type {
+  GeoJSONSource,
+  Map as MapLibre,
+  MapGeoJSONFeature,
+  MapOptions,
+  PointLike,
+  StyleSpecification,
+} from "maplibre-gl";
+import type { Feature, FeatureCollection, Point } from "geojson";
+import { MAP } from "@/lib/copy";
+import { type MapData, buildMapData } from "@/lib/map-data";
+import { BASEMAP_URL, type Style, quietStyle } from "@/lib/map-style";
+import type { Pin } from "@/lib/pins";
+import type { BoundaryFeature } from "@/lib/types";
+import {
+  DEFAULT_COLORS,
+  FULL_MAP,
+  INTERACTIVE,
+  NO_SELECTION,
+  type PinDetail,
+  SOURCE,
+  outlineLayers,
+  pinLayers,
+  selectedFeature,
+  sources,
+} from "./layers";
+import { addPinImages, bodyFont, readPinColors } from "./pin-images";
+
+/** Taps get a little slack around each pin, so small dots are easy to hit. */
+const TAP_SLACK = 6;
+const CREDIT = `<a href="/about">${MAP.credit.replace("&", "&amp;")}</a>`;
+const WORKER_URL = "/vendor/maplibre-gl-worker.mjs";
+
+type MapKit = { maplibre: typeof import("maplibre-gl"); style: Style; font: string };
+
+/** Loads the map code, the basemap style and the badge font, all at once. */
+export async function loadMapKit(): Promise<MapKit> {
+  const font = bodyFont();
+  const [maplibre, style] = await Promise.all([
+    import("maplibre-gl"),
+    fetch(BASEMAP_URL).then((r) => {
+      if (!r.ok) throw new Error(`Basemap style failed with ${r.status}`);
+      return r.json() as Promise<Style>;
+    }),
+    // The letters on the badges are drawn with Inter, so wait for it.
+    document.fonts?.load(`700 16px ${font}`).catch(() => undefined),
+  ]);
+  return { maplibre, style, font };
+}
+
+/** A flat, north-up map with the credit and zoom buttons. `view` says where it opens. */
+export function createMap({ maplibre, style }: MapKit, container: HTMLElement, view: Partial<MapOptions>): MapLibre {
+  // scripts/copy-map-worker.mjs puts this file in public/ before dev and build.
+  maplibre.setWorkerUrl(WORKER_URL);
+  const m = new maplibre.Map({
+    minZoom: 8,
+    ...view,
+    container,
+    style: quietStyle(style) as unknown as StyleSpecification,
+    maxZoom: 19,
+    attributionControl: false,
+    dragRotate: false,
+    pitchWithRotate: false,
+    touchPitch: false,
+  });
+  m.touchZoomRotate.disableRotation();
+  m.keyboard.disableRotation();
+  // Never compact: "© OpenStreetMap" stays visible on every screen size.
+  m.addControl(new maplibre.AttributionControl({ compact: false }), "bottom-right");
+  m.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
+  return m;
+}
+
+/** Adds the pin images and layers, with no pins yet. Call it once the style has loaded. */
+export function addPinLayers(m: MapLibre, font: string, detail: PinDetail = FULL_MAP) {
+  const colors = readPinColors(DEFAULT_COLORS);
+  addPinImages(m, colors, font);
+  for (const [id, source] of Object.entries(sources(buildMapData([]), CREDIT, detail))) m.addSource(id, source);
+  for (const layer of pinLayers(colors, detail)) m.addLayer(layer);
+}
+
+/** Draws an area's outline. Add it before the pins, so they sit on top. */
+export function addOutline(m: MapLibre, area: BoundaryFeature) {
+  m.addSource(SOURCE.area, { type: "geojson", data: area as unknown as Feature });
+  for (const layer of outlineLayers()) m.addLayer(layer);
+}
+
+export function drawPins(m: MapLibre, data: MapData) {
+  m.getSource<GeoJSONSource>(SOURCE.places)?.setData(data.places as FeatureCollection);
+  m.getSource<GeoJSONSource>(SOURCE.closures)?.setData(data.closures as FeatureCollection);
+}
+
+/** Draws one pin bigger and on top, or none. */
+export function raisePin(m: MapLibre, layer: "lifted" | "selected", pin: Pin | null | undefined) {
+  m.getSource<GeoJSONSource>(SOURCE[layer])?.setData(pin ? selectedFeature(pin) : NO_SELECTION);
+}
+
+/** The pin, stack or cluster at a point on screen. */
+export function featureAt(m: MapLibre, p: { x: number; y: number }): MapGeoJSONFeature | null {
+  const box: [PointLike, PointLike] = [
+    [p.x - TAP_SLACK, p.y - TAP_SLACK],
+    [p.x + TAP_SLACK, p.y + TAP_SLACK],
+  ];
+  return m.queryRenderedFeatures(box, { layers: INTERACTIVE })[0] ?? null;
+}
+
+/** Zooms in until a cluster splits apart. */
+export function openCluster(m: MapLibre, cluster: MapGeoJSONFeature) {
+  const center = (cluster.geometry as Point).coordinates as [number, number];
+  m.getSource<GeoJSONSource>(SOURCE.places)
+    ?.getClusterExpansionZoom(Number(cluster.properties.cluster_id))
+    .then((zoom) => m.easeTo({ center, zoom: zoom + 0.25 }))
+    .catch(() => m.easeTo({ center, zoom: m.getZoom() + 2 }));
+}

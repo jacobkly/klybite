@@ -8,7 +8,7 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  background: #f2f3f0; /* Positron's land color, so the first paint doesn't flash */
+  background: var(--map-land);
 }
 
 @media (min-width: 48rem) {
@@ -611,6 +611,46 @@
   border-radius: var(--radius-pill);
 }
 
+/* ---- The map beside a list ---- */
+
+/* Nothing floats over this one, so its cards and credit sit right at the edges */
+.frame.beside {
+  --bar-inset: var(--space-2);
+  --below-bar: var(--space-2);
+  --nav-space: 0px;
+  --panel-width: min(22rem, calc(100% - var(--bar-inset) * 2));
+  height: 100%;
+}
+
+.beside .map :global(.maplibregl-ctrl-bottom-right) {
+  left: var(--bar-inset);
+}
+
+/* The credit stays visible under the card, even when it takes three lines */
+.beside .stack {
+  max-height: calc(100% - var(--below-bar) - 4.5rem);
+}
+
+/* Names and addresses wrap, since the end of them is what tells a chain's places apart */
+.beside .stackList span {
+  white-space: normal;
+}
+
+/* Just the place's row, with room for the close button */
+.stack[data-single] {
+  padding: var(--space-1) var(--space-4);
+}
+
+.stack[data-single] .stackList {
+  margin-top: 0;
+  padding-right: calc(var(--space-4) + var(--tap));
+}
+
+.stack[data-single] .close {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 /* ---- Hover card (desktop) ---- */
 
 .hover {
@@ -626,6 +666,11 @@
   background: var(--surface-raised);
   box-shadow: var(--shadow-md);
   pointer-events: none;
+}
+
+/* Near the top edge there's only room below */
+.hover[data-below] {
+  transform: translate(-50%, 1.25rem);
 }
 
 .hoverBody {

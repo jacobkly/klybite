@@ -85,6 +85,12 @@
   --space-16: 4rem;
   --gutter: 1rem;
   --reading-width: 42rem;
+  --page-width: 76rem;
+  /* A list with a map beside it, on ultrawide screens */
+  --page-width-map: 100rem;
+  --header-height: 3.5rem;
+  /* Positron's land color, so a map's first paint doesn't flash */
+  --map-land: #f2f3f0;
   --tap: 2.75rem; /* 44 px */
   /* The floating nav at the bottom of phones and tablets, and the room to leave for it */
   --nav-height: 3.875rem;

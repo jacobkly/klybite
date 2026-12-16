@@ -7,11 +7,12 @@ import { Block } from "../place/Block";
 import { TierMix } from "../place/TierMix";
 import place from "../place/place.module.css";
 import { ListFooter, ListHeader, Pager, Rows } from "./ListParts";
+import { ChainMap } from "./ListMaps";
 import styles from "./lists.module.css";
 
 /**
  * A chain's page (S7). The summary first, then the best and lowest rated locations, then every
- * location a page at a time. On wide screens the full list takes the left column.
+ * location a page at a time. Tablets and up get a map of all of them.
  */
 export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: ChainQuery; now?: Date }) {
   const { chain, places, total, attribution } = bundle;
@@ -19,15 +20,15 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
   const percentile = chainPercentileLine(chain.chain_percentile);
 
   return (
-    <article className={styles.page}>
-      <ListHeader
-        eyebrow={CHAIN.eyebrow}
-        title={chain.name}
-        lead={chainLead(chain.locations, chain.rated_locations)}
-        note={chain.match === "name" ? CHAIN.byName : null}
-      />
-
+    <article className={styles.page} data-map="chain">
       <div className={styles.layout}>
+        <ListHeader
+          eyebrow={CHAIN.eyebrow}
+          title={chain.name}
+          lead={chainLead(chain.locations, chain.rated_locations)}
+          note={chain.match === "name" ? CHAIN.byName : null}
+        />
+
         <div className={styles.side}>
           <Block title={CHAIN.summary}>
             <TierMix counts={chain.tier_counts as Partial<Record<Tier, number>>} />
@@ -86,6 +87,8 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
             )}
           </Block>
         </div>
+
+        <ChainMap id={chain.id} name={chain.name} />
       </div>
 
       <ListFooter attribution={attribution} />
