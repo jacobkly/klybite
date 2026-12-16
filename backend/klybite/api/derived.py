@@ -20,6 +20,7 @@ from klybite.api.v1 import (
     _CODE_PREFIX,
     CACHE,
     METHOD,
+    OPEN,
     SEVERITY,
     Conn,
     _city,
@@ -37,7 +38,6 @@ router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"mo
 SIMILAR_RADIUS_M = 1500
 RATED = ["A", "B", "C", "D"]
 TIER_RANK = "array_position(array['A','B','C','D'], {})"
-OPEN = "e.status <> 'closed_permanently'"
 Limit = Annotated[int, Query(ge=1, le=20)]
 
 
@@ -67,7 +67,8 @@ async def nearby(
     type: Annotated[str | None, Query(max_length=40)] = None,
 ) -> dict:
     """The closest places to this one, with their ratings and distance in meters.
-    Leaves out permanently closed places. Empty when this place has no map location."""
+    Leaves out permanently closed places and ones the health department no longer lists.
+    Empty when this place has no map location."""
     r = await _place_row(conn, pid)
     rows = []
     if r["lat"] is not None:
@@ -212,11 +213,11 @@ async def area(
     tier_counts = {t: 0 for t in [*RATED, "NEW"]} | {t["tier"]: t["n"] for t in tiers}
 
     j_avg = await conn.fetchval(
-        """
+        f"""
         select avg(k.metric) from klybite_rating k
         join establishment e on e.id = k.establishment_id
         where k.is_current and k.method_version = $1 and k.tier = any($2::text[])
-          and e.jurisdiction_id = any($3::uuid[]) and e.status <> 'closed_permanently'
+          and e.jurisdiction_id = any($3::uuid[]) and {OPEN}
         """,
         METHOD,
         RATED,
@@ -335,6 +336,7 @@ async def feeds(jurisdiction: str, conn: Conn, response: Response, limit: Limit 
             and i.inspection_date >= {today} - 90
           group by 1
         ) c on c.establishment_id = e.id
+        where {OPEN}
         order by c.closed_on desc, e.public_id
         limit $3
         """,
@@ -359,7 +361,7 @@ async def feeds(jurisdiction: str, conn: Conn, response: Response, limit: Limit 
         select
           (select count(distinct i.establishment_id) from inspection i
            join establishment e on e.id = i.establishment_id
-           where e.jurisdiction_id = $2 and i.closed_business
+           where e.jurisdiction_id = $2 and {OPEN} and i.closed_business
              and i.inspection_date >= (now() at time zone $3)::date - 30) as closures_30d,
           (select count(*) from klybite_trend t
            join klybite_rating k on k.establishment_id = t.establishment_id
@@ -395,7 +397,7 @@ async def feeds(jurisdiction: str, conn: Conn, response: Response, limit: Limit 
 
 @router.get("/facets", response_model=m.FacetsEnvelope, tags=["map"])
 async def facets(jurisdiction: str, conn: Conn, response: Response) -> dict:
-    """Counts for every map filter. Leaves out permanently closed places."""
+    """Counts for every map filter, over the places the health department still lists."""
     j = await _jurisdiction(conn, jurisdiction)
     rows = await conn.fetch(
         f"""

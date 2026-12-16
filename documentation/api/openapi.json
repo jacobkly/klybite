@@ -54,7 +54,7 @@
           "map"
         ],
         "summary": "Pins",
-        "description": "Every place with coordinates, as compact rows for the map.\n\n`flags` is a bitmask: 1 = closed by the health department in the last 90 days,\n2 = permanently closed. `native_rank` is 0 when the official label has no rank.",
+        "description": "Every place with coordinates, as compact rows for the map. Leaves out places the\nhealth department no longer lists.\n\n`flags` is a bitmask: 1 = closed by the health department in the last 90 days,\n2 = permanently closed. `native_rank` is 0 when the official label has no rank.",
         "operationId": "pins_v1_pins__jurisdiction__get",
         "parameters": [
           {
@@ -107,7 +107,7 @@
           "places"
         ],
         "summary": "Search",
-        "description": "Search names and street addresses. Sorted by match, then distance when you send\n`lat` and `lng`.",
+        "description": "Search names and street addresses of the places the health department still lists.\nSorted by match, then distance when you send `lat` and `lng`.",
         "operationId": "search_v1_search_get",
         "parameters": [
           {
@@ -752,7 +752,7 @@
           "places"
         ],
         "summary": "Nearby",
-        "description": "The closest places to this one, with their ratings and distance in meters.\nLeaves out permanently closed places. Empty when this place has no map location.",
+        "description": "The closest places to this one, with their ratings and distance in meters.\nLeaves out permanently closed places and ones the health department no longer lists.\nEmpty when this place has no map location.",
         "operationId": "nearby_v1_places__pid__nearby_get",
         "parameters": [
           {
@@ -1034,7 +1034,7 @@
           "map"
         ],
         "summary": "Facets",
-        "description": "Counts for every map filter. Leaves out permanently closed places.",
+        "description": "Counts for every map filter, over the places the health department still lists.",
         "operationId": "facets_v1_facets_get",
         "parameters": [
           {
@@ -4306,7 +4306,8 @@
               "closed",
               "unknown"
             ],
-            "title": "Status"
+            "title": "Status",
+            "description": "`unknown` means the health department no longer lists this place, and doesn't say if it closed or moved. It's left out of every list, map and count."
           },
           "phone": {
             "anyOf": [

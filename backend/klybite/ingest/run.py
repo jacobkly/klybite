@@ -27,6 +27,10 @@ from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
 from klybite.ratings.store import rate_jurisdiction
 
 MIN_ROW_RATIO = 0.5  # a pull with under half the rows of the last good one fails
+# So does one that drops more than this share of the places, unless it's only a few.
+# King County drops about 4 places a day, so a catch-up after months still passes.
+MAX_UNLISTED_RATIO = 0.1
+MIN_UNLISTED_ALARM = 50
 
 
 class RunFailed(Exception):
@@ -139,6 +143,18 @@ def _check_count(client: SocrataClient, dataset_id: str, rows: list, last_rows: 
         raise RunFailed(f"row count fell from {last_rows} to {len(rows)}")
 
 
+def _check_unlisted(counts: dict) -> None:
+    """Hiding a lot of places at once is more likely a bad pull than real closures."""
+    gone = counts["establishments_unlisted"]
+    before = counts["establishments"] - counts["establishments_new"]
+    before += gone - counts["establishments_relisted"]
+    if gone > MIN_UNLISTED_ALARM and gone > MAX_UNLISTED_RATIO * before:
+        raise RunFailed(
+            f"{gone} of {before} places are missing from this pull. "
+            "Use --force if the source really dropped them"
+        )
+
+
 async def _rate(conn, src, as_of: date, counts: dict, quality: dict) -> str:
     """Rebuild the jurisdiction's ratings. Returns the run status."""
     rating_counts, rating_quality = await rate_jurisdiction(
@@ -237,6 +253,8 @@ async def run_king(
                     staged=staged,
                     raw_ids=raw_ids,
                 )
+                if not force:
+                    _check_unlisted(counts)
                 await _mark_success(conn, src["id"], watermark)
 
             # Ratings depend on today's date (windows, closures), so they run every time.

@@ -124,6 +124,54 @@ async def test_nearby_skips_permanently_closed(api, mapped, db):
     assert ids_of(r.json()["data"]) == [mapped[OLD_FIFTH]]
 
 
+async def test_a_place_the_county_dropped_is_only_on_its_own_page(api, mapped, db):
+    """`unknown` is what the ingest sets when the source stops listing a place."""
+    gone = mapped[SCOOTERS]
+    king = {"jurisdiction": "us-wa-king"}
+
+    async def everywhere():
+        near = await api.get(f"/v1/places/{mapped[MED_MIX]}/nearby")
+        pins = (await api.get("/v1/pins/us-wa-king")).json()
+        facets = (await api.get("/v1/facets", params=king)).json()["data"]
+        places = (await api.get("/v1/jurisdictions")).json()["data"]
+        search = [
+            (await api.get("/v1/search", params={"q": q})).json()["data"]
+            for q in ("scooters", "scooter s burgers")
+        ]
+        context = (await api.get(f"/v1/places/{mapped[MED_MIX]}")).json()["data"]
+        return {
+            "nearby": gone in ids_of(near.json()["data"]),
+            "pins": gone in [row[0] for row in pins["rows"]],
+            "search": any(gone in ids_of(s) for s in search),
+            "D in facets": facets["tier"].get("D", 0),
+            "places": next(j["places"] for j in places if j["slug"] == "us-wa-king"),
+            "D nearby": context["local_context"]["tier_counts"]["D"],
+        }
+
+    assert await everywhere() == {
+        "nearby": True,
+        "pins": True,
+        "search": True,
+        "D in facets": 1,
+        "places": 6,
+        "D nearby": 1,
+    }
+    await db.execute("update establishment set status = 'unknown' where public_id = $1", gone)
+    assert await everywhere() == {
+        "nearby": False,
+        "pins": False,
+        "search": False,
+        "D in facets": 0,
+        "places": 5,
+        "D nearby": 0,
+    }
+
+    page = await api.get(f"/v1/places/{gone}")
+    assert page.status_code == 200
+    assert page.json()["data"]["status"] == "unknown"
+    assert page.json()["data"]["klybite"]["tier"] == "D"  # its record stays
+
+
 async def test_similar_same_type_and_better(api, mapped):
     d = (await api.get(f"/v1/places/{mapped[SCOOTERS]}/similar")).json()["data"]
     # Same type within 1.5 km: the food truck and the place 3 km away are left out

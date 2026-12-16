@@ -26,6 +26,7 @@ What to know:
 - Some inspections have no risk category or grade. Those places can't be compared with the placard and get medium confidence.
 - The `grade` column is King County's placard. We store it as published and reproduce it as a data check (see [methodology](methodology.md)).
 - Every refresh gives all rows the same `:updated_at`, so there's nothing to sync by. When the dataset has changed we fetch all of it and compare each row by hash, which also picks up corrections to old rows.
+- The county takes places out of the dataset, about 4 a day, without saying if they closed, moved or changed permit. We keep the place and its record, set its status to `unknown`, and leave it out of the map, lists, search and counts. Its own page says the county no longer lists it. If it comes back, so does the place. A pull that's missing more than 10% of the places fails instead.
 - A free Socrata app token raises the rate limit. It's optional. Set `SOCRATA_APP_TOKEN` in `.env`.
 
 ### King County history, 2006 to 2020

@@ -23,6 +23,9 @@ METHOD = kly_wa.VERSION
 SEVERITY = {"critical": "critical", "non_critical": "minor", "unknown": "unknown"}
 INSPECTION_TYPE = {"consultation": "educational"}
 STATUS = {"active": "open", "closed_permanently": "closed", "unknown": "unknown"}
+# The places every list, map and count works with. A place the source stopped listing has
+# the status `unknown`. It keeps its own page and nothing else.
+OPEN = "e.status = 'active'"
 CACHE = "public, max-age=300, stale-while-revalidate=86400"
 _CODE_PREFIX = re.compile(r"^\d{3,4}\s*-\s*")
 _params: dict[str, kly_wa.Params] = {}
@@ -176,13 +179,13 @@ async def jurisdictions(conn: Conn, response: Response) -> dict:
             j["id"],
         )
         stats = await conn.fetchrow(
-            """
+            f"""
             select count(*) as places,
               count(*) filter (where k.tier in ('A', 'B', 'C', 'D')) as rated
             from establishment e
             left join klybite_rating k
               on k.establishment_id = e.id and k.is_current and k.method_version = $2
-            where e.jurisdiction_id = $1
+            where e.jurisdiction_id = $1 and {OPEN}
             """,
             j["id"],
             METHOD,
@@ -243,7 +246,8 @@ def _round(v, n: int) -> float | None:
 
 @router.get("/pins/{jurisdiction}", response_model=m.Pins, tags=["map"])
 async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
-    """Every place with coordinates, as compact rows for the map.
+    """Every place with coordinates, as compact rows for the map. Leaves out places the
+    health department no longer lists.
 
     `flags` is a bitmask: 1 = closed by the health department in the last 90 days,
     2 = permanently closed. `native_rank` is 0 when the official label has no rank.
@@ -270,7 +274,7 @@ async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
           where establishment_id = e.id and origin = 'published'
           order by as_of desc limit 1
         ) n on true
-        where e.jurisdiction_id = $2 and e.geom is not null
+        where e.jurisdiction_id = $2 and e.geom is not null and e.status <> 'unknown'
         order by e.public_id
         """,
         METHOD,
@@ -301,8 +305,8 @@ async def search(
     lng: Annotated[float | None, Query(ge=-180, le=180)] = None,
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> dict:
-    """Search names and street addresses. Sorted by match, then distance when you send
-    `lat` and `lng`."""
+    """Search names and street addresses of the places the health department still lists.
+    Sorted by match, then distance when you send `lat` and `lng`."""
     if (lat is None) != (lng is None):
         raise HTTPException(422, "Send both lat and lng, or neither")
     nq = normalize_name(q)
@@ -316,11 +320,11 @@ async def search(
                 end as distance_m,
                 """
             )
-            + """
-            where e.name_normalized like '%' || $2 || '%'
+            + f"""
+            where {OPEN} and (e.name_normalized like '%' || $2 || '%'
                or e.name_normalized % $2
                or regexp_replace(lower(coalesce(e.address_line1, '')), '[^a-z0-9]+', ' ', 'g')
-                  like '%' || $2 || '%'
+                  like '%' || $2 || '%')
             order by (e.name_normalized like $2 || '%') desc,
               round(similarity(e.name_normalized, $2)::numeric, 1) desc,
               distance_m nulls last, e.name_normalized, e.public_id
@@ -357,7 +361,7 @@ async def _local_context(conn: asyncpg.Connection, r: asyncpg.Record) -> dict | 
     if r["lat"] is None:
         return None
     s = await conn.fetchrow(
-        """
+        f"""
         select count(*) as places,
           count(*) filter (where k.tier in ('A', 'B', 'C', 'D')) as rated,
           avg(k.metric) filter (where k.tier in ('A', 'B', 'C', 'D')) as avg_metric,
@@ -368,7 +372,7 @@ async def _local_context(conn: asyncpg.Connection, r: asyncpg.Record) -> dict | 
         from establishment e
         left join klybite_rating k
           on k.establishment_id = e.id and k.is_current and k.method_version = $1
-        where e.geom is not null and e.id <> $4 and e.status <> 'closed_permanently'
+        where e.geom is not null and e.id <> $4 and {OPEN}
           and st_dwithin(e.geom, st_setsrid(st_makepoint($3, $2), 4326)::geography, $5)
         """,
         METHOD,

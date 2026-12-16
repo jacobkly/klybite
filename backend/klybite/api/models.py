@@ -149,7 +149,10 @@ class LocalContext(BaseModel):
 class Place(PlaceSummary):
     risk_level: Literal["high", "medium", "low", "unknown"]
     seating: str | None
-    status: Literal["open", "closed", "unknown"]
+    status: Literal["open", "closed", "unknown"] = Field(
+        description="`unknown` means the health department no longer lists this place, and "
+        "doesn't say if it closed or moved. It's left out of every list, map and count."
+    )
     phone: str | None
     native_rating: NativeRating | None
     klybite_rating: KlybiteRating | None

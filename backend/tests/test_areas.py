@@ -219,9 +219,7 @@ async def test_boundaries_collection(mapped, db):
     county = await mapped.get(
         "/v1/boundaries", params={"jurisdiction": "us-wa-king", "kind": "county"}
     )
-    total = await db.fetchval(
-        "select count(*) from establishment where status <> 'closed_permanently'"
-    )
+    total = await db.fetchval("select count(*) from establishment where status = 'active'")
     assert county.json()["features"][0]["properties"]["places"] == total
 
 

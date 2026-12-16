@@ -58,6 +58,8 @@ We rate the place again as of 12 months ago and compare the two averages.
 
 Among all rated places in the same jurisdiction, the percentile is the share whose average is the same or worse than this place's, from 0 to 100. Higher is better. 100 means nobody did better. NEW places get no percentile.
 
+Only places the health department still lists are compared. One it has dropped keeps its tier and gets no percentile.
+
 Ties share a percentile. Since many places have 0 red points, all of them get the same top percentile.
 
 ### Traceability
@@ -74,7 +76,7 @@ King County posts its own placard (Excellent, Good, Okay, Needs To Improve). We 
 - Needs To Improve if the place was closed in the last 90 days.
 - Unknown risk can't be reproduced.
 
-Every run compares the reproduced placard with the published one. If agreement falls below **90%**, the run is marked partial, which shows up on `/v1/status` so a maintainer can look before trusting it. On the November 2026 data, with history back to 2006, 99.1% of 10,453 comparable places matched.
+Every run compares the reproduced placard with the published one, for the places the county still lists. If agreement falls below **90%**, the run is marked partial, which shows up on `/v1/status` so a maintainer can look before trusting it. On the November 2026 data, with history back to 2006, 99.1% of 10,453 comparable places matched.
 
 The Klybite tier is not the placard, on purpose:
 

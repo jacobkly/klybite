@@ -20,14 +20,14 @@ AGREEMENT_GATE = 0.90  # below this the run is marked partial (T17)
 
 async def load_histories(
     conn: asyncpg.Connection, jurisdiction_id: UUID
-) -> tuple[dict[UUID, str], dict[UUID, list[Insp]]]:
-    risk = {
-        r["id"]: r["risk_level"]
-        for r in await conn.fetch(
-            "select id, risk_level from establishment where jurisdiction_id = $1",
-            jurisdiction_id,
-        )
-    }
+) -> tuple[dict[UUID, str], set[UUID], dict[UUID, list[Insp]]]:
+    """Risk level of every place, the places the source still lists, and every inspection."""
+    places = await conn.fetch(
+        "select id, risk_level, status from establishment where jurisdiction_id = $1",
+        jurisdiction_id,
+    )
+    risk = {r["id"]: r["risk_level"] for r in places}
+    listed = {r["id"] for r in places if r["status"] == "active"}
     histories: dict[UUID, list[Insp]] = defaultdict(list)
     for r in await conn.fetch(
         """
@@ -48,7 +48,7 @@ async def load_histories(
                 r["closed"],
             )
         )
-    return risk, histories
+    return risk, listed, histories
 
 
 async def write_klybite(
@@ -179,12 +179,15 @@ async def rate_jurisdiction(
             await conn.fetchval("select params from rating_method where version = $1", method)
         )
     )
-    risk, histories = await load_histories(conn, jurisdiction_id)
+    risk, listed, histories = await load_histories(conn, jurisdiction_id)
 
     tiers = {
         eid: kly_wa.rate(histories.get(eid, []), lvl, as_of, params) for eid, lvl in risk.items()
     }
-    rated = {eid: t.metric for eid, t in tiers.items() if t.tier in kly_wa.TIER_ORDER}
+    # Places the source no longer lists keep their tier but aren't compared with the rest
+    rated = {
+        eid: t.metric for eid, t in tiers.items() if eid in listed and t.tier in kly_wa.TIER_ORDER
+    }
     pct = kly_wa.percentiles(rated) if rated else {}
     results = {
         eid: (t.tier, t.metric, pct.get(eid), t.used, t.confidence, t.override_reason)
@@ -197,8 +200,8 @@ async def rate_jurisdiction(
         trends[eid] = (then, past.tier, past.metric, direction)
     counts["trends_written"] = await write_trends(conn, method, trends)
     tier_counts: dict[str, int] = defaultdict(int)
-    for t in tiers.values():
-        tier_counts[t.tier] += 1
+    for eid in listed:
+        tier_counts[tiers[eid].tier] += 1
 
     quality: dict = {"tiers": dict(sorted(tier_counts.items()))}
     if rating_system_id is None:
@@ -223,7 +226,7 @@ async def rate_jurisdiction(
     }
     # Compare where King published a ranked grade and we could reproduce one. Places
     # with an unknown risk level can't be reproduced, so they're counted separately.
-    graded = {eid: v for eid, v in published.items() if v in king_placard.RANKED}
+    graded = {eid: v for eid, v in published.items() if eid in listed and v in king_placard.RANKED}
     compared = {eid: v for eid, v in graded.items() if reproduced.get(eid, (None,))[0]}
     agree = sum(reproduced[eid][0] == v for eid, v in compared.items())
     agreement = agree / len(compared) if compared else None

@@ -6,6 +6,10 @@ nothing. Establishments and inspections are never deleted. Violations of an
 inspection that's in this pull are replaced to match the source exactly, since a
 corrected violation shows up under a new key.
 
+Every pull is the source's full list, so a place that's missing from it isn't listed any
+more. Its status turns to `unknown`, since the source doesn't say if it closed, moved or
+changed its permit. It turns back to `active` if the source lists it again.
+
 With `link_only`, the source can only add inspections to places that are already
 linked to it. Unlinked businesses are skipped and place details are left alone,
 apart from widening the first and last seen dates. The legacy King County history
@@ -205,6 +209,9 @@ async def normalize(
         await conn.execute(_SEEN_ONLY if link_only else _UPDATE_EST)
     )
 
+    if not link_only:
+        counts |= await _mark_listed(conn, source_id)
+
     rows = await conn.fetch(
         """
         insert into inspection as i (establishment_id, source_id, source_inspection_id,
@@ -313,6 +320,30 @@ async def normalize(
             )
         )
     return counts
+
+
+async def _mark_listed(conn: asyncpg.Connection, source_id: UUID) -> dict[str, int]:
+    """Set each place's status from whether this pull has it. Leaves permanently closed
+    places alone, since that's something we were told and not a guess from the list."""
+    rows = await conn.fetch(
+        """
+        with listed as (
+          select l.establishment_id, bool_or(s.business_id is not null) as listed
+          from establishment_source_link l
+          left join stg_est s on s.business_id = l.source_business_id
+          where l.source_id = $1
+          group by 1
+        )
+        update establishment e set status = case when x.listed then 'active' else 'unknown' end
+        from listed x
+        where e.id = x.establishment_id and e.status <> 'closed_permanently'
+          and e.status <> case when x.listed then 'active' else 'unknown' end
+        returning x.listed
+        """,
+        source_id,
+    )
+    back = sum(r["listed"] for r in rows)
+    return {"establishments_unlisted": len(rows) - back, "establishments_relisted": back}
 
 
 def _ts(d: date) -> datetime:

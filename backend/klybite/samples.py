@@ -115,6 +115,9 @@ async def _places(conn: asyncpg.Connection, jid) -> dict[str, str]:
             "and i.closed_business) desc nulls last",
         ),
     }
+    wanted = {name: (f"e.status = 'active' and {w}", order) for name, (w, order) in wanted.items()}
+    # The health department dropped it, so it's only on its own page
+    wanted["unlisted"] = ("e.status = 'unknown'", most)
     picks: dict[str, str] = {}
     for name, (where, order) in wanted.items():
         pid = await conn.fetchval(

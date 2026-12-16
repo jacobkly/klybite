@@ -212,6 +212,67 @@ async def test_big_row_drop_fails(db, tmp_path):
         await run_king(db, client=fake_client(rows[:10], updated=1), root=tmp_path, today=TODAY)
 
 
+async def statuses(db) -> dict[str, str]:
+    return {
+        r["source_business_id"]: r["status"]
+        for r in await db.fetch(
+            "select l.source_business_id, e.status from establishment e "
+            "join establishment_source_link l on l.establishment_id = e.id"
+        )
+    }
+
+
+async def test_a_place_the_source_drops_is_marked_and_comes_back(db, tmp_path):
+    rows = all_rows()
+    gone = "PFE-PR-3126716"
+    rest = [r for r in rows if r["business_id"] != gone]
+    first = await run_king(db, client=fake_client(rows), root=tmp_path, today=TODAY)
+    assert first["counts"]["establishments_unlisted"] == 0
+
+    out = await run_king(db, client=fake_client(rest, updated=1), root=tmp_path, today=TODAY)
+    assert out["counts"]["establishments_unlisted"] == 1
+    after = await statuses(db)
+    assert after.pop(gone) == "unknown" and set(after.values()) == {"active"}
+    # Its record stays, but it's out of the comparison with other places
+    k = await db.fetchrow(
+        """
+        select k.tier, k.percentile,
+          (select count(*) from inspection i where i.establishment_id = l.establishment_id) as n
+        from establishment_source_link l
+        join klybite_rating k on k.establishment_id = l.establishment_id and k.is_current
+        where l.source_business_id = $1
+        """,
+        gone,
+    )
+    assert (k["tier"], k["percentile"]) == ("A", None) and k["n"] > 0
+    assert out["quality"]["ratings"]["published_compared"] == 4
+
+    again = await run_king(
+        db, client=fake_client(rest, updated=1), root=tmp_path, today=TODAY, force=True
+    )
+    assert again["counts"]["establishments_unlisted"] == 0
+
+    back = await run_king(db, client=fake_client(rows, updated=2), root=tmp_path, today=TODAY)
+    assert back["counts"]["establishments_relisted"] == 1
+    assert set((await statuses(db)).values()) == {"active"}
+
+
+async def test_a_mass_disappearance_fails_the_run(db, tmp_path, monkeypatch):
+    monkeypatch.setattr("klybite.ingest.run.MIN_UNLISTED_ALARM", 0)
+    rows = all_rows()
+    rest = [r for r in rows if r["business_id"] != "PFE-PR-3126716"]
+    await run_king(db, client=fake_client(rows), root=tmp_path, today=TODAY)
+    with pytest.raises(RunFailed, match="1 of 6 places"):
+        await run_king(db, client=fake_client(rest, updated=1), root=tmp_path, today=TODAY)
+    assert set((await statuses(db)).values()) == {"active"}
+
+    # Once someone has checked that it's real
+    out = await run_king(
+        db, client=fake_client(rest, updated=1), root=tmp_path, today=TODAY, force=True
+    )
+    assert out["counts"]["establishments_unlisted"] == 1
+
+
 async def test_unknown_values_are_reported(db, tmp_path):
     rows = all_rows()
     rows[0] = {**rows[0], "inspection_type": "Brand New Type"}
