@@ -8,7 +8,7 @@ from klybite.api import auth
 
 pytestmark = pytest.mark.anyio
 
-WEB = "http://localhost:3000"
+WEB = "http://localhost:3001"
 PASSWORD = "correct horse battery"
 
 

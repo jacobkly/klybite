@@ -5,7 +5,7 @@ httpOnly cookie, and only its SHA-256 hash is stored. Emails go out through Rese
 (klybite.mail). Links in emails point at the web app, which posts the token back here.
 
 Settings (environment):
-  KLYBITE_WEB_URL        web app base URL, used in email links (default http://localhost:3000)
+  KLYBITE_WEB_URL        web app base URL, used in email links (default http://localhost:3001)
   KLYBITE_WEB_ORIGINS    comma list of sites allowed to call these routes (default the web URL)
   KLYBITE_COOKIE_SECURE  "false" only for local http development (default true)
   KLYBITE_COOKIE_DOMAIN  for example ".klybite.com" to share the cookie across subdomains
@@ -52,7 +52,7 @@ _DUMMY_HASH = _hasher.hash("klybite timing guard")
 
 
 def web_url() -> str:
-    return os.environ.get("KLYBITE_WEB_URL", "http://localhost:3000").rstrip("/")
+    return os.environ.get("KLYBITE_WEB_URL", "http://localhost:3001").rstrip("/")
 
 
 def web_origins() -> list[str]:
