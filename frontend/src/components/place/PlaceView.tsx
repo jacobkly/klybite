@@ -7,6 +7,7 @@ import {
   OFFICIAL_RECORD,
   STALE_BANNER,
   attributionLine,
+  isLetter,
 } from "@/lib/copy";
 import { shareUrl } from "@/lib/share";
 import {
@@ -26,12 +27,13 @@ import type { Tier } from "@/lib/types";
 import { Directions } from "../actions/Directions";
 import { ShareButton } from "../actions/ShareButton";
 import actions from "../actions/actions.module.css";
-import { ExternalIcon, FlagIcon, InfoIcon, PinIcon } from "../icons";
+import { ExternalIcon, InfoIcon, PinIcon } from "../icons";
 import { ClosureBanner } from "../rating/Closure";
 import { Rating } from "../rating/Rating";
 import { TierBadge } from "../rating/TierBadge";
 import { Block } from "./Block";
 import { History } from "./History";
+import { LocalContext } from "./LocalContext";
 import { PlaceRow } from "./PlaceRow";
 import { TierMix } from "./TierMix";
 import { ViewSwitch } from "./ViewSwitch";
@@ -78,10 +80,15 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
           <Header bundle={bundle} name={name} />
 
           <section aria-label="Rating" className={styles.ratingBlock}>
+            {isLetter(rating.tier) && (
+              <span className={styles.ghost} data-tier={rating.tier} aria-hidden="true">
+                {rating.tier}
+              </span>
+            )}
             <Rating rating={rating} variant="hero" now={now} />
           </section>
 
-          <div role="group" aria-label="Actions" className={actions.actions}>
+          <div role="group" aria-label="Actions" className={`${actions.actions} ${actions.row}`}>
             {maps && <Directions links={maps} />}
             <ShareButton url={shareUrl(place.id)} title={name} />
             {place.links.official && (
@@ -90,41 +97,22 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
                 {ACTIONS.official}
               </a>
             )}
-            <Link href={`/p/${place.id}/report`} className={actions.action}>
-              <FlagIcon />
-              {ACTIONS.report}
-            </Link>
           </div>
 
-          <Block title="Inspection history" wide>
-            <History placeId={place.id} initial={inspections} />
-          </Block>
+          <div className={styles.history}>
+            <Block title="Inspection history" wide>
+              <History placeId={place.id} initial={inspections} />
+            </Block>
+          </div>
         </div>
 
         <div className={styles.side}>
           {place.local_context && (
-            <Block title="Around this place">
-              <p className={styles.lead}>
-                <span className="num">{place.local_context.places}</span> places within{" "}
-                <span className="num">{place.local_context.radius_m}</span> m.{" "}
-                <span className="num">{place.local_context.rated}</span> rated.
-              </p>
-              <TierMix counts={place.local_context.tier_counts as Partial<Record<Tier, number>>} />
-              {place.local_context.enough_data && place.local_context.avg_metric !== null ? (
-                <dl className={styles.compare}>
-                  <div>
-                    <dt>Average nearby:</dt> <dd>{redPoints(place.local_context.avg_metric)}</dd>
-                  </div>
-                  {rating.metric !== null && (
-                    <div>
-                      <dt>This place:</dt> <dd>{redPoints(rating.metric)}</dd>
-                    </div>
-                  )}
-                </dl>
-              ) : (
-                <p className={styles.muted}>Not enough rated places nearby to compare.</p>
-              )}
-            </Block>
+            <div className={styles.context}>
+              <Block title="Around this place">
+                <LocalContext context={place.local_context} metric={rating.metric} />
+              </Block>
+            </div>
           )}
 
           <RatingOverTime history={place.trend?.history} />
@@ -234,6 +222,7 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
             </a>
           )}
           <Link href="/about">How Klybite rates places</Link>
+          <Link href={`/p/${place.id}/report`}>{ACTIONS.report}</Link>
         </p>
       </footer>
     </article>
@@ -275,13 +264,21 @@ function RatingOverTime({ history }: { history: { as_of: string; tier: string }[
           <li key={s.from}>
             <TierBadge tier={s.tier} size="row" />
             <span>
-              {s.to ? `${formatMonth(s.from)} to ${formatMonth(s.to)}` : `Since ${formatMonth(s.from)}`}
+              {monthSpan(s.from, s.to)}
             </span>
           </li>
         ))}
       </ol>
     </Block>
   );
+}
+
+/** "Since Apr 2025", "Mar 2024 to Apr 2025", or just "Nov 2026" when it changed twice in a month. */
+function monthSpan(from: string, to: string | null): string | null {
+  const start = formatMonth(from);
+  if (!to) return `Since ${start}`;
+  const end = formatMonth(to);
+  return start === end ? start : `${start} to ${end}`;
 }
 
 function hostOf(url: string): string {

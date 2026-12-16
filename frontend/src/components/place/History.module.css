@@ -99,18 +99,17 @@ details[open] > .summary .chevron {
   font-size: var(--text-footnote);
 }
 
+/* Severity is the icon, its color and the word. No filled boxes, so a long list stays calm. */
 .violations {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .violation {
   display: flex;
   gap: var(--space-3);
   align-items: flex-start;
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
   font-size: var(--text-secondary);
 }
 
@@ -119,17 +118,9 @@ details[open] > .summary .chevron {
   margin-top: 0.15em;
 }
 
-.critical {
-  background: var(--critical-soft);
-}
-
 .critical svg,
 .critical .facts {
   color: var(--critical);
-}
-
-.minor {
-  background: var(--minor-soft);
 }
 
 .minor svg,
@@ -147,7 +138,7 @@ details[open] > .summary .chevron {
   color: var(--text-2);
 }
 
-.pending {
+.note {
   color: var(--text-3);
   font-size: var(--text-footnote);
 }

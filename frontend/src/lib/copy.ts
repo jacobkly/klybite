@@ -391,6 +391,7 @@ export const SPLIT = {
 export const SHEET = {
   more: "Show more",
   less: "Show less",
+  around: "Around this place",
 } as const;
 
 export const HOME = {

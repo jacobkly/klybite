@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import page2 from "@samples/place-inspections-page-2.json";
 import nearbySample from "@samples/place-tier-a-nearby.json";
@@ -87,7 +87,7 @@ describe("PlaceView", () => {
     expect(screen.getByText("Mobile food truck")).toBeInTheDocument();
   });
 
-  it("has the action row with directions, share, the official record and report", async () => {
+  it("has three actions, directions first, and the report link in the footer", async () => {
     const b = await bundle(IDS.a);
     render(<PlaceView bundle={b} now={NOW} />);
     const actions = screen.getByRole("group", { name: "Actions" });
@@ -101,10 +101,9 @@ describe("PlaceView", () => {
       "href",
       b.place.links.official,
     );
-    expect(within(actions).getByRole("link", { name: /Report a problem/ })).toHaveAttribute(
-      "href",
-      `/p/${IDS.a}/report`,
-    );
+    expect(actions.children).toHaveLength(3);
+    expect(within(actions).queryByText(/Report a problem/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Report a problem/ })).toHaveAttribute("href", `/p/${IDS.a}/report`);
   });
 
   it("has no directions for a place without a location", async () => {
@@ -117,14 +116,21 @@ describe("PlaceView", () => {
     }
   });
 
-  it("shows the tier mix within 500 m, with numbers and letters", async () => {
+  it("shows the tier mix nearby, with numbers and letters", async () => {
     render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
     const block = screen.getByRole("region", { name: "Around this place" });
-    expect(block).toHaveTextContent("85 places within 500 m");
+    expect(block).toHaveTextContent("85 places within 0.3 mi");
     expect(block).toHaveTextContent("75 rated");
     expect(within(block).getByText("46")).toBeInTheDocument();
     expect(block).toHaveTextContent(/Average nearby: 10\.1 red points/);
     expect(block).toHaveTextContent(/This place: 5 red points/);
+  });
+
+  it("gives one month for a rating that came and went within it", async () => {
+    render(<PlaceView bundle={await bundle(IDS.closure)} now={NOW} />);
+    const block = screen.getByRole("region", { name: "Rating over time" });
+    const spans = within(block).getAllByRole("listitem").map((li) => li.lastElementChild?.textContent);
+    expect(spans).toEqual(["Since Nov 2026", "Nov 2026", "Sep 2025 to Nov 2026"]);
   });
 
   it("compares a chain location with the rest of the chain", async () => {
@@ -188,14 +194,42 @@ describe("History", () => {
     expect(details[1]).not.toHaveAttribute("open");
   });
 
+  const older = () => screen.getByRole("button", { name: "Show older inspections" });
+  const rows = () => screen.getAllByRole("listitem", { name: /inspection|visit/i });
+
+  it("starts with five, then shows the rest it has without asking the API", async () => {
+    const b = await bundle(IDS.a);
+    const load = vi.fn(async () => b.inspections);
+    render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
+    expect(rows()).toHaveLength(5);
+    await userEvent.click(older());
+    expect(rows()).toHaveLength(20);
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it("has no button when everything already shows", async () => {
+    const b = await bundle(IDS.a);
+    const few = { ...b.inspections, data: b.inspections.data.slice(0, 5), next_cursor: null };
+    render(<History placeId={IDS.a} initial={few} />);
+    expect(rows()).toHaveLength(5);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
   it("loads older inspections and stops when there are no more", async () => {
     const b = await bundle(IDS.a);
     const load = vi.fn(async () => ({ ...(page2 as unknown as InspectionPage), next_cursor: null }));
     render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
-    await userEvent.click(screen.getByRole("button", { name: "Show older inspections" }));
+    await userEvent.click(older());
+    await userEvent.click(older());
     expect(load).toHaveBeenCalledWith(b.inspections.next_cursor);
-    expect(await screen.findAllByRole("listitem", { name: /inspection|visit/i })).toHaveLength(40);
+    await waitFor(() => expect(rows()).toHaveLength(40));
     expect(screen.queryByRole("button", { name: "Show older inspections" })).not.toBeInTheDocument();
+  });
+
+  it("says what King County called the visit", async () => {
+    const b = await bundle(IDS.a);
+    render(<History placeId={IDS.a} initial={b.inspections} />);
+    expect(rows()[0]).toHaveTextContent(`King County lists this as ${b.inspections.data[0]!.native_type}.`);
   });
 
   it("says why it couldn't load more, and keeps the button", async () => {
@@ -205,7 +239,8 @@ describe("History", () => {
       .mockRejectedValueOnce(new Error("offline"))
       .mockRejectedValueOnce(new ApiError({ type: "about:blank", title: "Too Many Requests", status: 429 }));
     render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
-    const more = screen.getByRole("button", { name: "Show older inspections" });
+    const more = older();
+    await userEvent.click(more);
     await userEvent.click(more);
     expect(await screen.findByText("Couldn't load more. Try again.")).toBeInTheDocument();
     await userEvent.click(more);
@@ -217,8 +252,10 @@ describe("History", () => {
     const b = await bundle(IDS.a);
     const load = vi.fn(async () => b.inspections);
     render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
-    await userEvent.click(screen.getByRole("button", { name: "Show older inspections" }));
-    expect(screen.getAllByRole("listitem", { name: /inspection|visit/i })).toHaveLength(20);
+    await userEvent.click(older());
+    await userEvent.click(older());
+    expect(load).toHaveBeenCalledOnce();
+    expect(rows()).toHaveLength(20);
     expect(screen.queryByRole("button", { name: "Show older inspections" })).not.toBeInTheDocument();
   });
 

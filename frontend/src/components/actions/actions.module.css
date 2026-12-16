@@ -1,4 +1,4 @@
-/* Action row: Directions, Share, Official record, Report. Used on the place page, sheet and share page. */
+/* Action row: Directions, Share, Official record. Used on the place page, sheet and share page. */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -36,6 +36,38 @@
 .primary:hover {
   background: var(--primary);
   opacity: 0.9;
+}
+
+/* The place page's row. On phones the icons sit over the words, so all three fit on one line. */
+@media (max-width: 47.99rem) {
+  .row {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .row .wrap {
+    width: 100%;
+  }
+
+  .row .action {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-1);
+    width: 100%;
+    min-height: 3.75rem;
+    padding: var(--space-2) var(--space-1);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-footnote);
+    line-height: var(--leading-tight);
+    text-align: center;
+  }
+
+  /* The Mac maps menu button, in a narrow window */
+  .row .action + .action {
+    flex: none;
+    width: auto;
+  }
 }
 
 /* Anchor for a toast or menu under a button */

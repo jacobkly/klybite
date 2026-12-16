@@ -18,17 +18,19 @@ const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /**
  * Hands off to the person's own maps app. The server renders a plain Google Maps link,
- * then the browser swaps in the right handoff for the device.
+ * then the browser swaps in the right handoff for the device. `quiet` is for pages where
+ * something else is the main button.
  */
-export function Directions({ links }: { links: MapsLinks }) {
+export function Directions({ links, quiet = false }: { links: MapsLinks; quiet?: boolean }) {
   const platform = useSyncExternalStore(noSubscribe, currentPlatform, () => null);
   const remembered = useRememberedMapsApp();
   const [sheetOpen, setSheetOpen] = useState(false);
   const plan = directionsPlan(platform, links, remembered);
+  const look = quiet ? styles.action : `${styles.action} ${styles.primary}`;
 
   if (plan.kind === "link") {
     return (
-      <a href={plan.href} className={`${styles.action} ${styles.primary}`} {...(plan.newTab ? NEW_TAB : {})}>
+      <a href={plan.href} className={look} {...(plan.newTab ? NEW_TAB : {})}>
         <DirectionsIcon />
         {ACTIONS.directions}
       </a>
@@ -36,14 +38,14 @@ export function Directions({ links }: { links: MapsLinks }) {
   }
 
   if (plan.kind === "split") {
-    return <SplitDirections primary={plan.primary} options={plan.options} />;
+    return <SplitDirections primary={plan.primary} options={plan.options} look={look} />;
   }
 
   return (
     <>
       <button
         type="button"
-        className={`${styles.action} ${styles.primary}`}
+        className={look}
         aria-haspopup="dialog"
         onClick={() => setSheetOpen(true)}
       >
@@ -97,7 +99,7 @@ function OpenInSheet({ options, onClose }: { options: MapsOption[]; onClose: () 
 }
 
 /** Mac: Google Maps in one click, Apple Maps one click further. */
-function SplitDirections({ primary, options }: { primary: MapsOption; options: MapsOption[] }) {
+function SplitDirections({ primary, options, look }: { primary: MapsOption; options: MapsOption[]; look: string }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLSpanElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -123,14 +125,14 @@ function SplitDirections({ primary, options }: { primary: MapsOption; options: M
 
   return (
     <span ref={wrapRef} className={`${styles.wrap} ${own.split}`}>
-      <a href={primary.href} className={`${styles.action} ${styles.primary} ${own.splitMain}`} {...NEW_TAB}>
+      <a href={primary.href} className={`${look} ${own.splitMain}`} {...NEW_TAB}>
         <DirectionsIcon />
         {ACTIONS.directions}
       </a>
       <button
         ref={toggleRef}
         type="button"
-        className={`${styles.action} ${styles.primary} ${own.splitMore}`}
+        className={`${look} ${own.splitMore}`}
         aria-label={ACTIONS.moreMaps}
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}

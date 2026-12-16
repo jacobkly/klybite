@@ -39,7 +39,7 @@ export function ShareView({ place, attribution, now }: { place: Place; attributi
           <ChevronIcon />
         </Link>
         <div className={actions.actions}>
-          {maps && <Directions links={maps} />}
+          {maps && <Directions links={maps} quiet />}
           {rating.officialUrl && (
             <a href={rating.officialUrl} target="_blank" rel="noopener noreferrer" className={actions.action}>
               <ExternalIcon />

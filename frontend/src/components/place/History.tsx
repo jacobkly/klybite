@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { clientApi } from "@/lib/api-client";
-import { PLAIN_PENDING, SEVERITY, errorLine } from "@/lib/copy";
+import { JURISDICTION_NAME, PLAIN_PENDING, SEVERITY, errorLine } from "@/lib/copy";
 import { formatDate, inspectionType } from "@/lib/format";
 import type { Inspection, InspectionPage, Violation } from "@/lib/types";
 import { ChevronIcon, CriticalIcon, MinorIcon } from "../icons";
@@ -11,11 +11,15 @@ import styles from "./History.module.css";
 
 type Loader = (cursor: string) => Promise<InspectionPage>;
 
+/** Enough to see a pattern without burying the rest of the page. */
+const FIRST = 5;
+
 const MORE_FAILED = "Couldn't load more. Try again.";
 
 /**
  * Inspection history, newest first. Every result is shown as King County published it.
- * The newest one starts open, the rest fold, and older pages load on request.
+ * The newest one starts open and the rest fold. A few show at first. The button shows the rest
+ * of what's here, then loads older pages.
  */
 export function History({
   placeId,
@@ -28,11 +32,18 @@ export function History({
 }) {
   const [rows, setRows] = useState<Inspection[]>(initial.data);
   const [cursor, setCursor] = useState<string | null>(initial.next_cursor);
+  const [all, setAll] = useState(false);
   const [busy, setBusy] = useState(false);
   /** What to say when the last load failed, or null. */
   const [failed, setFailed] = useState<string | null>(null);
 
+  const shown = all ? rows : rows.slice(0, FIRST);
+
   async function more() {
+    if (shown.length < rows.length) {
+      setAll(true);
+      return;
+    }
     if (!cursor) return;
     setBusy(true);
     setFailed(null);
@@ -55,12 +66,12 @@ export function History({
   return (
     <>
       <ol className={styles.list}>
-        {rows.map((row, i) => (
+        {shown.map((row, i) => (
           <InspectionItem key={row.id} inspection={row} open={i === 0} />
         ))}
       </ol>
       {failed && <p className={styles.error}>{failed}</p>}
-      {cursor && (
+      {(cursor || shown.length < rows.length) && (
         <button type="button" className={styles.more} onClick={more} disabled={busy} aria-busy={busy}>
           {busy ? "Loading…" : "Show older inspections"}
         </button>
@@ -104,10 +115,7 @@ function InspectionItem({ inspection: x, open }: { inspection: Inspection; open:
         </summary>
 
         <div className={styles.detail}>
-          <p className={styles.official}>
-            {x.native_type}
-            {x.violations.length === 0 && ". No violations recorded."}
-          </p>
+          {x.violations.length === 0 && <p className={styles.official}>No violations recorded.</p>}
           {x.violations.length > 0 && (
             <ul className={styles.violations}>
               {x.violations.map((v, i) => (
@@ -115,7 +123,12 @@ function InspectionItem({ inspection: x, open }: { inspection: Inspection; open:
               ))}
             </ul>
           )}
-          {pending && <p className={styles.pending}>{PLAIN_PENDING}</p>}
+          {pending && <p className={styles.note}>{PLAIN_PENDING}</p>}
+          {x.native_type && (
+            <p className={styles.note}>
+              {JURISDICTION_NAME} lists this as {x.native_type}.
+            </p>
+          )}
         </div>
       </details>
     </li>

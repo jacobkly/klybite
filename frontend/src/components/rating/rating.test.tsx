@@ -107,8 +107,19 @@ describe("Rating card", () => {
     const rating = { ...ratingFromPlace(place(closure)) };
     render(<Rating rating={rating} variant="card" now={NOW} />);
     expect(screen.getByText("Closed")).toBeInTheDocument();
-    expect(screen.queryByText(/Based on/)).not.toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("shows the trend and how sure we are when it has the full place", () => {
+    render(<Rating rating={ratingFromPlace(place(tierC))} variant="card" now={NOW} />);
+    expect(screen.getByText(/Improving|Steady|Slipping/)).toBeInTheDocument();
+    expect(screen.getByText(/Based on/)).toBeInTheDocument();
+  });
+
+  it("leaves them out for a list row, which doesn't have them", () => {
+    const rating = { ...ratingFromPlace(place(tierC)), trend: null, inspectionsUsed: 0 };
+    render(<Rating rating={rating} variant="card" now={NOW} />);
+    expect(screen.queryByText(/Improving|Steady|Slipping|Based on/)).not.toBeInTheDocument();
   });
 });
 

@@ -86,6 +86,14 @@ describe("PlaceSheet", () => {
     expect(screen.getByText(/Last inspected/)).toBeInTheDocument();
   });
 
+  it("says how the places around it rate, below Directions", async () => {
+    render(<PlaceSheet pin={pin("k7gvt5uz")} onClose={() => {}} now={NOW} />);
+    const around = await screen.findByRole("region", { name: "Around this place" });
+    expect(around).toHaveTextContent(/places within 0\.3 mi/);
+    const directions = screen.getByRole("link", { name: "Directions" });
+    expect(directions.compareDocumentPosition(around)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it("gets the full page ready while the sheet is open", () => {
     render(<PlaceSheet pin={pin("k7gvt5uz")} onClose={() => {}} now={NOW} />);
     expect(router.prefetch).toHaveBeenCalledWith("/p/k7gvt5uz");

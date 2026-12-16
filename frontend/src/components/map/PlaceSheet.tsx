@@ -12,6 +12,7 @@ import { PEEK, type Stop, detentTop, settle } from "@/lib/sheet";
 import { Directions } from "../actions/Directions";
 import actions from "../actions/actions.module.css";
 import { ChevronIcon, CloseIcon } from "../icons";
+import { LocalContext } from "../place/LocalContext";
 import { ClosedTag } from "../rating/Closure";
 import { Rating } from "../rating/Rating";
 import { TierBadge } from "../rating/TierBadge";
@@ -213,6 +214,13 @@ export function PlaceSheet({ pin, onClose, now }: { pin: Pin; onClose: () => voi
             <ChevronIcon size={16} />
           </Link>
         </div>
+
+        {place?.local_context && (
+          <section aria-labelledby="sheet-around" className={styles.around}>
+            <h3 id="sheet-around">{SHEET.around}</h3>
+            <LocalContext context={place.local_context} metric={place.klybite_rating?.metric ?? null} />
+          </section>
+        )}
       </div>
     </section>
   );

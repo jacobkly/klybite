@@ -22,7 +22,8 @@ import styles from "./rating.module.css";
 
 /**
  * Klybite's rating first, the official one second, always in that order.
- * "hero" is the place page. "card" is for cards and the hover preview.
+ * "hero" is the place page. "card" is for cards, the phone sheet and the share page. List rows
+ * don't come with a trend or an inspection count, so those lines only show with a full place.
  */
 export function Rating({
   rating,
@@ -45,7 +46,7 @@ export function Rating({
     <div className={`${styles.rating} ${styles[variant]}`}>
       <div className={styles.top}>
         <TierBadge tier={rating.tier} size={hero ? "hero" : "card"} withLabel={letter} />
-        {trend && hero && (
+        {trend && (
           <span className={styles.trend}>
             <span aria-hidden="true">{trend.arrow}</span>
             <span>{trend.word}</span>
@@ -82,7 +83,7 @@ export function Rating({
 
       {percentile && <p className={styles.detail}>{percentile}</p>}
 
-      {hero && letter && rating.inspectionsUsed > 0 && (
+      {letter && rating.inspectionsUsed > 0 && (
         <p className={styles.detail}>{confidenceLine(rating.inspectionsUsed)}</p>
       )}
 

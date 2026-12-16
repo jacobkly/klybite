@@ -26,6 +26,7 @@
 
 .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
 }
 
@@ -35,6 +36,33 @@
   flex-direction: column;
   gap: var(--space-6);
   min-width: 0;
+}
+
+/*
+ * On phones the two columns become one, and how the neighborhood rates comes up before the
+ * history. Nothing in it takes focus, so the tab order still matches.
+ */
+@media (max-width: 47.99rem) {
+  .main,
+  .side {
+    display: contents;
+  }
+
+  .layout {
+    gap: var(--space-6);
+  }
+
+  .side > * {
+    order: 3;
+  }
+
+  .main > .history {
+    order: 2;
+  }
+
+  .side > .context {
+    order: 1;
+  }
 }
 
 @media (min-width: 48rem) {
@@ -162,11 +190,45 @@
 }
 
 .ratingBlock {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: var(--space-5);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
+}
+
+/* The tier again, huge and faded, behind the rating */
+.ghost {
+  position: absolute;
+  top: 50%;
+  right: var(--space-5);
+  z-index: -1;
+  transform: translateY(-50%);
+  font-size: 13rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ghost[data-tier="A"] {
+  color: var(--tier-a-soft);
+}
+
+.ghost[data-tier="B"] {
+  color: var(--tier-b-soft);
+}
+
+.ghost[data-tier="C"] {
+  color: var(--tier-c-soft);
+}
+
+.ghost[data-tier="D"] {
+  color: var(--tier-d-soft);
 }
 
 /* Blocks */
@@ -272,7 +334,7 @@
 
 .bar > span {
   flex-basis: 0;
-  min-width: 0.25rem;
+  min-width: 0.5rem;
 }
 
 .legend {
@@ -317,8 +379,7 @@
 }
 
 .segNEW {
-  background: var(--tier-neutral-soft);
-  box-shadow: inset 0 0 0 1.5px var(--tier-neutral);
+  background: var(--tier-neutral);
 }
 
 /* Source */
