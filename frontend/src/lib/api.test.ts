@@ -27,12 +27,14 @@ describe("createApi", () => {
     const api = createApi(transport);
     await api.search({ q: "pho tai", lat: 47.6062, lng: -122.3321, cursor: undefined });
     await api.placeInspections("k7gvt5uz", "abc=");
-    await api.feeds("us-wa-king");
+    await api.feeds();
+    await api.chain("safeway", "us-wa-king");
     await api.area("city", "seattle");
     expect(paths).toEqual([
       "/search?q=pho+tai&lat=47.6062&lng=-122.3321",
       "/places/k7gvt5uz/inspections?cursor=abc%3D",
-      "/feeds?jurisdiction=us-wa-king",
+      "/feeds",
+      "/chains/safeway?jurisdiction=us-wa-king",
       "/areas/city/seattle",
     ]);
   });

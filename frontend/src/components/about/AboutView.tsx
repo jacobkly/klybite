@@ -1,7 +1,7 @@
 import { METHODOLOGY_URL, REPO_URL } from "@/lib/config";
-import { ABOUT, TIER_NAMES } from "@/lib/copy";
+import { ABOUT, TIER_NAMES, coversLine, howCountyRates, ownRating, ownRatingIntro } from "@/lib/copy";
 import { formatDayIn } from "@/lib/format";
-import type { AboutBundle } from "@/lib/jurisdiction";
+import { countyNames, type AboutBundle } from "@/lib/jurisdiction";
 import type { Jurisdiction, Tier } from "@/lib/types";
 import { ExternalIcon } from "../icons";
 import { ListHeader } from "../lists/ListParts";
@@ -15,15 +15,16 @@ import { ForgetMapsApp } from "./ForgetMapsApp";
 const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /**
- * About (S10). How the rating works, the county's own rating, how strict the county is and
+ * About (S10). How the rating works, each county's own rating, how strict each county is and
  * where the data comes from. The method part is static, so it still shows when the API is down.
  */
 export function AboutView({ bundle }: { bundle: AboutBundle }) {
-  const j = bundle.jurisdiction;
+  const { counties } = bundle;
+  const covers = coversLine(countyNames(counties));
 
   return (
     <article className={`${lists.page} ${lists.narrow}`}>
-      <ListHeader title={ABOUT.title} lead={ABOUT.lead} note={ABOUT.notOfficial} />
+      <ListHeader title={ABOUT.title} lead={covers ? `${ABOUT.lead} ${covers}` : ABOUT.lead} note={ABOUT.notOfficial} />
 
       <Block title={ABOUT.how.title}>
         {ABOUT.how.lines.map((line) => (
@@ -69,11 +70,14 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
         </p>
       </Block>
 
-      {j ? (
+      {counties.length > 0 ? (
         <>
-          {j.rating_system && <OfficialRating system={j.rating_system} />}
-          <Strictness strictness={j.strictness} />
-          <Sources jurisdiction={j} />
+          {counties.map(
+            (j) =>
+              j.rating_system && <OfficialRating key={j.slug} county={j.short_name} system={j.rating_system} />,
+          )}
+          <Strictness counties={counties} />
+          <Sources counties={counties} />
         </>
       ) : (
         <Block title={ABOUT.sources.title}>
@@ -98,10 +102,16 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
   );
 }
 
-function OfficialRating({ system }: { system: NonNullable<Jurisdiction["rating_system"]> }) {
+function OfficialRating({
+  county,
+  system,
+}: {
+  county: string;
+  system: NonNullable<Jurisdiction["rating_system"]>;
+}) {
   return (
-    <Block title={ABOUT.official.title}>
-      <p>{ABOUT.official.intro}</p>
+    <Block title={ownRating(county)}>
+      <p>{ownRatingIntro(county)}</p>
       <dl className={styles.labels}>
         {system.labels.map((l) => (
           <div key={l.value}>
@@ -113,7 +123,7 @@ function OfficialRating({ system }: { system: NonNullable<Jurisdiction["rating_s
       {system.source_url && (
         <p>
           <a href={system.source_url} {...NEW_TAB} className={lists.external}>
-            {ABOUT.official.source}
+            {howCountyRates(county)}
             <ExternalIcon size={14} />
           </a>
         </p>
@@ -122,7 +132,21 @@ function OfficialRating({ system }: { system: NonNullable<Jurisdiction["rating_s
   );
 }
 
-function Strictness({ strictness: s }: { strictness: Jurisdiction["strictness"] }) {
+function Strictness({ counties }: { counties: Jurisdiction[] }) {
+  return (
+    <Block title={ABOUT.strictness.title}>
+      <p className={place.muted}>{ABOUT.strictness.intro}</p>
+      {counties.map((j) => (
+        <section key={j.slug} aria-label={j.short_name}>
+          <h3 className={styles.subTitle}>{j.short_name}</h3>
+          <StrictnessFacts strictness={j.strictness} />
+        </section>
+      ))}
+    </Block>
+  );
+}
+
+function StrictnessFacts({ strictness: s }: { strictness: Jurisdiction["strictness"] }) {
   const oneDecimal = (n: number | null) => (n === null ? null : n.toFixed(1));
   const facts: [string, string | null][] = [
     [ABOUT.strictness.inspections, s.routine_inspections.toLocaleString("en-US")],
@@ -132,30 +156,28 @@ function Strictness({ strictness: s }: { strictness: Jurisdiction["strictness"] 
     [ABOUT.strictness.zeroRed, s.share_zero_red === null ? null : `${Math.round(s.share_zero_red * 100)}%`],
   ];
   return (
-    <Block title={ABOUT.strictness.title}>
-      <p className={place.muted}>{ABOUT.strictness.intro}</p>
-      <dl className={styles.facts}>
-        {facts
-          .filter((f): f is [string, string] => f[1] !== null)
-          .map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd className="num">{value}</dd>
-            </div>
-          ))}
-      </dl>
-    </Block>
+    <dl className={styles.facts}>
+      {facts
+        .filter((f): f is [string, string] => f[1] !== null)
+        .map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd className="num">{value}</dd>
+          </div>
+        ))}
+    </dl>
   );
 }
 
-function Sources({ jurisdiction: j }: { jurisdiction: Jurisdiction }) {
+function Sources({ counties }: { counties: Jurisdiction[] }) {
+  const sources = counties.flatMap((j) => j.sources.map((s) => ({ ...s, timezone: j.timezone })));
   return (
     <Block title={ABOUT.sources.title}>
       <p>{ABOUT.sources.intro}</p>
       <ul className={styles.sources}>
-        {j.sources.map((s) => {
-          const newest = formatDayIn(s.last_source_data_at, j.timezone);
-          const checked = formatDayIn(s.last_success_at, j.timezone);
+        {sources.map((s) => {
+          const newest = formatDayIn(s.last_source_data_at, s.timezone);
+          const checked = formatDayIn(s.last_success_at, s.timezone);
           return (
             <li key={s.slug}>
               {s.url ? (

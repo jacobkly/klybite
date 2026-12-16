@@ -2,12 +2,11 @@ import Link from "next/link";
 import {
   ACTIONS,
   FOOD_TRUCK_NO_LOCATION,
-  JURISDICTION_NAME,
   NO_LOCATION,
-  OFFICIAL_RECORD,
-  STALE_BANNER,
   attributionLine,
   isLetter,
+  officialRecord,
+  staleBanner,
 } from "@/lib/copy";
 import { shareUrl } from "@/lib/share";
 import {
@@ -21,6 +20,7 @@ import {
   typeLabel,
 } from "@/lib/format";
 import { mapsLinks } from "@/lib/directions";
+import { chainHref } from "@/lib/lists";
 import { ratingFromPlace, tierSpans } from "@/lib/place";
 import type { PlaceBundle } from "@/lib/place-data";
 import type { Tier } from "@/lib/types";
@@ -68,13 +68,13 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
           <ClosureBanner closedOn={closedOn} officialUrl={place.links.official ?? null} />
         </div>
       )}
-      {rating.unlisted && <UnlistedNote />}
+      {rating.unlisted && <UnlistedNote county={rating.county} />}
       {/* After the closure banner, which always comes first. An unlisted place isn't on the map. */}
       {!condensed && !rating.unlisted && <ViewSwitch id={place.id} current="page" />}
       {place.source.stale && (
         <p role="status" className={styles.stale}>
           <InfoIcon size={16} />
-          {STALE_BANNER}
+          {staleBanner([rating.county])}
         </p>
       )}
 
@@ -104,7 +104,7 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
 
           <div className={styles.history}>
             <Block title="Inspection history" wide>
-              <History placeId={place.id} initial={inspections} />
+              <History placeId={place.id} county={rating.county} initial={inspections} />
             </Block>
           </div>
         </div>
@@ -139,7 +139,10 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
                   </div>
                 )}
               </dl>
-              <Link href={`/chains/${place.chain.id}`} className={styles.more}>
+              <Link
+                href={chainHref(place.chain.id, { sort: "best", page: 1, county: place.jurisdiction.slug })}
+                className={styles.more}
+              >
                 See all {place.chain.locations} locations
               </Link>
             </Block>
@@ -150,7 +153,8 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
               {area && (
                 <>
                   <p className={styles.lead}>
-                    ZIP {area.name} has <span className="num">{area.places}</span> places.
+                    ZIP {area.name} has <span className="num">{area.places.toLocaleString("en-US")}</span>{" "}
+                    {area.places === 1 ? "place" : "places"}.
                   </p>
                   <TierMix counts={area.tier_counts as Partial<Record<Tier, number>>} />
                   <dl className={styles.compare}>
@@ -158,7 +162,7 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
                       <dt>Average here:</dt> <dd>{redPoints(area.avg_metric)}</dd>
                     </div>
                     <div>
-                      <dt>{JURISDICTION_NAME}:</dt> <dd>{redPoints(area.jurisdiction_avg_metric)}</dd>
+                      <dt>{area.jurisdictions[0]!.short_name}:</dt> <dd>{redPoints(area.jurisdiction_avg_metric)}</dd>
                     </div>
                   </dl>
                 </>
@@ -211,7 +215,7 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
       )}
 
       <footer className={styles.source}>
-        <p className={styles.updated}>{attributionLine(place.source.last_source_data_at)}</p>
+        <p className={styles.updated}>{attributionLine(place.source.last_source_data_at, [rating.county])}</p>
         <p>{attribution}</p>
         <p className={styles.sourceLinks}>
           {place.source.url && (
@@ -221,7 +225,7 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
           )}
           {place.links.official && (
             <a href={place.links.official} target="_blank" rel="noopener noreferrer">
-              {OFFICIAL_RECORD}
+              {officialRecord(rating.county)}
             </a>
           )}
           <Link href="/about">How Klybite rates places</Link>

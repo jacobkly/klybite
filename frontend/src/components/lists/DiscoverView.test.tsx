@@ -18,7 +18,7 @@ describe("DiscoverView", () => {
   it("leads with what the page is", () => {
     show();
     expect(screen.getByRole("heading", { level: 1, name: "Discover" })).toBeInTheDocument();
-    expect(screen.getByText("What changed lately at places in King County.")).toBeInTheDocument();
+    expect(screen.getByText("What changed lately at places in the Seattle area.")).toBeInTheDocument();
   });
 
   it("previews each feed and links to the whole list", () => {
@@ -40,25 +40,25 @@ describe("DiscoverView", () => {
   it("gives each row the fact that put it there", () => {
     show();
     const inspected = screen.getByRole("region", { name: "Recently inspected" });
-    expect(within(inspected).getAllByText("Inspected Nov 23, 2026").length).toBeGreaterThan(0);
+    expect(within(inspected).getAllByText("Inspected Dec 15, 2026").length).toBeGreaterThan(0);
 
     const closures = screen.getByRole("region", { name: "Recent closures" });
     const first = within(closures).getAllByRole("link")[0]!;
-    expect(first).toHaveAttribute("href", "/p/k5tbma56");
-    expect(within(first).getByText("Closed Nov 23, 2026")).toBeInTheDocument();
+    expect(first).toHaveAttribute("href", "/p/kzdugh5b");
+    expect(within(first).getByText("Closed Dec 3, 2026")).toBeInTheDocument();
 
     const improved = screen.getByRole("region", { name: "Biggest improvements" });
     expect(within(improved).getByRole("link", { name: /^Lune Cafe\. .*Up from a D in Nov 2025\.$/ })).toBeInTheDocument();
   });
 
   it("puts the counts with their feeds", () => {
-    show();
+    show({ ...bundle, feeds: { ...bundle.feeds, counts: { ...bundle.feeds.counts, closures_30d: 6 } } });
     expect(
       within(screen.getByRole("region", { name: "Recent closures" })).getByText("6 closures in the last 30 days."),
     ).toBeInTheDocument();
     expect(
       within(screen.getByRole("region", { name: "Biggest improvements" })).getByText(
-        "307 places moved up to an A or B in the last 12 months.",
+        "313 places moved up to an A or B in the last 12 months.",
       ),
     ).toBeInTheDocument();
   });

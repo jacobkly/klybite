@@ -90,7 +90,8 @@ describe("Rating hero", () => {
   });
 
   it("shows no trend for a recent closure with too little data", () => {
-    render(<Rating rating={ratingFromPlace(place(closure))} variant="hero" now={NOW} />);
+    const rating = { ...ratingFromPlace(place(closure)), trend: "not_enough_data" as const };
+    render(<Rating rating={rating} variant="hero" now={NOW} />);
     expect(screen.getByRole("img", { name: "Klybite D" })).toBeInTheDocument();
     expect(screen.queryByText(/Improving|Steady|Slipping/)).not.toBeInTheDocument();
   });

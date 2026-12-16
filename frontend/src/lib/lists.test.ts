@@ -30,29 +30,40 @@ function spyApi() {
 
 describe("chainQuery", () => {
   it("defaults to the first page, best first", () => {
-    expect(chainQuery({})).toEqual({ sort: "best", page: 1 });
+    expect(chainQuery({})).toEqual({ sort: "best", page: 1, county: null });
   });
 
   it("reads the sort and page", () => {
-    expect(chainQuery({ sort: "worst", page: "3" })).toEqual({ sort: "worst", page: 3 });
-    expect(chainQuery({ sort: ["name", "worst"] })).toEqual({ sort: "name", page: 1 });
+    expect(chainQuery({ sort: "worst", page: "3" })).toEqual({ sort: "worst", page: 3, county: null });
+    expect(chainQuery({ sort: ["name", "worst"] })).toEqual({ sort: "name", page: 1, county: null });
+  });
+
+  it("reads the county, for a chain that's in more than one", () => {
+    expect(chainQuery({ county: "us-wa-snohomish" }).county).toBe("us-wa-snohomish");
+    expect(chainQuery({ county: "" }).county).toBeNull();
   });
 
   it("ignores values it doesn't know", () => {
-    expect(chainQuery({ sort: "random", page: "-2" })).toEqual({ sort: "best", page: 1 });
-    expect(chainQuery({ page: "2.5" })).toEqual({ sort: "best", page: 1 });
-    expect(chainQuery({ page: "abc" })).toEqual({ sort: "best", page: 1 });
+    expect(chainQuery({ sort: "random", page: "-2" })).toEqual({ sort: "best", page: 1, county: null });
+    expect(chainQuery({ page: "2.5" })).toEqual({ sort: "best", page: 1, county: null });
+    expect(chainQuery({ page: "abc" })).toEqual({ sort: "best", page: 1, county: null });
   });
 });
 
 describe("chainHref", () => {
   it("leaves the defaults out", () => {
-    expect(chainHref("safeway", { sort: "best", page: 1 })).toBe("/chains/safeway");
+    expect(chainHref("safeway", { sort: "best", page: 1, county: null })).toBe("/chains/safeway");
   });
 
   it("keeps the sort and page", () => {
-    expect(chainHref("safeway", { sort: "worst", page: 2 })).toBe("/chains/safeway?sort=worst&page=2");
-    expect(chainHref("safeway", { sort: "best", page: 3 })).toBe("/chains/safeway?page=3");
+    expect(chainHref("safeway", { sort: "worst", page: 2, county: null })).toBe("/chains/safeway?sort=worst&page=2");
+    expect(chainHref("safeway", { sort: "best", page: 3, county: null })).toBe("/chains/safeway?page=3");
+  });
+
+  it("keeps the county", () => {
+    expect(chainHref("safeway", { sort: "worst", page: 1, county: "us-wa-king" })).toBe(
+      "/chains/safeway?county=us-wa-king&sort=worst",
+    );
   });
 });
 
@@ -78,7 +89,7 @@ describe("isAreaKind", () => {
 describe("loadArea", () => {
   it("loads a city, a ZIP and a neighborhood", async () => {
     expect((await loadArea(api, "city", "seattle"))?.area.name).toBe("Seattle");
-    expect((await loadArea(api, "zip", "98101"))?.area.places).toBe(454);
+    expect((await loadArea(api, "zip", "98101"))?.area.places).toBe(459);
     const n = await loadArea(api, "neighborhood", "central-business-district");
     expect(n?.area.name).toBe("Central Business District");
     expect(n?.attribution).toMatch(/King County/);
@@ -98,9 +109,9 @@ describe("feeds", () => {
   it("loads every feed in one call", async () => {
     const { api, calls } = spyApi();
     const { feeds, attribution } = await loadFeeds(api, FEED_MAX);
-    expect(calls).toEqual([`/feeds?jurisdiction=us-wa-king&limit=${FEED_MAX}`]);
+    expect(calls).toEqual([`/feeds?limit=${FEED_MAX}`]);
     expect(feedItems(feeds, "recently-inspected")).toHaveLength(10);
-    expect(feedItems(feeds, "recent-closures")[0]?.closed_on).toBe("2026-11-23");
+    expect(feedItems(feeds, "recent-closures")[0]?.closed_on).toBe("2026-12-03");
     expect(feedItems(feeds, "biggest-improvements")[0]?.was?.tier).toBe("D");
     expect(attribution).toMatch(/King County/);
   });
@@ -108,23 +119,30 @@ describe("feeds", () => {
   it("gives each row the fact that put it in the feed", async () => {
     const { feeds } = await loadFeeds(api);
     const first = (slug: (typeof FEED_SLUGS)[number]) => feedItems(feeds, slug)[0]!;
-    expect(feedNote("recently-inspected", first("recently-inspected"))).toBe("Inspected Nov 23, 2026");
-    expect(feedNote("recent-closures", first("recent-closures"))).toBe("Closed Nov 23, 2026");
+    expect(feedNote("recently-inspected", first("recently-inspected"))).toBe("Inspected Dec 15, 2026");
+    expect(feedNote("recent-closures", first("recent-closures"))).toBe("Closed Dec 3, 2026");
     expect(feedNote("biggest-improvements", first("biggest-improvements"))).toBe("Up from a D in Nov 2025");
   });
 
   it("puts the count with the feed it belongs to", async () => {
     const { feeds } = await loadFeeds(api);
-    expect(feedCount("recent-closures", feeds)).toBe("6 closures in the last 30 days.");
-    expect(feedCount("biggest-improvements", feeds)).toBe("307 places moved up to an A or B in the last 12 months.");
+    const counted = { ...feeds, counts: { ...feeds.counts, closures_30d: 6 } };
+    expect(feedCount("recent-closures", counted)).toBe("6 closures in the last 30 days.");
+    expect(feedCount("biggest-improvements", feeds)).toBe("313 places moved up to an A or B in the last 12 months.");
     expect(feedCount("recently-inspected", feeds)).toBeNull();
+  });
+
+  it("counts no closures when a county here doesn't publish them", async () => {
+    const { feeds } = await loadFeeds(api);
+    expect(feeds.counts.closures_30d).toBeNull();
+    expect(feedCount("recent-closures", feeds)).toBeNull();
   });
 });
 
 describe("loadChain", () => {
   it("loads the chain and one page of its locations", async () => {
     const { api, calls } = spyApi();
-    const c = await loadChain(api, "safeway", { sort: "best", page: 1 });
+    const c = await loadChain(api, "safeway", { sort: "best", page: 1, county: null });
     expect(c?.chain.name).toBe("Safeway");
     expect(c?.places?.length).toBe(CHAIN_PAGE_SIZE);
     expect(c?.total).toBe(291);
@@ -134,12 +152,21 @@ describe("loadChain", () => {
 
   it("asks for the sort and offset", async () => {
     const { api, calls } = spyApi();
-    await loadChain(api, "safeway", { sort: "worst", page: 2 });
+    await loadChain(api, "safeway", { sort: "worst", page: 2, county: null });
     expect(calls[1]).toBe(`/chains/safeway/places?sort=worst&limit=${CHAIN_PAGE_SIZE}&offset=${CHAIN_PAGE_SIZE}`);
   });
 
+  it("asks for one county's locations when the URL names it", async () => {
+    const { api, calls } = spyApi();
+    await loadChain(api, "safeway", { sort: "best", page: 1, county: "us-wa-king" });
+    expect(calls).toEqual([
+      "/chains/safeway?jurisdiction=us-wa-king",
+      `/chains/safeway/places?jurisdiction=us-wa-king&limit=${CHAIN_PAGE_SIZE}`,
+    ]);
+  });
+
   it("is null for a chain that doesn't exist", async () => {
-    expect(await loadChain(api, "notachain", { sort: "best", page: 1 })).toBeNull();
+    expect(await loadChain(api, "notachain", { sort: "best", page: 1, county: null })).toBeNull();
   });
 
   it("still shows the summary when the list fails", async () => {
@@ -147,7 +174,7 @@ describe("loadChain", () => {
       path.includes("/places")
         ? { status: 503, body: { type: "about:blank", title: "Unavailable", status: 503 } }
         : sampleTransport(path);
-    const c = await loadChain(createApi(failing), "safeway", { sort: "best", page: 1 });
+    const c = await loadChain(createApi(failing), "safeway", { sort: "best", page: 1, county: null });
     expect(c?.chain.name).toBe("Safeway");
     expect(c?.places).toBeNull();
   });
@@ -157,6 +184,6 @@ describe("loadChain", () => {
       status: 503,
       body: { type: "about:blank", title: "Unavailable", status: 503 },
     });
-    await expect(loadChain(createApi(down), "safeway", { sort: "best", page: 1 })).rejects.toThrow();
+    await expect(loadChain(createApi(down), "safeway", { sort: "best", page: 1, county: null })).rejects.toThrow();
   });
 });

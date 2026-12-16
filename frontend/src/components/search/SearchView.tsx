@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { clientApi } from "@/lib/api-client";
-import { JURISDICTION } from "@/lib/config";
 import {
   AREA_KINDS,
   CLEAR_FILTERS,
@@ -11,7 +10,6 @@ import {
   NO_FILTER_RESULTS,
   SEARCH,
   activeFilters,
-  attributionLine,
   errorLine,
   resultCount,
   searchEmpty,
@@ -55,7 +53,8 @@ type Props = {
   initialFilters: Filters;
   openFilters: boolean;
   officialLabels: Record<string, string>;
-  updated: string | null;
+  /** Where the data is from and how fresh it is. */
+  credit: string;
 };
 
 /**
@@ -97,7 +96,7 @@ export function SearchView(props: Props) {
       const [found, near] = await Promise.all([
         clientApi.search({ q, limit: LIMIT }),
         q.length <= MAX_AREA_QUERY
-          ? clientApi.areas({ q, jurisdiction: JURISDICTION, limit: 3 }).catch(() => null)
+          ? clientApi.areas({ q, limit: 3 }).catch(() => null)
           : null,
       ]);
       if (id !== latest.current) return;
@@ -300,7 +299,7 @@ export function SearchView(props: Props) {
               {result.places.length >= LIMIT && <p className={styles.note}>{SEARCH.capped}</p>}
             </section>
 
-            {hasPlaces && <p className={styles.attribution}>{attributionLine(props.updated)}</p>}
+            {hasPlaces && <p className={styles.attribution}>{props.credit}</p>}
           </>
         )}
       </div>

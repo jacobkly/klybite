@@ -25,7 +25,7 @@ export function ShareView({ place, attribution, now }: { place: Place; attributi
   return (
     <article className={styles.card}>
       {rating.recentlyClosed && <ClosureBanner closedOn={null} officialUrl={rating.officialUrl} />}
-      {rating.unlisted && <UnlistedNote />}
+      {rating.unlisted && <UnlistedNote county={rating.county} />}
 
       <header className={styles.header}>
         <p className={styles.eyebrow}>{SHARE.from}</p>
@@ -53,7 +53,7 @@ export function ShareView({ place, attribution, now }: { place: Place; attributi
       </div>
 
       <footer className={styles.source}>
-        <p>{attributionLine(place.source.last_source_data_at)}</p>
+        <p>{attributionLine(place.source.last_source_data_at, [rating.county])}</p>
         <p>{attribution}</p>
       </footer>
     </article>

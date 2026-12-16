@@ -1,5 +1,5 @@
 import { REPO_URL } from "@/lib/config";
-import { issueTitle, listedAs, REPORT } from "@/lib/copy";
+import { REPORT, contactCounty, issueTitle, listedAs, searchCounty } from "@/lib/copy";
 import { displayName } from "@/lib/format";
 import type { Place } from "@/lib/types";
 import { ExternalIcon } from "../icons";
@@ -12,23 +12,24 @@ const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /**
  * Report a problem (S11). There's no corrections endpoint yet, so this sends people to the
- * right place: King County for the inspection itself, GitHub for something Klybite got wrong.
+ * right place: the county for the inspection itself, GitHub for something Klybite got wrong.
  */
 export function ReportView({ place: p }: { place: Place }) {
   const name = displayName(p);
+  const county = p.jurisdiction.short_name;
   const issue = `${REPO_URL}/issues/new?title=${encodeURIComponent(issueTitle(name, p.id))}`;
 
   return (
     <article className={`${lists.page} ${lists.narrow}`}>
       <ListHeader eyebrow={name} eyebrowHref={`/p/${p.id}`} title={REPORT.title} lead={REPORT.lead} />
 
-      <Block title={REPORT.county.title}>
+      <Block title={contactCounty(county)}>
         <p>{REPORT.county.body}</p>
-        <p className={place.muted}>{listedAs(p.name)}</p>
+        <p className={place.muted}>{listedAs(p.name, county)}</p>
         {p.links.official && (
           <p>
             <a href={p.links.official} {...NEW_TAB} className={lists.external}>
-              {REPORT.county.link}
+              {searchCounty(county)}
               <ExternalIcon size={14} />
             </a>
           </p>

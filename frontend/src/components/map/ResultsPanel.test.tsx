@@ -12,7 +12,7 @@ function panel(over: Partial<Parameters<typeof ResultsPanel>[0]> = {}) {
     search: ready,
     places: results,
     active: null,
-    updated: "2026-11-20T08:00:00Z",
+    credit: "Data from King County, updated Nov 20, 2026",
     onHover: vi.fn(),
     onClose: vi.fn(),
     onClearFilters: vi.fn(),

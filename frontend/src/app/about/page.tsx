@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AboutView } from "@/components/about/AboutView";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api-server";
-import { JURISDICTION } from "@/lib/config";
 import { ABOUT } from "@/lib/copy";
 import { loadAbout } from "@/lib/jurisdiction";
 
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const bundle = await loadAbout(api, JURISDICTION);
+  const bundle = await loadAbout(api);
   return (
     <>
       <SiteHeader current="about" />

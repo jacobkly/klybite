@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { clientApi } from "@/lib/api-client";
-import { JURISDICTION_NAME, PLAIN_PENDING, SEVERITY, errorLine } from "@/lib/copy";
+import { PLAIN_PENDING, SEVERITY, errorLine } from "@/lib/copy";
 import { formatDate, inspectionType } from "@/lib/format";
 import type { Inspection, InspectionPage, Violation } from "@/lib/types";
 import { ChevronIcon, CriticalIcon, MinorIcon } from "../icons";
@@ -17,16 +17,18 @@ const FIRST = 5;
 const MORE_FAILED = "Couldn't load more. Try again.";
 
 /**
- * Inspection history, newest first. Every result is shown as King County published it.
+ * Inspection history, newest first. Every result is shown as the county published it.
  * The newest one starts open and the rest fold. A few show at first. The button shows the rest
  * of what's here, then loads older pages.
  */
 export function History({
   placeId,
+  county,
   initial,
   load,
 }: {
   placeId: string;
+  county: string;
   initial: InspectionPage;
   load?: Loader;
 }) {
@@ -67,7 +69,7 @@ export function History({
     <>
       <ol className={styles.list}>
         {shown.map((row, i) => (
-          <InspectionItem key={row.id} inspection={row} open={i === 0} />
+          <InspectionItem key={row.id} inspection={row} county={county} open={i === 0} />
         ))}
       </ol>
       {failed && <p className={styles.error}>{failed}</p>}
@@ -80,7 +82,7 @@ export function History({
   );
 }
 
-function InspectionItem({ inspection: x, open }: { inspection: Inspection; open: boolean }) {
+function InspectionItem({ inspection: x, county, open }: { inspection: Inspection; county: string; open: boolean }) {
   const titleId = useId();
   const closed = x.closed_business || x.result === "closed";
   const hasScore = x.score !== null && x.score !== undefined;
@@ -105,9 +107,11 @@ function InspectionItem({ inspection: x, open }: { inspection: Inspection; open:
             {hasScore && (
               <>
                 <span>{x.score} points</span>
-                <span className={styles.split}>
-                  {x.red_points ?? 0} red, {x.blue_points ?? 0} blue
-                </span>
+                {x.red_points !== null && x.blue_points !== null && (
+                  <span className={styles.split}>
+                    {x.red_points} red, {x.blue_points} blue
+                  </span>
+                )}
               </>
             )}
           </span>
@@ -126,7 +130,7 @@ function InspectionItem({ inspection: x, open }: { inspection: Inspection; open:
           {pending && <p className={styles.note}>{PLAIN_PENDING}</p>}
           {x.native_type && (
             <p className={styles.note}>
-              {JURISDICTION_NAME} lists this as {x.native_type}.
+              {county} lists this as {x.native_type}.
             </p>
           )}
         </div>

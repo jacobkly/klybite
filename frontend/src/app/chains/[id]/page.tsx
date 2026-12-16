@@ -5,7 +5,7 @@ import { ChainView } from "@/components/lists/ChainView";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api-server";
 import { chainLead } from "@/lib/copy";
-import { chainQuery, loadChain, type ChainQuery } from "@/lib/lists";
+import { chainHref, chainQuery, loadChain, type ChainQuery } from "@/lib/lists";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -13,24 +13,28 @@ type Props = {
 };
 
 // One load per request, shared by the metadata and the page.
-const getChain = cache((id: string, sort: ChainQuery["sort"], page: number) =>
-  loadChain(api, id, { sort, page }),
+const getChain = cache(
+  (id: string, sort: ChainQuery["sort"], page: number, county: string | null) =>
+    loadChain(api, id, { sort, page, county }),
 );
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [{ id }, q] = await Promise.all([params, searchParams.then(chainQuery)]);
-  const bundle = await getChain(id, q.sort, q.page);
+  const bundle = await getChain(id, q.sort, q.page, q.county);
   if (!bundle) return { title: "Chain not found" };
+  const { chain } = bundle;
+  // A chain in two counties has two pages. One in a single county has just the plain address.
+  const county = chain.other_jurisdictions.length > 0 ? chain.jurisdiction.slug : null;
   return {
-    title: `${bundle.chain.name} locations`,
-    description: chainLead(bundle.chain.locations, bundle.chain.rated_locations),
-    alternates: { canonical: `/chains/${bundle.chain.id}` },
+    title: `${chain.name} locations`,
+    description: chainLead(chain.locations, chain.rated_locations, chain.jurisdiction.short_name),
+    alternates: { canonical: chainHref(chain.id, { sort: "best", page: 1, county }) },
   };
 }
 
 export default async function ChainPage({ params, searchParams }: Props) {
   const [{ id }, q] = await Promise.all([params, searchParams.then(chainQuery)]);
-  const bundle = await getChain(id, q.sort, q.page);
+  const bundle = await getChain(id, q.sort, q.page, q.county);
   if (!bundle) notFound();
   return (
     <>

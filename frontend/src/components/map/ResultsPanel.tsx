@@ -5,7 +5,6 @@ import {
   CLEAR_FILTERS,
   NO_FILTER_RESULTS,
   SEARCH,
-  attributionLine,
   resultCount,
   resultsFor,
   searchEmpty,
@@ -27,7 +26,8 @@ type Props = {
   places: PlaceSummary[];
   /** The place whose pin is under the mouse. */
   active: string | null;
-  updated: string | null;
+  /** Where the data is from and how fresh it is. */
+  credit: string;
   onHover: (id: string | null) => void;
   onClose: () => void;
   onClearFilters: () => void;
@@ -44,7 +44,7 @@ export function ResultsPanel({
   search,
   places,
   active,
-  updated,
+  credit,
   onHover,
   onClose,
   onClearFilters,
@@ -114,7 +114,7 @@ export function ResultsPanel({
         )}
 
         {search.places.length >= SEARCH_LIMIT && <p className={styles.resultsNote}>{SEARCH.capped}</p>}
-        {found && <p className={styles.resultsCredit}>{attributionLine(updated)}</p>}
+        {found && <p className={styles.resultsCredit}>{credit}</p>}
       </div>
     </section>
   );

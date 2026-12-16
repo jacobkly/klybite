@@ -77,11 +77,11 @@ export function Pager({ prev, next }: { prev: string | null; next: string | null
   );
 }
 
-/** The source line every data view ends with. */
-export function ListFooter({ attribution, updated }: { attribution: string; updated?: string | null }) {
+/** The source line every data view ends with. Names the counties when the list says which. */
+export function ListFooter({ attribution, counties = [] }: { attribution: string; counties?: string[] }) {
   return (
     <footer className={styles.source}>
-      <p className={styles.updated}>{attributionLine(updated)}</p>
+      <p className={styles.updated}>{attributionLine(null, counties)}</p>
       <p>{attribution}</p>
       <p className={styles.sourceLinks}>
         <Link href="/about">How Klybite rates places</Link>

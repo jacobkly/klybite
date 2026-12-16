@@ -27,7 +27,7 @@ function view(over: Partial<Parameters<typeof SearchView>[0]> = {}) {
       initialFilters={NO_FILTERS}
       openFilters={false}
       officialLabels={OFFICIAL}
-      updated="2026-11-25T15:16:32Z"
+      credit="Data from King County, updated Nov 25, 2026"
       {...over}
     />,
   );

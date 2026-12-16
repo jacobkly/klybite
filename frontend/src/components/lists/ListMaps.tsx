@@ -2,7 +2,6 @@
 
 import { Suspense, lazy, useCallback } from "react";
 import { clientApi } from "@/lib/api-client";
-import { JURISDICTION } from "@/lib/config";
 import { mapOf } from "@/lib/copy";
 import { inArea } from "@/lib/geo";
 import { decodePins, pinsFromPlaces } from "@/lib/pins";
@@ -32,20 +31,20 @@ function ListMap({ label, load, small = false }: { label: string; load: () => Pr
   );
 }
 
-/** Every location of a chain (S7), not just the page of the list that's showing. Tablets get a small one. */
-export function ChainMap({ id, name }: { id: string; name: string }) {
+/** Every location of a chain in one county (S7), not just the page of the list that's showing. Tablets get a small one. */
+export function ChainMap({ id, name, county }: { id: string; name: string; county: string }) {
   const load = useCallback(async () => {
-    const { data } = await clientApi.chainPlaces(id, { limit: ALL_LOCATIONS });
+    const { data } = await clientApi.chainPlaces(id, { jurisdiction: county, limit: ALL_LOCATIONS });
     seedSummaries(data);
     return { pins: pinsFromPlaces(data) };
-  }, [id]);
+  }, [id, county]);
   return <ListMap small label={mapOf(`${name} locations`)} load={load} />;
 }
 
 /** An area's outline and every place inside it (S8). Uses the same pins as the full map. */
 export function AreaMap({ kind, areaKey, name, top }: { kind: AreaKind; areaKey: string; name: string; top: PlaceSummary[] }) {
   const load = useCallback(async () => {
-    const [outline, pins] = await Promise.all([clientApi.areaBoundary(kind, areaKey), clientApi.pins(JURISDICTION)]);
+    const [outline, pins] = await Promise.all([clientApi.areaBoundary(kind, areaKey), clientApi.pins()]);
     seedSummaries(top);
     return { pins: decodePins(pins).filter((p) => inArea(outline.geometry, p)), outline };
   }, [kind, areaKey, top]);

@@ -61,6 +61,7 @@ describe("ratingFromPlace", () => {
       overrideReason: null,
       recentlyClosed: false,
       unlisted: false,
+      county: "King County",
       officialUrl: a.links.official,
     });
   });
@@ -103,7 +104,7 @@ describe("ratingFromSummary", () => {
 
 describe("closureDate", () => {
   it("finds the newest inspection that closed the business", () => {
-    expect(closureDate((closureInspections as InspectionPage).data)).toBe("2026-11-23");
+    expect(closureDate((closureInspections as InspectionPage).data)).toBe("2026-12-02");
   });
 
   it("is null when nothing closed it", () => {

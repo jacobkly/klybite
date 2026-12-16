@@ -1,6 +1,5 @@
 // Data for the list pages: chains, areas and feeds.
 import { ApiError, type Api } from "./api";
-import { JURISDICTION } from "./config";
 import { closedOnLine, closuresCount, improvedCount, inspectedOn, upFrom } from "./copy";
 import type { AreaKind, AreaStats, Chain, ChainPlace, Feeds, PlaceSummary } from "./types";
 
@@ -70,7 +69,7 @@ export type FeedItem = PlaceSummary & {
 export type FeedsBundle = { feeds: Feeds; attribution: string };
 
 export async function loadFeeds(api: Api, limit?: number): Promise<FeedsBundle> {
-  const env = await api.feeds(JURISDICTION, limit);
+  const env = await api.feeds(limit);
   return { feeds: env.data, attribution: env.meta.attribution };
 }
 
@@ -89,7 +88,11 @@ export function feedNote(slug: FeedSlug, item: FeedItem): string | null {
 
 /** The count that goes with a feed, when it has one. */
 export function feedCount(slug: FeedSlug, feeds: Feeds): string | null {
-  if (slug === "recent-closures") return closuresCount(feeds.counts.closures_30d);
+  if (slug === "recent-closures") {
+    // Null when a county here doesn't publish closures, since a count would miss some.
+    const closures = feeds.counts.closures_30d;
+    return closures === null ? null : closuresCount(closures);
+  }
   if (slug === "biggest-improvements") return improvedCount(feeds.counts.improved_to_a_or_b_12m);
   return null;
 }
@@ -99,19 +102,22 @@ export function feedCount(slug: FeedSlug, feeds: Feeds): string | null {
 export const CHAIN_PAGE_SIZE = 100;
 export const CHAIN_SORTS = ["best", "worst", "name"] as const;
 export type ChainSort = (typeof CHAIN_SORTS)[number];
-export type ChainQuery = { sort: ChainSort; page: number };
+/** `county` is a county's slug. Null lets the API pick the county with the most locations. */
+export type ChainQuery = { sort: ChainSort; page: number; county: string | null };
 
-/** Reads `?sort=` and `?page=` from the chain page. Odd values fall back to page 1, best first. */
+/** Reads `?sort=`, `?page=` and `?county=` from the chain page. Odd values fall back to page 1, best first. */
 export function chainQuery(params: SearchParams): ChainQuery {
   const sort = first(params.sort);
   return {
     sort: CHAIN_SORTS.includes(sort as ChainSort) ? (sort as ChainSort) : "best",
     page: pageParam(params.page),
+    county: first(params.county) || null,
   };
 }
 
 export function chainHref(id: string, q: ChainQuery): string {
   const params = new URLSearchParams();
+  if (q.county) params.set("county", q.county);
   if (q.sort !== "best") params.set("sort", q.sort);
   if (q.page > 1) params.set("page", String(q.page));
   const qs = params.toString();
@@ -129,8 +135,9 @@ export type ChainBundle = {
 /** Loads a chain and one page of its locations. Null for a 404. */
 export async function loadChain(api: Api, id: string, q: ChainQuery): Promise<ChainBundle | null> {
   const [chain, places] = await Promise.allSettled([
-    api.chain(id),
+    api.chain(id, q.county),
     api.chainPlaces(id, {
+      jurisdiction: q.county,
       sort: q.sort === "best" ? undefined : q.sort,
       limit: CHAIN_PAGE_SIZE,
       offset: q.page > 1 ? (q.page - 1) * CHAIN_PAGE_SIZE : undefined,

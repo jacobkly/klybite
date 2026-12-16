@@ -1,16 +1,16 @@
 import {
-  NEW_EXPLAINER,
   NEW_LINE,
   OVERRIDE_NOTES,
-  UNRATED_LINE,
   WHY_DIFFERENT,
   confidenceLine,
   isLetter,
+  newExplainer,
   officialLine,
   onRecordSince,
   percentileLine,
   ratingsDiffer,
   trendText,
+  unratedLine,
   whyDifferent,
 } from "@/lib/copy";
 import type { RatingInput } from "@/lib/place";
@@ -36,10 +36,11 @@ export function Rating({
 }) {
   const hero = variant === "hero";
   const letter = isLetter(rating.tier);
-  const official = officialLine(rating.nativeLabel, rating.nativeRank);
+  const official = officialLine(rating.nativeLabel, rating.nativeRank, rating.county);
   const differ = ratingsDiffer(rating.tier, rating.nativeRank);
   const trend = trendText(rating.trend);
-  const percentile = percentileLine(rating.percentile);
+  const percentile = percentileLine(rating.percentile, rating.county);
+  const since = onRecordSince(rating.firstInspection, rating.county);
   const note = rating.overrideReason ? OVERRIDE_NOTES[rating.overrideReason] : undefined;
 
   return (
@@ -56,7 +57,7 @@ export function Rating({
       </div>
 
       {!letter && (
-        <p className={styles.newLine}>{rating.tier === "NEW" ? NEW_LINE : UNRATED_LINE}</p>
+        <p className={styles.newLine}>{rating.tier === "NEW" ? NEW_LINE : unratedLine(rating.county)}</p>
       )}
 
       {official &&
@@ -76,6 +77,7 @@ export function Rating({
             {whyDifferent(
               { tier: rating.tier, metric: rating.metric, inspections_used: rating.inspectionsUsed },
               rating.nativeLabel,
+              rating.county,
             )}
           </p>
         </details>
@@ -91,12 +93,10 @@ export function Rating({
 
       {hero && rating.tier === "NEW" && (
         <>
-          {onRecordSince(rating.firstInspection) && (
-            <p className={styles.detail}>{onRecordSince(rating.firstInspection)}</p>
-          )}
+          {since && <p className={styles.detail}>{since}</p>}
           <details className={styles.disclosure}>
             <summary>What does this mean?</summary>
-            <p>{NEW_EXPLAINER}</p>
+            <p>{newExplainer(rating.county)}</p>
           </details>
         </>
       )}

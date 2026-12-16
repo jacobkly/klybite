@@ -12,12 +12,15 @@ import styles from "./lists.module.css";
 
 /**
  * A chain's page (S7). The summary first, then the best and lowest rated locations, then every
- * location a page at a time. Tablets and up get a map of all of them.
+ * location a page at a time. Tablets and up get a map of all of them. Counties inspect
+ * differently, so a chain in two counties has a page for each, linked to the other.
  */
 export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: ChainQuery; now?: Date }) {
   const { chain, places, total, attribution } = bundle;
   const range = places ? pageRange(query.page, CHAIN_PAGE_SIZE, total) : null;
-  const percentile = chainPercentileLine(chain.chain_percentile);
+  const county = chain.jurisdiction.short_name;
+  const percentile = chainPercentileLine(chain.chain_percentile, county);
+  const href = (q: Partial<ChainQuery>) => chainHref(chain.id, { ...query, ...q });
 
   return (
     <article className={styles.page} data-map="chain">
@@ -25,7 +28,7 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
         <ListHeader
           eyebrow={CHAIN.eyebrow}
           title={chain.name}
-          lead={chainLead(chain.locations, chain.rated_locations)}
+          lead={chainLead(chain.locations, chain.rated_locations, county)}
           note={chain.match === "name" ? CHAIN.byName : null}
         />
 
@@ -40,6 +43,16 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
               </dl>
             )}
             {percentile && <p className={place.muted}>{percentile}</p>}
+            {chain.other_jurisdictions.length > 0 && (
+              <p className={styles.elsewhere}>
+                {CHAIN.elsewhere}
+                {chain.other_jurisdictions.map((j) => (
+                  <Link key={j.slug} href={href({ page: 1, county: j.slug })}>
+                    {j.short_name}
+                  </Link>
+                ))}
+              </p>
+            )}
           </Block>
 
           {chain.best.length > 0 && (
@@ -60,7 +73,7 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
               {CHAIN_SORTS.map((sort) => (
                 <Link
                   key={sort}
-                  href={chainHref(chain.id, { sort, page: 1 })}
+                  href={href({ sort, page: 1 })}
                   className={styles.tab}
                   aria-current={sort === query.sort ? "true" : undefined}
                 >
@@ -76,22 +89,22 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
                 <p className={styles.count}>{showingLine(range.from, range.to, total)}</p>
                 <Rows places={places} now={now} />
                 <Pager
-                  prev={range.prev ? chainHref(chain.id, { sort: query.sort, page: range.prev }) : null}
-                  next={range.next ? chainHref(chain.id, { sort: query.sort, page: range.next }) : null}
+                  prev={range.prev ? href({ page: range.prev }) : null}
+                  next={range.next ? href({ page: range.next }) : null}
                 />
               </>
             ) : (
               <p className={place.muted}>
-                {CHAIN.pastEnd} <Link href={chainHref(chain.id, { sort: query.sort, page: 1 })}>{PAGER.first}</Link>
+                {CHAIN.pastEnd} <Link href={href({ page: 1 })}>{PAGER.first}</Link>
               </p>
             )}
           </Block>
         </div>
 
-        <ChainMap id={chain.id} name={chain.name} />
+        <ChainMap id={chain.id} name={chain.name} county={chain.jurisdiction.slug} />
       </div>
 
-      <ListFooter attribution={attribution} />
+      <ListFooter attribution={attribution} counties={[county]} />
     </article>
   );
 }

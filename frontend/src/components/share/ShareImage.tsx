@@ -2,7 +2,7 @@
 // since that's all the renderer supports. Colors match tokens.css.
 import type { ReactNode } from "react";
 import { DEFAULT_COLORS } from "@/components/map/layers";
-import { SHARE, UNLISTED_TITLE, attributionLine, closureLine, isLetter } from "@/lib/copy";
+import { SHARE, attributionLine, closureLine, isLetter, unlistedTitle } from "@/lib/copy";
 import type { ShareCard } from "@/lib/share";
 
 const INK = "#111418";
@@ -48,11 +48,19 @@ type Banner = { text: string; background: string; color: string };
 /** One line across the top. A closure always wins. */
 function bannerFor(card: ShareCard): Banner | null {
   if (card.closed) return { text: closureLine(null), background: DEFAULT_COLORS.closure, color: "#ffffff" };
-  if (card.unlisted) return { text: UNLISTED_TITLE, background: DEFAULT_COLORS.neutralSoft, color: INK };
+  if (card.unlisted) return { text: unlistedTitle(card.county), background: DEFAULT_COLORS.neutralSoft, color: INK };
   return null;
 }
 
-function Frame({ children, banner = null }: { children: ReactNode; banner?: Banner | null }) {
+function Frame({
+  children,
+  counties,
+  banner = null,
+}: {
+  children: ReactNode;
+  counties: string[];
+  banner?: Banner | null;
+}) {
   return (
     <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: "#ffffff" }}>
       {banner && (
@@ -84,7 +92,7 @@ function Frame({ children, banner = null }: { children: ReactNode; banner?: Bann
         }}
       >
         <div style={{ color: INK, fontSize: 34, letterSpacing: -0.5 }}>Klybite</div>
-        <div>{attributionLine(null)}</div>
+        <div>{attributionLine(null, counties)}</div>
       </div>
     </div>
   );
@@ -94,7 +102,7 @@ export function ShareImage({ card }: { card: ShareCard }) {
   const name = fitName(card.name);
   const tierColor = isLetter(card.tier) ? DEFAULT_COLORS[card.tier] : INK_2;
   return (
-    <Frame banner={bannerFor(card)}>
+    <Frame counties={[card.county]} banner={bannerFor(card)}>
       <Badge tier={card.tier} />
       <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: name.size, lineHeight: 1.1, color: INK, letterSpacing: -1 }}>{name.text}</div>
@@ -110,7 +118,7 @@ export function ShareImage({ card }: { card: ShareCard }) {
 /** When the place can't be loaded: just the name of the site. */
 export function BrandImage() {
   return (
-    <Frame>
+    <Frame counties={[]}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div style={{ fontSize: 96, color: INK, letterSpacing: -2 }}>Klybite</div>
         <div style={{ fontSize: 36, color: INK_2 }}>{SHARE.image}</div>

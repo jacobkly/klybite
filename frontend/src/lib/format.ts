@@ -1,6 +1,6 @@
 // Formatting helpers. API dates are YYYY-MM-DD in the jurisdiction's local time.
 
-/** King County's time zone. Moves to the jurisdiction once there's more than one. */
+/** Every county so far is in Washington. Moves to the jurisdiction once one isn't on Pacific time. */
 const TIME_ZONE = "America/Los_Angeles";
 
 type Ymd = { y: number; m: number; d: number };

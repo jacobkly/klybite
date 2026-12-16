@@ -14,7 +14,7 @@ export function LocalContext({
   return (
     <>
       <p className={styles.lead}>
-        <span className="num">{context.places}</span> places within{" "}
+        <span className="num">{context.places}</span> {context.places === 1 ? "place" : "places"} within{" "}
         <span className="num">{formatDistance(context.radius_m)}</span>.{" "}
         <span className="num">{context.rated}</span> rated.
       </p>

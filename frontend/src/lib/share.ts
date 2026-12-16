@@ -58,6 +58,7 @@ export function placeMetadata(place: Place, page: "place" | "share"): Metadata {
 export type ShareCard = {
   name: string;
   where: string | null;
+  county: string;
   tier: Tier;
   tierLine: string;
   official: string | null;
@@ -73,9 +74,10 @@ export function shareCard(place: Place): ShareCard {
   return {
     name: displayName(place),
     where: where || null,
+    county: r.county,
     tier: r.tier,
     tierLine: tierName(r.tier),
-    official: officialLine(r.nativeLabel, r.nativeRank),
+    official: officialLine(r.nativeLabel, r.nativeRank, r.county),
     last: lastInspectedLine(r.lastInspection),
     closed: r.recentlyClosed,
     unlisted: r.unlisted,

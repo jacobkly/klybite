@@ -1,10 +1,12 @@
-import { NEW_LINE, UNLISTED_TITLE, UNRATED_LINE, isLetter, officialShort } from "./copy";
+import { NEW_LINE, isLetter, officialShort, unlistedTitle, unratedLine } from "./copy";
 import { formatDate } from "./format";
 import type { Inspection, Place, PlaceSummary, Tier } from "./types";
 
 /** Everything the rating components need, from a full place or a list row. */
 export type RatingInput = {
   tier: Tier;
+  /** The place's own county, like "King County". */
+  county: string;
   percentile: number | null;
   nativeLabel: string | null;
   nativeRank: number | null;
@@ -24,6 +26,7 @@ export function ratingFromPlace(place: Place): RatingInput {
   const k = place.klybite_rating;
   return {
     tier: place.klybite.tier as Tier,
+    county: place.jurisdiction.short_name,
     percentile: place.klybite.percentile ?? null,
     nativeLabel: place.native_rating?.label ?? place.native.label ?? null,
     nativeRank: place.native_rating?.rank ?? place.native.rank ?? null,
@@ -44,6 +47,7 @@ export function ratingFromSummary(
 ): RatingInput {
   return {
     tier: row.klybite.tier as Tier,
+    county: row.jurisdiction.short_name,
     percentile: row.klybite.percentile ?? null,
     nativeLabel: row.native.label ?? null,
     nativeRank: row.native.rank ?? null,
@@ -64,8 +68,8 @@ export function ratingFromSummary(
 export function placeDescription(r: RatingInput): string {
   const parts: string[] = [];
   if (r.recentlyClosed) parts.push("Closed by the health department recently.");
-  if (r.unlisted) parts.push(UNLISTED_TITLE);
-  parts.push(isLetter(r.tier) ? `Klybite ${r.tier}.` : r.tier === "NEW" ? NEW_LINE : UNRATED_LINE);
+  if (r.unlisted) parts.push(unlistedTitle(r.county));
+  parts.push(isLetter(r.tier) ? `Klybite ${r.tier}.` : r.tier === "NEW" ? NEW_LINE : unratedLine(r.county));
   const official = officialShort(r.nativeLabel, r.nativeRank);
   if (official) parts.push(`${official}.`);
   const last = formatDate(r.lastInspection);

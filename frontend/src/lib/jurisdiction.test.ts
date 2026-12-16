@@ -1,44 +1,59 @@
 import jurisdictionsSample from "@samples/jurisdictions.json";
-import { findJurisdiction, isStale, lastUpdated, loadAbout, loadJurisdiction, officialLabels } from "./jurisdiction";
-import type { JurisdictionList } from "./types";
+import {
+  countyNames,
+  lastUpdated,
+  loadAbout,
+  loadCounties,
+  loadedCounties,
+  officialLabels,
+  staleCounties,
+} from "./jurisdiction";
+import type { Jurisdiction, JurisdictionList } from "./types";
 
 const list = jurisdictionsSample as unknown as JurisdictionList;
-const king = findJurisdiction(list, "us-wa-king");
+const counties = loadedCounties(list);
+const [king, snohomish] = counties as [Jurisdiction, Jurisdiction];
+const down = { jurisdictions: () => Promise.reject(new Error("down")) };
+
+const behind = (j: Jurisdiction): Jurisdiction => ({ ...j, sources: j.sources.map((s) => ({ ...s, stale: true })) });
 
 describe("jurisdiction", () => {
-  it("finds King County", () => {
-    expect(king?.name).toBe("King County, Washington");
-    expect(findJurisdiction(list, "us-xx-nowhere")).toBeNull();
+  it("leaves out a county that has no places yet", () => {
+    expect(countyNames(counties)).toEqual(["King County", "Snohomish County"]);
+    const empty = { ...list, data: [king, { ...snohomish, places: 0 }] };
+    expect(countyNames(loadedCounties(empty))).toEqual(["King County"]);
   });
 
   it("lists the ranked official labels as published", () => {
-    expect(officialLabels(king)).toEqual({ "1": "Excellent", "2": "Good", "3": "Okay", "4": "Needs To Improve" });
-    expect(officialLabels(null)).toEqual({});
+    const labels = { "1": "Excellent", "2": "Good", "3": "Okay", "4": "Needs To Improve" };
+    expect(officialLabels(counties)).toEqual(labels);
+    // Snohomish County doesn't publish a rating of its own.
+    expect(officialLabels([snohomish])).toEqual({});
+    expect(officialLabels([])).toEqual({});
   });
 
-  it("dates the data by its newest source", () => {
-    expect(lastUpdated(king)).toBe("2026-11-25T15:16:32Z");
-    expect(lastUpdated(null)).toBeNull();
+  it("dates a county by its newest source, and several by the one furthest behind", () => {
+    expect(lastUpdated([king])).toBe("2026-12-16T15:15:41Z");
+    expect(lastUpdated([snohomish])).toBe("2026-12-04T08:00:00Z");
+    expect(lastUpdated([king, snohomish])).toBe("2026-12-04T08:00:00Z");
+    expect(lastUpdated([])).toBeNull();
   });
 
-  it("is stale when any source is", () => {
-    expect(isStale(king)).toBe(false);
-    expect(isStale({ ...king!, sources: [{ ...king!.sources[0], stale: true }] })).toBe(true);
-    expect(isStale(null)).toBe(false);
+  it("names the counties that are behind", () => {
+    expect(staleCounties(counties)).toEqual([]);
+    expect(staleCounties([king, behind(snohomish)])).toEqual(["Snohomish County"]);
+    expect(staleCounties([])).toEqual([]);
   });
 
   it("loads quietly, so a screen still renders when the API is down", async () => {
-    expect((await loadJurisdiction({ jurisdictions: async () => list }, "us-wa-king"))?.slug).toBe("us-wa-king");
-    expect(await loadJurisdiction({ jurisdictions: () => Promise.reject(new Error("down")) }, "us-wa-king")).toBeNull();
+    expect(countyNames(await loadCounties({ jurisdictions: async () => list }))).toEqual(countyNames(counties));
+    expect(await loadCounties(down)).toEqual([]);
   });
 
   it("loads the About page data with the method version", async () => {
-    const about = await loadAbout({ jurisdictions: async () => list }, "us-wa-king");
-    expect(about.jurisdiction?.strictness.routine_inspections).toBe(30457);
+    const about = await loadAbout({ jurisdictions: async () => list });
+    expect(about.counties).toEqual(counties);
     expect(about.methodVersion).toBe("kly-wa-v1");
-    expect(await loadAbout({ jurisdictions: () => Promise.reject(new Error("down")) }, "us-wa-king")).toEqual({
-      jurisdiction: null,
-      methodVersion: null,
-    });
+    expect(await loadAbout(down)).toEqual({ counties: [], methodVersion: null });
   });
 });

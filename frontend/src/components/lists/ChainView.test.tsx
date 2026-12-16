@@ -6,7 +6,7 @@ import { ChainView } from "./ChainView";
 
 const api = createApi(sampleTransport);
 const NOW = new Date("2026-11-25T12:00:00Z");
-const FIRST: ChainQuery = { sort: "best", page: 1 };
+const FIRST: ChainQuery = { sort: "best", page: 1, county: null };
 
 let safeway: ChainBundle;
 beforeAll(async () => {
@@ -21,7 +21,7 @@ describe("ChainView", () => {
   it("leads with the chain and how many places it has", () => {
     show(safeway);
     expect(screen.getByRole("heading", { level: 1, name: "Safeway" })).toBeInTheDocument();
-    expect(screen.getByText("291 locations in King County. 284 rated.")).toBeInTheDocument();
+    expect(screen.getByText("291 locations in King County. 290 rated.")).toBeInTheDocument();
     expect(screen.queryByText(/Grouped by name/)).not.toBeInTheDocument();
   });
 
@@ -33,9 +33,9 @@ describe("ChainView", () => {
   it("sums up the locations with the tier mix, the average and the percentile", () => {
     show(safeway);
     const summary = screen.getByRole("region", { name: "How the locations rate" });
-    expect(within(summary).getByText("Klybite A: 248")).toBeInTheDocument();
+    expect(within(summary).getByText("Klybite A: 254")).toBeInTheDocument();
     expect(within(summary).getByText("2.4 red points")).toBeInTheDocument();
-    expect(within(summary).getByText(/better than 50% of chains in King County/)).toBeInTheDocument();
+    expect(within(summary).getByText(/better than 53% of chains in King County/)).toBeInTheDocument();
   });
 
   it("lists the best and lowest rated locations", () => {
@@ -58,7 +58,7 @@ describe("ChainView", () => {
   });
 
   it("keeps the sort when paging and marks the current sort", () => {
-    show(safeway, { sort: "worst", page: 2 });
+    show(safeway, { ...FIRST, sort: "worst", page: 2 });
     const all = screen.getByRole("region", { name: "All locations" });
     expect(within(all).getByRole("link", { name: "Lowest first" })).toHaveAttribute("aria-current", "true");
     expect(within(all).getByRole("link", { name: "Best first" })).toHaveAttribute("href", "/chains/safeway");
@@ -70,6 +70,30 @@ describe("ChainView", () => {
       "href",
       "/chains/safeway?sort=worst",
     );
+  });
+
+  it("links to the same chain in another county, and stays in this one when paging", () => {
+    const chain = {
+      ...safeway.chain,
+      other_jurisdictions: [
+        { slug: "us-wa-snohomish", name: "Snohomish County, Washington", short_name: "Snohomish County" },
+      ],
+    };
+    show({ ...safeway, chain }, { ...FIRST, sort: "worst", county: "us-wa-king" });
+    expect(screen.getByText(/^Also in/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Snohomish County" })).toHaveAttribute(
+      "href",
+      "/chains/safeway?county=us-wa-snohomish&sort=worst",
+    );
+    expect(screen.getByRole("link", { name: "Next" })).toHaveAttribute(
+      "href",
+      "/chains/safeway?county=us-wa-king&sort=worst&page=2",
+    );
+  });
+
+  it("says nothing about other counties when the chain is only in one", () => {
+    show(safeway);
+    expect(screen.queryByText(/^Also in/)).not.toBeInTheDocument();
   });
 
   it("still shows the summary when the list fails", () => {

@@ -23,7 +23,7 @@ describe("AreaView", () => {
     show(seattle);
     expect(screen.getByRole("heading", { level: 1, name: "Seattle" })).toBeInTheDocument();
     expect(screen.getByText("City")).toBeInTheDocument();
-    expect(screen.getByText("4,902 places. 4,223 rated.")).toBeInTheDocument();
+    expect(screen.getByText("4,938 places. 4,273 rated.")).toBeInTheDocument();
   });
 
   it("calls a ZIP a ZIP", () => {
@@ -35,13 +35,27 @@ describe("AreaView", () => {
   it("compares the area with the county and says how places were counted", () => {
     show(hood);
     const summary = screen.getByRole("region", { name: "How places here rate" });
-    expect(within(summary).getByText("Klybite A: 209")).toBeInTheDocument();
-    expect(within(summary).getByText("4.6 red points")).toBeInTheDocument();
+    expect(within(summary).getByText("Klybite A: 211")).toBeInTheDocument();
+    expect(within(summary).getByText("4.5 red points")).toBeInTheDocument();
     expect(within(summary).getByText("4.8 red points")).toBeInTheDocument();
     const fact = (label: string) => within(summary).getByText(label).nextElementSibling?.textContent;
-    expect(fact("Routine inspections in the last 2 years:")).toBe("802");
+    expect(fact("Routine inspections in the last 2 years:")).toBe("811");
     expect(fact("Closures in the last 12 months:")).toBe("1");
     expect(within(summary).getByText("Counts the places inside the area's boundary.")).toBeInTheDocument();
+  });
+
+  it("compares an area across a county line with the county most of it is in", () => {
+    const [king] = hood.area.jurisdictions;
+    const other = { slug: "us-wa-snohomish", name: "Snohomish County, Washington", short_name: "Snohomish County" };
+    show({ ...hood, area: { ...hood.area, jurisdictions: [king!, other] } });
+    const summary = screen.getByRole("region", { name: "How places here rate" });
+    expect(within(summary).getByText("King County:")).toBeInTheDocument();
+    expect(summary).not.toHaveTextContent("Snohomish County");
+  });
+
+  it("leaves closures out when a county here doesn't publish them", () => {
+    show({ ...hood, area: { ...hood.area, closures_12m: null } });
+    expect(screen.queryByText("Closures in the last 12 months:")).not.toBeInTheDocument();
   });
 
   it("says when a ZIP counts by address", () => {

@@ -5,8 +5,8 @@ import type { Map as MapLibre } from "maplibre-gl";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { isBusy } from "@/lib/api";
 import { clientApi } from "@/lib/api-client";
-import { BUSY_RETRY_MS, JURISDICTION } from "@/lib/config";
-import { BUSY, CLEAR_FILTERS, FILTERS, MAP, NO_FILTER_RESULTS, SEARCH, activeFilters } from "@/lib/copy";
+import { BUSY_RETRY_MS } from "@/lib/config";
+import { BUSY, CLEAR_FILTERS, FILTERS, MAP, NO_FILTER_RESULTS, SEARCH, activeFilters, attributionLine } from "@/lib/copy";
 import {
   type Filters,
   MAP_DIMS,
@@ -54,8 +54,8 @@ type Props = {
   officialLabels?: Record<string, string>;
   /** A search to run on a desktop, from `q`. */
   initialQuery?: string;
-  /** When the source data last changed, for the credit under search results. */
-  updated?: string | null;
+  /** Where the data is from and how fresh it is, for under search results. */
+  credit?: string;
   /** A wide screen shows the place's card instead of the split, from `view=map`. */
   mapOnly?: boolean;
 };
@@ -70,7 +70,7 @@ export function MapView({
   openFilters = false,
   officialLabels = {},
   initialQuery = "",
-  updated = null,
+  credit = attributionLine(null, []),
   mapOnly = false,
 }: Props) {
   const box = useRef<HTMLDivElement>(null);
@@ -140,7 +140,7 @@ export function MapView({
     let cancelled = false;
 
     async function start(container: HTMLDivElement) {
-      const [kit, pins] = await Promise.all([loadMapKit(), clientApi.pins(JURISDICTION)]);
+      const [kit, pins] = await Promise.all([loadMapKit(), clientApi.pins()]);
       if (cancelled) return;
 
       const all = decodePins(pins);
@@ -488,7 +488,7 @@ export function MapView({
           search={searching}
           places={shownResults}
           active={hover?.pin.id ?? selectedId}
-          updated={updated}
+          credit={credit}
           onHover={setLifted}
           onClose={closeSearch}
           onClearFilters={() => setFilters(NO_FILTERS)}

@@ -3,10 +3,9 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { MapPlaceholder, MapShell } from "@/components/map/MapShell";
 import { clientApi } from "@/lib/api-client";
-import { JURISDICTION } from "@/lib/config";
-import { HOME } from "@/lib/copy";
+import { HOME, attributionLine } from "@/lib/copy";
 import { mapParams } from "@/lib/filters";
-import { isStale, lastUpdated, loadJurisdiction, officialLabels } from "@/lib/jurisdiction";
+import { countyNames, lastUpdated, loadCounties, officialLabels, staleCounties } from "@/lib/jurisdiction";
 import type { Jurisdiction } from "@/lib/types";
 
 // Loaded only here, so phones never download the map to see the home page.
@@ -19,13 +18,13 @@ const MapView = lazy(() => import("@/components/map/MapView").then((m) => ({ def
 export function DesktopMap() {
   // Only ever rendered in the browser, after HomeSwitch sees a desktop.
   const [initial] = useState(() => mapParams(new URLSearchParams(window.location.search)));
-  const [here, setHere] = useState<Jurisdiction | null>(null);
-  const labels = useMemo(() => officialLabels(here), [here]);
+  const [counties, setCounties] = useState<Jurisdiction[]>([]);
+  const labels = useMemo(() => officialLabels(counties), [counties]);
 
   useEffect(() => {
     let live = true;
-    void loadJurisdiction(clientApi, JURISDICTION).then((j) => {
-      if (live) setHere(j);
+    void loadCounties(clientApi).then((list) => {
+      if (live) setCounties(list);
     });
     return () => {
       live = false;
@@ -33,9 +32,13 @@ export function DesktopMap() {
   }, []);
 
   return (
-    <MapShell title={HOME.title} stale={isStale(here)}>
+    <MapShell title={HOME.title} stale={staleCounties(counties)}>
       <Suspense fallback={<MapPlaceholder />}>
-        <MapView {...initial} officialLabels={labels} updated={lastUpdated(here)} />
+        <MapView
+          {...initial}
+          officialLabels={labels}
+          credit={attributionLine(lastUpdated(counties), countyNames(counties))}
+        />
       </Suspense>
     </MapShell>
   );

@@ -25,6 +25,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/pins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * All Pins
+         * @description Every place with coordinates, in every jurisdiction. Rows are the same as
+         *     `/pins/{jurisdiction}`.
+         */
+        get: operations["all_pins_v1_pins_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/pins/{jurisdiction}": {
         parameters: {
             query?: never;
@@ -346,8 +367,8 @@ export interface paths {
         };
         /**
          * Area
-         * @description Stats for an area: tier mix, average red points against the whole jurisdiction,
-         *     top rated places and the most common violations.
+         * @description Stats for an area: tier mix, average red points against the jurisdiction most of
+         *     its places are in, top rated places and the most common violations.
          *
          *     Cities, CDPs and neighborhoods count the places inside their outline. A city with
          *     no outline loaded falls back to the city in the address. ZIP codes always use the
@@ -372,7 +393,8 @@ export interface paths {
         /**
          * Feeds
          * @description Recently inspected places, recent closures by the health department, and the
-         *     biggest improvements over the last 12 months.
+         *     biggest improvements over the last 12 months. Leave out `jurisdiction` for all of
+         *     them together.
          */
         get: operations["feeds_v1_feeds_get"];
         put?: never;
@@ -743,12 +765,23 @@ export interface components {
              * @description Average red points of rated places.
              */
             avg_metric: number | null;
-            /** Jurisdiction Avg Metric */
+            /**
+             * Jurisdiction Avg Metric
+             * @description The same average across the whole of the first of `jurisdictions`.
+             */
             jurisdiction_avg_metric: number | null;
+            /**
+             * Jurisdictions
+             * @description Whose inspections these are, most places first. A city on a county line has more than one.
+             */
+            jurisdictions: components["schemas"]["JurisdictionRef"][];
             /** Routine Inspections 24M */
             routine_inspections_24m: number;
-            /** Closures 12M */
-            closures_12m: number;
+            /**
+             * Closures 12M
+             * @description Null when a health department here doesn't publish closures.
+             */
+            closures_12m: number | null;
             /** Top Rated */
             top_rated: components["schemas"]["PlaceSummary"][];
             /** Common Violations */
@@ -863,8 +896,7 @@ export interface components {
              * @enum {string}
              */
             match: "curated" | "name";
-            /** Jurisdiction */
-            jurisdiction: string;
+            jurisdiction: components["schemas"]["JurisdictionRef"];
             /**
              * Locations
              * @description Open locations in this jurisdiction.
@@ -890,7 +922,7 @@ export interface components {
              * Other Jurisdictions
              * @description Other jurisdictions with a chain of the same id.
              */
-            other_jurisdictions: string[];
+            other_jurisdictions: components["schemas"]["JurisdictionRef"][];
             /** Best */
             best: components["schemas"]["PlaceSummary"][];
             /** Worst */
@@ -947,6 +979,8 @@ export interface components {
             display_name: string | null;
             address: components["schemas"]["Address"];
             location: components["schemas"]["Location"] | null;
+            /** @description Whose inspections these are. */
+            jurisdiction: components["schemas"]["JurisdictionRef"];
             /** Type */
             type: string | null;
             klybite: components["schemas"]["KlybiteBrief"];
@@ -994,8 +1028,7 @@ export interface components {
              * @enum {string}
              */
             match: "curated" | "name";
-            /** Jurisdiction */
-            jurisdiction: string;
+            jurisdiction: components["schemas"]["JurisdictionRef"];
             /**
              * Locations
              * @description Open locations in this jurisdiction.
@@ -1029,6 +1062,8 @@ export interface components {
             display_name: string | null;
             address: components["schemas"]["Address"];
             location: components["schemas"]["Location"] | null;
+            /** @description Whose inspections these are. */
+            jurisdiction: components["schemas"]["JurisdictionRef"];
             /** Type */
             type: string | null;
             klybite: components["schemas"]["KlybiteBrief"];
@@ -1067,8 +1102,11 @@ export interface components {
             inspections: number;
             /** Routine */
             routine: number;
-            /** Closures */
-            closures: number;
+            /**
+             * Closures
+             * @description Null when the health department doesn't publish closures.
+             */
+            closures: number | null;
         };
         /** EmailToken */
         EmailToken: {
@@ -1093,8 +1131,11 @@ export interface components {
             inspected_within: {
                 [key: string]: number;
             };
-            /** Recent Closure */
-            recent_closure: number;
+            /**
+             * Recent Closure
+             * @description Null when the health department doesn't publish closures.
+             */
+            recent_closure: number | null;
             /** City Top */
             city_top: {
                 [key: string]: number;
@@ -1107,8 +1148,11 @@ export interface components {
         };
         /** FeedCounts */
         FeedCounts: {
-            /** Closures 30D */
-            closures_30d: number;
+            /**
+             * Closures 30D
+             * @description Null when the health department doesn't publish closures.
+             */
+            closures_30d: number | null;
             /** Improved To A Or B 12M */
             improved_to_a_or_b_12m: number;
         };
@@ -1209,6 +1253,8 @@ export interface components {
             display_name: string | null;
             address: components["schemas"]["Address"];
             location: components["schemas"]["Location"] | null;
+            /** @description Whose inspections these are. */
+            jurisdiction: components["schemas"]["JurisdictionRef"];
             /** Type */
             type: string | null;
             klybite: components["schemas"]["KlybiteBrief"];
@@ -1250,7 +1296,10 @@ export interface components {
             result: ("pass" | "conditional" | "fail" | "closed" | "not_applicable" | "unknown") | null;
             /** Native Result */
             native_result: string | null;
-            /** Closed Business */
+            /**
+             * Closed Business
+             * @description Null when the health department doesn't publish closures.
+             */
             closed_business: boolean | null;
             /** Violations */
             violations: components["schemas"]["Violation"][];
@@ -1265,10 +1314,21 @@ export interface components {
         };
         /** Jurisdiction */
         Jurisdiction: {
-            /** Slug */
+            /**
+             * Slug
+             * @example us-wa-king
+             */
             slug: string;
-            /** Name */
+            /**
+             * Name
+             * @example King County, Washington
+             */
             name: string;
+            /**
+             * Short Name
+             * @example King County
+             */
+            short_name: string;
             /** Country Code */
             country_code: string;
             /** Timezone */
@@ -1279,6 +1339,11 @@ export interface components {
             /** Rated Places */
             rated_places: number;
             strictness: components["schemas"]["Strictness"];
+            /**
+             * Publishes Closures
+             * @description False when the health department doesn't say which places it closed. Every count of closures here is null then.
+             */
+            publishes_closures: boolean;
             /** Sources */
             sources: components["schemas"]["SourceInfo"][];
         };
@@ -1287,6 +1352,24 @@ export interface components {
             /** Data */
             data: components["schemas"]["Jurisdiction"][];
             meta: components["schemas"]["Meta"];
+        };
+        /** JurisdictionRef */
+        JurisdictionRef: {
+            /**
+             * Slug
+             * @example us-wa-king
+             */
+            slug: string;
+            /**
+             * Name
+             * @example King County, Washington
+             */
+            name: string;
+            /**
+             * Short Name
+             * @example King County
+             */
+            short_name: string;
         };
         /** KlybiteBrief */
         KlybiteBrief: {
@@ -1497,6 +1580,8 @@ export interface components {
             display_name: string | null;
             address: components["schemas"]["Address"];
             location: components["schemas"]["Location"] | null;
+            /** @description Whose inspections these are. */
+            jurisdiction: components["schemas"]["JurisdictionRef"];
             /** Type */
             type: string | null;
             klybite: components["schemas"]["KlybiteBrief"];
@@ -1558,6 +1643,8 @@ export interface components {
             display_name: string | null;
             address: components["schemas"]["Address"];
             location: components["schemas"]["Location"] | null;
+            /** @description Whose inspections these are. */
+            jurisdiction: components["schemas"]["JurisdictionRef"];
             /** Type */
             type: string | null;
             klybite: components["schemas"]["KlybiteBrief"];
@@ -1929,6 +2016,44 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["JurisdictionList"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    all_pins_v1_pins_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pins"];
                 };
             };
             /** @description Not Found */
@@ -2594,8 +2719,8 @@ export interface operations {
     };
     feeds_v1_feeds_get: {
         parameters: {
-            query: {
-                jurisdiction: string;
+            query?: {
+                jurisdiction?: string | null;
                 limit?: number;
             };
             header?: never;

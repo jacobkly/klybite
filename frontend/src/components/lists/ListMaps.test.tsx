@@ -1,7 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { useEffect, useState } from "react";
 import { createApi } from "@/lib/api";
-import { JURISDICTION } from "@/lib/config";
 import { loadArea, loadChain, loadFeeds } from "@/lib/lists";
 import { sampleTransport } from "@/lib/samples-fs";
 import { DESKTOP, TABLET } from "@/lib/use-media";
@@ -58,8 +57,9 @@ const pinIds = async () => (await screen.findAllByTestId("pin")).map((el) => el.
 
 describe("the map beside a chain", () => {
   const show = async () => {
-    const bundle = (await loadChain(api, "safeway", { sort: "best", page: 1 }))!;
-    render(<ChainView bundle={bundle} query={{ sort: "best", page: 1 }} now={NOW} />);
+    const query = { sort: "best", page: 1, county: null } as const;
+    const bundle = (await loadChain(api, "safeway", query))!;
+    render(<ChainView bundle={bundle} query={query} now={NOW} />);
     return bundle;
   };
 
@@ -68,7 +68,7 @@ describe("the map beside a chain", () => {
     const { places } = await show();
     const ids = await pinIds();
     expect(screen.getByRole("region", { name: "Map of Safeway locations" })).toBeInTheDocument();
-    expect(client.chainPlaces).toHaveBeenCalledWith("safeway", { limit: 500 });
+    expect(client.chainPlaces).toHaveBeenCalledWith("safeway", { jurisdiction: "us-wa-king", limit: 500 });
     expect(ids).toHaveLength(places!.filter((p) => p.location).length);
   });
 
@@ -109,9 +109,9 @@ describe("the map beside an area", () => {
     await show();
     const ids = await pinIds();
     expect(screen.getByRole("region", { name: "Map of ZIP 98101" })).toHaveAttribute("data-outline", "yes");
-    // Downtown has hundreds of places. The whole county has over 11,000.
+    // Downtown has hundreds of places. Every county together has over 11,000.
     expect(ids.length).toBeGreaterThan(100);
-    expect(ids.length).toBeLessThan((await api.pins(JURISDICTION)).rows.length / 10);
+    expect(ids.length).toBeLessThan((await api.pins()).rows.length / 10);
   });
 
   it("waits for a desktop", async () => {

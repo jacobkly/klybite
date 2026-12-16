@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import jurisdictionsSample from "@samples/jurisdictions.json";
-import { STALE_BANNER } from "@/lib/copy";
+import { staleBanner } from "@/lib/copy";
 import type { JurisdictionList } from "@/lib/types";
 import { DesktopMap } from "./DesktopMap";
 
@@ -48,21 +48,21 @@ describe("DesktopMap", () => {
     expect(props.initialQuery).toBe("pho");
   });
 
-  it("hands the map King County's own rating names once they load", async () => {
+  it("hands the map the official rating names once they load", async () => {
     render(<DesktopMap />);
     await screen.findByText(/"1":"Excellent"/);
     expect(jurisdictions).toHaveBeenCalledTimes(1);
-    // And when the data last changed, for the credit under search results
-    expect((await mapProps()).updated).toEqual(expect.any(String));
+    // And who the data is from, for the credit under search results
+    expect((await mapProps()).credit).toBe("Data from King County and Snohomish County, updated Dec 4, 2026");
   });
 
   it("says so when the data is out of date", async () => {
     jurisdictions.mockResolvedValue(staleSample());
     render(<DesktopMap />);
-    expect(await screen.findByRole("status")).toHaveTextContent(STALE_BANNER);
+    expect(await screen.findByRole("status")).toHaveTextContent(staleBanner(["King County", "Snohomish County"]));
   });
 
-  it("still shows the map when the jurisdiction can't load", async () => {
+  it("still shows the map when the counties can't load", async () => {
     jurisdictions.mockRejectedValue(new Error("down"));
     render(<DesktopMap />);
     const props = await mapProps();

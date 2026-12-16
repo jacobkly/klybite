@@ -29,8 +29,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3
   "",
 );
 
-export const JURISDICTION = "us-wa-king";
-
 /** The public repo, for the methodology and the code. */
 export const REPO_URL = "https://github.com/jacobkly/klybite";
 export const METHODOLOGY_URL = `${REPO_URL}/blob/main/documentation/methodology.md`;

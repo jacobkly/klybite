@@ -11,6 +11,7 @@ const CARD: ShareCard = {
   last: "Last inspected Nov 18, 2026",
   closed: false,
   unlisted: false,
+  county: "King County",
 };
 
 describe("ShareImage", () => {

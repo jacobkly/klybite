@@ -1,17 +1,18 @@
 import * as copy from "./copy";
 
 const NOW = new Date("2026-11-25T12:00:00Z");
+const KING = "King County";
 
 describe("copy", () => {
-  it("writes the official line in King County's own words", () => {
-    expect(copy.officialLine("Good", 2)).toBe("Officially Good · King County");
-    expect(copy.officialLine("Needs To Improve", 4)).toBe(
+  it("writes the official line in the county's own words", () => {
+    expect(copy.officialLine("Good", 2, KING)).toBe("Officially Good · King County");
+    expect(copy.officialLine("Needs To Improve", 4, KING)).toBe(
       "Officially Needs To Improve · King County",
     );
-    expect(copy.officialLine("Rating Not Available", null)).toBe(
+    expect(copy.officialLine("Rating Not Available", null, KING)).toBe(
       "Official rating: Rating Not Available · King County",
     );
-    expect(copy.officialLine(null, null)).toBeNull();
+    expect(copy.officialLine(null, null, KING)).toBeNull();
   });
 
   it("has a short official line for rows", () => {
@@ -21,10 +22,10 @@ describe("copy", () => {
   });
 
   it("turns a percentile into a sentence and hides it when missing", () => {
-    expect(copy.percentileLine(46)).toBe(
+    expect(copy.percentileLine(46, KING)).toBe(
       "Did as well as or better than 46% of rated places in King County.",
     );
-    expect(copy.percentileLine(null)).toBeNull();
+    expect(copy.percentileLine(null, KING)).toBeNull();
   });
 
   it("names the trend with a word, never just a color", () => {
@@ -42,9 +43,9 @@ describe("copy", () => {
 
   it("says NEW is about inspections, not the place", () => {
     expect(copy.tierName("NEW")).toBe("Not enough recent inspections");
-    expect(copy.onRecordSince("2014-03-02")).toBe("On King County's records since 2014.");
-    expect(copy.onRecordSince(null)).toBeNull();
-    expect(copy.NEW_EXPLAINER).toMatch(/doesn't mean the place is new/);
+    expect(copy.onRecordSince("2014-03-02", KING)).toBe("On King County's records since 2014.");
+    expect(copy.onRecordSince(null, KING)).toBeNull();
+    expect(copy.newExplainer("Snohomish County")).toMatch(/doesn't mean the place is new\. Snohomish County hasn't/);
   });
 
   it("knows when the two ratings differ", () => {
@@ -56,7 +57,7 @@ describe("copy", () => {
   });
 
   it("explains a difference with the facts it has", () => {
-    expect(copy.whyDifferent({ tier: "A", metric: 2.5, inspections_used: 2 }, "Good")).toBe(
+    expect(copy.whyDifferent({ tier: "A", metric: 2.5, inspections_used: 2 }, "Good", KING)).toBe(
       "Klybite looks at more than one inspection, so the ratings can differ. King County rates this place Good. Klybite gives it an A from an average of 2.5 red points over its last 2 routine inspections.",
     );
   });
@@ -122,12 +123,12 @@ describe("copy", () => {
   });
 
   it("sums up a chain", () => {
-    expect(copy.chainLead(291, 284)).toBe("291 locations in King County. 284 rated.");
-    expect(copy.chainLead(1, 1)).toBe("1 location in King County. 1 rated.");
-    expect(copy.chainPercentileLine(50)).toBe(
+    expect(copy.chainLead(291, 284, KING)).toBe("291 locations in King County. 284 rated.");
+    expect(copy.chainLead(1, 1, "Snohomish County")).toBe("1 location in Snohomish County. 1 rated.");
+    expect(copy.chainPercentileLine(50, KING)).toBe(
       "On average, its locations did as well as or better than 50% of chains in King County.",
     );
-    expect(copy.chainPercentileLine(null)).toBeNull();
+    expect(copy.chainPercentileLine(null, KING)).toBeNull();
     expect(copy.showingLine(1, 100, 1291)).toBe("Showing 1 to 100 of 1,291");
   });
 
@@ -152,8 +153,37 @@ describe("copy", () => {
     expect(copy.mapsAppLine("apple")).toBe("Directions open in Apple Maps on this device.");
   });
 
-  it("names a place the way King County lists it", () => {
-    expect(copy.listedAs("TAN DINH DELI")).toBe("King County lists this place as TAN DINH DELI. Search for that name on their site.");
+  it("names a place the way its county lists it", () => {
+    expect(copy.listedAs("TAN DINH DELI", KING)).toBe("King County lists this place as TAN DINH DELI. Search for that name on their site.");
+  });
+
+  it("names up to three counties, then counts them", () => {
+    expect(copy.countyList([])).toBe("county health departments");
+    expect(copy.countyList([KING])).toBe("King County");
+    expect(copy.countyList([KING, "Snohomish County"])).toBe("King County and Snohomish County");
+    expect(copy.countyList(["A", "B", "C"])).toBe("A, B, and C");
+    expect(copy.countyList(["A", "B", "C", "D"])).toBe("4 county health departments");
+  });
+
+  it("credits every county the data comes from", () => {
+    expect(copy.attributionLine("2026-12-04T20:00:00Z", [KING, "Snohomish County"])).toBe(
+      "Data from King County and Snohomish County, updated Dec 4, 2026",
+    );
+    expect(copy.attributionLine(null, [])).toBe("Data from county health departments");
+  });
+
+  it("says which counties are behind", () => {
+    expect(copy.staleBanner([KING])).toBe("King County hasn't updated lately. Ratings may be behind.");
+    expect(copy.staleBanner([KING, "Snohomish County"])).toBe(
+      "King County and Snohomish County haven't updated lately. Ratings may be behind.",
+    );
+  });
+
+  it("says which counties Klybite covers, or nothing when it doesn't know", () => {
+    expect(copy.coversLine([KING, "Snohomish County"])).toBe(
+      "Klybite covers King County and Snohomish County so far.",
+    );
+    expect(copy.coversLine([])).toBeNull();
   });
 
   it("never uses an em dash or a semicolon", () => {
@@ -167,19 +197,19 @@ describe("copy", () => {
       visit(value);
     }
     outputs.push(
-      copy.officialLine("Good", 2) ?? "",
-      copy.percentileLine(13) ?? "",
+      copy.officialLine("Good", 2, KING) ?? "",
+      copy.percentileLine(13, KING) ?? "",
       copy.confidenceLine(2),
       copy.closureLine("2026-11-18"),
-      copy.onRecordSince("2014-01-01") ?? "",
-      copy.whyDifferent({ tier: "B", metric: 10, inspections_used: 3 }, "Excellent"),
+      copy.onRecordSince("2014-01-01", KING) ?? "",
+      copy.whyDifferent({ tier: "B", metric: 10, inspections_used: 3 }, "Excellent", KING),
       copy.searchEmpty("latona"),
       copy.tierName("UNRATED"),
       copy.tierName("A"),
       copy.lastInspectedLine("2026-11-18") ?? "",
       copy.stackTitle(3),
-      copy.chainLead(291, 284),
-      copy.chainPercentileLine(50) ?? "",
+      copy.chainLead(291, 284, KING),
+      copy.chainPercentileLine(50, KING) ?? "",
       copy.showingLine(1, 100, 291),
       copy.areaLead(4902, 4223),
       copy.violationShare(0.078),
@@ -187,7 +217,20 @@ describe("copy", () => {
       copy.closuresCount(6),
       copy.improvedCount(307),
       copy.mapsAppLine("google"),
-      copy.listedAs("TAN DINH DELI"),
+      copy.listedAs("TAN DINH DELI", KING),
+      copy.newExplainer(KING),
+      copy.unratedLine(KING),
+      copy.unlistedTitle(KING),
+      copy.officialRecord(KING),
+      copy.staleBanner([KING]),
+      copy.coversLine([KING]) ?? "",
+      copy.ownRating(KING),
+      copy.ownRatingIntro(KING),
+      copy.howCountyRates(KING),
+      copy.contactCounty(KING),
+      copy.searchCounty(KING),
+      copy.countyList([]),
+      copy.attributionLine("2026-12-04T20:00:00Z", [KING]),
       copy.issueTitle("Tan Dinh Deli", "k7gvt5uz"),
       copy.showPlaces(0),
       copy.showPlaces(7553),

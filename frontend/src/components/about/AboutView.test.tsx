@@ -1,23 +1,25 @@
 import jurisdictionsSample from "@samples/jurisdictions.json";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MAPS_APP_KEY } from "@/lib/directions";
-import { findJurisdiction, type AboutBundle } from "@/lib/jurisdiction";
-import type { JurisdictionList } from "@/lib/types";
+import { loadedCounties, type AboutBundle } from "@/lib/jurisdiction";
+import type { Jurisdiction, JurisdictionList } from "@/lib/types";
 import { AboutView } from "./AboutView";
 
 const list = jurisdictionsSample as unknown as JurisdictionList;
-const KING: AboutBundle = { jurisdiction: findJurisdiction(list, "us-wa-king"), methodVersion: "kly-wa-v1" };
-const DOWN: AboutBundle = { jurisdiction: null, methodVersion: null };
+const [king, snohomish] = loadedCounties(list) as [Jurisdiction, Jurisdiction];
+const BOTH: AboutBundle = { counties: [king, snohomish], methodVersion: "kly-wa-v1" };
+const DOWN: AboutBundle = { counties: [], methodVersion: null };
 
-const show = (bundle: AboutBundle = KING) => render(<AboutView bundle={bundle} />);
+const show = (bundle: AboutBundle = BOTH) => render(<AboutView bundle={bundle} />);
 
 afterEach(() => window.localStorage.clear());
 
 describe("AboutView", () => {
-  it("says what Klybite is and that it isn't the health department", () => {
+  it("says what Klybite is, what it covers and that it isn't a health department", () => {
     show();
     expect(screen.getByRole("heading", { level: 1, name: "About Klybite" })).toBeInTheDocument();
-    expect(screen.getByText(/isn't the health department/)).toBeInTheDocument();
+    expect(screen.getByText(/Klybite covers King County and Snohomish County so far\./)).toBeInTheDocument();
+    expect(screen.getByText(/isn't a health department/)).toBeInTheDocument();
   });
 
   it("explains the rating with its cutoffs and links to the full method", () => {
@@ -48,33 +50,47 @@ describe("AboutView", () => {
     );
   });
 
-  it("shows how strict the county is", () => {
+  it("has no rating section for a county that doesn't publish one", () => {
     show();
-    const strict = screen.getByRole("region", { name: "How King County inspects" });
-    const fact = (label: string) => within(strict).getByText(label).nextElementSibling?.textContent;
-    expect(fact("Routine inspections")).toBe("30,457");
-    expect(fact("Red points per inspection")).toBe("4.8");
-    expect(fact("Inspections with no red points")).toBe("70%");
+    expect(screen.queryByRole("region", { name: "Snohomish County's own rating" })).not.toBeInTheDocument();
+  });
+
+  it("shows how strict each county is", () => {
+    show();
+    const strict = screen.getByRole("region", { name: "How each county inspects" });
+    const fact = (county: string, label: string) =>
+      within(within(strict).getByRole("region", { name: county })).getByText(label).nextElementSibling?.textContent;
+    expect(fact("King County", "Routine inspections")).toBe("31,081");
+    expect(fact("King County", "Red points per inspection")).toBe("4.8");
+    expect(fact("King County", "Inspections with no red points")).toBe("70%");
+    expect(fact("Snohomish County", "Red points per inspection")).toBe("7.3");
   });
 
   it("lists each source with its dates on the local calendar", () => {
     show();
     const sources = screen.getByRole("region", { name: "Where the data comes from" });
     const items = within(sources).getAllByRole("listitem");
-    expect(items).toHaveLength(2);
+    expect(items).toHaveLength(3);
     expect(within(items[0]!).getByRole("link", { name: /Food Establishment Inspection Data/ })).toHaveAttribute(
       "href",
       "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
     );
-    // The run at 02:35 UTC on Nov 26 was the evening of Nov 25 in Seattle.
-    expect(within(items[0]!).getByText("Last checked").nextElementSibling?.textContent).toBe("Nov 25, 2026");
-    expect(within(items[1]!).getByText("Newest record").nextElementSibling?.textContent).toBe("Jul 15, 2026");
-    expect(within(items[0]!).queryByText(/is behind/)).not.toBeInTheDocument();
+    expect(within(items[0]!).getByText("Last checked").nextElementSibling?.textContent).toBe("Dec 16, 2026");
+    expect(within(items[1]!).getByText("Last updated").nextElementSibling?.textContent).toBe("Jul 15, 2026");
+    expect(within(items[2]!).getByRole("link", { name: /Snohomish County Health Department/ })).toBeInTheDocument();
+    expect(within(sources).queryByText(/is behind/)).not.toBeInTheDocument();
+  });
+
+  it("uses the county's own calendar day", () => {
+    // 02:35 UTC on Nov 26 was the evening of Nov 25 in Seattle.
+    const source = { ...king.sources[0]!, last_success_at: "2026-11-26T02:35:00Z" };
+    show({ ...BOTH, counties: [{ ...king, sources: [source] }] });
+    const sources = screen.getByRole("region", { name: "Where the data comes from" });
+    expect(within(sources).getByText("Last checked").nextElementSibling?.textContent).toBe("Nov 25, 2026");
   });
 
   it("flags a source that is behind", () => {
-    const j = KING.jurisdiction!;
-    show({ ...KING, jurisdiction: { ...j, sources: [{ ...j.sources[0]!, stale: true }] } });
+    show({ ...BOTH, counties: [{ ...king, sources: [{ ...king.sources[0]!, stale: true }] }] });
     expect(screen.getByText(/This source is behind/)).toBeInTheDocument();
   });
 

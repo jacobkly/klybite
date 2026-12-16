@@ -16,15 +16,22 @@ describe("ReportView", () => {
     expect(screen.getByText(/can't take reports yet/)).toBeInTheDocument();
   });
 
-  it("sends inspection problems to King County with the name it uses", async () => {
+  it("sends inspection problems to the county with the name it uses", async () => {
     const place = await load("k7gvt5uz");
     render(<ReportView place={place} />);
     const county = screen.getByRole("region", { name: "Contact King County" });
     expect(within(county).getByText(/can't change them/)).toBeInTheDocument();
     expect(within(county).getByText(/lists this place as TAN DINH DELI/)).toBeInTheDocument();
-    const link = within(county).getByRole("link", { name: /Search King County's ratings/ });
+    const link = within(county).getByRole("link", { name: /Search King County's records/ });
     expect(link).toHaveAttribute("href", place.links.official);
     expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  it("names the county the place is in", async () => {
+    render(<ReportView place={await load("kd5wx6rz")} />);
+    const county = screen.getByRole("region", { name: "Contact Snohomish County" });
+    expect(within(county).getByRole("link", { name: /Search Snohomish County's records/ })).toBeInTheDocument();
+    expect(screen.queryByText(/King County/)).not.toBeInTheDocument();
   });
 
   it("hides the county link when there isn't one", async () => {

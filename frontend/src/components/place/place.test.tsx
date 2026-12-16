@@ -25,12 +25,13 @@ const IDS = {
   a: "k7gvt5uz",
   b: "kkrip2ze",
   c: "kpg2peon",
-  d: "knjlnj2l",
+  d: "k63od7q6",
   new: "ken2x35y",
   noLocation: "klxpruaw",
   truck: "kz5ryqnp",
   chain: "kqbj32vq",
-  closure: "k5tbma56",
+  closure: "kl6wogrg",
+  snohomish: "kd5wx6rz",
 };
 
 describe("PlaceView", () => {
@@ -40,13 +41,13 @@ describe("PlaceView", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(b.place.display_name ?? b.place.name);
     expect(screen.getAllByRole("img", { name: /^Klybite|Not enough|Not rated/ }).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { name: "Inspection history" })).toBeInTheDocument();
-    expect(screen.getByText(/^Data from King County/)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`^Data from ${b.place.jurisdiction.short_name}`))).toBeInTheDocument();
   });
 
   it("puts the closure banner above everything else", async () => {
     const { container } = render(<PlaceView bundle={await bundle(IDS.closure)} now={NOW} />);
     const alert = screen.getByRole("alert");
-    expect(alert).toHaveTextContent("Closed by the health department on Nov 23, 2026.");
+    expect(alert).toHaveTextContent("Closed by the health department on Dec 2, 2026.");
     const first = container.querySelector("article")?.firstElementChild;
     expect(first?.contains(alert)).toBe(true);
   });
@@ -119,15 +120,40 @@ describe("PlaceView", () => {
   it("shows the tier mix nearby, with numbers and letters", async () => {
     render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
     const block = screen.getByRole("region", { name: "Around this place" });
-    expect(block).toHaveTextContent("85 places within 0.3 mi");
-    expect(block).toHaveTextContent("75 rated");
-    expect(within(block).getByText("46")).toBeInTheDocument();
-    expect(block).toHaveTextContent(/Average nearby: 10\.1 red points/);
+    expect(block).toHaveTextContent("86 places within 0.3 mi");
+    expect(block).toHaveTextContent("74 rated");
+    expect(within(block).getByText("44")).toBeInTheDocument();
+    expect(block).toHaveTextContent(/Average nearby: 10\.6 red points/);
     expect(block).toHaveTextContent(/This place: 5 red points/);
   });
 
+  it("counts one place as a place", async () => {
+    const b = await bundle(IDS.chain);
+    const place = { ...b.place, local_context: { ...b.place.local_context!, places: 1 } };
+    const area = (await api.area("zip", "98101")).data;
+    render(<PlaceView bundle={{ ...b, place, area: { ...area, places: 1 } }} now={NOW} />);
+    expect(screen.getByRole("region", { name: "Around this place" })).toHaveTextContent("1 place within 0.3 mi");
+    expect(screen.getByRole("region", { name: "The area" })).toHaveTextContent(/has 1 place\./);
+  });
+
+  it("compares a ZIP across a county line with the county most of it is in", async () => {
+    const b = await bundle(IDS.snohomish);
+    const zip = (await api.area("zip", "98101")).data;
+    const area = { ...zip, jurisdictions: [b.place.jurisdiction, ...zip.jurisdictions] };
+    render(<PlaceView bundle={{ ...b, area }} now={NOW} />);
+    const block = screen.getByRole("region", { name: "The area" });
+    expect(within(block).getByText("Snohomish County:")).toBeInTheDocument();
+    expect(block).not.toHaveTextContent("King County");
+  });
+
   it("gives one month for a rating that came and went within it", async () => {
-    render(<PlaceView bundle={await bundle(IDS.closure)} now={NOW} />);
+    const b = await bundle(IDS.closure);
+    b.place.trend!.history = [
+      { as_of: "2025-09-04", tier: "A", metric: 0 },
+      { as_of: "2026-11-05", tier: "B", metric: 7.5 },
+      { as_of: "2026-11-23", tier: "D", metric: 20 },
+    ];
+    render(<PlaceView bundle={b} now={NOW} />);
     const block = screen.getByRole("region", { name: "Rating over time" });
     const spans = within(block).getAllByRole("listitem").map((li) => li.lastElementChild?.textContent);
     expect(spans).toEqual(["Since Nov 2026", "Nov 2026", "Sep 2025 to Nov 2026"]);
@@ -136,10 +162,10 @@ describe("PlaceView", () => {
   it("compares a chain location with the rest of the chain", async () => {
     render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
     const block = screen.getByRole("region", { name: "Portage Bay Cafe locations" });
-    expect(block).toHaveTextContent("Ranks 3 of 4 rated locations.");
-    expect(within(block).getByRole("link", { name: /See all 4 locations/ })).toHaveAttribute(
+    expect(block).toHaveTextContent("Ranks 2 of 3 rated locations.");
+    expect(within(block).getByRole("link", { name: /See all 3 locations/ })).toHaveAttribute(
       "href",
-      "/chains/portage-bay-cafe",
+      "/chains/portage-bay-cafe?county=us-wa-king",
     );
   });
 
@@ -158,7 +184,7 @@ describe("PlaceView", () => {
   it("shows the source and how fresh it is", async () => {
     const b = await bundle(IDS.a);
     render(<PlaceView bundle={b} now={NOW} />);
-    expect(screen.getByText("Data from King County, updated Nov 25, 2026")).toBeInTheDocument();
+    expect(screen.getByText("Data from King County, updated Dec 16, 2026")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /data\.kingcounty\.gov/ })).toHaveAttribute("href", b.place.source.url);
   });
 
@@ -183,14 +209,34 @@ describe("PlaceView", () => {
     const b = await bundle(IDS.a);
     b.place.source.stale = true;
     render(<PlaceView bundle={b} now={NOW} />);
-    expect(screen.getByRole("status")).toHaveTextContent("King County hasn't updated in a few days.");
+    expect(screen.getByRole("status")).toHaveTextContent("King County hasn't updated lately.");
+  });
+});
+
+describe("a county with no rating of its own", () => {
+  it("names the county throughout and never mentions King County", async () => {
+    const b = await bundle(IDS.snohomish);
+    const { container } = render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByText(/better than 2% of rated places in Snohomish County\./)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Official record/ })).toHaveAttribute("href", b.place.links.official);
+    expect(container.textContent).not.toMatch(/King County/);
+    expect(container.textContent).not.toMatch(/Officially|Official rating/);
+  });
+
+  it("shows points and violations without a result it was never given", async () => {
+    const b = await bundle(IDS.snohomish);
+    render(<History placeId={IDS.snohomish} county="Snohomish County" initial={b.inspections} />);
+    const first = screen.getAllByRole("listitem")[0]!;
+    expect(first).toHaveTextContent("45 points");
+    expect(first).toHaveTextContent("40 red");
+    expect(first).not.toHaveTextContent(/satisfactory|unknown/i);
   });
 });
 
 describe("History", () => {
   it("shows the official result, points and each violation as published", async () => {
     const b = await bundle(IDS.a);
-    render(<History placeId={IDS.a} initial={b.inspections} />);
+    render(<History placeId={IDS.a} county="King County" initial={b.inspections} />);
     const first = screen.getAllByRole("listitem")[0]!;
     expect(first).toHaveTextContent("Nov 18, 2026");
     expect(first).toHaveTextContent("Routine inspection");
@@ -205,7 +251,7 @@ describe("History", () => {
 
   it("opens the newest inspection and keeps older ones folded", async () => {
     const b = await bundle(IDS.a);
-    const { container } = render(<History placeId={IDS.a} initial={b.inspections} />);
+    const { container } = render(<History placeId={IDS.a} county="King County" initial={b.inspections} />);
     const details = container.querySelectorAll("details");
     expect(details[0]).toHaveAttribute("open");
     expect(details[1]).not.toHaveAttribute("open");
@@ -217,7 +263,7 @@ describe("History", () => {
   it("starts with five, then shows the rest it has without asking the API", async () => {
     const b = await bundle(IDS.a);
     const load = vi.fn(async () => b.inspections);
-    render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
+    render(<History placeId={IDS.a} county="King County" initial={b.inspections} load={load} />);
     expect(rows()).toHaveLength(5);
     await userEvent.click(older());
     expect(rows()).toHaveLength(20);
@@ -227,7 +273,7 @@ describe("History", () => {
   it("has no button when everything already shows", async () => {
     const b = await bundle(IDS.a);
     const few = { ...b.inspections, data: b.inspections.data.slice(0, 5), next_cursor: null };
-    render(<History placeId={IDS.a} initial={few} />);
+    render(<History placeId={IDS.a} county="King County" initial={few} />);
     expect(rows()).toHaveLength(5);
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
@@ -235,7 +281,7 @@ describe("History", () => {
   it("loads older inspections and stops when there are no more", async () => {
     const b = await bundle(IDS.a);
     const load = vi.fn(async () => ({ ...(page2 as unknown as InspectionPage), next_cursor: null }));
-    render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
+    render(<History placeId={IDS.a} county="King County" initial={b.inspections} load={load} />);
     await userEvent.click(older());
     await userEvent.click(older());
     expect(load).toHaveBeenCalledWith(b.inspections.next_cursor);
@@ -245,7 +291,7 @@ describe("History", () => {
 
   it("says what King County called the visit", async () => {
     const b = await bundle(IDS.a);
-    render(<History placeId={IDS.a} initial={b.inspections} />);
+    render(<History placeId={IDS.a} county="King County" initial={b.inspections} />);
     expect(rows()[0]).toHaveTextContent(`King County lists this as ${b.inspections.data[0]!.native_type}.`);
   });
 
@@ -255,7 +301,7 @@ describe("History", () => {
       .fn<(cursor: string) => Promise<InspectionPage>>()
       .mockRejectedValueOnce(new Error("offline"))
       .mockRejectedValueOnce(new ApiError({ type: "about:blank", title: "Too Many Requests", status: 429 }));
-    render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
+    render(<History placeId={IDS.a} county="King County" initial={b.inspections} load={load} />);
     const more = older();
     await userEvent.click(more);
     await userEvent.click(more);
@@ -268,7 +314,7 @@ describe("History", () => {
   it("ignores rows it already has", async () => {
     const b = await bundle(IDS.a);
     const load = vi.fn(async () => b.inspections);
-    render(<History placeId={IDS.a} initial={b.inspections} load={load} />);
+    render(<History placeId={IDS.a} county="King County" initial={b.inspections} load={load} />);
     await userEvent.click(older());
     await userEvent.click(older());
     expect(load).toHaveBeenCalledOnce();
@@ -278,7 +324,7 @@ describe("History", () => {
 
   it("marks a closure in the history", async () => {
     const b = await bundle(IDS.closure);
-    render(<History placeId={IDS.closure} initial={b.inspections} />);
+    render(<History placeId={IDS.closure} county="King County" initial={b.inspections} />);
     expect(screen.getAllByRole("listitem", { name: /inspection|visit/i })[0]).toHaveTextContent("Closed");
   });
 
@@ -292,7 +338,7 @@ describe("History", () => {
         plain: { title: "Thermometer", explanation: "Staff need a working thermometer to check food." },
       })),
     };
-    render(<History placeId={IDS.a} initial={{ ...b.inspections, data: [approved, ...rest] }} />);
+    render(<History placeId={IDS.a} county="King County" initial={{ ...b.inspections, data: [approved, ...rest] }} />);
     const item = screen.getAllByRole("listitem")[0]!;
     expect(item).toHaveTextContent("Thermometer");
     expect(item).toHaveTextContent("Staff need a working thermometer to check food.");
@@ -300,7 +346,7 @@ describe("History", () => {
   });
 
   it("says so when there are no inspections", () => {
-    render(<History placeId="x" initial={{ data: [], next_cursor: null } as unknown as InspectionPage} />);
+    render(<History placeId="x" county="King County" initial={{ data: [], next_cursor: null } as unknown as InspectionPage} />);
     expect(screen.getByText("No inspections on record.")).toBeInTheDocument();
   });
 });

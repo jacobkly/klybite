@@ -90,7 +90,7 @@ describe("placeMetadata", () => {
   });
 
   it("leads with the closure", async () => {
-    const m = placeMetadata(await place("k5tbma56"), "share");
+    const m = placeMetadata(await place("kl6wogrg"), "share");
     expect(m.description).toMatch(/^Closed by the health department recently\. Klybite D\./);
   });
 
@@ -112,11 +112,18 @@ describe("shareCard", () => {
       last: "Last inspected Nov 18, 2026",
       closed: false,
       unlisted: false,
+      county: "King County",
     });
   });
 
+  it("has no official line for a county that doesn't rate places", async () => {
+    const card = shareCard(await place("kd5wx6rz"));
+    expect(card.official).toBeNull();
+    expect(card.county).toBe("Snohomish County");
+  });
+
   it("flags a recent closure", async () => {
-    const card = shareCard(await place("k5tbma56"));
+    const card = shareCard(await place("kl6wogrg"));
     expect(card.closed).toBe(true);
     expect(card.tier).toBe("D");
     expect(card.official).toBe("Officially Needs To Improve · King County");

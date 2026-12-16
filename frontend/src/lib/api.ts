@@ -120,10 +120,9 @@ export function createApi(transport: Transport) {
   return {
     jurisdictions: () => get<JurisdictionList>("/jurisdictions"),
     status: () => get<Status>("/status"),
-    pins: (jurisdiction: string) => get<Pins>(`/pins/${seg(jurisdiction)}`),
+    pins: () => get<Pins>("/pins"),
     grid: (jurisdiction: string) => get<GridCollection>("/grid", { jurisdiction }),
-    feeds: (jurisdiction: string, limit?: number) =>
-      get<FeedsEnvelope>("/feeds", { jurisdiction, limit }),
+    feeds: (limit?: number) => get<FeedsEnvelope>("/feeds", { limit }),
     facets: (jurisdiction: string) => get<FacetsEnvelope>("/facets", { jurisdiction }),
     violationCodes: () => get<ViolationCatalogEnvelope>("/violation-codes"),
 
@@ -149,9 +148,12 @@ export function createApi(transport: Transport) {
 
     chains: (jurisdiction: string, p: { q?: string; limit?: number; offset?: number } = {}) =>
       get<ChainListEnvelope>("/chains", { jurisdiction, ...p }),
-    chain: (slug: string) => get<ChainEnvelope>(`/chains/${seg(slug)}`),
-    chainPlaces: (slug: string, p: { sort?: string; limit?: number; offset?: number } = {}) =>
-      get<ChainPlacesEnvelope>(`/chains/${seg(slug)}/places`, p),
+    chain: (slug: string, jurisdiction?: string | null) =>
+      get<ChainEnvelope>(`/chains/${seg(slug)}`, { jurisdiction }),
+    chainPlaces: (
+      slug: string,
+      p: { jurisdiction?: string | null; sort?: string; limit?: number; offset?: number } = {},
+    ) => get<ChainPlacesEnvelope>(`/chains/${seg(slug)}/places`, p),
   };
 }
 

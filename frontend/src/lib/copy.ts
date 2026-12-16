@@ -4,7 +4,23 @@ import { isBusy } from "./api";
 import { ageLong, formatDate, formatMonth, isAgeFlagged, yearOf } from "./format";
 import type { Tier } from "./types";
 
-export const JURISDICTION_NAME = "King County";
+/**
+ * Where Klybite works, for copy that can't wait for data, like the home page. Copy about one place
+ * names its own county, which comes with the place.
+ */
+export const COVERAGE = "the Seattle area";
+
+const listFormat = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" });
+
+/** Past this many counties a line says how many there are instead of naming them. */
+const NAMED_COUNTIES = 3;
+
+/** "King County and Snohomish County". Falls back to words that are always true. */
+export function countyList(counties: readonly string[]): string {
+  if (counties.length === 0) return "county health departments";
+  if (counties.length > NAMED_COUNTIES) return `${counties.length} county health departments`;
+  return listFormat.format(counties);
+}
 
 export const TIER_NAMES: Record<Tier, string> = {
   A: "Klybite A",
@@ -24,9 +40,13 @@ export function isLetter(tier: Tier): tier is "A" | "B" | "C" | "D" {
 }
 
 /** "Officially Good · King County". The label is never reworded. */
-export function officialLine(label: string | null | undefined, rank: number | null | undefined): string | null {
+export function officialLine(
+  label: string | null | undefined,
+  rank: number | null | undefined,
+  county: string,
+): string | null {
   const words = officialShort(label, rank);
-  return words ? `${words} · ${JURISDICTION_NAME}` : null;
+  return words ? `${words} · ${county}` : null;
 }
 
 /** "Officially Good", for rows where the county is already clear. */
@@ -35,9 +55,9 @@ export function officialShort(label: string | null | undefined, rank: number | n
   return rank ? `Officially ${label}` : `Official rating: ${label}`;
 }
 
-export function percentileLine(percentile: number | null | undefined): string | null {
+export function percentileLine(percentile: number | null | undefined, county: string): string | null {
   if (percentile === null || percentile === undefined) return null;
-  return `Did as well as or better than ${percentile}% of rated places in ${JURISDICTION_NAME}.`;
+  return `Did as well as or better than ${percentile}% of rated places in ${county}.`;
 }
 
 export type TrendDirection = "improving" | "steady" | "declining" | "not_enough_data";
@@ -59,16 +79,21 @@ export function confidenceLine(inspectionsUsed: number): string {
 }
 
 export const NEW_LINE = "Not enough recent inspections for a Klybite rating yet.";
-export const NEW_EXPLAINER =
-  "This doesn't mean the place is new. King County hasn't done enough routine inspections here lately for us to rate it.";
-export const UNRATED_LINE = "Klybite can't rate this place from the data King County publishes.";
 
-export function onRecordSince(firstInspection: string | null | undefined): string | null {
-  const year = yearOf(firstInspection);
-  return year ? `On ${JURISDICTION_NAME}'s records since ${year}.` : null;
+export function newExplainer(county: string): string {
+  return `This doesn't mean the place is new. ${county} hasn't done enough routine inspections here lately for us to rate it.`;
 }
 
-/** Klybite's A to D lines up with King County's ranks 1 to 4. */
+export function unratedLine(county: string): string {
+  return `Klybite can't rate this place from the data ${county} publishes.`;
+}
+
+export function onRecordSince(firstInspection: string | null | undefined, county: string): string | null {
+  const year = yearOf(firstInspection);
+  return year ? `On ${county}'s records since ${year}.` : null;
+}
+
+/** Klybite's A to D lines up with an official rating's ranks 1 to 4, which is how King County's work. */
 const TIER_RANK = { A: 1, B: 2, C: 3, D: 4 } as const;
 
 export function ratingsDiffer(tier: Tier, nativeRank: number | null | undefined): boolean {
@@ -83,10 +108,11 @@ const points = (n: number) => `${Number(n.toFixed(1))} red ${n === 1 ? "point" :
 export function whyDifferent(
   rating: { tier: string; metric: number | null; inspections_used: number },
   nativeLabel: string,
+  county: string,
 ): string {
   const lines = [
     "Klybite looks at more than one inspection, so the ratings can differ.",
-    `${JURISDICTION_NAME} rates this place ${nativeLabel}.`,
+    `${county} rates this place ${nativeLabel}.`,
   ];
   if (rating.metric !== null) {
     const used = rating.inspections_used === 1 ? "inspection" : `${rating.inspections_used} routine inspections`;
@@ -111,11 +137,22 @@ export function closureLine(closedOn: string | null | undefined): string {
 export const CLOSURE_ADVICE = "Check the official record before you go.";
 export const CLOSED_TAG = "Closed";
 /** The county took the place out of its data and doesn't say why, so we don't guess. */
-export const UNLISTED_TITLE = `${JURISDICTION_NAME} no longer lists this place.`;
+export function unlistedTitle(county: string): string {
+  return `${county} no longer lists this place.`;
+}
 export const UNLISTED_DETAIL = "It may have closed, moved or changed its permit. This is the last record we have.";
-export const OFFICIAL_RECORD = "See the official record on King County's site.";
+
+export function officialRecord(county: string): string {
+  return `See the official record on ${county}'s site.`;
+}
+
 export const PLAIN_PENDING = "A plain-language explanation is on the way.";
-export const STALE_BANNER = "King County hasn't updated in a few days. Ratings may be behind.";
+
+/** Names only the counties that are behind. */
+export function staleBanner(counties: readonly string[]): string {
+  return `${countyList(counties)} ${counties.length === 1 ? "hasn't" : "haven't"} updated lately. Ratings may be behind.`;
+}
+
 export const BUSY = "Klybite is busy right now. Try again in a minute.";
 export const OFFLINE = "You're offline. Showing what's already loaded.";
 /** Read out once while a page's shapes show. */
@@ -166,16 +203,17 @@ export const CHAIN = {
   sorts: { best: "Best first", worst: "Lowest first", name: "A to Z" },
   listFailed: "Couldn't load the locations. Try again in a moment.",
   pastEnd: "No locations on this page.",
+  elsewhere: "Also in",
 } as const;
 
-export function chainLead(locations: number, rated: number): string {
+export function chainLead(locations: number, rated: number, county: string): string {
   const n = locations.toLocaleString("en-US");
-  return `${n} ${locations === 1 ? "location" : "locations"} in ${JURISDICTION_NAME}. ${rated.toLocaleString("en-US")} rated.`;
+  return `${n} ${locations === 1 ? "location" : "locations"} in ${county}. ${rated.toLocaleString("en-US")} rated.`;
 }
 
-export function chainPercentileLine(percentile: number | null | undefined): string | null {
+export function chainPercentileLine(percentile: number | null | undefined, county: string): string | null {
   if (percentile === null || percentile === undefined) return null;
-  return `On average, its locations did as well as or better than ${percentile}% of chains in ${JURISDICTION_NAME}.`;
+  return `On average, its locations did as well as or better than ${percentile}% of chains in ${county}.`;
 }
 
 export function showingLine(from: number, to: number, total: number): string {
@@ -211,7 +249,7 @@ export function violationShare(share: number): string {
 
 export const FEEDS = {
   title: "Discover",
-  lead: `What changed lately at places in ${JURISDICTION_NAME}.`,
+  lead: `What changed lately at places in ${COVERAGE}.`,
   seeAll: "See all",
   empty: "Nothing here right now.",
   navLabel: "Discover lists",
@@ -261,8 +299,9 @@ export const PAGER = { label: "Pages", prev: "Previous", next: "Next", first: "G
 // About (S10). The method lines follow documentation/methodology.md. Change both together.
 export const ABOUT = {
   title: "About Klybite",
-  lead: `A free, open food safety rating for places in ${JURISDICTION_NAME}, built from the health department's own inspection records.`,
-  notOfficial: `Klybite isn't the health department. Every place shows ${JURISDICTION_NAME}'s official rating next to ours, with a link to the official record.`,
+  lead: `A free, open food safety rating for places in ${COVERAGE}, built from the health departments' own inspection records.`,
+  notOfficial:
+    "Klybite isn't a health department. When a county gives a place its own rating, we show it next to ours. Every place links to the official record.",
   how: {
     title: "How the Klybite rating works",
     lines: [
@@ -281,21 +320,16 @@ export const ABOUT = {
     ],
     rulesTitle: "A few rules on top",
     rules: [
-      "A place the health department closed in the last 90 days gets a D.",
+      "A place the health department closed in the last 90 days gets a D. Not every county publishes closures.",
       "A place that needed 2 or more follow-up inspections within 90 days can't rate above a C.",
       "A place with fewer than 2 routine inspections in the last 2 years gets no Klybite rating yet. That doesn't mean the place is new.",
     ],
     method: "Rating method",
     more: "Read the full method",
   },
-  official: {
-    title: `${JURISDICTION_NAME}'s own rating`,
-    intro: `${JURISDICTION_NAME} posts its own rating at each place. Klybite shows it exactly as published. The two can differ because Klybite only looks at the last 2 years and uses one scale for every kind of kitchen.`,
-    source: `How ${JURISDICTION_NAME} rates places`,
-  },
   strictness: {
-    title: `How ${JURISDICTION_NAME} inspects`,
-    intro: "Across routine inspections in the last 2 years.",
+    title: "How each county inspects",
+    intro: "Across routine inspections in the last 2 years. Some counties look harder than others, so compare places within one county.",
     inspections: "Routine inspections",
     violations: "Violations per inspection",
     critical: "Critical violations per inspection",
@@ -305,7 +339,7 @@ export const ABOUT = {
   sources: {
     title: "Where the data comes from",
     intro: "Inspection records come only from public government sources.",
-    newest: "Newest record",
+    newest: "Last updated",
     checked: "Last checked",
     behind: "This source is behind. Some recent inspections may be missing.",
     failed: "Couldn't load the sources right now. Try again in a moment.",
@@ -323,13 +357,28 @@ export const ABOUT = {
   },
 } as const;
 
+/** "Klybite covers King County and Snohomish County so far." Null when we don't know. */
+export function coversLine(counties: readonly string[]): string | null {
+  return counties.length > 0 ? `Klybite covers ${listFormat.format(counties)} so far.` : null;
+}
+
+export function ownRating(county: string): string {
+  return `${county}'s own rating`;
+}
+
+export function ownRatingIntro(county: string): string {
+  return `${county} posts its own rating at each place. Klybite shows it exactly as published. The two can differ because Klybite only looks at the last 2 years and uses one scale for every kind of kitchen.`;
+}
+
+export function howCountyRates(county: string): string {
+  return `How ${county} rates places`;
+}
+
 export const REPORT = {
   title: "Report a problem",
   lead: "Klybite can't take reports yet. Until it can, here's where to go.",
   county: {
-    title: "Contact King County",
-    body: "Inspection results come straight from Public Health - Seattle & King County. Klybite shows them exactly as published and can't change them. If a result looks wrong, or you got sick or saw something unsafe here, tell the county.",
-    link: "Search King County's ratings",
+    body: "Inspection results come straight from the county's health department. Klybite shows them exactly as published and can't change them. If a result looks wrong, or you got sick or saw something unsafe here, tell the county.",
   },
   klybite: {
     title: "Something wrong on Klybite",
@@ -340,8 +389,16 @@ export const REPORT = {
 } as const;
 
 /** The name King County publishes, so people can find the place on the county's site. */
-export function listedAs(officialName: string): string {
-  return `King County lists this place as ${officialName}. Search for that name on their site.`;
+export function listedAs(officialName: string, county: string): string {
+  return `${county} lists this place as ${officialName}. Search for that name on their site.`;
+}
+
+export function contactCounty(county: string): string {
+  return `Contact ${county}`;
+}
+
+export function searchCounty(county: string): string {
+  return `Search ${county}'s records`;
 }
 
 /** Prefilled title for a GitHub issue about one place. */
@@ -365,7 +422,7 @@ export const ACTIONS = {
 } as const;
 
 export const MAP = {
-  title: "Map of food safety ratings in King County",
+  title: `Map of food safety ratings in ${COVERAGE}`,
   loading: "Loading places",
   failed: "The map couldn't load. Check your connection and try again.",
   retry: "Try again",
@@ -375,7 +432,7 @@ export const MAP = {
   missing: "Details for this place aren't available right now.",
   showMore: "Show more",
   /** Short credit on the map. The full source list is on the About page. */
-  credit: "Inspections: Public Health - Seattle & King County",
+  credit: "Inspections: county health departments",
 } as const;
 
 /** Names the map beside a list, for screen readers. */
@@ -406,7 +463,7 @@ export const SHEET = {
 
 export const HOME = {
   title: "Check a place before you eat",
-  lede: "Health inspection results from King County, made easy to read.",
+  lede: `Health inspection results from ${COVERAGE}, made easy to read.`,
   searchLabel: "Search for a place",
   searchPlaceholder: "Name, street or ZIP",
   search: "Search",
@@ -525,9 +582,10 @@ export function searchEmpty(query: string): string {
   return `Nothing found for "${query}". Try a street or a ZIP code.`;
 }
 
-export function attributionLine(updated: string | null | undefined): string {
+/** "Data from King County and Snohomish County, updated Dec 14, 2026". */
+export function attributionLine(updated: string | null | undefined, counties: readonly string[]): string {
   const date = formatDate(updated?.slice(0, 10));
-  return date ? `Data from ${JURISDICTION_NAME}, updated ${date}` : `Data from ${JURISDICTION_NAME}`;
+  return `Data from ${countyList(counties)}${date ? `, updated ${date}` : ""}`;
 }
 
 /** One sentence that says what a badge or pin shows, for screen readers. */

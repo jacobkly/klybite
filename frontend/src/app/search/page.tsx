@@ -2,16 +2,15 @@ import type { Metadata } from "next";
 import { SearchView } from "@/components/search/SearchView";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api-server";
-import { JURISDICTION } from "@/lib/config";
-import { SEARCH } from "@/lib/copy";
+import { COVERAGE, SEARCH, attributionLine } from "@/lib/copy";
 import { SEARCH_DIMS, parseFilters } from "@/lib/filters";
-import { lastUpdated, loadJurisdiction, officialLabels } from "@/lib/jurisdiction";
+import { countyNames, lastUpdated, loadCounties, officialLabels } from "@/lib/jurisdiction";
 import { cleanQuery } from "@/lib/search";
 import type { AreaRef, PlaceSummary } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Find any restaurant in King County by name, street or ZIP code.",
+  description: `Find restaurants in ${COVERAGE} by name, street or ZIP code.`,
   alternates: { canonical: "/search" },
   // Result pages are endless and thin. The place pages are what should be found.
   robots: { index: false, follow: true },
@@ -28,7 +27,7 @@ async function find(q: string): Promise<{ places: PlaceSummary[] | null; areas: 
       .catch(() => null),
     q.length <= 60
       ? api
-          .areas({ q, jurisdiction: JURISDICTION, limit: 3 })
+          .areas({ q, limit: 3 })
           .then((r) => r.data)
           .catch(() => [])
       : [],
@@ -39,7 +38,7 @@ async function find(q: string): Promise<{ places: PlaceSummary[] | null; areas: 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<Params> }) {
   const params = await searchParams;
   const q = cleanQuery(params.q);
-  const [found, here] = await Promise.all([find(q), loadJurisdiction(api, JURISDICTION)]);
+  const [found, counties] = await Promise.all([find(q), loadCounties(api)]);
 
   return (
     <>
@@ -55,8 +54,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           initialFailed={found.failed}
           initialFilters={parseFilters(params, SEARCH_DIMS)}
           openFilters={params.filters === "open"}
-          officialLabels={officialLabels(here)}
-          updated={lastUpdated(here)}
+          officialLabels={officialLabels(counties)}
+          credit={attributionLine(lastUpdated(counties), countyNames(counties))}
         />
       </main>
     </>

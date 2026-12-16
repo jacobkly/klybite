@@ -16,7 +16,10 @@ const show = (slug: FeedSlug, b: FeedsBundle = bundle) => render(<FeedView bundl
 
 describe("FeedView", () => {
   it("names the feed and says what it holds", () => {
-    show("recent-closures");
+    show("recent-closures", {
+      ...bundle,
+      feeds: { ...bundle.feeds, counts: { ...bundle.feeds.counts, closures_30d: 6 } },
+    });
     expect(screen.getByRole("heading", { level: 1, name: "Recent closures" })).toBeInTheDocument();
     expect(screen.getByText(/The official record says if they have reopened/)).toBeInTheDocument();
     expect(screen.getByText("6 closures in the last 30 days.")).toBeInTheDocument();
@@ -26,14 +29,14 @@ describe("FeedView", () => {
     show("recent-closures");
     const rows = screen.getAllByRole("listitem");
     expect(rows).toHaveLength(bundle.feeds.recent_closures.length);
-    expect(within(rows[0]!).getByText("Closed Nov 23, 2026")).toBeInTheDocument();
+    expect(within(rows[0]!).getByText("Closed Dec 3, 2026")).toBeInTheDocument();
     expect(within(rows[0]!).getByText("Closed")).toBeInTheDocument();
-    expect(within(rows[2]!).getByText("Closed Nov 18, 2026")).toBeInTheDocument();
+    expect(within(rows[2]!).getByText("Closed Nov 30, 2026")).toBeInTheDocument();
   });
 
   it("shows where an improved place started", () => {
     show("biggest-improvements");
-    expect(screen.getByText("307 places moved up to an A or B in the last 12 months.")).toBeInTheDocument();
+    expect(screen.getByText("313 places moved up to an A or B in the last 12 months.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /^Lune Cafe\. .*Up from a D in Nov 2025\.$/ })).toHaveAttribute(
       "href",
       "/p/k5zax62c",
@@ -42,7 +45,7 @@ describe("FeedView", () => {
 
   it("dates the newest inspections", () => {
     show("recently-inspected");
-    expect(screen.getAllByText("Inspected Nov 23, 2026").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Inspected Dec 15, 2026").length).toBeGreaterThan(0);
     expect(screen.queryByText(/closures in the last 30 days/)).not.toBeInTheDocument();
   });
 

@@ -1,4 +1,5 @@
-import { AREA, AREA_KINDS, JURISDICTION_NAME, SEVERITY, areaLead, areaTitle, violationShare } from "@/lib/copy";
+import { AREA, AREA_KINDS, SEVERITY, areaLead, areaTitle, violationShare } from "@/lib/copy";
+import { countyNames } from "@/lib/jurisdiction";
 import { redPoints } from "@/lib/format";
 import type { AreaBundle } from "@/lib/lists";
 import type { AreaKind, Tier } from "@/lib/types";
@@ -19,6 +20,9 @@ export function AreaView({ bundle, now }: { bundle: AreaBundle; now?: Date }) {
   const { area, attribution } = bundle;
   const kind = AREA_KINDS[area.kind as keyof typeof AREA_KINDS] ?? null;
   const title = areaTitle(area.kind, area.name);
+  // A ZIP code can cross a county line. The average to compare with is from the first county,
+  // the one most of these places are in.
+  const county = area.jurisdictions[0]!.short_name;
 
   return (
     <article className={styles.page} data-map={area.has_boundary ? "area" : undefined}>
@@ -40,15 +44,18 @@ export function AreaView({ bundle, now }: { bundle: AreaBundle; now?: Date }) {
               )}
               {area.jurisdiction_avg_metric !== null && (
                 <div>
-                  <dt>{JURISDICTION_NAME}:</dt> <dd>{redPoints(area.jurisdiction_avg_metric)}</dd>
+                  <dt>{county}:</dt> <dd>{redPoints(area.jurisdiction_avg_metric)}</dd>
                 </div>
               )}
               <div>
                 <dt>{AREA.routine}</dt> <dd>{area.routine_inspections_24m.toLocaleString("en-US")}</dd>
               </div>
-              <div>
-                <dt>{AREA.closures}</dt> <dd>{area.closures_12m.toLocaleString("en-US")}</dd>
-              </div>
+              {/* Null when a county here doesn't publish closures, since a count would miss some */}
+              {area.closures_12m !== null && (
+                <div>
+                  <dt>{AREA.closures}</dt> <dd>{area.closures_12m.toLocaleString("en-US")}</dd>
+                </div>
+              )}
             </dl>
             <p className={place.muted}>{area.basis === "address" ? AREA.byAddress : AREA.byBoundary}</p>
           </Block>
@@ -89,7 +96,7 @@ export function AreaView({ bundle, now }: { bundle: AreaBundle; now?: Date }) {
         )}
       </div>
 
-      <ListFooter attribution={attribution} />
+      <ListFooter attribution={attribution} counties={countyNames(area.jurisdictions)} />
     </article>
   );
 }

@@ -38,7 +38,7 @@ describe("ShareView", () => {
   });
 
   it("puts a recent closure above everything", async () => {
-    await show("k5tbma56");
+    await show("kl6wogrg");
     const alert = screen.getByRole("alert");
     expect(within(alert).getByText("Closed by the health department recently.")).toBeInTheDocument();
     expect(alert.compareDocumentPosition(screen.getByRole("heading", { level: 1 }))).toBe(
