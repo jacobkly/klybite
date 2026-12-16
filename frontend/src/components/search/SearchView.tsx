@@ -28,6 +28,7 @@ import {
 } from "@/lib/filters";
 import { type Here, MAX_QUERY, SEARCH_LIMIT, cleanQuery, rankResults } from "@/lib/search";
 import type { AreaRef, PlaceSummary } from "@/lib/types";
+import { ExploreMenu } from "../ExploreMenu";
 import { FilterSheet } from "../filters/FilterSheet";
 import { CloseIcon, FilterIcon, LocateIcon, MapIcon, SearchIcon } from "../icons";
 import { PlaceRow } from "../place/PlaceRow";
@@ -236,7 +237,12 @@ export function SearchView(props: Props) {
           </p>
         )}
 
-        {!result && !failed && <p className={styles.intro}>{SEARCH.intro}</p>}
+        {!result && !failed && (
+          <div className={styles.start}>
+            <p className={styles.intro}>{SEARCH.intro}</p>
+            <ExploreMenu />
+          </div>
+        )}
 
         {result && (
           <>

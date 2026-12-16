@@ -1,0 +1,75 @@
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 5.75rem;
+  padding: var(--space-3) var(--space-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  font-size: var(--text-footnote);
+  font-weight: var(--weight-label);
+  line-height: var(--leading-tight);
+  text-align: center;
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
+.tile:hover {
+  border-color: var(--hairline-strong);
+  text-decoration: none;
+}
+
+.tile:active {
+  transform: scale(0.97);
+}
+
+.tile:focus-visible {
+  border-radius: var(--radius-lg);
+}
+
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+/* Over the home page's still picture. Never over the live map. */
+.menu[data-glass] .tile {
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+}
+
+/* The glass is the surface here, so the icon sits right on it */
+.menu[data-glass] .tileIcon {
+  height: 1.75rem;
+  background: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .menu[data-glass] .tile {
+    background: var(--glass-bg-solid);
+  }
+}
+
+/* The whole menu on one row */
+@media (min-width: 48rem) {
+  .menu {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

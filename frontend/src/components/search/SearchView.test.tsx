@@ -74,6 +74,11 @@ describe("SearchView", () => {
     expect(rows()).toHaveLength(results.length);
   });
 
+  it("drops the ways in once there are results", () => {
+    view();
+    expect(screen.queryByRole("navigation", { name: "Explore" })).not.toBeInTheDocument();
+  });
+
   it("says when nothing was found", () => {
     view({ initialQuery: "zzqx", initialResults: [], initialAreas: [] });
     expect(screen.getByText('Nothing found for "zzqx". Try a street or a ZIP code.')).toBeInTheDocument();
@@ -81,7 +86,9 @@ describe("SearchView", () => {
 
   it("explains itself before the first search", () => {
     view({ initialQuery: "", initialResults: null, initialAreas: [] });
-    expect(screen.getByText("Search by name, street or ZIP code.")).toBeInTheDocument();
+    expect(screen.getByText("Type a name, street or ZIP code, or start with one of these.")).toBeInTheDocument();
+    const explore = within(screen.getByRole("navigation", { name: "Explore" }));
+    expect(explore.getByRole("link", { name: "Recent closures" })).toHaveAttribute("href", "/discover/recent-closures");
     expect(screen.queryByRole("list", { name: "Places" })).not.toBeInTheDocument();
   });
 

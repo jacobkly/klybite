@@ -455,7 +455,7 @@ export const SEARCH = {
   placeholder: "Name, street or ZIP",
   clear: "Clear search",
   back: "Back",
-  intro: "Search by name, street or ZIP code.",
+  intro: "Type a name, street or ZIP code, or start with one of these.",
   places: "Places",
   areas: "Areas",
   useLocation: "Use my location",

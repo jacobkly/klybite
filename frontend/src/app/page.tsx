@@ -1,36 +1,12 @@
 import Link from "next/link";
-import type { ComponentType } from "react";
+import { ExploreMenu } from "@/components/ExploreMenu";
 import { PillNav } from "@/components/PillNav";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HomeSwitch } from "@/components/home/HomeSwitch";
 import { MapPlaceholder } from "@/components/map/MapShell";
-import {
-  BasketIcon,
-  BreadIcon,
-  ClockIcon,
-  ClosedIcon,
-  FilterIcon,
-  MapIcon,
-  SearchIcon,
-  SparkIcon,
-  UtensilsIcon,
-} from "@/components/icons";
-import { EXPLORE, HOME } from "@/lib/copy";
+import { FilterIcon, MapIcon, SearchIcon } from "@/components/icons";
+import { HOME } from "@/lib/copy";
 import styles from "./home.module.css";
-
-type Entry = { label: string; href: string; Icon: ComponentType<{ size?: number }> };
-
-/** Place types and feeds. There's no cuisine data, so there are no cuisines. */
-// Types open the map with that filter on. Food trucks have no map location and there's
-// no list by type yet, so they're found through search for now.
-const MENU: Entry[] = [
-  { label: EXPLORE.restaurants, href: "/map?type=restaurant", Icon: UtensilsIcon },
-  { label: EXPLORE.bakeries, href: "/map?type=bakery", Icon: BreadIcon },
-  { label: EXPLORE.markets, href: "/map?type=grocery&type=market", Icon: BasketIcon },
-  { label: EXPLORE.recentlyInspected, href: "/discover/recently-inspected", Icon: ClockIcon },
-  { label: EXPLORE.recentClosures, href: "/discover/recent-closures", Icon: ClosedIcon },
-  { label: EXPLORE.biggestImprovements, href: "/discover/biggest-improvements", Icon: SparkIcon },
-];
 
 /**
  * Search first, over a picture of the map. The picture is a still image, so the page
@@ -96,16 +72,7 @@ function PhoneHome() {
           </Link>
         </div>
 
-        <nav aria-label={HOME.explore} className={styles.menu}>
-          {MENU.map(({ label, href, Icon }) => (
-            <Link key={href} href={href} className={styles.tile}>
-              <span className={styles.tileIcon}>
-                <Icon size={22} />
-              </span>
-              {label}
-            </Link>
-          ))}
-        </nav>
+        <ExploreMenu glass />
       </main>
 
       <footer className={styles.foot}>
