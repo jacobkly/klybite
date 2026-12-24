@@ -60,14 +60,6 @@
   box-shadow: var(--shadow-lg);
 }
 
-/* Blurring a live map is slow on phones and tablets, so only desktops get it */
-@media (min-width: 64rem) {
-    .glass {
-      background: var(--surface);
-    }
-  }
-}
-
 .search {
   display: flex;
   flex: 1;

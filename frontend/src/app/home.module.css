@@ -89,11 +89,6 @@
   box-shadow: var(--shadow-lg);
 }
 
-  .glass {
-    background: var(--surface);
-  }
-}
-
 .searchRow {
   display: flex;
   gap: var(--space-2);
