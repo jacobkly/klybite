@@ -1,63 +1,59 @@
 import { METHODOLOGY_URL, REPO_URL } from "@/lib/config";
-import { ABOUT, TIER_NAMES, coversLine, howCountyRates, ownRating, ownRatingIntro } from "@/lib/copy";
+import { ABOUT, coversLine, howCountyRates, ownRating, ownRatingIntro, tierWords } from "@/lib/copy";
 import { formatDayIn } from "@/lib/format";
 import { countyNames, type AboutBundle } from "@/lib/jurisdiction";
-import type { Jurisdiction, Tier } from "@/lib/types";
+import type { Jurisdiction } from "@/lib/types";
 import { ExternalIcon } from "../icons";
-import { ListHeader } from "../lists/ListParts";
+import { ListHeader, Section } from "../lists/ListParts";
 import lists from "../lists/lists.module.css";
-import { Block } from "../place/Block";
-import place from "../place/place.module.css";
 import { TierBadge } from "../rating/TierBadge";
 import styles from "./about.module.css";
 import { ForgetMapsApp } from "./ForgetMapsApp";
+import { ForgetSearches } from "./ForgetSearches";
 
 const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /**
- * About (S10). How the rating works, each county's own rating, how strict each county is and
- * where the data comes from. The method part is static, so it still shows when the API is down.
+ * About (S10). What the letters mean, how they're worked out and what they can't say, then each
+ * county's own rating, how strict each county is and where the data comes from. The method part is static, so it still shows when the API is down.
  */
 export function AboutView({ bundle }: { bundle: AboutBundle }) {
   const { counties } = bundle;
   const covers = coversLine(countyNames(counties));
 
   return (
-    <article className={`${lists.page} ${lists.narrow}`}>
+    <article className={`${lists.page} ${styles.page}`}>
       <ListHeader title={ABOUT.title} lead={covers ? `${ABOUT.lead} ${covers}` : ABOUT.lead} note={ABOUT.notOfficial} />
 
-      <Block title={ABOUT.how.title}>
-        {ABOUT.how.lines.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-        <table className={styles.cutoffs} aria-label={ABOUT.how.tableLabel}>
-          <thead>
+      <Section title={ABOUT.letters.title}>
+        <table className={styles.letters} aria-label={ABOUT.letters.tableLabel}>
+          <thead className="visually-hidden">
             <tr>
-              <th scope="col">{ABOUT.how.ratingHead}</th>
-              <th scope="col">{ABOUT.how.pointsHead}</th>
+              <th scope="col">{ABOUT.letters.ratingHead}</th>
+              <th scope="col">{ABOUT.letters.wordsHead}</th>
+              <th scope="col">{ABOUT.letters.pointsHead}</th>
             </tr>
           </thead>
           <tbody>
-            {ABOUT.how.cutoffs.map(({ tier, points }) => (
+            {ABOUT.letters.cutoffs.map(({ tier, points }) => (
               <tr key={tier}>
                 <th scope="row">
-                  <span className={styles.tier}>
-                    <TierBadge tier={tier as Tier} size="row" />
-                    {TIER_NAMES[tier as Tier]}
-                  </span>
+                  <TierBadge tier={tier} size="hero" />
                 </th>
-                <td className="num">{points}</td>
+                <td className={styles.words}>{tierWords(tier)}</td>
+                <td className={styles.points}>
+                  <span className="num">{points}</span> <span aria-hidden="true">red points</span>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
-        <h3 className={styles.subTitle}>{ABOUT.how.rulesTitle}</h3>
-        <ul className={styles.bullets}>
-          {ABOUT.how.rules.map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ul>
-        <p className={place.muted}>
+      </Section>
+
+      <Section title={ABOUT.how.title}>
+        <p className={styles.lead}>{ABOUT.how.lead}</p>
+        <Parts parts={[...ABOUT.how.parts, ...ABOUT.how.rules]} />
+        <p className={lists.muted}>
           {bundle.methodVersion && (
             <>
               {ABOUT.how.method}: <code>{bundle.methodVersion}</code>.{" "}
@@ -68,7 +64,11 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
             <ExternalIcon size={14} />
           </a>
         </p>
-      </Block>
+      </Section>
+
+      <Section title={ABOUT.limits.title} look="panel">
+        <Parts parts={ABOUT.limits.parts} />
+      </Section>
 
       {counties.length > 0 ? (
         <>
@@ -80,16 +80,18 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
           <Sources counties={counties} />
         </>
       ) : (
-        <Block title={ABOUT.sources.title}>
-          <p className={place.muted}>{ABOUT.sources.failed}</p>
-        </Block>
+        <Section title={ABOUT.sources.title}>
+          <p className={lists.muted}>{ABOUT.sources.failed}</p>
+        </Section>
       )}
 
-      <Block title={ABOUT.device.title}>
+      <Section title={ABOUT.device.title}>
+        <p>{ABOUT.device.location}</p>
+        <ForgetSearches />
         <ForgetMapsApp />
-      </Block>
+      </Section>
 
-      <Block title={ABOUT.open.title}>
+      <Section title={ABOUT.open.title}>
         <p>{ABOUT.open.body}</p>
         <p>
           <a href={REPO_URL} {...NEW_TAB} className={lists.external}>
@@ -97,8 +99,22 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
             <ExternalIcon size={14} />
           </a>
         </p>
-      </Block>
+      </Section>
     </article>
+  );
+}
+
+/** Short points, each with its own small title, side by side when there's room. */
+function Parts({ parts }: { parts: readonly { title: string; body: string }[] }) {
+  return (
+    <div className={styles.parts}>
+      {parts.map(({ title, body }) => (
+        <div key={title}>
+          <h3 className={styles.partTitle}>{title}</h3>
+          <p>{body}</p>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -110,7 +126,7 @@ function OfficialRating({
   system: NonNullable<Jurisdiction["rating_system"]>;
 }) {
   return (
-    <Block title={ownRating(county)}>
+    <Section title={ownRating(county)}>
       <p>{ownRatingIntro(county)}</p>
       <dl className={styles.labels}>
         {system.labels.map((l) => (
@@ -128,51 +144,62 @@ function OfficialRating({
           </a>
         </p>
       )}
-    </Block>
+    </Section>
   );
 }
 
+const oneDecimal = (n: number | null) => (n === null ? null : n.toFixed(1));
+
+const STRICTNESS: [string, (s: Jurisdiction["strictness"]) => string | null][] = [
+  [ABOUT.strictness.inspections, (s) => s.routine_inspections.toLocaleString("en-US")],
+  [ABOUT.strictness.violations, (s) => oneDecimal(s.avg_violations)],
+  [ABOUT.strictness.critical, (s) => oneDecimal(s.avg_critical_violations)],
+  [ABOUT.strictness.red, (s) => oneDecimal(s.avg_red_points)],
+  [ABOUT.strictness.zeroRed, (s) => (s.share_zero_red === null ? null : `${Math.round(s.share_zero_red * 100)}%`)],
+];
+
+/** The counties side by side, so the difference is easy to see. */
 function Strictness({ counties }: { counties: Jurisdiction[] }) {
-  return (
-    <Block title={ABOUT.strictness.title}>
-      <p className={place.muted}>{ABOUT.strictness.intro}</p>
-      {counties.map((j) => (
-        <section key={j.slug} aria-label={j.short_name}>
-          <h3 className={styles.subTitle}>{j.short_name}</h3>
-          <StrictnessFacts strictness={j.strictness} />
-        </section>
-      ))}
-    </Block>
+  const rows = STRICTNESS.map(([label, value]) => ({ label, values: counties.map((j) => value(j.strictness)) })).filter(
+    (row) => row.values.some((v) => v !== null),
   );
-}
-
-function StrictnessFacts({ strictness: s }: { strictness: Jurisdiction["strictness"] }) {
-  const oneDecimal = (n: number | null) => (n === null ? null : n.toFixed(1));
-  const facts: [string, string | null][] = [
-    [ABOUT.strictness.inspections, s.routine_inspections.toLocaleString("en-US")],
-    [ABOUT.strictness.violations, oneDecimal(s.avg_violations)],
-    [ABOUT.strictness.critical, oneDecimal(s.avg_critical_violations)],
-    [ABOUT.strictness.red, oneDecimal(s.avg_red_points)],
-    [ABOUT.strictness.zeroRed, s.share_zero_red === null ? null : `${Math.round(s.share_zero_red * 100)}%`],
-  ];
   return (
-    <dl className={styles.facts}>
-      {facts
-        .filter((f): f is [string, string] => f[1] !== null)
-        .map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd className="num">{value}</dd>
-          </div>
-        ))}
-    </dl>
+    <Section title={ABOUT.strictness.title}>
+      <p className={lists.muted}>{ABOUT.strictness.intro}</p>
+      <table className={styles.compare} aria-label={ABOUT.strictness.title}>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span className="visually-hidden">{ABOUT.strictness.factHead}</span>
+            </th>
+            {counties.map((j) => (
+              <th key={j.slug} scope="col">
+                {j.short_name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ label, values }) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {values.map((v, i) => (
+                <td key={counties[i]!.slug} className="num">
+                  {v ?? ABOUT.strictness.unknown}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Section>
   );
 }
 
 function Sources({ counties }: { counties: Jurisdiction[] }) {
   const sources = counties.flatMap((j) => j.sources.map((s) => ({ ...s, timezone: j.timezone })));
   return (
-    <Block title={ABOUT.sources.title}>
+    <Section title={ABOUT.sources.title}>
       <p>{ABOUT.sources.intro}</p>
       <ul className={styles.sources}>
         {sources.map((s) => {
@@ -207,6 +234,6 @@ function Sources({ counties }: { counties: Jurisdiction[] }) {
           );
         })}
       </ul>
-    </Block>
+    </Section>
   );
 }

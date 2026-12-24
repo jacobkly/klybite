@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { type Facts, MAP_DIMS, NO_FILTERS, SEARCH_DIMS } from "@/lib/filters";
 import { FilterSheet } from "./FilterSheet";
 
@@ -100,6 +100,14 @@ describe("FilterSheet", () => {
     fireEvent.click(option(/Klybite A/));
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onClose).toHaveBeenCalled();
+    expect(onApply).not.toHaveBeenCalled();
+  });
+
+  it("closes on Escape, and holds focus while it's open", async () => {
+    const { onApply, onClose, dialog } = setup();
+    await waitFor(() => expect(dialog).toContainElement(document.activeElement as HTMLElement));
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledOnce();
     expect(onApply).not.toHaveBeenCalled();
   });
 

@@ -92,8 +92,8 @@ export default async function HomePage() {
           </div>
           <Letters counts={counts} />
           <ul className={styles.rules}>
-            {ABOUT.how.rules.map((rule) => (
-              <li key={rule}>{rule}</li>
+            {ABOUT.how.rules.map(({ title, body }) => (
+              <li key={title}>{body}</li>
             ))}
           </ul>
           <Link href="/about" className={styles.more}>
@@ -191,7 +191,7 @@ function MapPicture({ pins }: { pins: HomeData["picture"] }) {
 }
 
 const LETTERS: { tier: Tier; rule: string }[] = [
-  ...ABOUT.how.cutoffs.map(({ tier, points }) => ({ tier, rule: redPoints(points) })),
+  ...ABOUT.letters.cutoffs.map(({ tier, points }) => ({ tier, rule: redPoints(points) })),
   { tier: "NEW", rule: HOME.newRule },
 ];
 

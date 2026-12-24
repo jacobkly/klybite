@@ -1,8 +1,9 @@
 import { LOADING } from "@/lib/copy";
 import lists from "./lists/lists.module.css";
+import search from "./search/SearchView.module.css";
 import styles from "./PageSkeleton.module.css";
 
-export type SkeletonVariant = "place" | "list" | "narrow" | "feeds" | "search";
+export type SkeletonVariant = "place" | "list" | "narrow" | "text" | "feeds" | "search";
 
 /** Which list page a map sits on. Chains get one on tablets too. */
 export type ListMapKind = "chain" | "area" | "feed";
@@ -34,7 +35,7 @@ function Header() {
   );
 }
 
-function Body({ variant }: { variant: SkeletonVariant }) {
+function Body({ variant, map }: { variant: SkeletonVariant; map?: ListMapKind }) {
   switch (variant) {
     case "place":
       return (
@@ -57,10 +58,11 @@ function Body({ variant }: { variant: SkeletonVariant }) {
     case "list":
       return (
         <>
-          <div className={lists.main}>
+          {/* A chain's best and lowest rated places come before the long list */}
+          <div className={map === "chain" ? lists.side : lists.main}>
             <Rows />
           </div>
-          <div className={lists.side}>
+          <div className={map === "chain" ? lists.main : lists.side}>
             <Shape shape="block" />
           </div>
         </>
@@ -74,6 +76,13 @@ function Body({ variant }: { variant: SkeletonVariant }) {
               <Rows count={4} />
             </div>
           ))}
+        </div>
+      );
+    case "text":
+      return (
+        <div className={lists.main}>
+          <Shape shape="block" />
+          <Shape shape="block" />
         </div>
       );
     default:
@@ -91,8 +100,8 @@ function Body({ variant }: { variant: SkeletonVariant }) {
  * beside a list, the same way the page does.
  */
 export function PageSkeleton({ variant, map }: { variant: SkeletonVariant; map?: ListMapKind }) {
-  const outer =
-    variant === "search" ? styles.searchPage : `${lists.page} ${variant === "narrow" ? lists.narrow : ""}`;
+  const outer = variant === "search" ? search.page : `${lists.page} ${variant === "narrow" ? lists.narrow : ""}`;
+  const single = variant === "feeds" || variant === "narrow" || variant === "text";
 
   return (
     <div className={outer} aria-busy="true" data-variant={variant} data-map={map}>
@@ -101,14 +110,15 @@ export function PageSkeleton({ variant, map }: { variant: SkeletonVariant; map?:
       </p>
       <div aria-hidden="true" className={styles.shapes}>
         {variant === "search" ? (
-          <>
+          <div className={`${search.column} ${styles.searchColumn}`}>
+            <Shape shape="title" width="60%" />
             <Shape shape="search" />
             <Rows />
-          </>
+          </div>
         ) : (
-          <div className={`${lists.layout} ${variant === "feeds" || variant === "narrow" ? lists.single : ""}`}>
+          <div className={`${lists.layout} ${single ? lists.single : ""}`}>
             <Header />
-            <Body variant={variant} />
+            <Body variant={variant} map={map} />
             {map && <div data-shape="map" className={lists.map} />}
           </div>
         )}

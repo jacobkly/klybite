@@ -14,12 +14,13 @@ async function show(id: string) {
 }
 
 describe("ShareView", () => {
-  it("shows the badge, the official line and when it was last inspected", async () => {
+  it("shows the sign, the official result and when it was last inspected", async () => {
     await show("k7gvt5uz");
     expect(screen.getByRole("heading", { level: 1, name: "Tan Dinh Deli" })).toBeInTheDocument();
     expect(screen.getByText("Restaurant · Seattle")).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Klybite A" })).toBeInTheDocument();
-    expect(screen.getByText("Officially Excellent · King County")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Klybite A, on a scale from A to D" })).toBeInTheDocument();
+    expect(screen.getByText("Officially Excellent")).toBeInTheDocument();
+    expect(screen.getByText("King County's own result")).toBeInTheDocument();
     expect(screen.getByText("Last inspected Nov 18, 2026")).toBeInTheDocument();
   });
 
@@ -57,12 +58,12 @@ describe("ShareView", () => {
     render(<ShareView place={{ ...s.place, status: "unknown" }} attribution={s.attribution} now={NOW} />);
     expect(screen.getByRole("status")).toHaveTextContent("King County no longer lists this place.");
     expect(screen.queryByRole("link", { name: /Directions/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Klybite A" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Klybite A, on a scale from A to D" })).toBeInTheDocument();
   });
 
   it("says what NEW means and never shows a letter for it", async () => {
     await show("ken2x35y");
     expect(screen.getByRole("img", { name: "Not enough recent inspections" })).toBeInTheDocument();
-    expect(screen.queryByRole("img", { name: /^Klybite [A-D]$/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /^Klybite [A-D]/ })).not.toBeInTheDocument();
   });
 });

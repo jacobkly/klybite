@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapIcon, SearchIcon } from "./icons";
+import { MapIcon } from "./icons";
 import styles from "./NotFoundView.module.css";
 
 /** A calm dead end that points somewhere useful. */
@@ -13,13 +13,12 @@ export function NotFoundView({ title, body }: { title: string; body: string }) {
           type="search"
           name="q"
           aria-label="Search places"
-          placeholder="Name or address"
+          placeholder="Name, street or ZIP"
           className={styles.input}
           autoComplete="off"
         />
         <button type="submit" className={styles.submit}>
-          <SearchIcon />
-          <span>Search</span>
+          Search
         </button>
       </form>
       <Link href="/map" className={styles.map}>

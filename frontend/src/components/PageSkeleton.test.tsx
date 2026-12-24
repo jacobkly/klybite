@@ -28,9 +28,10 @@ describe("PageSkeleton", () => {
     expect(shapes("list").querySelector("[data-shape=map]")).toBeNull();
   });
 
-  it("draws the search bar above the rows", () => {
+  it("draws the title and the search bar above the rows", () => {
     const el = shapes("search");
-    expect(el.firstElementChild).toHaveAttribute("data-shape", "search");
+    const order = [...el.querySelectorAll("[data-shape]")].map((s) => s.getAttribute("data-shape"));
+    expect(order.slice(0, 3)).toEqual(["title", "search", "row"]);
     expect(el.querySelectorAll("[data-shape=row]")).toHaveLength(6);
   });
 });

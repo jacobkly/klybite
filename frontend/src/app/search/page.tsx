@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SearchView } from "@/components/search/SearchView";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api-server";
-import { COVERAGE, SEARCH, attributionLine } from "@/lib/copy";
+import { COVERAGE, attributionLine } from "@/lib/copy";
 import { SEARCH_DIMS, parseFilters } from "@/lib/filters";
 import { countyNames, lastUpdated, loadCounties, officialLabels } from "@/lib/jurisdiction";
 import { cleanQuery } from "@/lib/search";
@@ -44,7 +44,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     <>
       <SiteHeader current="search" />
       <main id="main">
-        <h1 className="visually-hidden">{SEARCH.title}</h1>
         <SearchView
           // A new search from the header or the home page starts fresh
           key={q}

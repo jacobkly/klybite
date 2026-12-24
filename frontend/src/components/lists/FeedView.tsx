@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { FEEDS } from "@/lib/copy";
-import { FEED_SLUGS, feedCount, feedItems, feedNote, type FeedSlug, type FeedsBundle } from "@/lib/lists";
-import place from "../place/place.module.css";
-import { ListFooter, ListHeader, Rows } from "./ListParts";
+import { feedCount, feedItems, type FeedSlug, type FeedsBundle } from "@/lib/lists";
+import { FEED_ORDER, FeedRows, ListFooter, ListHeader } from "./ListParts";
 import { FeedMap } from "./ListMaps";
 import styles from "./lists.module.css";
 
@@ -19,7 +18,7 @@ export function FeedView({ bundle, slug, now }: { bundle: FeedsBundle; slug: Fee
 
         <div className={styles.main}>
           <nav aria-label={FEEDS.navLabel} className={styles.tabs}>
-            {FEED_SLUGS.map((s) => (
+            {FEED_ORDER.map((s) => (
               <Link
                 key={s}
                 href={`/discover/${s}`}
@@ -31,12 +30,16 @@ export function FeedView({ bundle, slug, now }: { bundle: FeedsBundle; slug: Fee
             ))}
           </nav>
 
-          <section className={styles.list} aria-label={FEEDS[slug].title}>
+          <section
+            className={styles.section}
+            data-look={slug === "recent-closures" ? "black" : undefined}
+            aria-label={FEEDS[slug].title}
+          >
             {count && <p className={styles.count}>{count}</p>}
             {items.length > 0 ? (
-              <Rows places={items} now={now} extra={(p) => feedNote(slug, p)} />
+              <FeedRows slug={slug} items={items} now={now} />
             ) : (
-              <p className={place.muted}>{FEEDS.empty}</p>
+              <p className={styles.muted}>{FEEDS.empty}</p>
             )}
           </section>
         </div>
