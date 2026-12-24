@@ -64,6 +64,7 @@
   --text-section: 1.5rem; /* 24 */
   --text-page: 2rem; /* 32 */
   --text-name: 2.25rem; /* 36 */
+  --text-name-max: 4rem; /* 64, a short place name with room to spare */
   --text-hero: 2.875rem; /* 46 */
   --weight-body: 400;
   --weight-label: 500;

@@ -16,7 +16,6 @@ export type Trend = Schemas["Trend"];
 export type LocalContext = Schemas["LocalContext"];
 export type ChainBrief = Schemas["ChainBrief"];
 export type Links = Schemas["Links"];
-export type Similar = Schemas["Similar"];
 
 export type Pins = Schemas["Pins"];
 export type Feeds = Schemas["Feeds"];
@@ -38,7 +37,6 @@ export type SummaryEnvelope = Schemas["SummaryEnvelope"];
 export type SummaryListEnvelope = Schemas["SummaryListEnvelope"];
 export type SearchEnvelope = Schemas["SearchEnvelope"];
 export type InspectionPage = Schemas["InspectionPage"];
-export type SimilarEnvelope = Schemas["SimilarEnvelope"];
 export type AreaEnvelope = Schemas["AreaEnvelope"];
 export type AreaRefListEnvelope = Schemas["AreaRefListEnvelope"];
 export type FeedsEnvelope = Schemas["FeedsEnvelope"];

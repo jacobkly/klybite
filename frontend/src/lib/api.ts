@@ -18,7 +18,6 @@ import type {
   Pins,
   Problem,
   SearchEnvelope,
-  SimilarEnvelope,
   Status,
   SummaryEnvelope,
   SummaryListEnvelope,
@@ -137,8 +136,6 @@ export function createApi(transport: Transport) {
       get<InspectionPage>(`/places/${seg(id)}/inspections`, { limit, cursor }),
     nearby: (id: string, p: { limit?: number; type?: string } = {}) =>
       get<SummaryListEnvelope>(`/places/${seg(id)}/nearby`, p),
-    similar: (id: string, limit?: number) =>
-      get<SimilarEnvelope>(`/places/${seg(id)}/similar`, { limit }),
 
     area: (kind: AreaKind, key: string) => get<AreaEnvelope>(`/areas/${kind}/${seg(key)}`),
     areaBoundary: (kind: AreaKind, key: string) =>

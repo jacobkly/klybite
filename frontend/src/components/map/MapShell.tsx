@@ -6,7 +6,7 @@ import styles from "./MapShell.module.css";
 
 /**
  * The page around the live map: the site header, a heading for screen readers, and the
- * stale data banner, which names the counties in `stale`. Used by `/map` and by the desktop home.
+ * stale data banner, which names the counties in `stale`.
  */
 export function MapShell({ title, stale, children }: { title: string; stale: string[]; children: ReactNode }) {
   return (
@@ -24,9 +24,4 @@ export function MapShell({ title, stale, children }: { title: string; stale: str
       </main>
     </div>
   );
-}
-
-/** The map's spot on the page while its code loads. */
-export function MapPlaceholder() {
-  return <div className={styles.placeholder} />;
 }

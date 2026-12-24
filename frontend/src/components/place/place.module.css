@@ -162,7 +162,7 @@
   }
 
   .name {
-    font-size: clamp(2.25rem, (100cqi - 39.5rem) * 0.16, 4rem);
+    font-size: clamp(2.25rem, (100cqi - 39.5rem) * 0.16, var(--text-name-max));
   }
 
   .sign {

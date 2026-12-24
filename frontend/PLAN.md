@@ -33,6 +33,8 @@ The brief left four things to "decide by seeing the directions". Without mockups
 
 ## Build order
 
+The first build. The window sign redesign (December 2026) replaced parts of F8, F9 and F12: home is the shop window at every width, the live map is `/map`, and search has its own map. The design brief's decisions log has the details.
+
 Each task is a vertical slice with tests and its own commit.
 
 | # | Task | Done when |
@@ -54,12 +56,12 @@ Each task is a vertical slice with tests and its own commit.
 
 | Screen | Route | Endpoints |
 | --- | --- | --- |
-| S1 Home (phone, tablet) | `/` | none, it's static |
+| S1 Home | `/` at every width | `/feeds`, `/jurisdictions`, `/pins` |
 | S1 Map | `/map` | `/pins`, `/jurisdictions` |
 | S2 Pin preview | inside `/map`. The phone sheet's full stop is `/p/{id}` | `/places/{id}/summary` (desktop card), `/places/{id}` (phone sheet) |
 | S3 Search | `/search?q=` plus the filter params. The map's search bar sends you here | `/search` (50 results, no paging), `/areas?q=` |
 | S4 Filters | a sheet on `/search` and `/map`. `filters=open` opens it on load | none, see below |
-| S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/similar` |
+| S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/areas/zip/{zip}` |
 | S6 Inspection | inline on S5 | from S5 |
 | S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` (the map asks for up to 500 at once) |
 | S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}`, plus its boundary and `/pins` for the map |
@@ -118,9 +120,9 @@ Chain, area and feed pages show a map next to the list from 64rem up. Chains als
 - Up to 40 places are letter badges. More than that are dots until you zoom in. They cluster past 400 places, or past 40 on a narrow map (`pinDetail` in `layers.ts`).
 - MapLibre's stylesheet can load after ours in a production build. Any rule that overrides it needs a stronger selector, like `.frame .map`, so check map styling in `npm run build`, not only in dev.
 
-## Home map pictures
+## Home map picture
 
-`public/home-map-portrait.webp` (780×1688) and `public/home-map-landscape.webp` (1600×1000) are stills of the quiet basemap over downtown Seattle, WebP at 0.8. No pins, so they never go stale. To redo them, render `quietStyle()` in a throwaway page with `canvasContextAttributes: { preserveDrawingBuffer: true }` and `pixelRatio` 2 (portrait, 390×844) or 1.25 (landscape, 1280×800), then save the canvas with `toBlob("image/webp", 0.8)`. Credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever they show.
+`public/home-map-landscape.webp` (1600×1000) is a still of the quiet basemap over downtown Seattle, WebP at 0.8. The page draws real letters on top from `/pins`, placed by the numbers in `src/components/home/home-data.ts`. The picture has no pins of its own, so it never goes stale. To redo it, render `quietStyle()` in a throwaway page with `canvasContextAttributes: { preserveDrawingBuffer: true }` and `pixelRatio` 1.25 at 1280×800, then save the canvas with `toBlob("image/webp", 0.8)`. Credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever it shows.
 
 ## Progress
 

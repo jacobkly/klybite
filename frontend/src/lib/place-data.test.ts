@@ -9,13 +9,12 @@ describe("loadPlace", () => {
     expect(await loadPlace(api, "notaplace")).toBeNull();
   });
 
-  it("loads the place with its first page of inspections, nearby, similar and area", async () => {
+  it("loads the place with its first page of inspections, nearby and area", async () => {
     const b = await loadPlace(api, "k7gvt5uz");
     expect(b?.place.display_name).toBe("Tan Dinh Deli");
     expect(b?.inspections.data).toHaveLength(20);
     expect(b?.inspections.next_cursor).toBeTruthy();
     expect(b?.nearby).toHaveLength(5);
-    expect(b?.similar?.same_type_nearby.length).toBeGreaterThan(0);
     expect(b?.attribution).toMatch(/King County/);
   });
 
@@ -39,7 +38,7 @@ describe("loadPlace", () => {
     expect(b?.closedOn).toBe("2026-12-02");
   });
 
-  it("skips nearby and similar for a place with no location", async () => {
+  it("skips nearby for a place with no location", async () => {
     let calls: string[] = [];
     const spy: Transport = (path) => {
       calls.push(path);
@@ -48,8 +47,7 @@ describe("loadPlace", () => {
     calls = [];
     const b = await loadPlace(createApi(spy), "kz5ryqnp");
     expect(b?.nearby).toEqual([]);
-    expect(b?.similar).toBeNull();
-    expect(calls.some((c) => c.includes("/nearby") || c.includes("/similar"))).toBe(false);
+    expect(calls.some((c) => c.includes("/nearby"))).toBe(false);
   });
 });
 

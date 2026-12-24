@@ -1,6 +1,6 @@
 import { ApiError, type Api } from "./api";
 import { closureDate } from "./place";
-import type { AreaStats, InspectionPage, Place, PlaceSummary, Similar } from "./types";
+import type { AreaStats, InspectionPage, Place, PlaceSummary } from "./types";
 
 /** Everything the place page shows, loaded in one go. */
 export type PlaceBundle = {
@@ -8,7 +8,6 @@ export type PlaceBundle = {
   attribution: string;
   inspections: InspectionPage;
   nearby: PlaceSummary[];
-  similar: Similar | null;
   area: AreaStats | null;
   closedOn: string | null;
 };
@@ -32,10 +31,9 @@ export async function loadPlace(api: Api, id: string): Promise<PlaceBundle | nul
   }
 
   const located = place.location !== null;
-  const [inspections, nearby, similar, area] = await Promise.allSettled([
+  const [inspections, nearby, area] = await Promise.allSettled([
     api.placeInspections(place.id),
     located ? api.nearby(place.id, { limit: 5 }) : Promise.resolve(null),
-    located ? api.similar(place.id) : Promise.resolve(null),
     place.area.zip ? api.area("zip", place.area.zip) : Promise.resolve(null),
   ]);
 
@@ -45,7 +43,6 @@ export async function loadPlace(api: Api, id: string): Promise<PlaceBundle | nul
     attribution,
     inspections: page,
     nearby: settled(nearby)?.data ?? [],
-    similar: settled(similar)?.data ?? null,
     area: settled(area)?.data ?? null,
     closedOn: closureDate(page.data),
   };
