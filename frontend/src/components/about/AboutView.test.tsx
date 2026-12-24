@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MAPS_APP_KEY } from "@/lib/directions";
 import { loadedCounties, type AboutBundle } from "@/lib/jurisdiction";
 import type { Jurisdiction, JurisdictionList } from "@/lib/types";
+import { RECENT_KEY, rememberSearch } from "../search/recent-searches";
 import { AboutView } from "./AboutView";
 
 const list = jurisdictionsSample as unknown as JurisdictionList;
@@ -22,21 +23,37 @@ describe("AboutView", () => {
     expect(screen.getByText(/isn't a health department/)).toBeInTheDocument();
   });
 
-  it("explains the rating with its cutoffs and links to the full method", () => {
+  it("leads with what each letter means", () => {
     show();
-    const how = screen.getByRole("region", { name: "How the Klybite rating works" });
-    const table = within(how).getByRole("table", { name: "Klybite rating by average red points" });
+    const letters = screen.getByRole("region", { name: "What the letters mean" });
+    const table = within(letters).getByRole("table", { name: "Klybite rating by average red points" });
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(5);
-    expect(within(rows[1]!).getByText("Klybite A")).toBeInTheDocument();
+    expect(within(rows[1]!).getByRole("img", { name: "Klybite A" })).toBeInTheDocument();
     expect(within(rows[1]!).getByText("0 to 5")).toBeInTheDocument();
+    expect(within(rows[1]!).getByText("Few problems lately")).toBeInTheDocument();
     expect(within(rows[4]!).getByText("Over 35")).toBeInTheDocument();
+  });
+
+  it("explains how a letter is worked out and links to the full method", () => {
+    show();
+    const how = screen.getByRole("region", { name: "How the Klybite rating works" });
+    expect(within(how).getByText(/newest 4\..*rated on 2\..*we use 3\./)).toBeInTheDocument();
+    expect(within(how).getByText(/can't rate above a C/)).toBeInTheDocument();
+    expect(within(how).getByText(/fewer than 2 routine inspections/)).toBeInTheDocument();
     expect(within(how).getByText(/closed in the last 90 days gets a D/)).toBeInTheDocument();
     expect(within(how).getByText("kly-wa-v1")).toBeInTheDocument();
     expect(within(how).getByRole("link", { name: /Read the full method/ })).toHaveAttribute(
       "href",
       "https://github.com/jacobkly/klybite/blob/main/documentation/methodology.md",
     );
+  });
+
+  it("says what a letter can't tell you", () => {
+    show();
+    const limits = screen.getByRole("region", { name: "What a letter can't tell you" });
+    expect(within(limits).getByText(/compare places within one county/)).toBeInTheDocument();
+    expect(within(limits).getByText(/the official record is the one that counts/)).toBeInTheDocument();
   });
 
   it("shows King County's own labels exactly as published", () => {
@@ -57,9 +74,10 @@ describe("AboutView", () => {
 
   it("shows how strict each county is", () => {
     show();
-    const strict = screen.getByRole("region", { name: "How each county inspects" });
+    const table = screen.getByRole("table", { name: "How each county inspects" });
+    const counties = within(table).getAllByRole("columnheader").map((c) => c.textContent);
     const fact = (county: string, label: string) =>
-      within(within(strict).getByRole("region", { name: county })).getByText(label).nextElementSibling?.textContent;
+      within(table).getByRole("rowheader", { name: label }).parentElement!.children[counties.indexOf(county)]!.textContent;
     expect(fact("King County", "Routine inspections")).toBe("31,081");
     expect(fact("King County", "Red points per inspection")).toBe("4.8");
     expect(fact("King County", "Inspections with no red points")).toBe("70%");
@@ -110,6 +128,15 @@ describe("AboutView", () => {
     expect(window.localStorage.getItem(MAPS_APP_KEY)).toBeNull();
     expect(within(device).getByText(/Klybite will ask which maps app to use next time/)).toBeInTheDocument();
     expect(within(device).queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("clears the searches saved on this device", () => {
+    rememberSearch("pho");
+    show();
+    const device = screen.getByRole("region", { name: "On this device" });
+    fireEvent.click(within(device).getByRole("button", { name: "Clear recent searches" }));
+    expect(window.localStorage.getItem(RECENT_KEY)).toBeNull();
+    expect(within(device).getByText("Klybite hasn't saved any searches on this device.")).toBeInTheDocument();
   });
 
   it("has nothing to forget when no app is saved", () => {

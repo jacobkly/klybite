@@ -347,15 +347,11 @@ export const ABOUT = {
   lead: `A free, open food safety rating for places in ${COVERAGE}, built from the health departments' own inspection records.`,
   notOfficial:
     "Klybite isn't a health department. When a county gives a place its own rating, we show it next to ours. Every place links to the official record.",
-  how: {
-    title: "How the Klybite rating works",
-    lines: [
-      "Klybite looks at a place's routine inspections from the last 2 years. Follow-ups and complaint visits don't count toward the rating.",
-      "It averages the red points from the newest few. Red points come from critical violations, the ones most likely to make someone sick. Blue points show on the place page but don't change the rating.",
-      `Kitchens that cook from scratch are rated on their last 4 routine inspections. Simpler places are rated on their last 2.`,
-    ],
+  letters: {
+    title: "What the letters mean",
     tableLabel: "Klybite rating by average red points",
     ratingHead: "Rating",
+    wordsHead: "In short",
     pointsHead: "Average red points",
     cutoffs: [
       { tier: "A", points: "0 to 5" },
@@ -363,18 +359,61 @@ export const ABOUT = {
       { tier: "C", points: "Over 15, up to 35" },
       { tier: "D", points: "Over 35" },
     ],
-    rulesTitle: "A few rules on top",
-    rules: [
-      "A place the health department closed in the last 90 days gets a D. Not every county publishes closures.",
-      "A place that needed 2 or more follow-up inspections within 90 days can't rate above a C.",
-      "A place with fewer than 2 routine inspections in the last 2 years gets no Klybite rating yet. That doesn't mean the place is new.",
+  },
+  how: {
+    title: "How the Klybite rating works",
+    lead: "Take a place's newest routine inspections, average the red points, and that's the letter.",
+    parts: [
+      {
+        title: "Red points",
+        body: "Inspectors give red points for the problems most likely to make someone sick. Fewer is better. Blue points are for smaller problems. They show on each place's page but don't change the letter.",
+      },
+      {
+        title: "Only the last 2 years",
+        body: "Routine inspections from the last 2 years count. Follow-ups and complaint visits don't go into the average.",
+      },
+      {
+        title: "The newest few",
+        body: "High risk kitchens, like ones that cook from scratch, are rated on their newest 4. Simpler places are rated on 2. If the county doesn't say which it is, we use 3.",
+      },
+      {
+        title: "Closed lately means a D",
+        body: "A place the health department closed in the last 90 days gets a D. Not every county publishes closures.",
+      },
+      {
+        title: "Repeat follow-ups stop at a C",
+        body: "A place that needed 2 or more follow-up inspections within 90 days can't rate above a C.",
+      },
+      {
+        title: "Too few to say",
+        body: "With fewer than 2 routine inspections in the last 2 years, a place gets no letter yet. That doesn't mean the place is new.",
+      },
     ],
     method: "Rating method",
     more: "Read the full method",
   },
+  limits: {
+    title: "What a letter can't tell you",
+    parts: [
+      {
+        title: "How it is today",
+        body: "A letter sums up past inspections. It can't say what a kitchen is like right now.",
+      },
+      {
+        title: "How two counties compare",
+        body: "Some counties look harder than others, so compare places within one county.",
+      },
+      {
+        title: "The official result",
+        body: "That comes from the health department. We show it next to our letter when the county publishes one, and the official record is the one that counts.",
+      },
+    ],
+  },
   strictness: {
     title: "How each county inspects",
-    intro: "Across routine inspections in the last 2 years. Some counties look harder than others, so compare places within one county.",
+    intro: "Across routine inspections in the last 2 years.",
+    factHead: "Measure",
+    unknown: "Not known",
     inspections: "Routine inspections",
     violations: "Violations per inspection",
     critical: "Critical violations per inspection",
@@ -394,6 +433,9 @@ export const ABOUT = {
     none: "Klybite hasn't saved a maps app on this device.",
     forget: "Forget my maps app",
     forgotten: "Done. Klybite will ask which maps app to use next time.",
+    searches: "Your last few searches are saved on this device so you can run them again.",
+    noSearches: "Klybite hasn't saved any searches on this device.",
+    location: "If you share your location, it stays on this device.",
   },
   open: {
     title: "Free and open",
