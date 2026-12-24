@@ -1,85 +1,92 @@
+/* Every visit is its own soft panel, so a long record stays easy to scan. */
 .list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: var(--space-3);
 }
 
 .item {
-  border-bottom: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  background: var(--surface-sunken);
 }
 
+/* Date, result and what was found, stacked. The arrow sits beside them. */
 .summary {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-4);
   align-items: center;
-  gap: var(--space-3);
-  min-height: var(--tap);
-  padding: var(--space-3) 0;
-  cursor: pointer;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
   list-style: none;
+}
+
+.summary > * {
+  grid-column: 1;
+}
+
+/* A clean visit has nothing to open, so its note sits right under it */
+div.summary + .detail {
+  margin-top: calc(var(--space-3) * -1);
+}
+
+details > .summary {
+  cursor: pointer;
 }
 
 .summary::-webkit-details-marker {
   display: none;
 }
 
-.when {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  flex: 1;
-  min-width: 0;
+.summary:focus-visible {
+  border-radius: var(--radius-xl);
 }
 
 .title {
   display: flex;
   flex-wrap: wrap;
-  column-gap: var(--space-2);
-  font-weight: var(--weight-label);
+  column-gap: var(--space-3);
+  align-items: baseline;
 }
 
-.kind {
-  color: var(--text-2);
-  font-weight: var(--weight-body);
+.date {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .result {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  align-items: center;
+}
+
+.native {
+  font-weight: var(--weight-title);
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-weight: var(--weight-title);
+}
+
+.counts > span {
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--text-footnote);
 }
 
-.pass {
-  color: var(--tier-a);
-  font-weight: var(--weight-label);
-}
-
-.fail {
-  color: var(--tier-d);
-  font-weight: var(--weight-label);
-}
-
-.neutral {
+.clear {
   color: var(--text-2);
 }
 
-.points {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-size: var(--text-footnote);
-  font-weight: var(--weight-label);
-  white-space: nowrap;
-}
-
-.split {
+.summary > .chevron {
+  grid-row: 1 / span 3;
+  grid-column: 2;
   color: var(--text-2);
-  font-weight: var(--weight-body);
-}
-
-.chevron {
-  flex: none;
-  color: var(--text-3);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
@@ -88,49 +95,47 @@ details[open] > .summary .chevron {
 }
 
 .detail {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: 0 0 var(--space-4);
+  display: grid;
+  gap: var(--space-5);
+  padding: 0 var(--space-5) var(--space-5);
 }
 
-.official {
-  color: var(--text-2);
-  font-size: var(--text-footnote);
-}
-
-/* Severity is the icon, its color and the word. No filled boxes, so a long list stays calm. */
+/* Severity is the icon, its color and the word, so it never depends on color alone. */
 .violations {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+  display: grid;
+  gap: var(--space-5);
 }
 
 .violation {
   display: flex;
   gap: var(--space-3);
   align-items: flex-start;
-  font-size: var(--text-secondary);
 }
 
 .violation svg {
   flex: none;
-  margin-top: 0.15em;
+  margin-top: 0.125rem;
 }
 
 .critical svg,
-.critical .facts {
+.critical .facts,
+.counts .critical {
   color: var(--critical);
 }
 
 .minor svg,
-.minor .facts {
+.minor .facts,
+.counts .minor {
   color: var(--minor);
 }
 
 .facts {
-  font-size: var(--text-footnote);
-  font-weight: var(--weight-label);
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-title);
+}
+
+.words {
+  overflow-wrap: break-word;
 }
 
 .plain {
@@ -139,32 +144,62 @@ details[open] > .summary .chevron {
 }
 
 .note {
-  color: var(--text-3);
-  font-size: var(--text-footnote);
+  color: var(--text-2);
+  font-size: var(--text-caption);
 }
 
 .empty,
 .error {
   color: var(--text-2);
-  font-size: var(--text-secondary);
+}
+
+.error {
+  margin-top: var(--space-4);
 }
 
 .more {
-  align-self: flex-start;
-  min-height: var(--tap);
+  min-height: 3.25rem;
   margin-top: var(--space-4);
-  padding: 0 var(--space-5);
-  border: 1px solid var(--hairline-strong);
+  padding: 0 var(--space-6);
+  border: 0;
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  font-weight: var(--weight-label);
+  background: var(--surface-sunken);
+  font-weight: var(--weight-title);
 }
 
 .more:hover {
-  background: var(--surface-sunken);
+  background: var(--hairline);
 }
 
 .more:disabled {
   color: var(--text-3);
   cursor: progress;
+}
+
+/* Two columns inside a visit once there's room: what happened, then what was found */
+@container place (min-width: 42rem) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr) auto 1.25rem;
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .summary > .counts,
+  .summary > .clear {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+
+  .summary > .clear {
+    grid-column: 2 / -1;
+  }
+
+  .summary > .chevron {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+  }
+
+  .detail {
+    padding: 0 var(--space-6) var(--space-6);
+  }
 }

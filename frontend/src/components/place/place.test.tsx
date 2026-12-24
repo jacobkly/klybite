@@ -1,7 +1,9 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToStaticMarkup } from "react-dom/server";
 import page2 from "@samples/place-inspections-page-2.json";
 import nearbySample from "@samples/place-tier-a-nearby.json";
+import Loading from "@/app/p/[id]/loading";
 import { ApiError, createApi } from "@/lib/api";
 import { loadPlace, type PlaceBundle } from "@/lib/place-data";
 import { sampleTransport } from "@/lib/samples-fs";
@@ -39,7 +41,7 @@ describe("PlaceView", () => {
     render(<PlaceView bundle={b} now={NOW} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(b.place.display_name ?? b.place.name);
     expect(screen.getAllByRole("img", { name: /^Klybite|Not enough|Not rated/ }).length).toBeGreaterThan(0);
-    expect(screen.getByRole("heading", { name: "Inspection history" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "What inspectors found" })).toBeInTheDocument();
     expect(screen.getByText(new RegExp(`^Data from ${b.place.jurisdiction.short_name}`))).toBeInTheDocument();
   });
 
@@ -47,8 +49,7 @@ describe("PlaceView", () => {
     const { container } = render(<PlaceView bundle={await bundle(IDS.closure)} now={NOW} />);
     const alert = screen.getByRole("alert");
     expect(alert).toHaveTextContent("Closed by the health department on Dec 2, 2026.");
-    const first = container.querySelector("article")?.firstElementChild;
-    expect(first?.contains(alert)).toBe(true);
+    expect(container.querySelector("article")?.firstElementChild?.firstElementChild).toBe(alert);
   });
 
   it("shows no closure banner for an open place", async () => {
@@ -79,7 +80,10 @@ describe("PlaceView", () => {
   it("says when there's no map location", async () => {
     render(<PlaceView bundle={await bundle(IDS.noLocation)} now={NOW} />);
     expect(screen.getByText("No map location")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Food nearby" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Nearby" })).not.toBeInTheDocument();
+    // Nothing is near a place with no spot on the map, but its ZIP and city still help
+    const more = screen.getByRole("region", { name: "More places" });
+    expect(within(more).getAllByRole("link").length).toBeGreaterThan(0);
   });
 
   it("calls a food truck a mobile food truck", async () => {
@@ -116,42 +120,53 @@ describe("PlaceView", () => {
     }
   });
 
-  it("shows the tier mix nearby, with numbers and letters", async () => {
+  it("keeps to three parts and a source footer", async () => {
     render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
-    const block = screen.getByRole("region", { name: "Around this place" });
-    expect(block).toHaveTextContent("86 places within 0.3 mi");
-    expect(block).toHaveTextContent("74 rated");
-    expect(within(block).getByText("44")).toBeInTheDocument();
-    expect(block).toHaveTextContent(/Average nearby: 10\.6 red points/);
-    expect(block).toHaveTextContent(/This place: 5 red points/);
+    expect(screen.getByRole("region", { name: "Rating" })).toBeInTheDocument();
+    const parts = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(parts).toEqual(["What inspectors found", "Nearby", "Where this comes from"]);
   });
 
-  it("counts one place as a place", async () => {
+  it("sums up the letters nearby, with numbers", async () => {
+    render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
+    const nearby = screen.getByRole("region", { name: "Nearby" });
+    expect(nearby).toHaveTextContent("44 of the 74 rated places within 0.3 mi have an A.");
+    expect(within(nearby).getByText("44")).toBeInTheDocument();
+  });
+
+  it("doesn't sum up a spot with too few rated places", async () => {
     const b = await bundle(IDS.chain);
-    const place = { ...b.place, local_context: { ...b.place.local_context!, places: 1 } };
-    const area = (await api.area("zip", "98101")).data;
-    render(<PlaceView bundle={{ ...b, place, area: { ...area, places: 1 } }} now={NOW} />);
-    expect(screen.getByRole("region", { name: "Around this place" })).toHaveTextContent("1 place within 0.3 mi");
-    expect(screen.getByRole("region", { name: "The area" })).toHaveTextContent(/has 1 place\./);
+    const place = { ...b.place, local_context: { ...b.place.local_context!, enough_data: false } };
+    render(<PlaceView bundle={{ ...b, place }} now={NOW} />);
+    const nearby = screen.getByRole("region", { name: "Nearby" });
+    expect(nearby).toHaveTextContent("Not enough rated places nearby to compare.");
+    expect(nearby).not.toHaveTextContent("have an A");
   });
 
-  it("leaves out an average the API hides", async () => {
+  it("says how many inspections are on record", async () => {
+    const b = await bundle(IDS.a);
+    b.place.counts.inspections = 1234;
+    b.place.first_inspection_date = "2006-03-01";
+    const { unmount } = render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByText(/1,234 inspections on record since 2006\./)).toBeInTheDocument();
+    unmount();
+
+    b.place.counts.inspections = 0;
+    render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.queryByText(/on record since/)).not.toBeInTheDocument();
+  });
+
+  it("says which way the red points are going, and only when it's known", async () => {
     const b = await bundle(IDS.chain);
-    const area = { ...(await api.area("zip", "98101")).data, avg_metric: null };
-    render(<PlaceView bundle={{ ...b, area }} now={NOW} />);
-    const block = screen.getByRole("region", { name: "The area" });
-    expect(block).not.toHaveTextContent("Average here");
-    expect(within(block).getByText("King County:")).toBeInTheDocument();
-  });
+    b.place.trend!.direction = "improving";
+    const { unmount } = render(<PlaceView bundle={b} now={NOW} />);
+    const overTime = () => screen.getByRole("region", { name: "Rating over time" });
+    expect(overTime()).toHaveTextContent("Fewer red points on average than a year ago.");
+    unmount();
 
-  it("compares a ZIP across a county line with the county most of it is in", async () => {
-    const b = await bundle(IDS.snohomish);
-    const zip = (await api.area("zip", "98101")).data;
-    const area = { ...zip, jurisdictions: [b.place.jurisdiction, ...zip.jurisdictions] };
-    render(<PlaceView bundle={{ ...b, area }} now={NOW} />);
-    const block = screen.getByRole("region", { name: "The area" });
-    expect(within(block).getByText("Snohomish County:")).toBeInTheDocument();
-    expect(block).not.toHaveTextContent("King County");
+    b.place.trend!.direction = "not_enough_data";
+    render(<PlaceView bundle={b} now={NOW} />);
+    expect(overTime()).not.toHaveTextContent("a year ago");
   });
 
   it("gives one month for a rating that came and went within it", async () => {
@@ -167,26 +182,43 @@ describe("PlaceView", () => {
     expect(spans).toEqual(["Since Nov 2026", "Nov 2026", "Sep 2025 to Nov 2026"]);
   });
 
-  it("compares a chain location with the rest of the chain", async () => {
-    render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
-    const block = screen.getByRole("region", { name: "Portage Bay Cafe locations" });
-    expect(block).toHaveTextContent("Ranks 2 of 3 rated locations.");
-    expect(within(block).getByRole("link", { name: /See all 3 locations/ })).toHaveAttribute(
+  it("links to the rest of the chain, with its rank", async () => {
+    const b = await bundle(IDS.chain);
+    const { unmount } = render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByRole("link", { name: "All 3 Portage Bay Cafe locations" })).toHaveAttribute(
       "href",
       "/chains/portage-bay-cafe?county=us-wa-king",
     );
+    expect(screen.getByText("This one ranks 2 of 3")).toBeInTheDocument();
+    unmount();
+
+    const place = { ...b.place, chain: { ...b.place.chain!, rank: null } };
+    render(<PlaceView bundle={{ ...b, place }} now={NOW} />);
+    expect(screen.queryByText(/This one ranks/)).not.toBeInTheDocument();
   });
 
   it("links to the ZIP and city pages", async () => {
-    render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
-    expect(screen.getByRole("link", { name: "ZIP 98105" })).toHaveAttribute("href", "/areas/zip/98105");
-    expect(screen.getByRole("link", { name: "Seattle" })).toHaveAttribute("href", "/areas/city/seattle");
+    const b = await bundle(IDS.chain);
+    const { unmount } = render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByRole("link", { name: /places in ZIP 98105$/ })).toHaveAttribute("href", "/areas/zip/98105");
+    expect(screen.getByRole("link", { name: "All places in Seattle" })).toHaveAttribute("href", "/areas/city/seattle");
+    unmount();
+
+    const area = { ...(await api.area("zip", "98101")).data, places: 1 };
+    render(<PlaceView bundle={{ ...b, area }} now={NOW} />);
+    expect(screen.getByRole("link", { name: "1 place in ZIP 98105" })).toBeInTheDocument();
   });
 
-  it("lists food nearby with distances", async () => {
-    render(<PlaceView bundle={await bundle(IDS.a)} now={NOW} />);
-    const block = screen.getByRole("region", { name: "Food nearby" });
-    expect(within(block).getAllByRole("link").length).toBe(5);
+  it("has one list of the five closest places", async () => {
+    const b = await bundle(IDS.a);
+    render(<PlaceView bundle={b} now={NOW} />);
+    const nearby = screen.getByRole("region", { name: "Nearby" });
+    const hrefs = within(nearby)
+      .getAllByRole("link")
+      .map((a) => a.getAttribute("href"))
+      .filter((href) => href?.startsWith("/p/"));
+    expect(hrefs).toEqual(b.nearby.map((p) => `/p/${p.id}`));
+    expect(hrefs).toHaveLength(5);
   });
 
   it("shows the source and how fresh it is", async () => {
@@ -209,7 +241,7 @@ describe("PlaceView", () => {
     expect(screen.queryByRole("link", { name: /Directions/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Place view" })).not.toBeInTheDocument();
     // Its record is still the point of the page
-    expect(screen.getByRole("heading", { name: "Inspection history" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "What inspectors found" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Official record/ })).toBeInTheDocument();
   });
 
@@ -218,6 +250,14 @@ describe("PlaceView", () => {
     b.place.source.stale = true;
     render(<PlaceView bundle={b} now={NOW} />);
     expect(screen.getByRole("status")).toHaveTextContent("King County hasn't updated lately.");
+  });
+});
+
+describe("the loading shapes", () => {
+  it("step aside for the real page when scripts are off", () => {
+    const html = renderToStaticMarkup(<Loading />);
+    expect(html).toMatch(/<noscript><style>[^<]*#place-loading \{ display: none \}/);
+    expect(html).toContain('<div id="place-loading">');
   });
 });
 
@@ -264,6 +304,26 @@ describe("History", () => {
     const details = container.querySelectorAll("details");
     expect(details[0]).toHaveAttribute("open");
     expect(details[1]).not.toHaveAttribute("open");
+  });
+
+  it("lists critical violations first and can't open a clean visit", async () => {
+    const b = await bundle(IDS.a);
+    const [first] = b.inspections.data;
+    const [v] = first!.violations;
+    const mixed = {
+      ...first!,
+      violations: [
+        { ...v!, code: "1", severity: "minor" as const },
+        { ...v!, code: "2", severity: "critical" as const },
+      ],
+    };
+    const clean = { ...first!, id: "clean", violations: [] };
+    const initial = { ...b.inspections, data: [mixed, clean], next_cursor: null };
+    const { container } = render(<History placeId={IDS.a} county="King County" initial={initial} />);
+    const [one, two] = rows();
+    expect(one!.textContent!.indexOf("Code 2")).toBeLessThan(one!.textContent!.indexOf("Code 1"));
+    expect(two).toHaveTextContent("No violations recorded.");
+    expect(container.querySelectorAll("details")).toHaveLength(1);
   });
 
   const older = () => screen.getByRole("button", { name: "Show older inspections" });

@@ -3,7 +3,7 @@ import type { Place, Tier } from "@/lib/types";
 import { TierMix } from "./TierMix";
 import styles from "./place.module.css";
 
-/** How the places around this one rate, next to this one. On the place page and the phone sheet. */
+/** How the places around this one rate, next to this one. On the phone sheet. */
 export function LocalContext({
   context,
   metric,

@@ -465,6 +465,64 @@ export const ACTIONS = {
   report: "Report a problem",
 } as const;
 
+/** The place page's parts, in order. */
+export const PLACE = {
+  found: "What inspectors found",
+  ownWords: "In the health department's own words.",
+  overTime: "Rating over time",
+  nearby: "Nearby",
+  /** For a place with no spot on the map, so nothing is really nearby. */
+  more: "More places",
+  source: "Where this comes from",
+  tooFewNearby: "Not enough rated places nearby to compare.",
+  noInspections: "No inspections on record.",
+  noViolations: "No violations recorded.",
+  older: "Show older inspections",
+  howRated: "How Klybite rates places",
+} as const;
+
+/** "73 inspections on record since 2006." Null when there are none. */
+export function recordCount(inspections: number, first: string | null | undefined): string | null {
+  if (inspections === 0) return null;
+  const year = yearOf(first);
+  const n = inspections.toLocaleString("en-US");
+  return `${n} ${inspections === 1 ? "inspection" : "inspections"} on record${year ? ` since ${year}` : ""}.`;
+}
+
+/** Compares the average the letter comes from with the same average a year ago, like the method does. */
+const YEAR_CHANGE: Record<Exclude<TrendDirection, "not_enough_data">, string> = {
+  improving: "Fewer red points on average than a year ago.",
+  steady: "Red points are about the same as a year ago.",
+  declining: "More red points on average than a year ago.",
+};
+
+export function yearChange(direction: string | null | undefined): string | null {
+  return direction && direction in YEAR_CHANGE ? YEAR_CHANGE[direction as keyof typeof YEAR_CHANGE] : null;
+}
+
+/** "37 of the 53 rated places within 0.3 mi have an A." For spots with enough rated places to compare. */
+export function nearbyLine(rated: number, a: number, within: string): string {
+  const n = a === 0 ? "None" : a === rated ? "All" : a.toLocaleString("en-US");
+  return `${n} of the ${rated.toLocaleString("en-US")} rated places within ${within} ${a === 1 ? "has" : "have"} an A.`;
+}
+
+export function allInZip(places: number | null, zip: string): string {
+  if (places === null) return `All places in ZIP ${zip}`;
+  return places === 1 ? `1 place in ZIP ${zip}` : `All ${places.toLocaleString("en-US")} places in ZIP ${zip}`;
+}
+
+export function allInCity(city: string): string {
+  return `All places in ${city}`;
+}
+
+export function allInChain(locations: number, chain: string): string {
+  return `All ${locations.toLocaleString("en-US")} ${chain} locations`;
+}
+
+export function chainRank(rank: number, rated: number): string {
+  return `This one ranks ${rank} of ${rated}`;
+}
+
 export const MAP = {
   title: `Map of food safety ratings in ${COVERAGE}`,
   loading: "Loading places",
