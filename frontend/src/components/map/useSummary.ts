@@ -70,9 +70,6 @@ function createLoader<T>(fetchOne: (id: string) => Promise<{ data: T }>) {
 const summaries = createLoader<PlaceSummary>((id) => clientApi.placeSummary(id));
 const places = createLoader<Place>((id) => clientApi.place(id));
 
-export type SummaryState = Loaded<PlaceSummary>;
-
-export const loadSummary = summaries.load;
 export const seedSummaries = summaries.seed;
 
 /** The summary for a pin, loaded on demand. */

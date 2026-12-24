@@ -28,8 +28,8 @@ export function TierMix({ counts }: { counts: Partial<Record<Tier, number>> }) {
           <li key={p.tier}>
             <span className={`${styles.key} ${styles[`seg${p.tier}`]}`} aria-hidden="true" />
             <span aria-hidden="true">{LETTER[p.tier]}</span>
-            <span className="num" aria-hidden="true">{p.n}</span>
-            <span className="visually-hidden">{`${tierName(p.tier)}: ${p.n}`}</span>
+            <span className="num" aria-hidden="true">{p.n.toLocaleString("en-US")}</span>
+            <span className="visually-hidden">{`${tierName(p.tier)}: ${p.n.toLocaleString("en-US")}`}</span>
           </li>
         ))}
       </ul>

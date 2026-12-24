@@ -9,7 +9,6 @@ import {
   countOptions,
   factsFromPin,
   factsFromSummary,
-  filterQuery,
   mapParams,
   matches,
   optionsIn,
@@ -101,12 +100,12 @@ describe("writeFilters", () => {
   });
 
   it("writes nothing when nothing is set", () => {
-    expect(filterQuery(NO_FILTERS)).toBe("");
+    expect(writeFilters(new URLSearchParams(), NO_FILTERS).toString()).toBe("");
   });
 
   it("round-trips through parse", () => {
     const f = { tier: ["NEW" as const], official: ["none"], type: ["grocery", "market"], closed: false, within: "12m" as const };
-    expect(parseFilters(new URLSearchParams(filterQuery(f)), SEARCH_DIMS)).toEqual(f);
+    expect(parseFilters(writeFilters(new URLSearchParams(), f), SEARCH_DIMS)).toEqual(f);
   });
 });
 

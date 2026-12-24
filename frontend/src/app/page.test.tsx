@@ -29,10 +29,10 @@ function hasTheBasics() {
     "https://www.openstreetmap.org/copyright",
   );
   expect(links(screen.getByRole("navigation", { name: "Explore" }))).toEqual([
+    ["Biggest improvements", "/discover/biggest-improvements"],
     ["Restaurants", "/map?type=restaurant"],
     ["Bakeries", "/map?type=bakery"],
     ["Markets", "/map?type=grocery&type=market"],
-    ["Biggest improvements", "/discover/biggest-improvements"],
   ]);
 }
 

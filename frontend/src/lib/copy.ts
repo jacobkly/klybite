@@ -2,6 +2,7 @@
 // Rules: plain and short, no em dashes, no semicolons, never oversell, point to the official record.
 import { isBusy } from "./api";
 import { ageLong, formatDate, formatMonth, isAgeFlagged, yearOf } from "./format";
+import { SEARCH_LIMIT } from "./search";
 import type { Tier } from "./types";
 
 /**
@@ -301,14 +302,17 @@ export const FEEDS = {
   mapOne: "the places in this list",
   "recently-inspected": {
     title: "Recently inspected",
+    short: "Inspected",
     about: "The newest inspections first.",
   },
   "recent-closures": {
     title: "Recent closures",
+    short: "Closures",
     about: "Places the health department closed lately. The official record says if they have reopened.",
   },
   "biggest-improvements": {
     title: "Biggest improvements",
+    short: "Improved",
     about: "Places whose Klybite rating went up the most since a year ago.",
   },
 } as const;
@@ -675,7 +679,6 @@ export function seeWhy(name: string, tier: Tier): string {
 
 export const EXPLORE = {
   restaurants: "Restaurants",
-  foodTrucks: "Food trucks",
   bakeries: "Bakeries",
   markets: "Markets",
   recentlyInspected: "Recently inspected",
@@ -686,7 +689,6 @@ export const EXPLORE = {
 export const FILTERS = {
   title: "Filters",
   open: "Filters",
-  more: "More filters",
   close: "Close",
   tier: "Klybite rating",
   official: "Official rating",
@@ -712,17 +714,11 @@ export function activeFilters(count: number): string {
   return count === 1 ? "Filters, 1 on" : `Filters, ${count} on`;
 }
 
-/** The desktop's "More filters" chip, counting only what's behind it. */
-export function moreFilters(count: number): string {
-  return count > 0 ? `${FILTERS.more}, ${count} on` : FILTERS.more;
-}
-
 export const SEARCH = {
   title: "Search",
   label: "Search for a place",
   placeholder: "Name, street or ZIP",
   clear: "Clear search",
-  back: "Back",
   heading: "Find a place",
   submit: "Search",
   recent: "Recent searches",
@@ -765,11 +761,13 @@ export const AREA_KINDS = {
 } as const;
 
 /** The line over the search page's list, so it's clear which search it belongs to. */
-export function countFor(count: number, query: string): string {
-  return `${resultCount(count)} for "${query}"`;
+export function countFor(count: number, query: string, capped = false): string {
+  return `${resultCount(count, capped)} for "${query}"`;
 }
 
-export function resultCount(count: number): string {
+/** `capped` when the search stopped at its limit, so the number isn't how many there are. */
+export function resultCount(count: number, capped = false): string {
+  if (capped) return count < SEARCH_LIMIT ? `${count} of the first ${SEARCH_LIMIT} places` : `First ${SEARCH_LIMIT} places`;
   return count === 1 ? "1 place" : `${count.toLocaleString("en-US")} places`;
 }
 

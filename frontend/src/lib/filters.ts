@@ -144,10 +144,6 @@ export function filterEntries(f: Filters): [string, string][] {
   return out;
 }
 
-export function filterQuery(f: Filters): string {
-  return new URLSearchParams(filterEntries(f)).toString();
-}
-
 export function activeCount(f: Filters): number {
   return f.tier.length + f.official.length + f.type.length + (f.closed ? 1 : 0) + (f.within ? 1 : 0);
 }

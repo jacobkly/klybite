@@ -1,5 +1,4 @@
 // Search (S3). Ranking by distance happens here, on the device, so a location never goes to the API.
-import { type Filters, filterEntries } from "./filters";
 import type { PlaceSummary } from "./types";
 
 /** The API takes 1 to 100 characters. */
@@ -39,12 +38,4 @@ export function rankResults(results: readonly PlaceSummary[], here: Here | null)
   }
   placed.sort((a, b) => a.distance_m! - b.distance_m!);
   return [...placed, ...unplaced];
-}
-
-export function searchHref(q: string, filters: Filters): string {
-  const params = new URLSearchParams();
-  if (q) params.set("q", q);
-  for (const [k, v] of filterEntries(filters)) params.append(k, v);
-  const query = params.toString();
-  return query ? `/search?${query}` : "/search";
 }

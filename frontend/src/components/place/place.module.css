@@ -301,17 +301,6 @@
   cursor: default;
 }
 
-/* Blocks, for the list, area and about pages */
-.block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.blockTitle {
-  font-size: var(--text-section);
-}
-
 .lead {
   font-weight: var(--weight-label);
 }

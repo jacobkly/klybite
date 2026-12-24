@@ -319,7 +319,7 @@ export function SearchView(props: Props) {
                   <div className={styles.tools}>
                     <div className={styles.found}>
                       <p role="status" className={styles.count}>
-                        {countFor(visible.length, result.q)}
+                        {countFor(visible.length, result.q, result.places.length >= LIMIT)}
                       </p>
                       <Sort locating={locating} onLocate={locate} />
                     </div>

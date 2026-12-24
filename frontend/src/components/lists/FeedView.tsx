@@ -25,7 +25,7 @@ export function FeedView({ bundle, slug, now }: { bundle: FeedsBundle; slug: Fee
                 className={styles.tab}
                 aria-current={s === slug ? "page" : undefined}
               >
-                {FEEDS[s].title}
+                {FEEDS[s].short}
               </Link>
             ))}
           </nav>

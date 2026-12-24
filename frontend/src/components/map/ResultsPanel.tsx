@@ -72,7 +72,7 @@ export function ResultsPanel({
           {resultsFor(search.q)}
         </h2>
         <p role="status" className={styles.resultsCount}>
-          {loading ? SEARCH.searching : search.status === "ready" ? resultCount(places.length) : null}
+          {loading ? SEARCH.searching : search.status === "ready" ? resultCount(places.length, search.places.length >= SEARCH_LIMIT) : null}
         </p>
         <button type="button" className={styles.close} aria-label={SEARCH.close} onClick={onClose}>
           <CloseIcon size={18} />

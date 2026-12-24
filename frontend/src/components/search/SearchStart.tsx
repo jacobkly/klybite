@@ -2,20 +2,11 @@
 
 import Link from "next/link";
 import { useId } from "react";
-import { EXPLORE, HOME, SEARCH } from "@/lib/copy";
+import { HOME, SEARCH } from "@/lib/copy";
+import { WAYS_IN } from "@/lib/ways-in";
 import { ChevronIcon, ClockIcon } from "../icons";
 import { forgetSearches, useRecentSearches } from "./recent-searches";
 import styles from "./SearchView.module.css";
-
-/** Ways in without a name to type. Types open the map with that filter on. */
-const WAYS_IN = [
-  { label: EXPLORE.recentClosures, href: "/discover/recent-closures" },
-  { label: EXPLORE.biggestImprovements, href: "/discover/biggest-improvements" },
-  { label: EXPLORE.recentlyInspected, href: "/discover/recently-inspected" },
-  { label: EXPLORE.restaurants, href: "/map?type=restaurant" },
-  { label: EXPLORE.bakeries, href: "/map?type=bakery" },
-  { label: EXPLORE.markets, href: "/map?type=grocery&type=market" },
-] as const;
 
 /** What search shows before anything is typed: this device's last searches, then some ways in. */
 export function SearchStart({ onPick }: { onPick: (query: string) => void }) {

@@ -1,6 +1,5 @@
 import searchSample from "@samples/search.json";
-import { MAX_QUERY, cleanQuery, distanceMeters, rankResults, searchHref } from "./search";
-import { NO_FILTERS } from "./filters";
+import { MAX_QUERY, cleanQuery, distanceMeters, rankResults } from "./search";
 import type { PlaceSummary } from "./types";
 
 const results = searchSample.data as PlaceSummary[];
@@ -61,15 +60,5 @@ describe("rankResults", () => {
     const before = JSON.stringify(results);
     rankResults(results, SEATTLE);
     expect(JSON.stringify(results)).toBe(before);
-  });
-});
-
-describe("searchHref", () => {
-  it("builds the search URL with filters", () => {
-    expect(searchHref("pho bac", { ...NO_FILTERS, tier: ["A"] })).toBe("/search?q=pho+bac&tier=A");
-  });
-
-  it("leaves q out when there's no query", () => {
-    expect(searchHref("", NO_FILTERS)).toBe("/search");
   });
 });

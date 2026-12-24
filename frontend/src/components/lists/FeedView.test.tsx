@@ -51,11 +51,8 @@ describe("FeedView", () => {
   it("links to the other feeds and marks this one", () => {
     show("recently-inspected");
     const nav = screen.getByRole("navigation", { name: "Discover lists" });
-    expect(within(nav).getByRole("link", { name: "Recently inspected" })).toHaveAttribute("aria-current", "page");
-    expect(within(nav).getByRole("link", { name: "Recent closures" })).toHaveAttribute(
-      "href",
-      "/discover/recent-closures",
-    );
+    expect(within(nav).getByRole("link", { name: "Inspected" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "Closures" })).toHaveAttribute("href", "/discover/recent-closures");
     expect(screen.getByRole("link", { name: "Discover" })).toHaveAttribute("href", "/discover");
   });
 

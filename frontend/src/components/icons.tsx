@@ -126,13 +126,6 @@ export const SparkIcon = (p: IconProps) => (
   </Icon>
 );
 
-export const ListIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M9 6h11M9 12h11M9 18h11" />
-    <path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
-  </Icon>
-);
-
 export const SplitIcon = (p: IconProps) => (
   <Icon {...p}>
     <rect x="3" y="4" width="18" height="16" rx="2.5" />
@@ -164,36 +157,5 @@ export const MinorIcon = (p: IconProps) => (
 export const HomeIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />
-  </Icon>
-);
-
-export const UtensilsIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18" />
-    <path d="M18 21V3c-2 1.4-3 4-3 7.5V14h3" />
-  </Icon>
-);
-
-export const TruckIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M3 16.5V7a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v9.5" />
-    <path d="M14 10h3.6l3.4 4v2.5h-1" />
-    <path d="M8.5 16.5h7M3 16.5h1" />
-    <circle cx="6.5" cy="17" r="2" />
-    <circle cx="17.5" cy="17" r="2" />
-  </Icon>
-);
-
-export const BreadIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M6 20v-8.5A4 4 0 0 1 8 4h8a4 4 0 0 1 2 7.5V20z" />
-    <path d="M10 10l1.5 1.5M13 13.5l1.5 1.5" />
-  </Icon>
-);
-
-export const BasketIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M3 10h18l-1.8 8.4a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6z" />
-    <path d="M8 10l3-6M16 10l-3-6M9.5 14v2.5M14.5 14v2.5" />
   </Icon>
 );
