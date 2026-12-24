@@ -1,7 +1,7 @@
 // Draws the pins on a canvas so they use the same shape, colors and font as the TierBadge
 // everywhere else. Browser only.
 import type { Mix } from "@/lib/map-data";
-import { MAP } from "@/lib/copy";
+import { CLOSED_TAG } from "@/lib/copy";
 import { type PinColors, type PinImage, pinImages } from "./layers";
 import { mixTotal, ringArcs, ringMix, ringSize, shortCount } from "./rings";
 
@@ -77,7 +77,7 @@ function drawPin(img: PinImage, { colors: c, font, ratio }: PinLook): ImageData 
       ctx.fill();
     } else if (img.kind === "closedWord") {
       ctx.fillStyle = c.onClosure;
-      words(ctx, MAP.closedPin, w / 2, h / 2, img.selected ? 18 : 13, font);
+      words(ctx, CLOSED_TAG, w / 2, h / 2, img.selected ? 18 : 13, font);
     } else {
       const arm = 3.4;
       ctx.strokeStyle = c.onClosure;

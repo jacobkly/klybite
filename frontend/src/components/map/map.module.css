@@ -4,6 +4,11 @@
   --bar-top: calc(var(--bar-inset) + var(--safe-top, 0px));
   /* Where things can sit without going under the search bar */
   --below-bar: calc(var(--bar-top) + var(--bar-height) + var(--space-2));
+  /* What the panel on the left and the place on the right take from the map */
+  --side: 0px;
+  --split: 0px;
+  /* The credit wraps to two lines on a phone */
+  --credit-room: 2.75rem;
   position: relative;
   flex: 1;
   min-height: 0;
@@ -16,17 +21,20 @@
     --bar-inset: var(--space-4);
     /* Search, cards and lists all line up at this width */
     --panel-width: 22rem;
+    --credit-room: 2rem;
   }
 }
 
-/* A desktop has room for the grade chips under search */
+/* A desktop has one panel on the left, for search and what the map shows */
 @media (min-width: 64rem) {
   .frame {
-    /* In line with the name in the site header */
-    --bar-inset: var(--gutter);
-    --panel-width: 24rem;
-    --chips-height: 2.5rem;
-    --below-bar: calc(var(--bar-top) + var(--bar-height) + var(--space-2) + var(--chips-height) + var(--space-2));
+    --bar-inset: var(--space-4);
+    --panel-width: 25rem;
+    --below-bar: var(--bar-top);
+  }
+
+  .frame:not(.beside) {
+    --side: calc(var(--bar-inset) + var(--panel-width));
   }
 }
 
@@ -54,8 +62,8 @@
   }
 }
 
-.glass {
-  border: 1px solid transparent;
+.chrome {
+  border: 0;
   background: var(--surface);
   box-shadow: var(--shadow-lg);
 }
@@ -133,79 +141,45 @@
   border-radius: 50%;
 }
 
-/* ---- Grade chips (desktop) ---- */
-
-.chips {
-  display: none;
-}
+/* ---- The panel (desktop) ---- */
 
 @media (min-width: 64rem) {
-  .bar {
-    flex-wrap: wrap;
-  }
-
-  /* The chips have everything the round button did */
-  .filterButton {
-    display: none;
-  }
-
-  .chips {
+  .side {
+    position: absolute;
+    z-index: var(--z-map-chrome);
+    top: var(--bar-top);
+    left: var(--bar-inset);
     display: flex;
-    flex-basis: 100%;
-    gap: var(--space-2);
+    flex-direction: column;
+    gap: var(--space-4);
+    width: var(--panel-width);
+    /* Hugs what's in it, and a long list scrolls inside */
+    max-height: calc(100% - var(--bar-top) - var(--bar-inset));
+    padding: var(--space-4);
+    border-radius: var(--radius-xl);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-lg);
   }
-}
 
-.chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-width: var(--chips-height);
-  height: var(--chips-height);
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-pill);
-  color: var(--text);
-  font: inherit;
-  font-size: var(--text-footnote);
-  font-weight: var(--weight-label);
-  cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
+  /* A place lies over it. Kept in place, so its list is where it was. */
+  .side[inert] {
+    visibility: hidden;
+  }
 
-.chip:active:not(:disabled) {
-  transform: scale(0.96);
-}
+  .bar {
+    position: static;
+    flex: none;
+    width: auto;
+  }
 
-.chip:disabled {
-  color: var(--text-3);
-  cursor: default;
-}
+  .bar .chrome {
+    background: var(--surface-sunken);
+    box-shadow: none;
+  }
 
-.chip:disabled :global([role="img"]) {
-  opacity: 0.5;
-}
-
-/* On: a solid chip with a dark ring, so it doesn't rely on color alone */
-.chip[aria-pressed="true"] {
-  background: var(--surface-raised);
-  box-shadow:
-    inset 0 0 0 2px var(--text),
-    var(--shadow-lg);
-}
-
-.chip:focus-visible {
-  border-radius: var(--radius-pill);
-}
-
-.chipMore {
-  padding: 0 var(--space-3);
-}
-
-/* Sits in the chip instead of on its corner */
-.chip .chipBadge {
-  position: static;
+  .filterButton:hover:not(:disabled) {
+    background: var(--hairline);
+  }
 }
 
 .badge {
@@ -264,15 +238,31 @@
   left: var(--bar-inset);
 }
 
+/* The credit takes that spot, and little of the map is left to zoom */
+.frame[data-sheet] .map :global(.maplibregl-ctrl-top-right) {
+  display: none;
+}
+
 .frame .map :global(.maplibregl-ctrl-group) {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
   overflow: hidden;
 }
 
-.map :global(.maplibregl-ctrl-group button) {
-  width: 2.25rem;
-  height: 2.25rem;
+.frame .map :global(.maplibregl-ctrl-group button) {
+  width: var(--tap);
+  height: var(--tap);
+}
+
+.frame .map :global(.maplibregl-ctrl-top-right .maplibregl-ctrl) {
+  margin: var(--bar-inset) var(--bar-inset) 0 0;
+}
+
+/* A narrow window has the search bar across the top */
+@media (max-width: 47.99rem) {
+  .frame:not(.beside) .map :global(.maplibregl-ctrl-top-right) {
+    top: calc(var(--below-bar) - var(--bar-inset));
+  }
 }
 
 /* Zoom buttons are for mouse users. Phones pinch. */
@@ -286,7 +276,8 @@
 .error {
   position: absolute;
   top: calc(var(--below-bar) + var(--space-2));
-  left: 50%;
+  /* The middle of the part in the open */
+  left: calc(50% + (var(--side) - var(--split)) / 2);
   z-index: var(--z-map-chrome);
   transform: translateX(-50%);
   padding: var(--space-2) var(--space-4);
@@ -374,7 +365,15 @@
 
   /* Grows with its list, up to the bottom of the map */
   .stack {
-    max-height: calc(100% - var(--below-bar) - var(--nav-space) - var(--space-8));
+    max-height: calc(100% - var(--below-bar) - var(--nav-space) - var(--space-10));
+  }
+}
+
+/* Next to the panel, never over it */
+@media (min-width: 64rem) {
+  .frame:not(.beside) .panel {
+    left: calc(var(--side) + var(--space-3));
+    width: 22rem;
   }
 }
 
@@ -475,41 +474,35 @@
 
 /* ---- Search results (desktop) ---- */
 
-/* Under the chips, down to the bottom of the map. The list scrolls inside it. */
+/* Fills what search leaves of the panel. The list scrolls inside it. */
 .results {
-  position: absolute;
-  z-index: var(--z-map-chrome);
-  top: var(--below-bar);
-  left: var(--bar-inset);
   display: flex;
   flex-direction: column;
-  width: var(--panel-width);
-  /* Hugs a short list, scrolls a long one. */
-  max-height: calc(100% - var(--below-bar) - var(--bar-inset));
-  border-radius: var(--radius-xl);
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-lg);
-  animation: pop var(--dur-view) var(--ease-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .results {
-    animation: none;
-  }
+  min-height: 0;
 }
 
 .resultsHead {
   position: relative;
-  padding: var(--space-4) var(--space-10) var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--hairline);
+  padding: 0 var(--space-12) 0 var(--space-2);
+}
+
+.resultsHead .close {
+  top: 0;
+  right: 0;
 }
 
 .resultsTitle {
   overflow: hidden;
-  font-size: var(--text-secondary);
-  font-weight: var(--weight-title);
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: var(--weight-head);
+  line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.resultsKeys {
+  padding: var(--space-3) var(--space-2) 0;
 }
 
 .resultsCount {
@@ -521,7 +514,8 @@
 .resultsBody {
   flex: 1 1 auto;
   min-height: 0;
-  padding: var(--space-2) var(--space-4) var(--space-4);
+  margin: var(--space-3) calc(var(--space-4) * -1) calc(var(--space-4) * -1);
+  padding: 0 var(--space-4) var(--space-4);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -565,19 +559,12 @@
   font-size: var(--text-caption);
 }
 
-/* Cards move over, so they don't cover the results */
-@media (min-width: 64rem) {
-  .frame[data-results] .panel {
-    left: calc(var(--bar-inset) + var(--panel-width) + var(--space-3));
-  }
-}
-
 /* Top middle of the map, after it's moved by hand */
 .thisArea {
   position: absolute;
   z-index: var(--z-map-chrome);
   top: var(--bar-top);
-  left: calc(50% + (var(--panel-width) + var(--bar-inset)) / 2);
+  left: calc(50% + (var(--side) - var(--split)) / 2);
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -650,7 +637,7 @@
   gap: var(--space-2);
   max-width: 18rem;
   padding: var(--space-2) var(--space-3);
-  transform: translate(-50%, calc(-100% - 1.25rem));
+  transform: translate(-50%, calc(-100% - var(--lift)));
   border-radius: var(--radius-md);
   background: var(--surface-raised);
   box-shadow: var(--shadow-md);
@@ -659,7 +646,7 @@
 
 /* Near the top edge there's only room below */
 .hover[data-below] {
-  transform: translate(-50%, 1.25rem);
+  transform: translate(-50%, var(--lift));
 }
 
 .hoverBody {
@@ -681,25 +668,34 @@
   font-size: var(--text-footnote);
 }
 
-/* ---- Split view (wide screens) ---- */
+.hoverMix {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+.hoverMix > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-footnote);
+}
+
+/* ---- A place next to the map (desktop) ---- */
 
 @media (min-width: 96rem) {
   .frame {
     --split-width: clamp(30rem, 38vw, 46rem);
   }
 
+  .frame[data-split] {
+    --split: var(--split-width);
+  }
+
   /* The map gives up the right side, so its controls and credit stay visible */
   .frame[data-split] .map {
     right: var(--split-width);
-  }
-
-  .frame[data-split] .status,
-  .frame[data-split] .error {
-    left: calc(50% - var(--split-width) / 2);
-  }
-
-  .frame[data-split] .thisArea {
-    left: calc(50% + (var(--panel-width) + var(--bar-inset) - var(--split-width)) / 2);
   }
 }
 
@@ -712,16 +708,58 @@
   display: flex;
   flex-direction: column;
   width: var(--split-width);
-  border-left: 1px solid var(--hairline);
   background: var(--surface);
+  box-shadow: var(--shadow-lg);
   animation: splitIn var(--dur-view) var(--ease-out);
+}
+
+/* Focus lands on the whole thing when it opens, which needs no outline */
+.split:focus-visible {
+  outline: none;
+}
+
+/* A smaller desktop: over the panel on the left */
+.split[data-over] {
+  top: var(--bar-top);
+  right: auto;
+  bottom: var(--bar-inset);
+  left: var(--bar-inset);
+  width: clamp(27rem, 38vw, 32rem);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  animation-name: pop;
+}
+
+.split[data-over] .splitBar {
+  justify-content: space-between;
+  padding: var(--space-2);
+}
+
+.splitLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-label);
+  cursor: pointer;
+}
+
+.splitLink:hover {
+  background: var(--surface-sunken);
+  text-decoration: none;
 }
 
 .splitBar {
   display: flex;
   justify-content: flex-end;
   padding: var(--space-3) var(--gutter);
-  border-bottom: 1px solid var(--hairline);
 }
 
 .splitBody {
@@ -743,5 +781,11 @@
   from {
     opacity: 0;
     transform: translateX(var(--space-6));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split {
+    animation: none;
   }
 }

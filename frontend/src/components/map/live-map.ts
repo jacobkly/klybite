@@ -10,7 +10,7 @@ import type {
 } from "maplibre-gl";
 import type { Feature, FeatureCollection, Point } from "geojson";
 import { MAP } from "@/lib/copy";
-import { type MapData, buildMapData } from "@/lib/map-data";
+import { MIX_KEYS, type MapData, type Mix, buildMapData } from "@/lib/map-data";
 import { BASEMAP_URL, type Style, quietStyle } from "@/lib/map-style";
 import type { Pin } from "@/lib/pins";
 import type { BoundaryFeature } from "@/lib/types";
@@ -117,6 +117,43 @@ export function featureAt(m: MapLibre, p: { x: number; y: number }): MapGeoJSONF
     return { feature, layer, order, dx: at.x - p.x, dy: at.y - p.y, ...size };
   });
   return pickTarget(near)?.feature ?? null;
+}
+
+/** What the pointer is on, a place or a ring, and where its card goes. */
+export type Hover = {
+  key: string;
+  pin?: Pin;
+  mix?: Mix;
+  x: number;
+  y: number;
+  /** From the middle of the pin to its card, in px. */
+  lift: number;
+  below: boolean;
+};
+
+/** Half the widest hover card, plus a little air. Keeps the card off the map's sides. */
+const HOVER_HALF = 152;
+/** A pin this close to the top gets its hover card below it. */
+const HOVER_ROOM = 112;
+const HOVER_GAP = 8;
+
+/** The card for whatever `featureAt` found under the pointer. */
+export function hoverAt(m: MapLibre, hit: MapGeoJSONFeature | null, byId: MapData["byId"] | undefined): Hover | null {
+  if (!hit || !byId) return null;
+  const { pid, stack, cluster_id: cluster, tier, n } = hit.properties;
+  const pin = pid ? byId.get(String(pid)) : undefined;
+  if (pid && !pin) return null;
+  const at = m.project(pin ? [pin.lng, pin.lat] : ((hit.geometry as Point).coordinates as [number, number]));
+  const right = m.getContainer().clientWidth - HOVER_HALF;
+  return {
+    key: pin ? pin.id : `ring-${stack ?? cluster}`,
+    pin,
+    mix: pin ? undefined : (Object.fromEntries(MIX_KEYS.map((k) => [k, Number(hit.properties[k]) || 0])) as Mix),
+    x: right > HOVER_HALF ? Math.min(Math.max(at.x, HOVER_HALF), right) : (right + HOVER_HALF) / 2,
+    y: at.y,
+    lift: drawnSize(hit.layer.id, { tier, n, zoom: m.getZoom() }).height / 2 + HOVER_GAP,
+    below: at.y < HOVER_ROOM,
+  };
 }
 
 /** Zooms in until a cluster splits apart. */

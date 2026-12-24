@@ -38,6 +38,17 @@ describe("SplitPlace", () => {
     expect(onMap).toHaveBeenCalledOnce();
   });
 
+  it("has a way back and a link to the full page when it lies over the panel", async () => {
+    const onMap = vi.fn();
+    render(<SplitPlace id="k7gvt5uz" back={SPLIT.toResults} onMap={onMap} now={NOW} />);
+    expect(screen.queryByRole("navigation", { name: "Place view" })).not.toBeInTheDocument();
+    const page = screen.getByRole("link", { name: "Full page" });
+    expect(page).toHaveAttribute("href", "/p/k7gvt5uz");
+    expect(page).toHaveAttribute("data-full-page");
+    await userEvent.click(screen.getByRole("button", { name: "Back to results" }));
+    expect(onMap).toHaveBeenCalledOnce();
+  });
+
   it("says so when the place doesn't exist", async () => {
     render(<SplitPlace id="nope0000" onMap={vi.fn()} now={NOW} />);
     expect(await screen.findByText(NOT_FOUND_TITLE)).toBeInTheDocument();

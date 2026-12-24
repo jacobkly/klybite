@@ -1,6 +1,6 @@
 "use client";
 
-import { type KeyboardEvent, type Ref, useId } from "react";
+import { type KeyboardEvent, type ReactNode, useId } from "react";
 import {
   CLEAR_FILTERS,
   NO_FILTER_RESULTS,
@@ -20,7 +20,6 @@ import styles from "./map.module.css";
 export const RESULTS_LIST = "map-results";
 
 type Props = {
-  ref?: Ref<HTMLElement>;
   search: MapSearch;
   /** What the map's filters let through. */
   places: PlaceSummary[];
@@ -33,6 +32,8 @@ type Props = {
   onClearFilters: () => void;
   /** Up from the first row goes back to search. */
   onLeaveTop: () => void;
+  /** The letter switches, between the count and the list. */
+  children?: ReactNode;
 };
 
 /**
@@ -40,7 +41,6 @@ type Props = {
  * pin lifts. Hover a pin and its row lights up.
  */
 export function ResultsPanel({
-  ref,
   search,
   places,
   active,
@@ -49,6 +49,7 @@ export function ResultsPanel({
   onClose,
   onClearFilters,
   onLeaveTop,
+  children,
 }: Props) {
   const titleId = useId();
   const loading = search.status === "loading";
@@ -65,7 +66,7 @@ export function ResultsPanel({
   }
 
   return (
-    <section ref={ref} className={styles.results} aria-labelledby={titleId} aria-busy={loading}>
+    <section className={styles.results} aria-labelledby={titleId} aria-busy={loading}>
       <header className={styles.resultsHead}>
         <h2 id={titleId} className={styles.resultsTitle}>
           {resultsFor(search.q)}
@@ -77,6 +78,8 @@ export function ResultsPanel({
           <CloseIcon size={18} />
         </button>
       </header>
+
+      {found && <div className={styles.resultsKeys}>{children}</div>}
 
       <div className={styles.resultsBody}>
         {search.error && (

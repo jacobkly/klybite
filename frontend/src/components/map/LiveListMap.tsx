@@ -12,14 +12,24 @@ import { placeAt } from "@/lib/place-link";
 import type { BoundaryFeature } from "@/lib/types";
 import { DESKTOP, useMedia } from "@/lib/use-media";
 import { DEFAULT_VIEW, LAYER } from "./layers";
-import { addOutline, addPinLayers, createMap, drawPins, featureAt, loadMapKit, openCluster, raisePin } from "./live-map";
+import {
+  type Hover,
+  addOutline,
+  addPinLayers,
+  createMap,
+  drawPins,
+  featureAt,
+  hoverAt,
+  loadMapKit,
+  openCluster,
+  raisePin,
+} from "./live-map";
 import { HoverCard, StackPanel } from "./MapPanels";
 import styles from "./map.module.css";
 
 export type ListMapData = { pins: Pin[]; outline?: BoundaryFeature };
 
 type Status = "loading" | "ready" | "error" | "busy";
-type Hover = { pin: Pin; x: number; y: number; below: boolean };
 
 /** Room around the places when the map opens, in px. */
 const FIT_PADDING = 40;
@@ -30,10 +40,6 @@ const CREDIT_ROOM = { narrow: 84, wide: 68 };
 const FIT_MAX_ZOOM = 15;
 /** A small map has to zoom out further than the full one to fit the whole county. */
 const MIN_ZOOM = 6;
-/** Half the widest hover card, plus a little air. Keeps the card off the map's sides. */
-const HOVER_HALF = 152;
-/** A pin this close to the top gets its hover card below it. */
-const HOVER_ROOM = 88;
 /** Space between a clicked pin and the card that opened for it. */
 const CARD_GAP = 28;
 
@@ -96,12 +102,8 @@ export function LiveListMap({ label, load }: { label: string; load: () => Promis
         const hit = featureAt(m, e.point);
         m.getCanvas().style.cursor = hit ? "pointer" : "";
         if (!hoverable) return;
-        const pin = data.byId.get(String(hit?.properties.pid));
-        if (!pin) return setHover(null);
-        const at = m.project([pin.lng, pin.lat]);
-        const right = m.getContainer().clientWidth - HOVER_HALF;
-        const x = right > HOVER_HALF ? Math.min(Math.max(at.x, HOVER_HALF), right) : right / 2 + HOVER_HALF / 2;
-        setHover((h) => (h?.pin.id === pin.id ? h : { pin, x, y: at.y, below: at.y < HOVER_ROOM }));
+        const next = hoverAt(m, hit, data.byId);
+        setHover((h) => (h && h.key === next?.key ? h : next));
       });
       m.on("mouseout", () => setHover(null));
       m.on("movestart", () => setHover(null));
@@ -181,9 +183,7 @@ export function LiveListMap({ label, load }: { label: string; load: () => Promis
         </div>
       )}
 
-      {hover && hover.pin.id !== picked[0]?.id && (
-        <HoverCard pin={hover.pin} x={hover.x} y={hover.y} below={hover.below} />
-      )}
+      {hover && hover.key !== picked[0]?.id && <HoverCard hover={hover} />}
       {picked.length > 0 && <StackPanel key={picked[0]!.id} pins={picked} onClose={close} />}
     </div>
   );

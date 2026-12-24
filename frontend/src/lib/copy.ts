@@ -473,13 +473,34 @@ export const MAP = {
   close: "Close",
   selected: "Selected place",
   details: "See full details",
-  /** Written on the pin of a place that was closed lately. */
-  closedPin: "Closed",
   missing: "Details for this place aren't available right now.",
   showMore: "Show more",
   /** Short credit on the map. The full source list is on the About page. */
   credit: "Inspections: county health departments",
+  summary: "Places in view",
+  letters: "Klybite rating",
+  pickLetter: "Pick a letter to see only those places.",
+  key: "Map key",
+  keyTitle: "What the map shows",
+  keyRing: "Several places close together. The ring shows their mix of ratings.",
+  keyClosed: "The health department closed it in the last 90 days.",
 } as const;
+
+/** The heading of the desktop map's panel. */
+export function placesInView(n: number): string {
+  if (n === 0) return "No places in view";
+  return n === 1 ? "1 place in view" : `${n.toLocaleString("en-US")} places in view`;
+}
+
+/** `share` is out of the places with a letter, 0 to 1. */
+export function shareWithA(share: number): string {
+  return `${Math.round(share * 100)}% of the rated ones have an A.`;
+}
+
+/** Under the count when picked letters leave some places out. */
+export function outOfInView(n: number): string {
+  return `Out of ${n.toLocaleString("en-US")} in this part of the map.`;
+}
 
 /** Names the map beside a list, for screen readers. */
 export function mapOf(what: string): string {
@@ -497,6 +518,8 @@ export const VIEWS = {
 /** The place beside the map on wide screens. */
 export const SPLIT = {
   label: "Place",
+  toMap: "Back to the map",
+  toResults: "Back to results",
   failed: "This place didn't load. Try again in a moment.",
 } as const;
 

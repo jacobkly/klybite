@@ -23,7 +23,7 @@
 /* Stands in for the map while its code loads. Positron's land color, like the map's first paint. */
 .placeholder {
   flex: 1;
-  background: #f2f3f0;
+  background: var(--map-land);
 }
 
 .stale {

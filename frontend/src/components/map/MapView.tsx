@@ -6,20 +6,21 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { isBusy } from "@/lib/api";
 import { clientApi } from "@/lib/api-client";
 import { BUSY_RETRY_MS } from "@/lib/config";
-import { BUSY, CLEAR_FILTERS, FILTERS, MAP, NO_FILTER_RESULTS, SEARCH, activeFilters, attributionLine } from "@/lib/copy";
+import { BUSY, CLEAR_FILTERS, FILTERS, MAP, NO_FILTER_RESULTS, SEARCH, SPLIT, activeFilters, attributionLine } from "@/lib/copy";
 import {
   type Filters,
   MAP_DIMS,
   NO_FILTERS,
   activeCount,
   applyFilters,
+  countOptions,
   factsFromPin,
   factsFromSummary,
   filterEntries,
   writeFilters,
 } from "@/lib/filters";
-import { boundsOf } from "@/lib/geo";
-import { type MapData, buildMapData } from "@/lib/map-data";
+import { type Bounds, boundsOf } from "@/lib/geo";
+import { type MapData, type Mix, buildMapData } from "@/lib/map-data";
 import { type Pin, decodePins } from "@/lib/pins";
 import { placeLinkId } from "@/lib/place-link";
 import { MAX_QUERY, cleanQuery } from "@/lib/search";
@@ -27,11 +28,23 @@ import type { PlaceSummary } from "@/lib/types";
 import { DESKTOP, PHONE, WIDE, useMedia } from "@/lib/use-media";
 import { detentTop, pinOffset } from "@/lib/sheet";
 import { DEFAULT_VIEW, LAYER, PLACE_ZOOM, inView } from "./layers";
-import { addPinLayers, createMap, drawPins, featureAt, loadMapKit, openCluster, raisePin } from "./live-map";
+import {
+  type Hover,
+  addPinLayers,
+  createMap,
+  drawPins,
+  featureAt,
+  hoverAt,
+  loadMapKit,
+  openCluster,
+  raisePin,
+} from "./live-map";
 import { FilterSheet } from "../filters/FilterSheet";
 import { FilterIcon, SearchIcon } from "../icons";
-import { FilterChips } from "./FilterChips";
+import { LetterKeys } from "./LetterKeys";
+import { MapKey } from "./MapKey";
 import { HoverCard, PinPreview, StackPanel } from "./MapPanels";
+import { MapSummary } from "./MapSummary";
 import { PlaceSheet } from "./PlaceSheet";
 import { RESULTS_LIST, ResultsPanel } from "./ResultsPanel";
 import { SplitPlace } from "./SplitPlace";
@@ -39,12 +52,12 @@ import { useMapSearch } from "./useMapSearch";
 import styles from "./map.module.css";
 
 type Status = "loading" | "ready" | "error" | "busy";
-type Hover = { pin: Pin; x: number; y: number };
 
 /** The credit on a phone, in px. It wraps to two lines. */
 const CREDIT_HEIGHT = 40;
 /** How close a new search can zoom in to fit its results. */
 const RESULTS_MAX_ZOOM = 15;
+const NO_MIX: Mix = { A: 0, B: 0, C: 0, D: 0, NEW: 0 };
 
 type Props = {
   initialId: string | null;
@@ -75,7 +88,10 @@ export function MapView({
 }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const panel = useRef<HTMLElement>(null);
+  const side = useRef<HTMLDivElement>(null);
+  const placePanel = useRef<HTMLElement>(null);
+  /** What opened the place, so closing it goes back there. */
+  const opener = useRef<HTMLElement | null>(null);
   const mapRef = useRef<MapLibre | null>(null);
   const dataRef = useRef<MapData | null>(null);
   const initialRef = useRef(initialId);
@@ -88,6 +104,8 @@ export function MapView({
   const [sheet, setSheet] = useState(openFilters);
   /** The open place. Usually a pin, but a wide screen can open one the map can't show. */
   const [selectedId, setSelectedId] = useState(initialId);
+  /** The part of the map in the open, for the numbers in the desktop panel. */
+  const [bounds, setBounds] = useState<Bounds | null>(null);
   /** Wide screens open places beside the map, unless someone picked map only. */
   const [split, setSplit] = useState(!mapOnly);
   const [stack, setStack] = useState<Pin[] | null>(null);
@@ -108,8 +126,10 @@ export function MapView({
   const results = searching && searching.places.length > 0 ? searching.places : null;
   const byId = useMemo(() => new Map((pins ?? []).map((p) => [p.id, p])), [pins]);
   const selected = (selectedId && byId.get(selectedId)) || null;
-  const splitId = wide && split ? selectedId : null;
-  const splitOpen = splitId !== null;
+  // A desktop opens a place without leaving the map: beside it when wide, else over the left panel.
+  const splitId = desktop && (split || !wide) ? selectedId : null;
+  const splitOpen = wide && splitId !== null;
+  const covered = splitId !== null && !wide;
   const resultFacts = useCallback(
     (r: PlaceSummary) => {
       const pin = byId.get(r.id);
@@ -132,6 +152,18 @@ export function MapView({
     [searching, resultFacts, filters],
   );
   const active = activeCount(filters);
+  // The letters count what the panel is about: the results, or the places in view.
+  const counts = useMemo(() => {
+    if (!desktop || !pins || (!results && !bounds)) return null;
+    return countOptions(results ? facts : within(pins, bounds!).map(factsFromPin), filters);
+  }, [desktop, pins, results, bounds, facts, filters]);
+  const mix: Mix | null = counts && {
+    A: counts.tier.A ?? 0,
+    B: counts.tier.B ?? 0,
+    C: counts.tier.C ?? 0,
+    D: counts.tier.D ?? 0,
+    NEW: (counts.tier.NEW ?? 0) + (counts.tier.UNRATED ?? 0),
+  };
 
   useEffect(() => {
     const el = box.current;
@@ -182,6 +214,7 @@ export function MapView({
         } else {
           const pin = data.byId.get(String(props.pid));
           if (pin) {
+            opener.current = m.getCanvas();
             setStack(null);
             setSelectedId(pin.id);
           }
@@ -194,13 +227,8 @@ export function MapView({
         const hit = featureAt(m, e.point);
         m.getCanvas().style.cursor = hit ? "pointer" : "";
         if (!hoverable) return;
-        const pin = hit?.properties?.pid ? dataRef.current?.byId.get(String(hit.properties.pid)) : undefined;
-        if (!pin) return setHover(null);
-        setHover((h) => {
-          if (h?.pin.id === pin.id) return h;
-          const at = m.project([pin.lng, pin.lat]);
-          return { pin, x: at.x, y: at.y };
-        });
+        const next = hoverAt(m, hit, dataRef.current?.byId);
+        setHover((h) => (h && h.key === next?.key ? h : next));
       });
       m.on("mouseout", () => setHover(null));
       m.on("movestart", () => setHover(null));
@@ -233,6 +261,24 @@ export function MapView({
     const timer = setTimeout(retry, BUSY_RETRY_MS);
     return () => clearTimeout(timer);
   }, [status, retry]);
+
+  // The desktop panel talks about the part of the map to its right, so it needs to know where that is.
+  useEffect(() => {
+    const m = mapRef.current;
+    if (status !== "ready" || !m || !desktop) return;
+    const read = () => {
+      const { clientWidth, clientHeight } = m.getContainer();
+      const nw = m.unproject([rightEdge(m, side.current), 0]);
+      const se = m.unproject([clientWidth, clientHeight]);
+      setBounds([
+        [nw.lng, se.lat],
+        [se.lng, nw.lat],
+      ]);
+    };
+    read();
+    m.on("moveend", read);
+    return () => void m.off("moveend", read);
+  }, [status, desktop]);
 
   // The map draws whatever the filters let through.
   useEffect(() => {
@@ -280,17 +326,29 @@ export function MapView({
     if (after !== before) m.panBy([(after - before) / 2, 0], { duration: 0 });
   }, [splitOpen, status]);
 
-  // A place opened beside the map comes into view when it's hidden. Otherwise the map stays put.
+  // A place over the left panel takes the focus, and gives it back when it closes.
+  useEffect(() => {
+    if (!covered) return;
+    placePanel.current?.focus({ preventScroll: true });
+    const search = input.current;
+    return () => {
+      if (document.activeElement !== document.body) return;
+      const back = opener.current?.isConnected ? opener.current : search;
+      back?.focus({ preventScroll: true });
+    };
+  }, [covered]);
+
+  // A place opened next to the map comes into view when it's hidden. Otherwise the map stays put.
   useEffect(() => {
     const m = mapRef.current;
     const pin = splitId ? byId.get(splitId) : undefined;
     if (status !== "ready" || !m || !pin) return;
     const frame = m.getContainer();
-    const left = panel.current ? panel.current.getBoundingClientRect().right - frame.getBoundingClientRect().left : 0;
+    const left = rightEdge(m, placePanel.current && covered ? placePanel.current : side.current);
     const size = { width: frame.clientWidth, height: frame.clientHeight };
     if (inView(m.project([pin.lng, pin.lat]), size, left)) return;
     m.easeTo({ center: [pin.lng, pin.lat], offset: [left / 2, 0], duration: 400 });
-  }, [splitId, byId, status]);
+  }, [splitId, covered, byId, status]);
 
   // On a phone the sheet covers the bottom 70%, so bring the pin into the map left above it.
   useEffect(() => {
@@ -339,10 +397,8 @@ export function MapView({
     fitted.current = searching;
     const bounds = boundsOf(searching.places.flatMap((r) => (r.location ? [r.location] : [])));
     if (!bounds) return;
-    const frame = m.getContainer().getBoundingClientRect();
-    const right = panel.current ? panel.current.getBoundingClientRect().right - frame.left : 0;
     m.fitBounds(bounds, {
-      padding: { top: 80, bottom: 48, left: right + 48, right: 64 },
+      padding: { top: 80, bottom: 48, left: rightEdge(m, side.current) + 48, right: 64 },
       maxZoom: RESULTS_MAX_ZOOM,
       duration: 600,
     });
@@ -381,6 +437,12 @@ export function MapView({
     if (!selected) setSelectedId(null);
   }, [selected]);
 
+  const changeFilters = useCallback((next: Filters) => {
+    setFilters(next);
+    // A stack may hold places the new filters hide
+    setStack(null);
+  }, []);
+
   // Escape closes the card, the list or the place beside the map.
   useEffect(() => {
     if (!selectedId && !stack) return;
@@ -393,18 +455,20 @@ export function MapView({
     return () => document.removeEventListener("keydown", onKey);
   }, [selectedId, stack]);
 
+  const letters = <LetterKeys value={filters} mix={mix ?? NO_MIX} disabled={!mix} onChange={changeFilters} />;
+
   return (
     <div
       className={styles.frame}
       data-sheet={(phone && selected !== null) || undefined}
-      data-results={searching ? true : undefined}
       data-split={splitOpen || undefined}
-      // On a wide screen, a link to a place opens it beside the map instead of leaving it.
+      // On a desktop, a link to a place opens it next to the map instead of leaving it.
       // This runs before the link's own click, so the link sees it handled.
       onClickCapture={(e) => {
-        const id = wide ? placeLinkId(e) : null;
+        const id = desktop ? placeLinkId(e) : null;
         if (!id) return;
         e.preventDefault();
+        opener.current = (e.target as Element).closest("a");
         setSelectedId(id);
         setStack(null);
         setSplit(true);
@@ -412,91 +476,92 @@ export function MapView({
     >
       <div ref={box} className={styles.map} role="region" aria-label={MAP.title} />
 
-      <div className={styles.bar}>
-        {/* A plain GET form to the search screen. Shared filters go along. Closures are map only.
-            A desktop keeps search on the map instead. */}
-        <form
-          role="search"
-          action="/search"
-          method="get"
-          className={`${styles.glass} ${styles.search}`}
-          onSubmit={(e) => {
-            if (!desktop) return;
-            e.preventDefault();
-            submit(query);
-          }}
-        >
-          <label htmlFor="map-q" className="visually-hidden">
-            {SEARCH.label}
-          </label>
-          <button type="submit" className={styles.searchSubmit} aria-label={SEARCH.title}>
-            <SearchIcon size={20} />
-          </button>
-          <input
-            ref={input}
-            id="map-q"
-            className={styles.searchInput}
-            type="search"
-            name="q"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              // Down from search goes into the results
-              const first = searching && e.key === "ArrowDown" && document.querySelector<HTMLElement>(`#${RESULTS_LIST} a`);
-              if (!first) return;
+      <div ref={side} className={styles.side} inert={covered}>
+        <div className={styles.bar}>
+          {/* A plain GET form to the search screen. Shared filters go along. Closures are map only.
+              A desktop keeps search on the map instead. */}
+          <form
+            role="search"
+            action="/search"
+            method="get"
+            className={`${styles.chrome} ${styles.search}`}
+            onSubmit={(e) => {
+              if (!desktop) return;
               e.preventDefault();
-              first.focus();
+              submit(query);
             }}
-            placeholder={SEARCH.placeholder}
-            enterKeyHint="search"
-            autoComplete="off"
-            maxLength={MAX_QUERY}
-          />
-          {filterEntries({ ...filters, closed: false }).map(([k, v]) => (
-            <input key={`${k}=${v}`} type="hidden" name={k} value={v} />
-          ))}
-        </form>
-        <button
-          type="button"
-          className={`${styles.glass} ${styles.filterButton}`}
-          aria-label={active ? activeFilters(active) : FILTERS.open}
-          disabled={!pins}
-          onClick={() => setSheet(true)}
-        >
-          <FilterIcon size={20} />
-          {active > 0 && (
-            <span className={`${styles.badge} num`} aria-hidden="true">
-              {active}
-            </span>
-          )}
-        </button>
-        <FilterChips
-          value={filters}
-          disabled={!pins}
-          onChange={(next) => {
-            setFilters(next);
-            // A stack may hold places the new filters hide
-            setStack(null);
-          }}
-          onMore={() => setSheet(true)}
-        />
+          >
+            <label htmlFor="map-q" className="visually-hidden">
+              {SEARCH.label}
+            </label>
+            <button type="submit" className={styles.searchSubmit} aria-label={SEARCH.title}>
+              <SearchIcon size={20} />
+            </button>
+            <input
+              ref={input}
+              id="map-q"
+              className={styles.searchInput}
+              type="search"
+              name="q"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                // Down from search goes into the results
+                const first = searching && e.key === "ArrowDown" && document.querySelector<HTMLElement>(`#${RESULTS_LIST} a`);
+                if (!first) return;
+                e.preventDefault();
+                first.focus();
+              }}
+              placeholder={SEARCH.placeholder}
+              enterKeyHint="search"
+              autoComplete="off"
+              maxLength={MAX_QUERY}
+            />
+            {filterEntries({ ...filters, closed: false }).map(([k, v]) => (
+              <input key={`${k}=${v}`} type="hidden" name={k} value={v} />
+            ))}
+          </form>
+          <button
+            type="button"
+            className={`${styles.chrome} ${styles.filterButton}`}
+            aria-label={active ? activeFilters(active) : FILTERS.open}
+            disabled={!pins}
+            onClick={() => setSheet(true)}
+          >
+            <FilterIcon size={20} />
+            {active > 0 && (
+              <span className={`${styles.badge} num`} aria-hidden="true">
+                {active}
+              </span>
+            )}
+          </button>
+        </div>
+
+        {searching ? (
+          <ResultsPanel
+            search={searching}
+            places={shownResults}
+            active={hover?.pin?.id ?? selectedId}
+            credit={credit}
+            onHover={setLifted}
+            onClose={closeSearch}
+            onClearFilters={() => setFilters(NO_FILTERS)}
+            onLeaveTop={() => input.current?.focus()}
+          >
+            {letters}
+          </ResultsPanel>
+        ) : (
+          desktop &&
+          status !== "error" &&
+          status !== "busy" && (
+            <MapSummary shown={counts?.total ?? 0} mix={mix}>
+              {letters}
+            </MapSummary>
+          )
+        )}
       </div>
 
-      {searching && (
-        <ResultsPanel
-          ref={panel}
-          search={searching}
-          places={shownResults}
-          active={hover?.pin.id ?? selectedId}
-          credit={credit}
-          onHover={setLifted}
-          onClose={closeSearch}
-          onClearFilters={() => setFilters(NO_FILTERS)}
-          onLeaveTop={() => input.current?.focus()}
-        />
-      )}
-
-      {searching && moved && searching.status !== "loading" && (
+      {searching && moved && !covered && searching.status !== "loading" && (
         <button type="button" className={styles.thisArea} onClick={searchArea}>
           <SearchIcon size={16} />
           {SEARCH.thisArea}
@@ -512,7 +577,7 @@ export function MapView({
         </div>
       )}
 
-      {status === "loading" && (
+      {status === "loading" && (!desktop || searching) && (
         <p role="status" className={styles.status}>
           {MAP.loading}
         </p>
@@ -527,15 +592,24 @@ export function MapView({
         </div>
       )}
 
-      {hover && hover.pin.id !== selected?.id && <HoverCard pin={hover.pin} x={hover.x} y={hover.y} />}
+      {!desktop && !selected && !stack && <MapKey />}
+
+      {hover && hover.key !== selected?.id && <HoverCard hover={hover} />}
       {selected &&
-        !splitOpen &&
+        !splitId &&
         (phone ? (
           <PlaceSheet key={selected.id} pin={selected} onClose={closeSelected} />
         ) : (
           <PinPreview key={selected.id} pin={selected} onClose={closeSelected} />
         ))}
-      {splitId && <SplitPlace id={splitId} onMap={showMapOnly} />}
+      {splitId && (
+        <SplitPlace
+          ref={placePanel}
+          id={splitId}
+          back={covered ? (searching ? SPLIT.toResults : SPLIT.toMap) : undefined}
+          onMap={covered ? closeSelected : showMapOnly}
+        />
+      )}
       {stack && <StackPanel key={stack[0]?.id} pins={stack} onClose={() => setStack(null)} />}
 
       {sheet && pins && (
@@ -545,9 +619,7 @@ export function MapView({
           dims={MAP_DIMS}
           officialLabels={officialLabels}
           onApply={(next) => {
-            setFilters(next);
-            // A stack may hold places the new filters hide
-            setStack(null);
+            changeFilters(next);
             setSheet(false);
           }}
           onClose={() => setSheet(false)}
@@ -555,4 +627,13 @@ export function MapView({
       )}
     </div>
   );
+}
+
+/** Where a panel on the left ends, in the map's own px. */
+function rightEdge(m: MapLibre, panel: HTMLElement | null): number {
+  return panel ? panel.getBoundingClientRect().right - m.getContainer().getBoundingClientRect().left : 0;
+}
+
+function within(pins: Pin[], [[west, south], [east, north]]: Bounds): Pin[] {
+  return pins.filter((p) => p.lng >= west && p.lng <= east && p.lat >= south && p.lat <= north);
 }

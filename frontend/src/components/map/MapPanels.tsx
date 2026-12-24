@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { MAP, lastInspectedLine, officialShort, stackTitle } from "@/lib/copy";
+import { type CSSProperties, useState } from "react";
+import { MAP, lastInspectedLine, officialShort, resultCount, stackTitle } from "@/lib/copy";
 import { displayName, formatAddress, typeLabel } from "@/lib/format";
+import { MIX_KEYS, type Mix } from "@/lib/map-data";
 import { ratingFromSummary } from "@/lib/place";
 import type { Pin } from "@/lib/pins";
 import { ChevronIcon, CloseIcon } from "../icons";
@@ -12,7 +13,9 @@ import rowStyles from "../place/PlaceRow.module.css";
 import { ClosedTag } from "../rating/Closure";
 import { Rating } from "../rating/Rating";
 import { TierBadge } from "../rating/TierBadge";
+import type { Hover } from "./live-map";
 import styles from "./map.module.css";
+import { mixTotal } from "./rings";
 import { useSummary } from "./useSummary";
 
 /** The small card for a tapped pin (S2): name, both ratings, last inspected. */
@@ -56,13 +59,42 @@ export function PinPreview({ pin, onClose, now }: { pin: Pin; onClose: () => voi
   );
 }
 
-/** A quick look when the pointer rests on a pin. Desktop only, and the tap card says the same. */
-export function HoverCard({ pin, x, y, below = false }: { pin: Pin; x: number; y: number; below?: boolean }) {
+/** A quick look when the pointer rests on a pin or a ring. For a mouse only, a click says the same. */
+export function HoverCard({ hover: { pin, mix, x, y, lift, below } }: { hover: Hover }) {
+  return (
+    <div
+      className={styles.hover}
+      data-below={below || undefined}
+      style={{ left: x, top: y, "--lift": `${lift}px` } as CSSProperties}
+      aria-hidden="true"
+    >
+      {pin ? <PinGlance pin={pin} /> : mix && <RingGlance mix={mix} />}
+    </div>
+  );
+}
+
+function RingGlance({ mix }: { mix: Mix }) {
+  return (
+    <span className={styles.hoverBody}>
+      <span className={styles.hoverName}>{resultCount(mixTotal(mix))}</span>
+      <span className={styles.hoverMix}>
+        {MIX_KEYS.filter((k) => mix[k] > 0).map((k) => (
+          <span key={k}>
+            <TierBadge tier={k} size="row" />
+            <span className="num">{mix[k].toLocaleString("en-US")}</span>
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+function PinGlance({ pin }: { pin: Pin }) {
   const { state, place } = useSummary(pin.id);
   const official = place ? officialShort(place.native.label, place.native.rank) : null;
 
   return (
-    <div className={styles.hover} data-below={below || undefined} style={{ left: x, top: y }} aria-hidden="true">
+    <>
       <TierBadge tier={place ? ratingFromSummary(place).tier : pin.tier} size="row" />
       <span className={styles.hoverBody}>
         {state === "ok" ? (
@@ -77,7 +109,7 @@ export function HoverCard({ pin, x, y, below = false }: { pin: Pin; x: number; y
         )}
         {pin.recentlyClosed && <ClosedTag />}
       </span>
-    </div>
+    </>
   );
 }
 

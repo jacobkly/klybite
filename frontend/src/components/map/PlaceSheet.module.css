@@ -42,12 +42,18 @@
   }
 }
 
+/* A full tap target that only takes the grip's height from the sheet. The name sits under its lower part. */
 .handle {
-  display: grid;
-  place-items: center;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
   flex: none;
-  width: 100%;
-  height: 1.5rem;
+  align-self: center;
+  width: 8rem;
+  height: var(--tap);
+  margin-bottom: calc(1.5rem - var(--tap));
+  padding-top: 0.6rem;
   border: 0;
   background: transparent;
   cursor: grab;

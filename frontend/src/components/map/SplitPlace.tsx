@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { type Ref, useEffect, useState } from "react";
 import { clientApi } from "@/lib/api-client";
-import { MAP, NOT_FOUND_BODY, NOT_FOUND_TITLE, SPLIT, errorLine } from "@/lib/copy";
+import { MAP, NOT_FOUND_BODY, NOT_FOUND_TITLE, SPLIT, VIEWS, errorLine } from "@/lib/copy";
 import { type PlaceBundle, loadPlace } from "@/lib/place-data";
+import { BackIcon, PageIcon } from "../icons";
 import { PageSkeleton } from "../PageSkeleton";
 import { PlaceView } from "../place/PlaceView";
 import { ViewSwitch } from "../place/ViewSwitch";
@@ -39,19 +41,45 @@ function usePlaceBundle(id: string) {
 
 type Props = {
   id: string;
+  ref?: Ref<HTMLElement>;
   /** Back to the map alone. */
   onMap: () => void;
+  /** Set when it lies over the map's own panel instead of beside the map. Says what's under it. */
+  back?: string;
   now?: Date;
 };
 
-/** The place beside the map on wide screens (S5): the full page, condensed to one column. */
-export function SplitPlace({ id, onMap, now }: Props) {
+/**
+ * A place without leaving the map (S5): the full page, condensed to one column. A wide screen has it
+ * beside the map. A smaller desktop has it over the panel on the left, with a way back.
+ */
+export function SplitPlace({ id, ref, onMap, back, now }: Props) {
   const { loaded, retry } = usePlaceBundle(id);
 
   return (
-    <aside className={styles.split} aria-label={SPLIT.label} aria-busy={loaded === null}>
+    <aside
+      ref={ref}
+      tabIndex={-1}
+      className={styles.split}
+      data-over={back !== undefined || undefined}
+      aria-label={SPLIT.label}
+      aria-busy={loaded === null}
+    >
       <div className={styles.splitBar}>
-        <ViewSwitch id={id} current="split" onMap={onMap} />
+        {back === undefined ? (
+          <ViewSwitch id={id} current="split" onMap={onMap} />
+        ) : (
+          <>
+            <button type="button" className={styles.splitLink} onClick={onMap}>
+              <BackIcon size={18} />
+              {back}
+            </button>
+            <Link href={`/p/${id}`} className={styles.splitLink} data-full-page>
+              <PageIcon size={16} />
+              {VIEWS.page}
+            </Link>
+          </>
+        )}
       </div>
       {/* A new place starts at its top */}
       <div key={id} className={styles.splitBody}>
