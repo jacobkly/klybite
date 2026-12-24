@@ -1,62 +1,101 @@
+import feedsSample from "@samples/feeds.json";
+import jurisdictionsSample from "@samples/jurisdictions.json";
+import pinsSample from "@samples/pins.json";
 import { render, screen, within } from "@testing-library/react";
 import HomePage from "./page";
 
+const api = vi.hoisted(() => ({ jurisdictions: vi.fn(), feeds: vi.fn(), pins: vi.fn() }));
+vi.mock("@/lib/api-server", () => ({ api }));
+
+const links = (el: HTMLElement) =>
+  within(el)
+    .getAllByRole("link")
+    .map((a) => [a.textContent, a.getAttribute("href")]);
+
+/** What has to be there whether or not the API answers. */
+function hasTheBasics() {
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Check a place before you eat");
+
+  // A plain form, so search works without JavaScript
+  const form = screen.getByRole("search");
+  expect(form).toHaveAttribute("action", "/search");
+  expect(form).toHaveAttribute("method", "get");
+  expect(within(form).getByRole("searchbox", { name: "Search for a place" })).toHaveAttribute("name", "q");
+  expect(within(form).getByRole("button", { name: "Search" })).toHaveAttribute("type", "submit");
+
+  expect(screen.getByRole("link", { name: "Open the map" })).toHaveAttribute("href", "/map");
+  expect(screen.getByRole("link", { name: "© OpenStreetMap" })).toHaveAttribute(
+    "href",
+    "https://www.openstreetmap.org/copyright",
+  );
+  expect(links(screen.getByRole("navigation", { name: "Explore" }))).toEqual([
+    ["Restaurants", "/map?type=restaurant"],
+    ["Bakeries", "/map?type=bakery"],
+    ["Markets", "/map?type=grocery&type=market"],
+    ["Biggest improvements", "/discover/biggest-improvements"],
+  ]);
+}
+
 describe("home page", () => {
-  beforeEach(() => render(<HomePage />));
-
-  it("says what it's for", () => {
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Check a place before you eat");
+  beforeEach(async () => {
+    api.jurisdictions.mockResolvedValue(jurisdictionsSample);
+    api.feeds.mockResolvedValue(feedsSample);
+    api.pins.mockResolvedValue((pinsSample as { data?: unknown }).data ?? pinsSample);
+    render(await HomePage());
   });
 
-  it("puts search first, as a plain form that works without JavaScript", () => {
-    const form = screen.getByRole("search");
-    expect(form).toHaveAttribute("action", "/search");
-    expect(form).toHaveAttribute("method", "get");
-    const box = within(form).getByRole("searchbox", { name: "Search for a place" });
-    expect(box).toHaveAttribute("name", "q");
-    expect(within(form).getByRole("button", { name: "Search" })).toHaveAttribute("type", "submit");
-  });
+  it("has search, the map and the lists", hasTheBasics);
 
-  it("has a filter button beside search that opens the filters over the map", () => {
-    expect(screen.getByRole("link", { name: "Filters" })).toHaveAttribute("href", "/map?filters=open");
-  });
-
-  it("offers place types on the map and feeds to explore, with no cuisines", () => {
-    const menu = screen.getByRole("navigation", { name: "Explore" });
-    const links = within(menu)
-      .getAllByRole("link")
-      .map((a) => [a.textContent, a.getAttribute("href")]);
-    expect(links).toEqual([
-      ["Restaurants", "/map?type=restaurant"],
-      ["Bakeries", "/map?type=bakery"],
-      ["Markets", "/map?type=grocery&type=market"],
-      ["Recently inspected", "/discover/recently-inspected"],
-      ["Recent closures", "/discover/recent-closures"],
-      ["Biggest improvements", "/discover/biggest-improvements"],
-    ]);
-  });
-
-  it("opens the live map in one tap", () => {
-    expect(screen.getByRole("link", { name: "Open the map" })).toHaveAttribute("href", "/map");
-  });
-
-  it("credits OpenStreetMap for the map behind it", () => {
-    expect(screen.getByRole("link", { name: "© OpenStreetMap" })).toHaveAttribute(
+  it("lists what was just inspected, with a way to the rest", () => {
+    const list = screen.getByRole("region", { name: "Just inspected" });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(6);
+    expect(within(list).getByRole("link", { name: "See all recently inspected" })).toHaveAttribute(
       "href",
-      "https://www.openstreetmap.org/copyright",
+      "/discover/recently-inspected",
     );
   });
 
-  it("has the pill nav, with home marked as the current page", () => {
-    const nav = screen.getByRole("navigation", { name: "Main" });
-    const links = within(nav).getAllByRole("link");
-    expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
-      ["Home", "/"],
-      ["Map", "/map"],
-      ["Discover", "/discover"],
-      ["About", "/about"],
-    ]);
-    expect(links[0]).toHaveAttribute("aria-current", "page");
-    expect(links[1]).not.toHaveAttribute("aria-current");
+  it("lists recent closures with the date each one closed", () => {
+    const list = screen.getByRole("region", { name: "Closed recently" });
+    const rows = within(list).getAllByRole("listitem");
+    expect(rows).toHaveLength(5);
+    for (const row of rows) expect(row).toHaveTextContent(/Closed .*\d/);
+  });
+
+  it("explains every letter with the cutoffs from the methodology", () => {
+    const letters = screen.getByRole("region", { name: /letter/i });
+    const text = letters.textContent!;
+    for (const words of ["Few problems lately", "Some problems lately", "Many problems lately"]) {
+      expect(text).toContain(words);
+    }
+    expect(text).toContain("Fewer than 2 routine inspections in 2 years");
+  });
+
+  it("credits the county data", () => {
+    expect(screen.getByRole("contentinfo")).toHaveTextContent("King County");
+  });
+
+  it("marks home as the current page in the pill nav", () => {
+    const [, pill] = screen.getAllByRole("navigation", { name: "Main" });
+    expect(within(pill!).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  });
+});
+
+describe("home page with the API down", () => {
+  beforeEach(async () => {
+    for (const call of Object.values(api)) call.mockRejectedValue(new Error("down"));
+    render(await HomePage());
+  });
+
+  it("still has search, the map and the lists", hasTheBasics);
+
+  it("hides the parts it has nothing for", () => {
+    expect(screen.queryByRole("region", { name: "Just inspected" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Closed recently" })).toBeNull();
+    expect(screen.getByText("Back soon")).toBeInTheDocument();
+  });
+
+  it("still says what the letters mean", () => {
+    expect(screen.getByText("Few problems lately")).toBeInTheDocument();
   });
 });
