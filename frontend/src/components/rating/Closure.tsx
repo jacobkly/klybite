@@ -18,7 +18,7 @@ export function ClosureBanner({
         {officialUrl ? (
           <a href={officialUrl} target="_blank" rel="noopener noreferrer" className={styles.closureLink}>
             {CLOSURE_ADVICE}
-            <ExternalIcon size={14} />
+            <ExternalIcon size={16} />
           </a>
         ) : (
           <p>{CLOSURE_ADVICE}</p>
@@ -31,7 +31,7 @@ export function ClosureBanner({
 export function ClosedTag() {
   return (
     <span className={styles.closedTag}>
-      <ClosedIcon size={13} />
+      <ClosedIcon size={15} />
       {CLOSED_TAG}
     </span>
   );

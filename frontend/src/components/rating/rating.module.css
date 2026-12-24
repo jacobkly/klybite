@@ -53,62 +53,64 @@
   font-weight: var(--weight-label);
 }
 
-.closure {
+/* Black, so it never looks like a D. The loudest thing on the page. */
+.closure,
+.unlisted {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+}
+
+.closure {
   background: var(--closure);
   color: var(--on-closure);
+}
+
+.unlisted {
+  background: var(--surface-sunken);
 }
 
 .closureIcon {
   flex: none;
 }
 
-.closureTitle {
-  font-size: var(--text-body);
-  font-weight: var(--weight-title);
-  margin-bottom: var(--space-1);
-}
-
-.closureLink {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--on-closure);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  font-size: var(--text-secondary);
-}
-
-.unlisted {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--surface-sunken);
-  color: var(--text-2);
-  font-size: var(--text-secondary);
+.closureTitle,
+.unlistedTitle {
+  font-family: var(--font-head);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .unlistedTitle {
   margin-bottom: var(--space-1);
-  color: var(--text);
-  font-size: var(--text-body);
-  font-weight: var(--weight-title);
+}
+
+.closureLink {
+  display: inline-block;
+  padding: 0.625rem 0;
+  color: var(--on-closure);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Follows the last word when the line wraps */
+.closureLink svg {
+  display: inline-block;
+  margin-left: var(--space-2);
+  vertical-align: -0.125em;
 }
 
 .closedTag {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 0.125rem var(--space-3);
+  padding: 0.125rem var(--space-3) 0.125rem var(--space-2);
   border-radius: var(--radius-pill);
   background: var(--closure);
   color: var(--on-closure);
-  font-size: var(--text-caption);
+  font-size: var(--text-footnote);
   font-weight: var(--weight-title);
 }

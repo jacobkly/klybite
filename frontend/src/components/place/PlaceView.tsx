@@ -3,9 +3,17 @@ import {
   ACTIONS,
   FOOD_TRUCK_NO_LOCATION,
   NO_LOCATION,
+  PLACE,
+  allInChain,
+  allInCity,
+  allInZip,
   attributionLine,
+  chainRank,
+  nearbyLine,
   officialRecord,
+  recordCount,
   staleBanner,
+  yearChange,
 } from "@/lib/copy";
 import { shareUrl } from "@/lib/share";
 import {
@@ -13,8 +21,8 @@ import {
   cityLine,
   displayName,
   formatAddress,
+  formatDistance,
   formatMonth,
-  redPoints,
   seatingLabel,
   typeLabel,
 } from "@/lib/format";
@@ -22,7 +30,7 @@ import { mapsLinks } from "@/lib/directions";
 import { chainHref } from "@/lib/lists";
 import { ratingFromPlace, tierSpans } from "@/lib/place";
 import type { PlaceBundle } from "@/lib/place-data";
-import type { Tier } from "@/lib/types";
+import type { Place, Tier } from "@/lib/types";
 import { Directions } from "../actions/Directions";
 import { ShareButton } from "../actions/ShareButton";
 import actions from "../actions/actions.module.css";
@@ -31,9 +39,7 @@ import { ClosureBanner } from "../rating/Closure";
 import { Sign } from "../rating/Sign";
 import { TierBadge } from "../rating/TierBadge";
 import { UnlistedNote } from "../rating/UnlistedNote";
-import { Block } from "./Block";
 import { History } from "./History";
-import { LocalContext } from "./LocalContext";
 import { PlaceRow } from "./PlaceRow";
 import { TierMix } from "./TierMix";
 import { ViewSwitch } from "./ViewSwitch";
@@ -42,50 +48,42 @@ import styles from "./place.module.css";
 type Props = {
   bundle: PlaceBundle;
   now?: Date;
-  /** One column, for the split view beside the map. The split has its own view switch. */
+  /** Beside the map, which has its own view switch. The layout itself follows the room it gets. */
   condensed?: boolean;
 };
 
 /**
- * The full place page (S5). Closure first, then who and where, then the rating and what to do
- * next, then the evidence.
+ * The full place page (S5), in three parts: the rating as a sign, what inspectors found, and
+ * what's nearby. A closure comes before all of it.
  */
 export function PlaceView({ bundle, now, condensed = false }: Props) {
-  const { place, inspections, nearby, similar, area, closedOn, attribution } = bundle;
+  const { place, inspections, closedOn, attribution } = bundle;
   const rating = ratingFromPlace(place);
   // It may not be there any more, so don't send anyone
   const maps = rating.unlisted ? null : mapsLinks(place);
   const name = displayName(place);
-  const nearbyIds = new Set(nearby.map((p) => p.id));
-  const better = (similar?.better_nearby ?? []).slice(0, 3);
-  const alike = (similar?.same_type_nearby ?? []).filter((p) => !nearbyIds.has(p.id)).slice(0, 3);
+  const onRecord = recordCount(place.counts.inspections, place.first_inspection_date);
 
   return (
     <article className={styles.page} data-condensed={condensed || undefined}>
-      {rating.recentlyClosed && (
-        <div className={styles.banner}>
-          <ClosureBanner closedOn={closedOn} officialUrl={place.links.official ?? null} />
-        </div>
-      )}
-      {rating.unlisted && <UnlistedNote county={rating.county} />}
-      {/* After the closure banner, which always comes first. An unlisted place isn't on the map. */}
-      {!condensed && !rating.unlisted && <ViewSwitch id={place.id} current="page" />}
-      {place.source.stale && (
-        <p role="status" className={styles.stale}>
-          <InfoIcon size={16} />
-          {staleBanner([rating.county])}
-        </p>
-      )}
+      <div className={styles.top}>
+        {rating.recentlyClosed && <ClosureBanner closedOn={closedOn} officialUrl={place.links.official ?? null} />}
+        {rating.unlisted && <UnlistedNote county={rating.county} />}
+        {place.source.stale && (
+          <p role="status" className={styles.stale}>
+            <InfoIcon size={20} />
+            {staleBanner([rating.county])}
+          </p>
+        )}
+        {/* An unlisted place isn't on the map */}
+        {!condensed && !rating.unlisted && <ViewSwitch id={place.id} current="page" />}
 
-      <div className={styles.layout}>
-        <div className={styles.main}>
-          <Header bundle={bundle} name={name} />
-
-          <section aria-label="Rating" className={styles.ratingBlock}>
+        <div className={styles.stand} data-tier={rating.tier}>
+          <Header place={place} name={name} />
+          <section aria-label="Rating" className={styles.sign}>
             <Sign rating={rating} hung reason now={now} />
           </section>
-
-          <div role="group" aria-label="Actions" className={`${actions.actions} ${actions.row}`}>
+          <div role="group" aria-label="Actions" className={`${actions.actions} ${actions.row} ${styles.actions}`}>
             {maps && <Directions links={maps} />}
             <ShareButton url={shareUrl(place.id)} title={name} />
             {place.links.official && (
@@ -95,164 +93,74 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
               </a>
             )}
           </div>
-
-          <div className={styles.history}>
-            <Block title="Inspection history" wide>
-              <History placeId={place.id} county={rating.county} initial={inspections} />
-            </Block>
-          </div>
-        </div>
-
-        <div className={styles.side}>
-          {place.local_context && (
-            <div className={styles.context}>
-              <Block title="Around this place">
-                <LocalContext context={place.local_context} metric={rating.metric} />
-              </Block>
-            </div>
-          )}
-
-          <RatingOverTime history={place.trend?.history} />
-
-          {place.chain && (
-            <Block title={`${place.chain.name} locations`}>
-              {place.chain.rank !== null && place.chain.rank !== undefined && (
-                <p className={styles.lead}>
-                  Ranks {place.chain.rank} of {place.chain.rated_locations} rated locations.
-                </p>
-              )}
-              <dl className={styles.compare}>
-                {place.chain.avg_metric !== null && (
-                  <div>
-                    <dt>Chain average:</dt> <dd>{redPoints(place.chain.avg_metric)}</dd>
-                  </div>
-                )}
-                {rating.metric !== null && (
-                  <div>
-                    <dt>This location:</dt> <dd>{redPoints(rating.metric)}</dd>
-                  </div>
-                )}
-              </dl>
-              <Link
-                href={chainHref(place.chain.id, { sort: "best", page: 1, county: place.jurisdiction.slug })}
-                className={styles.more}
-              >
-                See all {place.chain.locations} locations
-              </Link>
-            </Block>
-          )}
-
-          {(place.area.zip || place.area.city) && (
-            <Block title="The area">
-              {area && (
-                <>
-                  <p className={styles.lead}>
-                    ZIP {area.name} has <span className="num">{area.places.toLocaleString("en-US")}</span>{" "}
-                    {area.places === 1 ? "place" : "places"}.
-                  </p>
-                  <TierMix counts={area.tier_counts as Partial<Record<Tier, number>>} />
-                  <dl className={styles.compare}>
-                    {area.avg_metric !== null && (
-                      <div>
-                        <dt>Average here:</dt> <dd>{redPoints(area.avg_metric)}</dd>
-                      </div>
-                    )}
-                    {area.jurisdiction_avg_metric !== null && (
-                      <div>
-                        <dt>{area.jurisdictions[0]!.short_name}:</dt>{" "}
-                        <dd>{redPoints(area.jurisdiction_avg_metric)}</dd>
-                      </div>
-                    )}
-                  </dl>
-                </>
-              )}
-              <p className={styles.areaLinks}>
-                {place.area.zip && <Link href={`/areas/zip/${place.area.zip}`}>ZIP {place.area.zip}</Link>}
-                {place.area.city && (
-                  <Link href={`/areas/city/${areaSlug(place.area.city)}`}>{place.area.city}</Link>
-                )}
-              </p>
-            </Block>
-          )}
-
-          {better.length > 0 && (
-            <Block title="Better rated nearby">
-              <ul>
-                {better.map((p) => (
-                  <li key={p.id}>
-                    <PlaceRow place={p} now={now} />
-                  </li>
-                ))}
-              </ul>
-            </Block>
-          )}
-
-          {alike.length > 0 && (
-            <Block title="Similar places nearby">
-              <ul>
-                {alike.map((p) => (
-                  <li key={p.id}>
-                    <PlaceRow place={p} now={now} />
-                  </li>
-                ))}
-              </ul>
-            </Block>
-          )}
         </div>
       </div>
 
-      {nearby.length > 0 && (
-        <Block title="Food nearby" wide>
-          <ul className={styles.nearby}>
-            {nearby.map((p) => (
-              <li key={p.id}>
-                <PlaceRow place={p} now={now} />
-              </li>
-            ))}
-          </ul>
-        </Block>
-      )}
+      <section aria-labelledby="place-found" className={styles.part}>
+        <div className={styles.intro}>
+          <h2 id="place-found" className={styles.partTitle}>
+            {PLACE.found}
+          </h2>
+          {onRecord && (
+            <p className={styles.soft}>
+              {PLACE.ownWords} {onRecord}
+            </p>
+          )}
+          <RatingOverTime trend={place.trend} />
+        </div>
+        <div>
+          <History placeId={place.id} county={rating.county} initial={inspections} />
+        </div>
+      </section>
+
+      <Nearby bundle={bundle} now={now} />
 
       <footer className={styles.source}>
-        <p className={styles.updated}>{attributionLine(place.source.last_source_data_at, [rating.county])}</p>
-        <p>{attribution}</p>
-        <p className={styles.sourceLinks}>
-          {place.source.url && (
-            <a href={place.source.url} target="_blank" rel="noopener noreferrer">
-              {hostOf(place.source.url)}
-            </a>
-          )}
-          {place.links.official && (
-            <a href={place.links.official} target="_blank" rel="noopener noreferrer">
-              {officialRecord(rating.county)}
-            </a>
-          )}
-          <Link href="/about">How Klybite rates places</Link>
-          <Link href={`/p/${place.id}/report`}>{ACTIONS.report}</Link>
-        </p>
+        <h2 className={styles.sourceTitle}>{PLACE.source}</h2>
+        <div className={styles.sourceText}>
+          <p className={styles.updated}>{attributionLine(place.source.last_source_data_at, [rating.county])}</p>
+          <p>{attribution}</p>
+          <p className={styles.sourceLinks}>
+            {place.links.official && (
+              <a href={place.links.official} target="_blank" rel="noopener noreferrer">
+                {officialRecord(rating.county)}
+              </a>
+            )}
+            {place.source.url && (
+              <a href={place.source.url} target="_blank" rel="noopener noreferrer">
+                {hostOf(place.source.url)}
+              </a>
+            )}
+            <Link href="/about">{PLACE.howRated}</Link>
+            <Link href={`/p/${place.id}/report`}>{ACTIONS.report}</Link>
+          </p>
+        </div>
       </footer>
     </article>
   );
 }
 
-function Header({ bundle, name }: { bundle: PlaceBundle; name: string }) {
-  const { place } = bundle;
-  const meta = [typeLabel(place.type), seatingLabel(place.seating)].filter(Boolean);
+function Header({ place, name }: { place: Place; name: string }) {
   const street = formatAddress(place.address.line1);
   const city = cityLine(place.address);
   const note = place.location ? null : place.type === "food_truck" ? FOOD_TRUCK_NO_LOCATION : NO_LOCATION;
+  // The note already says it's a food truck
+  const type = note === FOOD_TRUCK_NO_LOCATION ? null : typeLabel(place.type);
+  const meta = [type, seatingLabel(place.seating)].filter(Boolean);
 
   return (
     <header className={styles.header}>
       <h1 className={styles.name}>{name}</h1>
-      {meta.length > 0 && <p className={styles.meta}>{meta.join(" · ")}</p>}
-      <address className={styles.address}>
-        {street && <span>{street}</span>}
-        {city && <span>{city}</span>}
-      </address>
+      {(street || city) && (
+        <address className={styles.address}>
+          {street && <span>{street}</span>}
+          {city && <span>{city}</span>}
+        </address>
+      )}
+      {meta.length > 0 && <p>{meta.join(" · ")}</p>}
       {note && (
         <p className={styles.note}>
-          <PinIcon size={14} />
+          <PinIcon size={18} />
           {note}
         </p>
       )}
@@ -260,22 +168,88 @@ function Header({ bundle, name }: { bundle: PlaceBundle; name: string }) {
   );
 }
 
-function RatingOverTime({ history }: { history: { as_of: string; tier: string }[] | null | undefined }) {
-  const spans = tierSpans(history);
+/** Each letter it has had, newest first, and which way its red points are going. */
+function RatingOverTime({ trend }: { trend: Place["trend"] | undefined }) {
+  const spans = tierSpans(trend?.history);
   if (spans.length === 0) return null;
+  const change = yearChange(trend?.direction);
   return (
-    <Block title="Rating over time">
+    <section aria-labelledby="place-over-time" className={styles.overTime}>
+      <h3 id="place-over-time" className={styles.overTimeTitle}>
+        {PLACE.overTime}
+      </h3>
       <ol className={styles.spans}>
         {spans.map((s) => (
           <li key={s.from}>
             <TierBadge tier={s.tier} size="row" />
-            <span>
-              {monthSpan(s.from, s.to)}
-            </span>
+            <span>{monthSpan(s.from, s.to)}</span>
           </li>
         ))}
       </ol>
-    </Block>
+      {change && <p className={styles.soft}>{change}</p>}
+    </section>
+  );
+}
+
+/**
+ * One list: the closest places of any kind. It works for every rating, and the letters show which
+ * ones do better. The ZIP, city and chain pages hold the rest, so they only get a link.
+ */
+function Nearby({ bundle, now }: { bundle: PlaceBundle; now?: Date }) {
+  const { place, nearby, area } = bundle;
+  const context = place.local_context;
+  const { zip, city } = place.area;
+  const { chain } = place;
+  const here = context || nearby.length > 0;
+  if (!here && !zip && !city && !chain) return null;
+
+  return (
+    <section aria-labelledby="place-nearby" className={styles.part}>
+      <div className={styles.intro}>
+        <h2 id="place-nearby" className={styles.partTitle}>
+          {here ? PLACE.nearby : PLACE.more}
+        </h2>
+        {context && (
+          <p className={styles.soft}>
+            {context.enough_data
+              ? nearbyLine(context.rated, context.tier_counts.A ?? 0, formatDistance(context.radius_m)!)
+              : PLACE.tooFewNearby}
+          </p>
+        )}
+      </div>
+      <div className={styles.around}>
+        {context?.enough_data && <TierMix counts={context.tier_counts as Partial<Record<Tier, number>>} />}
+        {nearby.length > 0 && (
+          <ul>
+            {nearby.map((p) => (
+              <li key={p.id}>
+                <PlaceRow place={p} now={now} />
+              </li>
+            ))}
+          </ul>
+        )}
+        <ul className={styles.more}>
+          {chain && (
+            <li>
+              <Link href={chainHref(chain.id, { sort: "best", page: 1, county: place.jurisdiction.slug })}>
+                {allInChain(chain.locations, chain.name)}
+              </Link>
+              {typeof chain.rank === "number" && <span>{chainRank(chain.rank, chain.rated_locations)}</span>}
+            </li>
+          )}
+          {zip && (
+            <li>
+              <Link href={`/areas/zip/${zip}`}>{allInZip(area?.places ?? null, zip)}</Link>
+            </li>
+          )}
+          {city && (
+            <li>
+              <Link href={`/areas/city/${areaSlug(city)}`}>{allInCity(city)}</Link>
+            </li>
+          )}
+        </ul>
+      </div>
+    </section>
   );
 }
 

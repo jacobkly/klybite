@@ -1,7 +1,10 @@
-/* One physical thing, the same everywhere: a white sign with rounded corners and big lettering. */
+/*
+ * One physical thing, the same everywhere: a white sign with rounded corners and big lettering.
+ * A page can make it bigger with --sign-letter, --sign-small and --sign-words.
+ */
 .sign {
-  --letter: 5.75rem;
-  --small: 2.625rem;
+  --letter: var(--sign-letter, 5.75rem);
+  --small: var(--sign-small, 2.625rem);
   padding: 1.5rem;
   border-radius: var(--radius-panel);
   background: var(--surface);
@@ -78,7 +81,7 @@
 
 .words {
   font-family: var(--font-head);
-  font-size: 1.625rem;
+  font-size: var(--sign-words, 1.625rem);
   font-weight: var(--weight-head);
   letter-spacing: -0.012em;
   line-height: 1.12;
@@ -126,8 +129,8 @@
 /* Room to show the letter properly */
 @media (min-width: 24rem) {
   .sign {
-    --letter: 7rem;
-    --small: 2.75rem;
+    --letter: var(--sign-letter, 7rem);
+    --small: var(--sign-small, 2.75rem);
     padding: 1.75rem;
   }
 }

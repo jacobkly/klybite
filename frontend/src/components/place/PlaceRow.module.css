@@ -1,84 +1,85 @@
 .row {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  min-height: var(--tap);
+  gap: var(--space-4);
+  min-height: 4.5rem;
   padding: var(--space-3);
   margin: 0 calc(var(--space-3) * -1);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   color: var(--text);
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
-/* The row lifts into a soft card under the finger or the pointer (R12). Only the press animates. */
-.row:hover {
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-md);
+/* A soft panel under the finger or the pointer. Only the press moves. */
+.row:hover,
+.row:active {
+  background: var(--surface-sunken);
   text-decoration: none;
 }
 
 .row:active {
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-md);
   transform: scale(0.99);
 }
 
 .row:focus-visible {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+}
+
+/* A letter you can read at arm's length. The map draws the same row while a place loads. */
+.row > [role="img"] {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.75rem;
 }
 
 .body {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
   flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .name {
-  font-weight: var(--weight-label);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-weight: var(--weight-title);
+  line-height: 1.35;
 }
 
-/* One line. The full address is on the place page. */
+.meta,
+.extra,
+.distance {
+  color: var(--text-2);
+  font-size: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* The official result and the address share a line when they fit, or take one each */
 .meta {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-2);
-  font-size: var(--text-footnote);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
 }
 
-.meta > span + span::before {
-  content: "·";
-  margin: 0 var(--space-2);
-  color: var(--text-3);
-}
-
-.note {
-  color: var(--text-3);
-}
-
-/* The fact a feed is about, like the inspection date. */
+/* The fact a feed is about, like the inspection date */
 .extra {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-2);
-  font-size: var(--text-footnote);
   font-weight: var(--weight-label);
 }
 
 .distance {
-  color: var(--text-2);
-  font-size: var(--text-footnote);
+  flex: none;
   white-space: nowrap;
 }
 
+/* No room on phones, where the whole row is clearly one button */
 .chevron {
-  flex: none;
-  color: var(--text-3);
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .chevron {
+    display: block;
+    flex: none;
+    color: var(--text-3);
+  }
 }
