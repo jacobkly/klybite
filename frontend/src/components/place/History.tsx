@@ -72,7 +72,7 @@ export function History({
           <InspectionItem key={row.id} inspection={row} county={county} open={i === 0} />
         ))}
       </ol>
-      {failed && <p className={styles.error}>{failed}</p>}
+      {failed && <p role="alert" className={styles.error}>{failed}</p>}
       {(cursor || shown.length < rows.length) && (
         <button type="button" className={styles.more} onClick={more} disabled={busy} aria-busy={busy}>
           {busy ? "Loading…" : PLACE.older}
