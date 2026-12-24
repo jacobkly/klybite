@@ -1011,7 +1011,7 @@
           "discover"
         ],
         "summary": "Feeds",
-        "description": "Recently inspected places, recent closures by the health department, and the\nbiggest improvements over the last 12 months. Leave out `jurisdiction` for all of\nthem together.",
+        "description": "Recently inspected places, recent closures by the health department, and the\nbiggest improvements over the last 12 months. Leave out `jurisdiction` for all of\nthem together.\n\nRecently inspected skips inspections the county dated in the future, so\n`last_inspection_date` there is the latest one up to today. Within a day, places\nwith a Klybite tier come first.",
         "operationId": "feeds_v1_feeds_get",
         "parameters": [
           {

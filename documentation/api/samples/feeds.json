@@ -2,66 +2,6 @@
   "data": {
     "recently_inspected": [
       {
-        "id": "k23q3jok",
-        "name": "PHO U PLUS BURGER",
-        "display_name": "Pho U Plus Burger",
-        "address": {
-          "line1": "12722 SE 312TH ST, UNIT E",
-          "city": "Auburn",
-          "zip": "98092"
-        },
-        "location": {
-          "lat": 47.322495,
-          "lng": -122.172447,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "NEW",
-          "percentile": null
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2026-12-15",
-        "last_inspection_date": "2026-12-15",
-        "distance_m": null
-      },
-      {
-        "id": "k27ur2z4",
-        "name": "Bong Bong Bar",
-        "display_name": "Bong Bong Bar",
-        "address": {
-          "line1": "14484 147th PL NE, Suite F15",
-          "city": "Woodinville",
-          "zip": "98072"
-        },
-        "location": null,
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "NEW",
-          "percentile": null
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2026-12-15",
-        "last_inspection_date": "2026-12-15",
-        "distance_m": null
-      },
-      {
         "id": "k2iebs4f",
         "name": "MASTER BING",
         "display_name": "Master Bing",
@@ -96,7 +36,7 @@
       {
         "id": "k2kevo6e",
         "name": "GM BURIEN LLC",
-        "display_name": "Gm Burien LLC",
+        "display_name": "GM Burien LLC",
         "address": {
           "line1": "105 S 156TH ST",
           "city": "Burien",
@@ -154,38 +94,6 @@
           "rank": 1
         },
         "first_inspection_date": "2018-06-09",
-        "last_inspection_date": "2026-12-15",
-        "distance_m": null
-      },
-      {
-        "id": "k2xbiw45",
-        "name": "M&M CATERING LLC",
-        "display_name": "M&m Catering LLC",
-        "address": {
-          "line1": "501 2ND AVE W, 100",
-          "city": "Seattle",
-          "zip": "98119"
-        },
-        "location": {
-          "lat": 47.623342,
-          "lng": -122.359418,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "caterer",
-        "klybite": {
-          "tier": "NEW",
-          "percentile": null
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2026-12-15",
         "last_inspection_date": "2026-12-15",
         "distance_m": null
       },
@@ -254,38 +162,6 @@
         "distance_m": null
       },
       {
-        "id": "k3kjou2w",
-        "name": "Hangry Cafe",
-        "display_name": "Hangry Cafe",
-        "address": {
-          "line1": "1214 GRIFFIN AVE",
-          "city": "Enumclaw",
-          "zip": "98022"
-        },
-        "location": {
-          "lat": 47.203659,
-          "lng": -121.990025,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "NEW",
-          "percentile": null
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2026-10-02",
-        "last_inspection_date": "2026-12-15",
-        "distance_m": null
-      },
-      {
         "id": "k3zgd3uf",
         "name": "GERALDINE'S COUNTER",
         "display_name": "Geraldine's Counter",
@@ -314,6 +190,134 @@
           "rank": 2
         },
         "first_inspection_date": "2008-06-13",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k44usmmx",
+        "name": "BBIBBI",
+        "display_name": "Bbibbi",
+        "address": {
+          "line1": "515 1ST AVE N",
+          "city": "Seattle",
+          "zip": "98109"
+        },
+        "location": {
+          "lat": 47.623498,
+          "lng": -122.3555,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2025-01-02",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k4mlefxi",
+        "name": "HOFFMAN'S BAKERY",
+        "display_name": "Hoffman's Bakery",
+        "address": {
+          "line1": "16175 Cleveland ST, #107",
+          "city": "Redmond",
+          "zip": "98052"
+        },
+        "location": {
+          "lat": 47.673748,
+          "lng": -122.124707,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 34
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "first_inspection_date": "2018-10-19",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k4n2pmm4",
+        "name": "HIDEAWAY LODGE BED AND BREAKFAST",
+        "display_name": "Hideaway Lodge Bed and Breakfast",
+        "address": {
+          "line1": "15228 NE 173RD ST",
+          "city": "Woodinville",
+          "zip": "98072"
+        },
+        "location": {
+          "lat": 47.752788,
+          "lng": -122.136386,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "lodging",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Not Rated",
+          "rank": null
+        },
+        "first_inspection_date": "2016-09-21",
+        "last_inspection_date": "2026-12-15",
+        "distance_m": null
+      },
+      {
+        "id": "k53yunjq",
+        "name": "PAGLIACCI PIZZA INC",
+        "display_name": "Pagliacci Pizza INC",
+        "address": {
+          "line1": "4901 RAINIER AVE S",
+          "city": "Seattle",
+          "zip": "98118"
+        },
+        "location": {
+          "lat": 47.557774,
+          "lng": -122.285097,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "first_inspection_date": "2016-09-27",
         "last_inspection_date": "2026-12-15",
         "distance_m": null
       }
@@ -351,7 +355,7 @@
       {
         "id": "kl6wogrg",
         "name": "BB'S TERIYAKI GRILL",
-        "display_name": "Bb's Teriyaki Grill",
+        "display_name": "BB's Teriyaki Grill",
         "address": {
           "line1": "210 WESTLAKE AVE N",
           "city": "Seattle",

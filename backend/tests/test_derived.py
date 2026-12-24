@@ -1,6 +1,7 @@
 """Derived endpoints against the King fixtures: nearby, similar, areas, feeds, facets."""
 
 import math
+from datetime import UTC, datetime, time, timedelta
 
 import pytest
 from conftest import pid
@@ -227,6 +228,51 @@ async def test_feeds(api):
     for x in d["recent_closures"]:
         assert x["closed_on"]
     assert (await api.get("/v1/feeds", params={"jurisdiction": "nope"})).status_code == 404
+
+
+async def test_recently_inspected_skips_future_dates_and_lists_rated_places_first(api, db):
+    """Counties sometimes publish an inspection dated after today. The record stays as it
+    is, it just can't top this feed."""
+    today = await db.fetchval("select (now() at time zone 'America/Los_Angeles')::date")
+    # Every fixture inspection is moved out of the window, then these are added back
+    await db.execute("update inspection set inspection_date = inspection_date - 3650")
+    dates = {
+        SCOOTERS: [(1, "routine"), (-3, "routine")],  # future, and a real one before it
+        WIRED: [(5, "routine")],  # only the future one
+        MED_MIX: [(-9, "routine"), (-2, "other")],  # listed by its routine one
+        OLD_FIFTH: [(0, "routine")],  # today counts
+        ZOUAVE: [(-3, "routine")],  # NEW, same day as SCOOTERS and SEVEN_ELEVEN
+        SEVEN_ELEVEN: [(-3, "routine")],
+    }
+    ids = {b: await pid(db, b) for b in dates}
+    for b, added in dates.items():
+        for i, (days, kind) in enumerate(added):
+            await db.execute(
+                "insert into inspection (establishment_id, source_id, source_inspection_id, "
+                "inspection_date, inspection_type, raw_record_ids) "
+                "select e.id, i.source_id, $2, $3, $4, '{}' "
+                "from establishment e join lateral (select source_id from inspection "
+                "where establishment_id = e.id limit 1) i on true where e.public_id = $1",
+                ids[b],
+                f"feed-{b}-{i}",
+                today + timedelta(days=days),
+                kind,
+            )
+        await db.execute(
+            "update establishment set last_seen_at = $2 where public_id = $1",
+            ids[b],
+            datetime.combine(today + timedelta(days=max(d for d, _ in added)), time(), UTC),
+        )
+
+    feed = (await api.get("/v1/feeds")).json()["data"]["recently_inspected"]
+    rated = sorted([ids[SCOOTERS], ids[SEVEN_ELEVEN]])
+    assert ids_of(feed) == [ids[OLD_FIFTH], *rated, ids[ZOUAVE], ids[MED_MIX]]
+    shown = {x["id"]: x["last_inspection_date"] for x in feed}
+    assert shown[ids[SCOOTERS]] == str(today - timedelta(days=3))
+    assert shown[ids[MED_MIX]] == str(today - timedelta(days=2))
+
+    two = (await api.get("/v1/feeds", params={"limit": 2})).json()["data"]["recently_inspected"]
+    assert ids_of(two) == ids_of(feed)[:2]
 
 
 async def test_facets(api):

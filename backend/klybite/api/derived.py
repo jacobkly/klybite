@@ -323,25 +323,30 @@ async def feeds(
 ) -> dict:
     """Recently inspected places, recent closures by the health department, and the
     biggest improvements over the last 12 months. Leave out `jurisdiction` for all of
-    them together."""
+    them together.
+
+    Recently inspected skips inspections the county dated in the future, so
+    `last_inspection_date` there is the latest one up to today. Within a day, places
+    with a Klybite tier come first."""
     jid = (await _jurisdiction(conn, jurisdiction))["id"] if jurisdiction else None
     here = "($2::uuid is null or {}.jurisdiction_id = $2)"
     today = "(now() at time zone j2.timezone)::date"
     args = (METHOD, jid, limit)
 
     recent = await conn.fetch(
-        _select("x.d,")
+        _select("x.latest,")
         + f"""
         join (
-          select i.establishment_id, max(i.inspection_date) as d
+          select i.establishment_id, max(i.inspection_date) as latest,
+            max(i.inspection_date) filter (where i.inspection_type = 'routine') as d
           from inspection i join establishment e2 on e2.id = i.establishment_id
           join jurisdiction j2 on j2.id = e2.jurisdiction_id
-          where {here.format("e2")} and i.inspection_type = 'routine'
-            and i.inspection_date >= {today} - 60
+          where {here.format("e2")}
+            and i.inspection_date between {today} - 60 and {today}
           group by 1
         ) x on x.establishment_id = e.id
-        where {OPEN}
-        order by x.d desc, e.public_id
+        where {OPEN} and x.d is not null
+        order by x.d desc, (k.tier = any(array['A','B','C','D'])) is true desc, e.public_id
         limit $3
         """,
         *args,
@@ -399,7 +404,9 @@ async def feeds(
     response.headers["Cache-Control"] = CACHE
     return {
         "data": {
-            "recently_inspected": [summary(x) for x in recent],
+            "recently_inspected": [
+                summary(x) | {"last_inspection_date": x["latest"]} for x in recent
+            ],
             "recent_closures": [summary(x) | {"closed_on": x["closed_on"]} for x in closures],
             "biggest_improvements": [
                 summary(x) | {"was": {"tier": x["past_tier"], "as_of": x["compared_to"]}}
