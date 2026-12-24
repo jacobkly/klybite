@@ -8,13 +8,13 @@ import { Directions } from "../actions/Directions";
 import actions from "../actions/actions.module.css";
 import { ChevronIcon, ExternalIcon } from "../icons";
 import { ClosureBanner } from "../rating/Closure";
-import { Rating } from "../rating/Rating";
+import { Sign } from "../rating/Sign";
 import { UnlistedNote } from "../rating/UnlistedNote";
 import styles from "./share.module.css";
 
 /**
- * The share page (S12). A light card for someone who got a link: the rating, the official
- * line, when it was last inspected, and one tap to the full place page.
+ * The share page (S12). A light page for someone who got a link: the sign with the rating and the
+ * official result, when it was last inspected, and one tap to the full place page.
  */
 export function ShareView({ place, attribution, now }: { place: Place; attribution: string; now?: Date }) {
   const rating = ratingFromPlace(place);
@@ -23,18 +23,19 @@ export function ShareView({ place, attribution, now }: { place: Place; attributi
   const maps = rating.unlisted ? null : mapsLinks(place);
 
   return (
-    <article className={styles.card}>
+    <article className={styles.page}>
       {rating.recentlyClosed && <ClosureBanner closedOn={null} officialUrl={rating.officialUrl} />}
       {rating.unlisted && <UnlistedNote county={rating.county} />}
 
       <header className={styles.header}>
-        <p className={styles.eyebrow}>{SHARE.from}</p>
         <h1 className={styles.name}>{card.name}</h1>
         {card.where && <p className={styles.where}>{card.where}</p>}
+        {card.last && <p className={styles.where}>{card.last}</p>}
       </header>
 
-      <Rating rating={rating} now={now} />
-      {card.last && <p className={styles.last}>{card.last}</p>}
+      <div className={styles.sign}>
+        <Sign rating={rating} hung now={now} />
+      </div>
 
       <div role="group" aria-label="Actions" className={styles.actions}>
         <Link href={`/p/${place.id}`} className={`${actions.action} ${actions.primary} ${styles.open}`}>

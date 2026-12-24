@@ -231,7 +231,6 @@ export const DIRECTIONS = {
 
 export const SHARE = {
   open: "See inspection history",
-  from: "Shared from Klybite",
   image: "Health inspection ratings from public records",
 } as const;
 
