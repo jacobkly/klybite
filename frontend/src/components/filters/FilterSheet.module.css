@@ -1,51 +1,49 @@
 /*
- * Filters. A bottom sheet on phones, a floating panel on the left on bigger screens.
+ * Filters. A bottom sheet on phones, a panel in the middle on bigger screens.
  * Only transform and opacity animate.
  */
-.sheet {
+.backdrop {
   position: fixed;
-  inset: auto 0 0;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  overflow: visible;
-}
-
-.sheet::backdrop {
-  background: rgb(17 20 24 / 0.32);
-  opacity: 1;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--text);
+  opacity: 0.4;
   transition: opacity var(--dur-view) var(--ease-out);
 }
 
-/* The page behind stays put while the sheet is open */
-:global(html):has(.sheet[open]) {
-  overflow: hidden;
+.viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  align-items: end;
+  justify-items: center;
 }
 
-.inner {
+.popup {
   display: flex;
   flex-direction: column;
+  width: 100%;
   max-height: min(88dvh, 46rem);
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   background: var(--surface);
   box-shadow: var(--shadow-lg);
-  transform: translateY(0);
+  color: var(--text);
   transition: transform var(--dur-sheet) var(--ease-spring);
 }
 
+.popup:focus {
+  outline: none;
+}
+
 @starting-style {
-  .sheet[open] .inner {
-    transform: translateY(100%);
+  .backdrop {
+    opacity: 0;
   }
 
-  .sheet[open]::backdrop {
-    opacity: 0;
+  .popup {
+    transform: translateY(100%);
   }
 }
 
@@ -55,13 +53,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-3) var(--space-2) var(--space-5);
+  padding: var(--space-5) var(--space-4) var(--space-3) var(--space-6);
 }
 
 .title {
-  margin: 0;
-  font-size: var(--text-section);
-  font-weight: var(--weight-title);
+  font-size: var(--text-page);
+  line-height: 1;
 }
 
 .close {
@@ -70,24 +67,23 @@
   width: var(--tap);
   height: var(--tap);
   border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-2);
-  cursor: pointer;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--text);
 }
 
 .close:hover {
-  background: var(--surface-sunken);
+  background: var(--hairline);
 }
 
 .close:focus-visible {
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
 }
 
 .body {
   flex: 1;
   min-height: 0;
-  padding: var(--space-2) var(--space-5) var(--space-4);
+  padding: var(--space-2) var(--space-6) 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -102,8 +98,7 @@
 .legend {
   margin: 0 0 var(--space-3);
   padding: 0;
-  color: var(--text);
-  font-size: var(--text-secondary);
+  font-size: var(--text-body);
   font-weight: var(--weight-title);
 }
 
@@ -120,9 +115,8 @@
   gap: var(--space-2);
   min-height: var(--tap);
   padding: 0 var(--space-4);
-  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-pill);
-  background: var(--surface);
+  background: var(--surface-sunken);
   color: var(--text);
   font-size: var(--text-secondary);
   font-weight: var(--weight-label);
@@ -135,8 +129,8 @@
   padding-left: var(--space-2);
 }
 
-.chip:hover {
-  border-color: var(--text-3);
+.chip:not([data-on], [data-disabled]):hover {
+  background: var(--hairline);
 }
 
 .chip:active {
@@ -144,13 +138,12 @@
 }
 
 .chip[data-on] {
-  border-color: var(--primary);
   background: var(--primary);
   color: var(--on-primary);
 }
 
 .chip[data-disabled] {
-  border-color: var(--hairline);
+  background: transparent;
   color: var(--text-3);
   cursor: default;
 }
@@ -160,7 +153,7 @@
 }
 
 .chip:has(.box:focus-visible) {
-  outline: 2px solid var(--focus);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -184,13 +177,12 @@
 }
 
 .count {
-  color: var(--text-3);
-  font-size: var(--text-footnote);
+  color: var(--text-2);
   font-weight: 400;
 }
 
 .chip[data-on] .count {
-  color: rgb(255 255 255 / 0.75);
+  color: inherit;
 }
 
 .foot {
@@ -198,70 +190,65 @@
   flex: none;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--hairline);
+  padding: var(--space-4) var(--space-6) calc(var(--space-4) + env(safe-area-inset-bottom));
 }
 
-.clear {
-  min-height: var(--tap);
-  padding: 0 var(--space-2);
+.clear,
+.apply {
+  min-height: 3.25rem;
+  padding: 0 var(--space-5);
   border: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: var(--text-secondary);
-  font-weight: var(--weight-label);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  font-weight: var(--weight-title);
 }
 
 .clear:disabled {
   color: var(--text-3);
-  text-decoration: none;
   cursor: default;
 }
 
 .apply {
   flex: 1;
-  min-height: 3rem;
-  padding: 0 var(--space-5);
-  border: 0;
-  border-radius: var(--radius-pill);
   background: var(--primary);
   color: var(--on-primary);
-  font-size: var(--text-secondary);
-  font-weight: var(--weight-title);
-  cursor: pointer;
 }
 
+.clear:focus-visible,
 .apply:focus-visible {
   border-radius: var(--radius-pill);
 }
 
-/* Tablets and up: a floating panel on the left, under the search bar */
 @media (min-width: 48rem) {
-  .sheet {
-    inset: var(--space-3) auto var(--space-3) var(--space-3);
-    width: 26rem;
-    max-width: calc(100vw - var(--space-6));
+  .viewport {
+    align-items: center;
+    padding: var(--space-6);
   }
 
-  .inner {
-    height: 100%;
-    max-height: none;
-    border-radius: var(--radius-xl);
+  .popup {
+    max-width: 38rem;
+    border-radius: var(--radius-panel);
+    transition:
+      transform var(--dur-view) var(--ease-out),
+      opacity var(--dur-view) var(--ease-out);
   }
 
   @starting-style {
-    .sheet[open] .inner {
-      transform: translateX(-1.5rem);
+    .popup {
+      transform: scale(0.97);
       opacity: 0;
     }
   }
 
-  .inner {
-    transition:
-      transform var(--dur-view) var(--ease-out),
-      opacity var(--dur-view) var(--ease-out);
+  .head {
+    padding: var(--space-8) var(--space-6) var(--space-4) var(--space-8);
+  }
+
+  .body {
+    padding: var(--space-2) var(--space-8) 0;
+  }
+
+  .foot {
+    padding: var(--space-5) var(--space-8) var(--space-8);
   }
 }
