@@ -342,6 +342,7 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-12-24 | Clusters become rings that show the mix of ratings inside, with the count in the middle. A map key explains them | 4 |
 | 2026-12-24 | The place page has three parts: the rating, what inspectors found, and what's nearby. One nearby list instead of three | 9 |
 | 2026-12-24 | Phone home shows real places (just inspected, closed recently) and a short row of buttons instead of six icon cards | 9 |
+| 2026-12-24 | `/` is the window home at every width: a drawn shop window whose sign flips between real places, search, then real lists. The live map stays at `/map`, one tap away. Replaces "Desktop `/` becomes the live map" | 9 |
 | 2026-12-24 | Bigger text: 17 px body, 16 px secondary, 13 px only for sources and small print. Space and soft panels separate things, not thin lines | 7, 9 |
 | 2026-12-24 | Base UI (free, MIT) is allowed for new dialogs, menus and popovers. Still CSS Modules, no Tailwind and no styled component kit | 9, 11 |
 
