@@ -3,15 +3,13 @@ import { CHAIN, PAGER, chainLead, chainPercentileLine, showingLine } from "@/lib
 import { redPoints } from "@/lib/format";
 import { CHAIN_PAGE_SIZE, CHAIN_SORTS, chainHref, pageRange, type ChainBundle, type ChainQuery } from "@/lib/lists";
 import type { Tier } from "@/lib/types";
-import { Block } from "../place/Block";
 import { TierMix } from "../place/TierMix";
-import place from "../place/place.module.css";
-import { ListFooter, ListHeader, Pager, Rows } from "./ListParts";
+import { Facts, ListFooter, ListHeader, Pager, Rows, Section } from "./ListParts";
 import { ChainMap } from "./ListMaps";
 import styles from "./lists.module.css";
 
 /**
- * A chain's page (S7). The summary first, then the best and lowest rated locations, then every
+ * A chain's page (S7). The best and lowest rated locations first, then how they all rate, then every
  * location a page at a time. Tablets and up get a map of all of them. Counties inspect
  * differently, so a chain in two counties has a page for each, linked to the other.
  */
@@ -33,16 +31,20 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
         />
 
         <div className={styles.side}>
-          <Block title={CHAIN.summary}>
+          {chain.best.length > 0 && (
+            <Section title={CHAIN.best}>
+              <Rows places={chain.best} now={now} />
+            </Section>
+          )}
+          {chain.worst.length > 0 && (
+            <Section title={CHAIN.worst}>
+              <Rows places={chain.worst} now={now} />
+            </Section>
+          )}
+          <Section title={CHAIN.summary} look="panel">
             <TierMix counts={chain.tier_counts as Partial<Record<Tier, number>>} />
-            {chain.avg_metric !== null && (
-              <dl className={place.compare}>
-                <div>
-                  <dt>Average per location:</dt> <dd>{redPoints(chain.avg_metric)}</dd>
-                </div>
-              </dl>
-            )}
-            {percentile && <p className={place.muted}>{percentile}</p>}
+            <Facts facts={[{ label: CHAIN.average, value: redPoints(chain.avg_metric) }]} />
+            {percentile && <p className={styles.muted}>{percentile}</p>}
             {chain.other_jurisdictions.length > 0 && (
               <p className={styles.elsewhere}>
                 {CHAIN.elsewhere}
@@ -53,22 +55,11 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
                 ))}
               </p>
             )}
-          </Block>
-
-          {chain.best.length > 0 && (
-            <Block title={CHAIN.best}>
-              <Rows places={chain.best} now={now} />
-            </Block>
-          )}
-          {chain.worst.length > 0 && (
-            <Block title={CHAIN.worst}>
-              <Rows places={chain.worst} now={now} />
-            </Block>
-          )}
+          </Section>
         </div>
 
         <div className={styles.main}>
-          <Block title={CHAIN.all}>
+          <Section title={CHAIN.all}>
             <nav aria-label={CHAIN.sortLabel} className={styles.tabs}>
               {CHAIN_SORTS.map((sort) => (
                 <Link
@@ -83,7 +74,7 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
             </nav>
 
             {places === null ? (
-              <p className={place.muted}>{CHAIN.listFailed}</p>
+              <p className={styles.muted}>{CHAIN.listFailed}</p>
             ) : range ? (
               <>
                 <p className={styles.count}>{showingLine(range.from, range.to, total)}</p>
@@ -94,11 +85,11 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
                 />
               </>
             ) : (
-              <p className={place.muted}>
+              <p className={styles.muted}>
                 {CHAIN.pastEnd} <Link href={href({ page: 1 })}>{PAGER.first}</Link>
               </p>
             )}
-          </Block>
+          </Section>
         </div>
 
         <ChainMap id={chain.id} name={chain.name} county={chain.jurisdiction.slug} />

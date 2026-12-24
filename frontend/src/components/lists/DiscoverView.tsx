@@ -1,16 +1,14 @@
 import Link from "next/link";
 import { FEEDS } from "@/lib/copy";
-import { FEED_PREVIEW, FEED_SLUGS, feedCount, feedItems, feedNote, type FeedSlug, type FeedsBundle } from "@/lib/lists";
+import { FEED_PREVIEW, feedCount, feedItems, type FeedSlug, type FeedsBundle } from "@/lib/lists";
 import { ChevronIcon } from "../icons";
-import { Block } from "../place/Block";
-import place from "../place/place.module.css";
-import { ListFooter, ListHeader, Rows } from "./ListParts";
+import { FEED_ORDER, FeedRows, ListFooter, ListHeader, Section } from "./ListParts";
 import { FeedMap } from "./ListMaps";
 import styles from "./lists.module.css";
 
 /** Discover (S9). The first few places of each feed, with a map of them all on desktops. */
 export function DiscoverView({ bundle, now }: { bundle: FeedsBundle; now?: Date }) {
-  const shown = FEED_SLUGS.flatMap((slug) => preview(bundle, slug));
+  const shown = FEED_ORDER.flatMap((slug) => preview(bundle, slug));
   const located = shown.some((p) => p.location);
 
   return (
@@ -18,7 +16,7 @@ export function DiscoverView({ bundle, now }: { bundle: FeedsBundle; now?: Date 
       <div className={`${styles.layout} ${styles.single}`}>
         <ListHeader title={FEEDS.title} lead={FEEDS.lead} />
         <div className={`${styles.main} ${styles.feeds}`}>
-          {FEED_SLUGS.map((slug) => (
+          {FEED_ORDER.map((slug) => (
             <FeedPreview key={slug} slug={slug} bundle={bundle} now={now} />
           ))}
         </div>
@@ -37,20 +35,21 @@ function FeedPreview({ slug, bundle, now }: { slug: FeedSlug; bundle: FeedsBundl
   const count = feedCount(slug, bundle.feeds);
 
   return (
-    <Block title={title}>
-      <p className={place.muted}>{about}</p>
-      {count && <p className={styles.count}>{count}</p>}
+    <Section title={title} look={slug === "recent-closures" ? "black" : "plain"}>
+      <p className={styles.muted}>
+        {count && <span className={styles.count}>{count}</span>} {about}
+      </p>
       {items.length > 0 ? (
         <>
-          <Rows places={items} now={now} extra={(p) => feedNote(slug, p)} />
+          <FeedRows slug={slug} items={items} now={now} />
           <Link href={`/discover/${slug}`} className={styles.seeAll} aria-label={`${FEEDS.seeAll} ${title.toLowerCase()}`}>
             {FEEDS.seeAll}
             <ChevronIcon size={16} />
           </Link>
         </>
       ) : (
-        <p className={place.muted}>{FEEDS.empty}</p>
+        <p className={styles.muted}>{FEEDS.empty}</p>
       )}
-    </Block>
+    </Section>
   );
 }

@@ -25,12 +25,11 @@ describe("FeedView", () => {
     expect(screen.getByText("6 closures in the last 30 days.")).toBeInTheDocument();
   });
 
-  it("lists every place with its closure date and the closed tag", () => {
+  it("lists every place with its closure date", () => {
     show("recent-closures");
     const rows = screen.getAllByRole("listitem");
     expect(rows).toHaveLength(bundle.feeds.recent_closures.length);
     expect(within(rows[0]!).getByText("Closed Dec 3, 2026")).toBeInTheDocument();
-    expect(within(rows[0]!).getByText("Closed")).toBeInTheDocument();
     expect(within(rows[2]!).getByText("Closed Nov 30, 2026")).toBeInTheDocument();
   });
 

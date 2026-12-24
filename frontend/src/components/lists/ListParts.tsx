@@ -2,10 +2,15 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PAGER, attributionLine } from "@/lib/copy";
-import type { PlaceSummary } from "@/lib/types";
+import { feedNote, type FeedItem, type FeedSlug } from "@/lib/lists";
+import type { PlaceSummary, Tier } from "@/lib/types";
 import { InfoIcon } from "../icons";
 import { PlaceRow, type RowPlace } from "../place/PlaceRow";
+import { TierBadge } from "../rating/TierBadge";
 import styles from "./lists.module.css";
+
+/** Closures lead Discover, since they matter most to someone picking a place tonight. */
+export const FEED_ORDER: FeedSlug[] = ["recent-closures", "biggest-improvements", "recently-inspected"];
 
 export function ListHeader({
   eyebrow,
@@ -38,6 +43,46 @@ export function ListHeader({
   );
 }
 
+/**
+ * A titled part of a page. Plain by default, on a soft gray panel, or on black, which is only
+ * for closures. Screen readers find it by its title.
+ */
+export function Section({
+  title,
+  look = "plain",
+  children,
+}: {
+  title: string;
+  look?: "plain" | "panel" | "black";
+  children: ReactNode;
+}) {
+  const id = `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  return (
+    <section aria-labelledby={id} className={styles.section} data-look={look}>
+      <h2 id={id} className={styles.sectionTitle}>
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+/** Label and number pairs, like an average. One without a number is left out. */
+export function Facts({ facts }: { facts: { label: string; value: string | null }[] }) {
+  const known = facts.filter((f) => f.value !== null);
+  if (known.length === 0) return null;
+  return (
+    <dl className={styles.facts}>
+      {known.map(({ label, value }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd className="num">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function Rows<P extends PlaceSummary | RowPlace>({
   places,
   now,
@@ -52,10 +97,34 @@ export function Rows<P extends PlaceSummary | RowPlace>({
     <ul className={styles.rows}>
       {places.map((p) => (
         <li key={p.id}>
+          <OldLetter was={(p as FeedItem).was} />
           <PlaceRow place={p} now={now} withCity extra={extra?.(p)} />
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * A feed's places, each with the fact that put it there. A closure's row already says the day it
+ * closed, so it skips the Closed tag, which would push that date off a phone.
+ */
+export function FeedRows({ slug, items, now }: { slug: FeedSlug; items: FeedItem[]; now?: Date }) {
+  const notes = new Map(items.map((p) => [p.id, feedNote(slug, p)]));
+  const places = items.map((p) => (notes.get(p.id) && p.closed_on ? { ...p, closed_on: null } : p));
+  return <Rows places={places} now={now} extra={(p) => notes.get(p.id) ?? null} />;
+}
+
+/** The letter a place had a year ago, in front of the one it has now. The row says it in words. */
+function OldLetter({ was }: { was: FeedItem["was"] }) {
+  if (!was) return null;
+  return (
+    <span className={styles.old} aria-hidden="true">
+      <TierBadge tier={was.tier as Tier} size="row" />
+      <svg viewBox="0 0 24 12" width="24" height="12" fill="none" stroke="currentColor" strokeWidth="2.5">
+        <path d="M1 6h20M16 1l5 5-5 5" />
+      </svg>
+    </span>
   );
 }
 

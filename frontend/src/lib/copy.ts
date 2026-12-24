@@ -240,6 +240,7 @@ export const CHAIN = {
   byName:
     "Grouped by name. These places share a name but may not be one business.",
   summary: "How the locations rate",
+  average: "Average per location:",
   best: "Best rated locations",
   worst: "Lowest rated locations",
   all: "All locations",
