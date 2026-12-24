@@ -395,6 +395,10 @@ export interface paths {
          * @description Recently inspected places, recent closures by the health department, and the
          *     biggest improvements over the last 12 months. Leave out `jurisdiction` for all of
          *     them together.
+         *
+         *     Recently inspected skips inspections the county dated in the future, so
+         *     `last_inspection_date` there is the latest one up to today. Within a day, places
+         *     with a Klybite tier come first.
          */
         get: operations["feeds_v1_feeds_get"];
         put?: never;
