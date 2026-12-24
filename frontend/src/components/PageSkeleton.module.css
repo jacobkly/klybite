@@ -34,13 +34,31 @@
   height: var(--text-name);
 }
 
-.card {
-  height: 20rem;
-  border-radius: var(--radius-panel);
+/* The place page's sign, on its gray panel */
+.sign {
+  height: 24rem;
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+}
+
+.placeShapes {
+  gap: var(--space-section);
+}
+
+.placeShapes .sign,
+.placeShapes .lines .shape,
+.placeShapes .pill {
+  background: var(--hairline);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .pills {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 

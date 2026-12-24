@@ -256,8 +256,8 @@ describe("PlaceView", () => {
 describe("the loading shapes", () => {
   it("step aside for the real page when scripts are off", () => {
     const html = renderToStaticMarkup(<Loading />);
-    expect(html).toMatch(/<noscript><style>[^<]*#place-loading \{ display: none \}/);
-    expect(html).toContain('<div id="place-loading">');
+    expect(html).toMatch(/<noscript><style>[^<]*\[data-loading-page\] \{ display: none \}/);
+    expect(html).toContain('<div data-loading-page="true">');
   });
 });
 

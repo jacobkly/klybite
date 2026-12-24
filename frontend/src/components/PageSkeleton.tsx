@@ -1,5 +1,6 @@
 import { LOADING } from "@/lib/copy";
 import lists from "./lists/lists.module.css";
+import place from "./place/place.module.css";
 import search from "./search/SearchView.module.css";
 import styles from "./PageSkeleton.module.css";
 
@@ -8,7 +9,7 @@ export type SkeletonVariant = "place" | "list" | "narrow" | "text" | "feeds" | "
 /** Which list page a map sits on. Chains get one on tablets too. */
 export type ListMapKind = "chain" | "area" | "feed";
 
-type ShapeProps = { shape: "line" | "title" | "card" | "pill" | "row" | "block" | "search"; width?: string };
+type ShapeProps = { shape: "line" | "title" | "sign" | "pill" | "row" | "block" | "search"; width?: string };
 
 /** One gray shape. The width is a percentage so lines read as text of different lengths. */
 function Shape({ shape, width }: ShapeProps) {
@@ -37,24 +38,6 @@ function Header() {
 
 function Body({ variant, map }: { variant: SkeletonVariant; map?: ListMapKind }) {
   switch (variant) {
-    case "place":
-      return (
-        <>
-          <div className={lists.main}>
-            <Shape shape="card" />
-            <div className={styles.pills}>
-              <Shape shape="pill" />
-              <Shape shape="pill" />
-              <Shape shape="pill" />
-            </div>
-            <Rows count={4} />
-          </div>
-          <div className={lists.side}>
-            <Shape shape="block" />
-            <Shape shape="block" />
-          </div>
-        </>
-      );
     case "list":
       return (
         <>
@@ -94,13 +77,48 @@ function Body({ variant, map }: { variant: SkeletonVariant; map?: ListMapKind })
   }
 }
 
+/** The place page: the panel with its name, buttons and sign, then what inspectors found. */
+function PlaceShapes() {
+  return (
+    <>
+      <div className={place.stand}>
+        <div className={`${place.header} ${styles.lines}`}>
+          <Shape shape="title" width="85%" />
+          <Shape shape="line" width="60%" />
+          <Shape shape="line" width="40%" />
+        </div>
+        <div className={place.sign}>
+          <Shape shape="sign" />
+        </div>
+        <div className={`${place.actions} ${styles.pills}`}>
+          <Shape shape="pill" />
+          <Shape shape="pill" />
+          <Shape shape="pill" />
+        </div>
+      </div>
+      <div className={place.part}>
+        <div className={styles.lines}>
+          <Shape shape="title" width="70%" />
+          <Shape shape="line" width="90%" />
+        </div>
+        <Rows count={4} />
+      </div>
+    </>
+  );
+}
+
 /**
  * Gray shapes in the real page's layout while it loads, so nothing jumps when it arrives.
  * Screen readers hear "Loading" once and skip the shapes. `map` holds the spot of the map
  * beside a list, the same way the page does.
  */
 export function PageSkeleton({ variant, map }: { variant: SkeletonVariant; map?: ListMapKind }) {
-  const outer = variant === "search" ? search.page : `${lists.page} ${variant === "narrow" ? lists.narrow : ""}`;
+  const outer =
+    variant === "place"
+      ? place.page
+      : variant === "search"
+        ? search.page
+        : `${lists.page} ${variant === "narrow" ? lists.narrow : ""}`;
   const single = variant === "feeds" || variant === "narrow" || variant === "text";
 
   return (
@@ -108,8 +126,10 @@ export function PageSkeleton({ variant, map }: { variant: SkeletonVariant; map?:
       <p role="status" className="visually-hidden">
         {LOADING}
       </p>
-      <div aria-hidden="true" className={styles.shapes}>
-        {variant === "search" ? (
+      <div aria-hidden="true" className={`${styles.shapes} ${variant === "place" ? styles.placeShapes : ""}`}>
+        {variant === "place" ? (
+          <PlaceShapes />
+        ) : variant === "search" ? (
           <div className={`${search.column} ${styles.searchColumn}`}>
             <Shape shape="title" width="60%" />
             <Shape shape="search" />

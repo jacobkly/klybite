@@ -5,11 +5,11 @@ const shapes = (variant: Parameters<typeof PageSkeleton>[0]["variant"]) =>
   render(<PageSkeleton variant={variant} />).container.querySelector('[aria-hidden="true"]')!;
 
 describe("PageSkeleton", () => {
-  it("draws a place page: rating card and actions, then the side column", () => {
+  it("draws a place page: name, sign and actions, then what inspectors found", () => {
     const el = shapes("place");
-    expect(el.querySelector("[data-shape=card]")).not.toBeNull();
+    expect(el.querySelector("[data-shape=sign]")).not.toBeNull();
     expect(el.querySelectorAll("[data-shape=pill]")).toHaveLength(3);
-    expect(el.querySelectorAll("[data-shape=block]")).toHaveLength(2);
+    expect(el.querySelectorAll("[data-shape=row]")).toHaveLength(4);
   });
 
   it("draws a list with its summary beside it", () => {
