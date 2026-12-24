@@ -6,7 +6,7 @@ import styles from "./rating.module.css";
 export function UnlistedNote({ county }: { county: string }) {
   return (
     <div role="status" className={styles.unlisted}>
-      <InfoIcon size={20} className={styles.closureIcon} />
+      <InfoIcon size={28} className={styles.closureIcon} />
       <div>
         <p className={styles.unlistedTitle}>{unlistedTitle(county)}</p>
         <p>{UNLISTED_DETAIL}</p>
