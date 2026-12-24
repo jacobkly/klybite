@@ -49,15 +49,15 @@ export function PlaceRow({
       <TierBadge tier={r.tier} size="row" />
       <span className={styles.body}>
         <span className={styles.name}>{name}</span>
+        {r.recentlyClosed && <ClosedTag />}
         <span className={styles.meta}>
           {official && <span>{official}</span>}
-          {where && <span className={place.location ? undefined : styles.note}>{where}</span>}
+          {where && <span>{where}</span>}
         </span>
         {extra && <span className={styles.extra}>{extra}</span>}
       </span>
-      {r.recentlyClosed && <ClosedTag />}
       {distance && <span className={`${styles.distance} num`}>{distance}</span>}
-      <ChevronIcon size={16} className={styles.chevron} />
+      <ChevronIcon size={18} className={styles.chevron} />
     </Link>
   );
 }
