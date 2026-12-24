@@ -21,11 +21,18 @@ describe("copy", () => {
     expect(copy.officialShort(null, null)).toBeNull();
   });
 
-  it("turns a percentile into a sentence and hides it when missing", () => {
-    expect(copy.percentileLine(46, KING)).toBe(
-      "Did as well as or better than 46% of rated places in King County.",
+  it("says where a letter came from", () => {
+    const r = { county: KING, metric: 2.5, inspectionsUsed: 4, overrideReason: null };
+    expect(copy.whyLine({ ...r, tier: "A" })).toBe(
+      "Its last 4 routine inspections averaged 2.5 red points. 5 or fewer is an A.",
     );
-    expect(copy.percentileLine(null, KING)).toBeNull();
+    expect(copy.whyLine({ ...r, tier: "C", overrideReason: "repeat_followups" })).toBe(
+      "Its last 4 routine inspections averaged 2.5 red points. It also needed several follow-up visits lately, so it can't rate above a C.",
+    );
+    expect(copy.whyLine({ ...r, tier: "D", overrideReason: "recent_closure" })).toMatch(/closed it in the last 90 days/);
+    expect(copy.whyLine({ ...r, tier: "B", metric: null })).toMatch(/Over 5 and up to 15 is a B\.$/);
+    expect(copy.whyLine({ ...r, tier: "NEW" })).toMatch(/doesn't mean the place is new/);
+    expect(copy.whyLine({ ...r, tier: "UNRATED" })).toMatch(/can't rate this place/);
   });
 
   it("names the trend with a word, never just a color", () => {
@@ -198,7 +205,6 @@ describe("copy", () => {
     }
     outputs.push(
       copy.officialLine("Good", 2, KING) ?? "",
-      copy.percentileLine(13, KING) ?? "",
       copy.confidenceLine(2),
       copy.closureLine("2026-11-18"),
       copy.onRecordSince("2014-01-01", KING) ?? "",

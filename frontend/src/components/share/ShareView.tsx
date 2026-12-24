@@ -33,7 +33,7 @@ export function ShareView({ place, attribution, now }: { place: Place; attributi
         {card.where && <p className={styles.where}>{card.where}</p>}
       </header>
 
-      <Rating rating={rating} variant="card" now={now} />
+      <Rating rating={rating} now={now} />
       {card.last && <p className={styles.last}>{card.last}</p>}
 
       <div role="group" aria-label="Actions" className={styles.actions}>

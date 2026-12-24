@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { clientApi } from "@/lib/api-client";
-import { PLAIN_PENDING, SEVERITY, errorLine } from "@/lib/copy";
+import { SEVERITY, errorLine } from "@/lib/copy";
 import { formatDate, inspectionType } from "@/lib/format";
 import type { Inspection, InspectionPage, Violation } from "@/lib/types";
 import { ChevronIcon, CriticalIcon, MinorIcon } from "../icons";
@@ -86,7 +86,6 @@ function InspectionItem({ inspection: x, county, open }: { inspection: Inspectio
   const titleId = useId();
   const closed = x.closed_business || x.result === "closed";
   const hasScore = x.score !== null && x.score !== undefined;
-  const pending = x.violations.some((v) => !v.plain);
 
   return (
     <li className={styles.item} aria-labelledby={titleId}>
@@ -127,7 +126,6 @@ function InspectionItem({ inspection: x, county, open }: { inspection: Inspectio
               ))}
             </ul>
           )}
-          {pending && <p className={styles.note}>{PLAIN_PENDING}</p>}
           {x.native_type && (
             <p className={styles.note}>
               {county} lists this as {x.native_type}.

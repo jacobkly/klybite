@@ -6,7 +6,7 @@ export type BadgeSize = "row" | "card" | "hero";
 
 /**
  * The Klybite rating mark: a letter in a rounded square, in the tier color.
- * NEW and UNRATED get a hollow neutral mark and never a made-up letter.
+ * NEW and UNRATED get a gray tile with a dash and never a made-up letter.
  */
 export function TierBadge({
   tier,
@@ -27,7 +27,7 @@ export function TierBadge({
       {letter ? (
         <span aria-hidden="true">{tier}</span>
       ) : (
-        <span aria-hidden="true" className={styles.hollow} />
+        <span aria-hidden="true" className={styles.dash} />
       )}
     </span>
   );

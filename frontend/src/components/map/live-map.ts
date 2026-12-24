@@ -26,7 +26,7 @@ import {
   selectedFeature,
   sources,
 } from "./layers";
-import { addPinImages, bodyFont, readPinColors } from "./pin-images";
+import { addPinImages, signFont, readPinColors } from "./pin-images";
 
 /** Taps get a little slack around each pin, so small dots are easy to hit. */
 const TAP_SLACK = 6;
@@ -37,15 +37,15 @@ type MapKit = { maplibre: typeof import("maplibre-gl"); style: Style; font: stri
 
 /** Loads the map code, the basemap style and the badge font, all at once. */
 export async function loadMapKit(): Promise<MapKit> {
-  const font = bodyFont();
+  const font = signFont();
   const [maplibre, style] = await Promise.all([
     import("maplibre-gl"),
     fetch(BASEMAP_URL).then((r) => {
       if (!r.ok) throw new Error(`Basemap style failed with ${r.status}`);
       return r.json() as Promise<Style>;
     }),
-    // The letters on the badges are drawn with Inter, so wait for it.
-    document.fonts?.load(`700 16px ${font}`).catch(() => undefined),
+    // The letters on the badges are drawn with the sign font, so wait for it.
+    document.fonts?.load(`800 16px ${font}`).catch(() => undefined),
   ]);
   return { maplibre, style, font };
 }

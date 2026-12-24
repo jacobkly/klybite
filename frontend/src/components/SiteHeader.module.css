@@ -2,17 +2,8 @@
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
-  border-bottom: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
+  background: var(--surface);
   padding-top: env(safe-area-inset-top);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .bar {
-    background: var(--glass-bg-solid);
-  }
 }
 
 .inner {
@@ -42,9 +33,11 @@
   align-items: center;
   min-height: var(--tap);
   color: var(--text);
-  font-size: 1.25rem;
-  font-weight: 750;
-  letter-spacing: -0.035em;
+  padding-top: 0.13em;
+  font-family: var(--font-head);
+  font-size: 1.75rem;
+  font-weight: var(--weight-head);
+  letter-spacing: -0.02em;
 }
 
 .wordmark:hover {
@@ -70,10 +63,9 @@
   min-width: var(--tap);
   min-height: var(--tap);
   padding: 0 var(--space-4);
-  border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  color: var(--text-2);
-  font-size: var(--text-secondary);
+  color: var(--text);
+  font-size: var(--text-body);
   font-weight: var(--weight-label);
 }
 
@@ -138,11 +130,8 @@
   }
 
   .link[aria-current="page"] {
-    background:
-      linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box,
-      var(--iridescent) border-box;
-    box-shadow: var(--shadow-sm);
-    color: var(--text);
+    background: var(--surface-sunken);
+    font-weight: var(--weight-title);
   }
 
   .pill {

@@ -3,7 +3,8 @@
   place-items: center;
   flex: none;
   border-radius: var(--badge-radius);
-  color: var(--on-tier);
+  padding-top: var(--tile-nudge);
+  font-family: var(--font-head);
   font-weight: var(--weight-tier);
   line-height: 1;
   letter-spacing: -0.02em;
@@ -12,56 +13,59 @@
 }
 
 .row {
-  width: 1.75rem;
-  height: 1.75rem;
-  font-size: 0.9375rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.25rem;
 }
 
 .card {
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: 1.375rem;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.75rem;
 }
 
 .hero {
-  width: 4.5rem;
-  height: 4.5rem;
-  font-size: var(--text-hero);
-  box-shadow: var(--shadow-md);
+  width: 5rem;
+  height: 5rem;
+  font-size: 3.25rem;
 }
 
 .tierA {
   background: var(--tier-a);
+  color: var(--on-tier-a);
 }
 
 .tierB {
   background: var(--tier-b);
+  color: var(--on-tier-b);
 }
 
 .tierC {
   background: var(--tier-c);
+  color: var(--on-tier-c);
 }
 
 .tierD {
   background: var(--tier-d);
+  color: var(--on-tier-d);
 }
 
 .neutral {
-  background: var(--tier-neutral-soft);
-  border: 2px solid var(--tier-neutral);
-  box-shadow: none;
+  padding-top: 0;
+  background: var(--tier-new);
+  color: var(--on-tier-new);
 }
 
-/* A short bar in the middle, so the hollow mark doesn't look empty or broken */
-.hollow {
+/* A short bar in the middle, so a place with no letter doesn't look empty or broken */
+.dash {
   display: block;
   width: 38%;
-  height: 0.125rem;
+  height: 0.1875rem;
   border-radius: 1px;
-  background: var(--tier-neutral);
+  background: currentColor;
 }
 
-.hero .hollow {
+.hero .dash {
   height: 0.25rem;
 }
 

@@ -91,7 +91,7 @@ describe("pin images", () => {
     expect(images[imageName("A")]?.size).toBe(22);
     for (const t of ["B", "C", "D"]) expect(images[imageName(t)]?.size).toBe(28);
     expect(images[imageName("NEW")]?.size).toBeLessThan(22);
-    expect(images[imageName("UNRATED")]?.kind).toBe("hollow");
+    expect(images[imageName("UNRATED")]?.kind).toBe("none");
   });
 
   it("never makes a closure small", () => {

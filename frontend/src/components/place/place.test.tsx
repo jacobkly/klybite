@@ -3,7 +3,6 @@ import userEvent from "@testing-library/user-event";
 import page2 from "@samples/place-inspections-page-2.json";
 import nearbySample from "@samples/place-tier-a-nearby.json";
 import { ApiError, createApi } from "@/lib/api";
-import { PLAIN_PENDING } from "@/lib/copy";
 import { loadPlace, type PlaceBundle } from "@/lib/place-data";
 import { sampleTransport } from "@/lib/samples-fs";
 import type { InspectionPage, SummaryListEnvelope } from "@/lib/types";
@@ -226,7 +225,7 @@ describe("a county with no rating of its own", () => {
   it("names the county throughout and never mentions King County", async () => {
     const b = await bundle(IDS.snohomish);
     const { container } = render(<PlaceView bundle={b} now={NOW} />);
-    expect(screen.getByText(/better than 2% of rated places in Snohomish County\./)).toBeInTheDocument();
+    expect(screen.getByText("Snohomish County doesn't publish its own rating for this place.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Official record/ })).toHaveAttribute("href", b.place.links.official);
     expect(container.textContent).not.toMatch(/King County/);
     expect(container.textContent).not.toMatch(/Officially|Official rating/);
@@ -255,7 +254,8 @@ describe("History", () => {
     expect(first).toHaveTextContent("13 blue");
     expect(first).toHaveTextContent("Critical · 5 points · Code 2200");
     expect(first).toHaveTextContent("Accurate thermometer provided and used to evaluate temperature of TCS foods");
-    expect(within(first).getAllByText(PLAIN_PENDING).length).toBeGreaterThan(0);
+    // Nothing is promised when there is no approved explanation
+    expect(within(first).queryByText(/on the way/)).not.toBeInTheDocument();
   });
 
   it("opens the newest inspection and keeps older ones folded", async () => {
@@ -351,7 +351,6 @@ describe("History", () => {
     const item = screen.getAllByRole("listitem")[0]!;
     expect(item).toHaveTextContent("Thermometer");
     expect(item).toHaveTextContent("Staff need a working thermometer to check food.");
-    expect(within(item).queryByText(PLAIN_PENDING)).not.toBeInTheDocument();
   });
 
   it("says so when there are no inspections", () => {

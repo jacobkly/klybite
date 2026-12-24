@@ -50,7 +50,6 @@ describe("ratingFromPlace", () => {
   it("collects what the rating components need", () => {
     expect(ratingFromPlace(a)).toEqual({
       tier: "A",
-      percentile: 46,
       nativeLabel: "Excellent",
       nativeRank: 1,
       lastInspection: "2026-11-18",
@@ -79,7 +78,6 @@ describe("ratingFromPlace", () => {
   it("has no metric or trend for NEW", () => {
     const r = ratingFromPlace((newPlace as PlaceEnvelope).data);
     expect(r.tier).toBe("NEW");
-    expect(r.percentile).toBeNull();
     expect(r.trend).toBe("not_enough_data");
   });
 });

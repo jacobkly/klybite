@@ -31,7 +31,7 @@ export function PinPreview({ pin, onClose, now }: { pin: Pin; onClose: () => voi
           <p className={styles.meta}>
             {[typeLabel(place.type), formatAddress(place.address.line1)].filter(Boolean).join(" · ")}
           </p>
-          <Rating rating={ratingFromSummary({ ...place, recently_closed: pin.recentlyClosed })} variant="card" now={now} />
+          <Rating rating={ratingFromSummary({ ...place, recently_closed: pin.recentlyClosed })} now={now} />
           {lastInspectedLine(place.last_inspection_date) && (
             <p className={styles.meta}>{lastInspectedLine(place.last_inspection_date)}</p>
           )}

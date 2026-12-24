@@ -15,15 +15,13 @@ const ITEMS: { key: NavItem; href: string; Icon: ComponentType<{ size?: number }
 
 type Props = {
   current?: NavItem;
-  /** Over the live map. Blurring a moving map is slow on phones, so it's nearly solid there. */
-  solid?: boolean;
   className?: string;
 };
 
-/** The floating glass nav on phones and tablets. Each item is a line icon with its label. The current one sits in its own bubble. */
-export function PillNav({ current, solid = false, className }: Props) {
+/** The floating nav on phones and tablets. Each item is a line icon with its label. */
+export function PillNav({ current, className }: Props) {
   return (
-    <nav aria-label={NAV.label} className={`${styles.nav} ${className ?? ""}`} data-solid={solid || undefined}>
+    <nav aria-label={NAV.label} className={`${styles.nav} ${className ?? ""}`}>
       {ITEMS.map(({ key, href, Icon }) => (
         <Link
           key={key}

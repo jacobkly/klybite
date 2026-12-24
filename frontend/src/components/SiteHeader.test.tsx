@@ -51,12 +51,4 @@ describe("SiteHeader", () => {
     const { container } = render(<SiteHeader />);
     expect(container.querySelector("[aria-current]")).toBeNull();
   });
-
-  it("only blurs the pill away from the live map", () => {
-    const { unmount } = render(<SiteHeader current="map" map />);
-    expect(screen.getAllByRole("navigation", { name: "Main" })[1]).toHaveAttribute("data-solid");
-    unmount();
-    render(<SiteHeader current="about" />);
-    expect(screen.getAllByRole("navigation", { name: "Main" })[1]).not.toHaveAttribute("data-solid");
-  });
 });

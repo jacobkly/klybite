@@ -84,16 +84,13 @@
 }
 
 .glass {
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  border: 1px solid transparent;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: var(--glass-bg-solid);
+    background: var(--surface);
   }
 }
 

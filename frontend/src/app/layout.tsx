@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Overpass } from "next/font/google";
 import type { ReactNode } from "react";
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { SITE_URL } from "@/lib/config";
 import { COVERAGE } from "@/lib/copy";
 import "@/styles/globals.css";
 
-// Self-hosted at build time as one variable file. No request to Google from the browser.
+// Self-hosted at build time, one variable file each. No request to Google from the browser.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-sign", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,7 +25,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${overpass.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

@@ -9,7 +9,7 @@ const SELECTED_PAD = 10;
 /** Width of the white frame around a selected badge. */
 const FRAME = 3;
 /** Same corner as --badge-radius. */
-const CORNER = 0.28;
+const CORNER = 0.29;
 // The closed mark from icons.tsx, on a 24 unit grid.
 const CLOSED_OCTAGON = "M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z";
 const CLOSED_CROSS = "M9 9l6 6M15 9l-6 6";
@@ -44,36 +44,35 @@ function draw(img: PinImage, c: PinColors, font: string, ratio: number): ImageDa
     ctx.shadowOffsetY = 1;
   }
   roundedSquare(ctx, x, x, s);
-  ctx.fillStyle = img.kind === "hollow" ? c.neutralSoft : img.kind === "closed" ? c.closure : c[img.tier as "A"];
+  ctx.fillStyle = img.kind === "none" ? c.NEW : img.kind === "closed" ? c.closure : c[img.tier as "A"];
   ctx.fill();
   ctx.restore();
 
   roundedSquare(ctx, x, x, s);
-  if (img.kind === "hollow") {
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = c.neutral;
-    ctx.stroke();
-    // The short bar from the hollow TierBadge, so it never looks empty or broken.
-    const w = s * 0.38;
-    const h = Math.max(1.5, s * 0.08);
-    ctx.fillStyle = c.neutral;
-    ctx.beginPath();
-    ctx.roundRect(x + (s - w) / 2, x + (s - h) / 2, w, h, h / 2);
-    ctx.fill();
-  } else if (!img.selected) {
+  if (!img.selected) {
     // A thin white edge keeps neighbouring pins apart.
     ctx.lineWidth = 1.5;
     ctx.strokeStyle = "#ffffff";
     ctx.stroke();
   }
 
+  if (img.kind === "none") {
+    // The dash from the TierBadge, so it never looks empty or broken.
+    const w = s * 0.42;
+    const h = Math.max(1.5, s * 0.1);
+    ctx.fillStyle = c.onNEW;
+    ctx.beginPath();
+    ctx.roundRect(x + (s - w) / 2, x + (s - h) / 2, w, h, h / 2);
+    ctx.fill();
+  }
+
   if (img.kind === "letter") {
-    ctx.fillStyle = c.onTier;
-    ctx.font = `700 ${Math.round(s * 0.56)}px ${font}`;
+    ctx.fillStyle = c[`on${img.tier as "A"}`];
+    ctx.font = `800 ${Math.round(s * 0.64)}px ${font}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    // Optical center: capitals sit a touch high with a middle baseline.
-    ctx.fillText(img.tier, x + s / 2, x + s / 2 + s * 0.03);
+    // Optical center: Overpass sits high in its line.
+    ctx.fillText(img.tier, x + s / 2, x + s / 2 + s * 0.06);
   }
 
   if (img.kind === "closed") {
@@ -81,7 +80,7 @@ function draw(img: PinImage, c: PinColors, font: string, ratio: number): ImageDa
     ctx.save();
     ctx.translate(x + (s - 24 * k) / 2, x + (s - 24 * k) / 2);
     ctx.scale(k, k);
-    ctx.strokeStyle = c.onTier;
+    ctx.strokeStyle = c.onClosure;
     ctx.lineWidth = 2.2;
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
@@ -117,13 +116,18 @@ export function readPinColors(fallback: PinColors): PinColors {
     B: v("--tier-b", fallback.B),
     C: v("--tier-c", fallback.C),
     D: v("--tier-d", fallback.D),
-    neutral: v("--tier-neutral", fallback.neutral),
-    neutralSoft: v("--tier-neutral-soft", fallback.neutralSoft),
+    NEW: v("--tier-new", fallback.NEW),
+    onA: v("--on-tier-a", fallback.onA),
+    onB: v("--on-tier-b", fallback.onB),
+    onC: v("--on-tier-c", fallback.onC),
+    onD: v("--on-tier-d", fallback.onD),
+    onNEW: v("--on-tier-new", fallback.onNEW),
     closure: v("--closure", fallback.closure),
-    onTier: v("--on-tier", fallback.onTier),
+    onClosure: v("--on-closure", fallback.onClosure),
   };
 }
 
-export function bodyFont(): string {
-  return getComputedStyle(document.body).fontFamily || "sans-serif";
+/** The heading font's real name, which next/font makes up at build time. */
+export function signFont(): string {
+  return getComputedStyle(document.documentElement).getPropertyValue("--font-sign").trim() || "sans-serif";
 }

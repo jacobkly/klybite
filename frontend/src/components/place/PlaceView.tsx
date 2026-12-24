@@ -4,7 +4,6 @@ import {
   FOOD_TRUCK_NO_LOCATION,
   NO_LOCATION,
   attributionLine,
-  isLetter,
   officialRecord,
   staleBanner,
 } from "@/lib/copy";
@@ -29,7 +28,7 @@ import { ShareButton } from "../actions/ShareButton";
 import actions from "../actions/actions.module.css";
 import { ExternalIcon, InfoIcon, PinIcon } from "../icons";
 import { ClosureBanner } from "../rating/Closure";
-import { Rating } from "../rating/Rating";
+import { Sign } from "../rating/Sign";
 import { TierBadge } from "../rating/TierBadge";
 import { UnlistedNote } from "../rating/UnlistedNote";
 import { Block } from "./Block";
@@ -83,12 +82,7 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
           <Header bundle={bundle} name={name} />
 
           <section aria-label="Rating" className={styles.ratingBlock}>
-            {isLetter(rating.tier) && (
-              <span className={styles.ghost} data-tier={rating.tier} aria-hidden="true">
-                {rating.tier}
-              </span>
-            )}
-            <Rating rating={rating} variant="hero" now={now} />
+            <Sign rating={rating} hung reason now={now} />
           </section>
 
           <div role="group" aria-label="Actions" className={`${actions.actions} ${actions.row}`}>

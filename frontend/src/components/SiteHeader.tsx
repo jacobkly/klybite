@@ -45,7 +45,7 @@ export function SiteHeader({ current, map = false }: { current?: SitePage; map?:
         </div>
       </header>
       <div className={styles.pill} data-map={map || undefined}>
-        <PillNav current={current === "search" ? undefined : current} solid={map} className={styles.pillNav} />
+        <PillNav current={current === "search" ? undefined : current} className={styles.pillNav} />
       </div>
     </>
   );

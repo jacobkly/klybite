@@ -55,9 +55,21 @@ export function officialShort(label: string | null | undefined, rank: number | n
   return rank ? `Officially ${label}` : `Official rating: ${label}`;
 }
 
-export function percentileLine(percentile: number | null | undefined, county: string): string | null {
-  if (percentile === null || percentile === undefined) return null;
-  return `Did as well as or better than ${percentile}% of rated places in ${county}.`;
+/**
+ * A few words to go with each letter. "Lately" because only the last 2 years count.
+ * DRAFT: waiting for Jacob's OK.
+ */
+const TIER_WORDS: Record<Tier, string> = {
+  A: "Few problems lately",
+  B: "Some problems lately",
+  C: "Many problems lately",
+  D: "Serious problems lately",
+  NEW: "Not enough inspections yet",
+  UNRATED: "Not rated by Klybite",
+};
+
+export function tierWords(tier: Tier): string {
+  return TIER_WORDS[tier];
 }
 
 export type TrendDirection = "improving" | "steady" | "declining" | "not_enough_data";
@@ -105,6 +117,44 @@ export const WHY_DIFFERENT = "Why different?";
 
 const points = (n: number) => `${Number(n.toFixed(1))} red ${n === 1 ? "point" : "points"}`;
 
+const LETTER_RULES = {
+  A: "5 or fewer is an A.",
+  B: "Over 5 and up to 15 is a B.",
+  C: "Over 15 and up to 35 is a C.",
+  D: "Over 35 is a D.",
+} as const;
+
+/** What sits next to a letter on a sign: the numbers it came from and the rule that turned them into it. */
+export function whyLine(r: {
+  tier: Tier;
+  county: string;
+  metric: number | null;
+  inspectionsUsed: number;
+  overrideReason: string | null;
+}): string {
+  if (r.tier === "NEW") return newExplainer(r.county);
+  if (!isLetter(r.tier)) return unratedLine(r.county);
+  if (r.overrideReason === "recent_closure") {
+    return "The health department closed it in the last 90 days. That makes it a D, whatever its other inspections say.";
+  }
+  if (r.metric === null || r.inspectionsUsed === 0) return `This comes from its average red points. ${LETTER_RULES[r.tier]}`;
+  const used = r.inspectionsUsed === 1 ? "last routine inspection" : `last ${r.inspectionsUsed} routine inspections`;
+  const average = `Its ${used} averaged ${points(r.metric)}.`;
+  // The API only sends this when the points alone would have earned a better letter
+  return r.overrideReason === "repeat_followups"
+    ? `${average} It also needed several follow-up visits lately, so it can't rate above a C.`
+    : `${average} ${LETTER_RULES[r.tier]}`;
+}
+
+/** Every rating has the official result under it. Some counties don't publish one. */
+export function noOfficialLine(county: string): string {
+  return `${county} doesn't publish its own rating for this place.`;
+}
+
+export function ownResult(county: string): string {
+  return `${county}'s own result`;
+}
+
 export function whyDifferent(
   rating: { tier: string; metric: number | null; inspections_used: number },
   nativeLabel: string,
@@ -122,10 +172,6 @@ export function whyDifferent(
   }
   return lines.join(" ");
 }
-
-export const OVERRIDE_NOTES: Record<string, string> = {
-  repeat_followups: "Needed several follow-up visits recently.",
-};
 
 export function closureLine(closedOn: string | null | undefined): string {
   const date = formatDate(closedOn);
@@ -145,8 +191,6 @@ export const UNLISTED_DETAIL = "It may have closed, moved or changed its permit.
 export function officialRecord(county: string): string {
   return `See the official record on ${county}'s site.`;
 }
-
-export const PLAIN_PENDING = "A plain-language explanation is on the way.";
 
 /** Names only the counties that are behind. */
 export function staleBanner(counties: readonly string[]): string {
@@ -460,6 +504,8 @@ export const SHEET = {
   less: "Show less",
   around: "Around this place",
 } as const;
+
+export const SIGN = { title: "Klybite rating" } as const;
 
 export const HOME = {
   title: "Check a place before you eat",

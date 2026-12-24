@@ -7,7 +7,6 @@ export type RatingInput = {
   tier: Tier;
   /** The place's own county, like "King County". */
   county: string;
-  percentile: number | null;
   nativeLabel: string | null;
   nativeRank: number | null;
   lastInspection: string | null;
@@ -27,7 +26,6 @@ export function ratingFromPlace(place: Place): RatingInput {
   return {
     tier: place.klybite.tier as Tier,
     county: place.jurisdiction.short_name,
-    percentile: place.klybite.percentile ?? null,
     nativeLabel: place.native_rating?.label ?? place.native.label ?? null,
     nativeRank: place.native_rating?.rank ?? place.native.rank ?? null,
     lastInspection: place.last_inspection_date,
@@ -48,7 +46,6 @@ export function ratingFromSummary(
   return {
     tier: row.klybite.tier as Tier,
     county: row.jurisdiction.short_name,
-    percentile: row.klybite.percentile ?? null,
     nativeLabel: row.native.label ?? null,
     nativeRank: row.native.rank ?? null,
     lastInspection: row.last_inspection_date,

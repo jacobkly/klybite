@@ -2,10 +2,6 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.hero {
   gap: var(--space-3);
 }
 
@@ -13,7 +9,25 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+}
+
+.words {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: var(--weight-head);
+  line-height: 1.15;
+}
+
+.official,
+.detail {
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+}
+
+.tags {
+  display: flex;
   flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .trend {
@@ -23,81 +37,8 @@
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--surface-sunken);
-  color: var(--text-2);
   font-size: var(--text-footnote);
   font-weight: var(--weight-label);
-}
-
-.official {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--text-2);
-  font-size: var(--text-secondary);
-  font-weight: var(--weight-label);
-}
-
-a.official {
-  color: var(--text-2);
-}
-
-a.official:hover {
-  color: var(--text);
-}
-
-.card .official {
-  font-size: var(--text-footnote);
-}
-
-.newLine {
-  font-weight: var(--weight-label);
-}
-
-.card .newLine {
-  font-size: var(--text-footnote);
-  color: var(--text-2);
-}
-
-.detail {
-  color: var(--text-2);
-  font-size: var(--text-secondary);
-}
-
-.card .detail {
-  font-size: var(--text-footnote);
-}
-
-.note {
-  font-size: var(--text-secondary);
-  font-weight: var(--weight-label);
-  color: var(--tier-d);
-}
-
-.disclosure {
-  font-size: var(--text-secondary);
-  color: var(--text-2);
-  max-width: 34rem;
-}
-
-.disclosure summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  color: var(--accent);
-  font-weight: var(--weight-label);
-  cursor: pointer;
-  list-style: none;
-}
-
-.disclosure summary::-webkit-details-marker {
-  display: none;
-}
-
-.disclosure p {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--surface-sunken);
-  color: var(--text);
 }
 
 .age {
@@ -164,7 +105,7 @@ a.official:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 0.125rem var(--space-2);
+  padding: 0.125rem var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--closure);
   color: var(--on-closure);

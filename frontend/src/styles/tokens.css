@@ -1,76 +1,79 @@
 /*
  * Klybite design tokens. The one place colors, type, space and motion are defined.
- * Tier colors are the "muted" option from the brief. Every tier color passes 4.5:1 with a white letter.
+ * The style's one question: would this work as a real sign in a shop window?
+ * tokens.test.ts checks every text and background pair the design allows.
  */
 
 :root {
-  /* Surfaces and text */
+  /* Surfaces and text. Soft panels and space separate things, thin lines are the last resort. */
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-sunken: #f5f6f7;
+  --surface-sunken: #f0f2f3;
   --surface-raised: #ffffff;
-  --text: #111418;
-  --text-2: #4b5260;
-  --text-3: #6b7280;
-  --hairline: #e6e8eb;
-  --hairline-strong: #d3d7dc;
-  --accent: #1f5fbf;
-  --accent-soft: #eaf1fb;
-  --focus: #1f5fbf;
-  --primary: #111418;
+  --text: #14171b;
+  --text-2: #4a5159;
+  --text-3: #5a616a;
+  --hairline: #dce0e3;
+  --hairline-strong: #aab1b8;
+  --accent: #1b55ad;
+  --accent-soft: #e6eef9;
+  --focus: #1c5fc4;
+  --primary: #14171b;
   --on-primary: #ffffff;
 
-  /* Glass, for floating chrome only (nav, search, key actions) */
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-solid: rgba(255, 255, 255, 0.96);
-  --glass-border: rgba(255, 255, 255, 0.6);
-  --glass-blur: 18px;
-  /* The soft edge around the current page in the nav */
-  --iridescent: linear-gradient(135deg, #cfe0ff, #f1dcff 50%, #d4f3e6);
-  --glass-shadow: 0 8px 32px rgba(17, 20, 24, 0.12), 0 1px 2px rgba(17, 20, 24, 0.06);
+  /* Klybite tiers. B, C and NEW are light, so they take a dark letter. The soft ones are for big areas. */
+  --tier-a: #0b7643;
+  --on-tier-a: #ffffff;
+  --tier-a-soft: #d3e9dc;
+  --tier-b: #98be49;
+  --on-tier-b: #14171b;
+  --tier-b-soft: #e6f0cd;
+  --tier-c: #d3721e;
+  --on-tier-c: #14171b;
+  --tier-c-soft: #fae0c9;
+  --tier-d: #cc243d;
+  --on-tier-d: #ffffff;
+  --tier-d-soft: #f8d7da;
+  --tier-new: #c3c9d0;
+  --on-tier-new: #14171b;
+  --tier-new-soft: #e6e9eb;
 
-  /* Klybite tiers */
-  --tier-a: #2f7a55;
-  --tier-a-soft: #e8f3ed;
-  --tier-b: #5f7228;
-  --tier-b-soft: #f0f3e4;
-  --tier-c: #946312;
-  --tier-c-soft: #f8f0e0;
-  --tier-d: #a3402f;
-  --tier-d-soft: #f8e9e6;
-  --tier-neutral: #6b7280;
-  --tier-neutral-soft: #f1f2f4;
-  --on-tier: #ffffff;
-
-  /* Warnings. Never used for decoration. */
-  --age: #9a4a00;
-  --age-soft: #fff3e3;
-  --closure: #8a1c1c;
-  --closure-soft: #fbeaea;
+  /* Warnings. Never used for decoration. A closure is black, so it never looks like a D. */
+  --age: #8a4300;
+  --age-soft: #fff0dc;
+  --closure: #14171b;
+  --closure-soft: #e6e9eb;
   --on-closure: #ffffff;
 
   /* Violation severity, a nod to King County's red and blue points */
-  --critical: #b0322a;
-  --critical-soft: #fbecea;
+  --critical: #a81a30;
+  --critical-soft: #fbe7ea;
   --minor: #2f5f9e;
   --minor-soft: #eaf0f8;
 
-  /* Type. Phone first, iOS-like. Desktop bumps titles a step. */
+  /*
+   * Type. Overpass, drawn from American road signs, for headings and rating letters. Inter for
+   * everything you read. 16 to 17 px is normal text. 13 px is only for sources and legal lines.
+   */
+  --font-head: var(--font-sign), "Segoe UI", Roboto, Arial, sans-serif;
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --text-caption: 0.75rem; /* 12 */
-  --text-footnote: 0.8125rem; /* 13 */
-  --text-secondary: 0.9375rem; /* 15 */
+  --text-caption: 0.8125rem; /* 13 */
+  --text-footnote: 0.9375rem; /* 15 */
+  --text-secondary: 1rem; /* 16 */
   --text-body: 1.0625rem; /* 17 */
-  --text-section: 1.25rem; /* 20 */
-  --text-page: 1.5rem; /* 24 */
-  --text-name: 2rem; /* 32 */
-  --text-hero: 2.75rem; /* 44 */
+  --text-section: 1.5rem; /* 24 */
+  --text-page: 2rem; /* 32 */
+  --text-name: 2.25rem; /* 36 */
+  --text-hero: 2.875rem; /* 46 */
   --weight-body: 400;
   --weight-label: 500;
   --weight-title: 600;
-  --weight-tier: 700;
+  --weight-tier: 800;
+  --weight-head: 800;
+  /* Overpass sits high in its line. This puts a letter in the middle of its tile. */
+  --tile-nudge: 0.13em;
   --leading-tight: 1.2;
-  --leading-body: 1.45;
+  --leading-body: 1.5;
 
   /* Space, on a 4 px grid */
   --space-1: 0.25rem;
@@ -83,35 +86,42 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --gutter: 1rem;
+  /* Between the big parts of a page */
+  --space-section: clamp(4rem, 9vw, 8rem);
+  --gutter: 1.25rem;
   --reading-width: 42rem;
   --page-width: 76rem;
   /* A list with a map beside it, on ultrawide screens */
   --page-width-map: 100rem;
-  --header-height: 3.5rem;
+  --header-height: 4.5rem;
   /* Positron's land color, so a map's first paint doesn't flash */
   --map-land: #f2f3f0;
   --tap: 2.75rem; /* 44 px */
   /* The floating nav at the bottom of phones and tablets, and the room to leave for it */
-  --nav-height: 3.875rem;
+  --nav-height: 4.125rem;
   --nav-space: calc(var(--nav-height) + var(--space-3) * 2 + env(safe-area-inset-bottom, 0px));
 
   /* Shape. Soft and rounded. */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.125rem;
-  --radius-xl: 1.5rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  --radius-panel: 2.25rem;
   --radius-pill: 999px;
   /* The Klybite badge is a rounded square, so it never reads as a round official placard */
-  --badge-radius: 28%;
+  --badge-radius: 29%;
 
-  --shadow-sm: 0 1px 2px rgba(17, 20, 24, 0.06);
-  --shadow-md: 0 4px 16px rgba(17, 20, 24, 0.08), 0 1px 2px rgba(17, 20, 24, 0.04);
-  --shadow-lg: 0 12px 40px rgba(17, 20, 24, 0.14), 0 2px 6px rgba(17, 20, 24, 0.06);
+  /* One soft light from above. Things that float get lg, everything else stays flat. */
+  --shadow-sm: 0 1px 2px rgb(20 23 27 / 0.08);
+  --shadow-md: 0 1px 2px rgb(20 23 27 / 0.08), 0 6px 18px rgb(20 23 27 / 0.1);
+  --shadow-lg: 0 1px 2px rgb(20 23 27 / 0.06), 0 14px 36px rgb(20 23 27 / 0.13);
 
   /* Motion. Only transform and opacity animate. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  /* The sign settling on its cords, once, when it first shows */
+  --ease-swing: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --dur-swing: 2600ms;
   --dur-instant: 100ms;
   --dur-fast: 150ms;
   --dur-fade: 120ms;
@@ -128,11 +138,11 @@
 
 @media (min-width: 64rem) {
   :root {
-    --text-section: 1.5rem;
-    --text-page: 2rem;
-    --text-name: 2.5rem;
-    --text-hero: 3.5rem;
-    --gutter: 1.5rem;
+    --text-section: 2rem;
+    --text-page: 3rem;
+    --text-name: 3.25rem;
+    --text-hero: clamp(3.5rem, 5.9vw, 5.5rem);
+    --gutter: 2.5rem;
     --nav-space: 0px;
   }
 }
@@ -151,7 +161,7 @@
  * so they only apply when the page opts in with data-theme="dark".
  */
 :root[data-theme="dark"] {
-  --bg: #151719;
+  --bg: #14171b;
   --surface: #1c1f22;
   --surface-sunken: #121416;
   --surface-raised: #23272b;
@@ -164,7 +174,4 @@
   --accent-soft: #1d2a3d;
   --primary: #f2f4f6;
   --on-primary: #111418;
-  --glass-bg: rgba(28, 31, 34, 0.72);
-  --glass-bg-solid: rgba(28, 31, 34, 0.96);
-  --glass-border: rgba(255, 255, 255, 0.08);
 }

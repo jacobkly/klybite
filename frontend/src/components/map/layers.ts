@@ -68,10 +68,14 @@ export type PinColors = {
   B: string;
   C: string;
   D: string;
-  neutral: string;
-  neutralSoft: string;
+  NEW: string;
+  onA: string;
+  onB: string;
+  onC: string;
+  onD: string;
+  onNEW: string;
   closure: string;
-  onTier: string;
+  onClosure: string;
   cluster: string;
   clusterText: string;
   clusterRing: string;
@@ -79,16 +83,20 @@ export type PinColors = {
 
 /** Matches tokens.css. The map reads the live tokens, these are the fallback. */
 export const DEFAULT_COLORS: PinColors = {
-  A: "#2f7a55",
-  B: "#5f7228",
-  C: "#946312",
-  D: "#a3402f",
-  neutral: "#6b7280",
-  neutralSoft: "#f1f2f4",
-  closure: "#8a1c1c",
-  onTier: "#ffffff",
+  A: "#0b7643",
+  B: "#98be49",
+  C: "#d3721e",
+  D: "#cc243d",
+  NEW: "#c3c9d0",
+  onA: "#ffffff",
+  onB: "#14171b",
+  onC: "#14171b",
+  onD: "#ffffff",
+  onNEW: "#14171b",
+  closure: "#14171b",
+  onClosure: "#ffffff",
   cluster: "#ffffff",
-  clusterText: "#111418",
+  clusterText: "#14171b",
   clusterRing: "rgba(17, 20, 24, 0.22)",
 };
 
@@ -96,7 +104,7 @@ export const DEFAULT_COLORS: PinColors = {
 
 export type PinImage = {
   name: string;
-  kind: "letter" | "hollow" | "closed";
+  kind: "letter" | "none" | "closed";
   tier: string;
   /** Size in CSS pixels. */
   size: number;
@@ -125,7 +133,7 @@ export function pinImages(): PinImage[] {
       const base = BADGE_SIZE[tier]!;
       out.push({
         name: imageName(tier, selected),
-        kind: letter ? "letter" : "hollow",
+        kind: letter ? "letter" : "none",
         tier,
         size: selected ? Math.round((letter ? base : SELECTED_HOLLOW) * SELECTED_SCALE) : base,
         selected,
@@ -229,8 +237,8 @@ export function pinLayers(c: PinColors = DEFAULT_COLORS, { badgeZoom }: PinDetai
       layout: { "circle-sort-key": ["get", "order"] },
       paint: {
         "circle-radius": byTier(DOT_RADIUS, 3.5),
-        "circle-color": ["case", hollow, c.neutralSoft, byTier({ A: c.A, B: c.B, C: c.C, D: c.D }, c.neutral)],
-        "circle-stroke-color": ["case", hollow, c.neutral, c.onTier],
+        "circle-color": byTier({ A: c.A, B: c.B, C: c.C, D: c.D }, c.NEW),
+        "circle-stroke-color": ["case", hollow, c.onNEW, "#ffffff"],
         "circle-stroke-width": ["case", hollow, 1.5, 1],
       },
     },

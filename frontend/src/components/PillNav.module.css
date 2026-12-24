@@ -1,26 +1,11 @@
-/* A glass pill that floats above the page. Glass is a highlight here, never a whole surface. */
+/* A solid white bar that floats above the page */
 .nav {
   display: flex;
   gap: var(--space-1);
   padding: var(--space-1);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
-}
-
-.nav[data-solid] {
-  background: var(--glass-bg-solid);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav {
-    background: var(--glass-bg-solid);
-  }
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
 }
 
 .item {
@@ -33,8 +18,7 @@
   min-width: 4.25rem;
   min-height: 3.25rem;
   padding: var(--space-1) var(--space-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-lg);
   color: var(--text-2);
 }
 
@@ -43,17 +27,14 @@
   text-decoration: none;
 }
 
-/* The current page lifts into its own bubble with a soft iridescent edge */
+/* The current page */
 .item[aria-current="page"] {
-  background:
-    linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box,
-    var(--iridescent) border-box;
-  box-shadow: var(--shadow-sm);
+  background: var(--surface-sunken);
   color: var(--text);
 }
 
 .label {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: var(--weight-label);
   line-height: 1;
 }

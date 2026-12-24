@@ -5,10 +5,9 @@ import { DEFAULT_COLORS } from "@/components/map/layers";
 import { SHARE, attributionLine, closureLine, isLetter, unlistedTitle } from "@/lib/copy";
 import type { ShareCard } from "@/lib/share";
 
-const INK = "#111418";
-const INK_2 = "#4b5260";
-const INK_3 = "#6b7280";
-const HAIRLINE = "#e6e8eb";
+const INK = "#14171b";
+const INK_2 = "#4a5159";
+const PANEL = "#f0f2f3";
 const BADGE = 248;
 const SIDE = 72;
 
@@ -26,19 +25,19 @@ function Badge({ tier }: { tier: ShareCard["tier"] }) {
     flex: "none",
     width: BADGE,
     height: BADGE,
-    borderRadius: BADGE * 0.28,
+    borderRadius: BADGE * 0.29,
   } as const;
   if (isLetter(tier)) {
     return (
-      <div style={{ ...box, background: DEFAULT_COLORS[tier], color: DEFAULT_COLORS.onTier, fontSize: 180 }}>
+      <div style={{ ...box, background: DEFAULT_COLORS[tier], color: DEFAULT_COLORS[`on${tier}`], fontSize: 180 }}>
         {tier}
       </div>
     );
   }
-  // NEW and UNRATED: the hollow mark, never a letter
+  // NEW and UNRATED: a dash, never a letter
   return (
-    <div style={{ ...box, background: DEFAULT_COLORS.neutralSoft, border: `8px solid ${DEFAULT_COLORS.neutral}` }}>
-      <div style={{ width: BADGE * 0.38, height: 12, borderRadius: 6, background: DEFAULT_COLORS.neutral }} />
+    <div style={{ ...box, background: DEFAULT_COLORS.NEW }}>
+      <div style={{ width: BADGE * 0.38, height: 24, borderRadius: 12, background: DEFAULT_COLORS.onNEW }} />
     </div>
   );
 }
@@ -48,7 +47,7 @@ type Banner = { text: string; background: string; color: string };
 /** One line across the top. A closure always wins. */
 function bannerFor(card: ShareCard): Banner | null {
   if (card.closed) return { text: closureLine(null), background: DEFAULT_COLORS.closure, color: "#ffffff" };
-  if (card.unlisted) return { text: unlistedTitle(card.county), background: DEFAULT_COLORS.neutralSoft, color: INK };
+  if (card.unlisted) return { text: unlistedTitle(card.county), background: PANEL, color: INK };
   return null;
 }
 
@@ -86,8 +85,8 @@ function Frame({
           justifyContent: "space-between",
           height: 92,
           padding: `0 ${SIDE}px`,
-          borderTop: `2px solid ${HAIRLINE}`,
-          color: INK_3,
+          borderTop: `2px solid ${PANEL}`,
+          color: INK_2,
           fontSize: 26,
         }}
       >
@@ -100,14 +99,13 @@ function Frame({
 
 export function ShareImage({ card }: { card: ShareCard }) {
   const name = fitName(card.name);
-  const tierColor = isLetter(card.tier) ? DEFAULT_COLORS[card.tier] : INK_2;
   return (
     <Frame counties={[card.county]} banner={bannerFor(card)}>
       <Badge tier={card.tier} />
       <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: name.size, lineHeight: 1.1, color: INK, letterSpacing: -1 }}>{name.text}</div>
         {card.where && <div style={{ marginTop: 12, fontSize: 30, color: INK_2 }}>{card.where}</div>}
-        <div style={{ marginTop: 36, fontSize: 38, color: tierColor }}>{card.tierLine}</div>
+        <div style={{ marginTop: 36, fontSize: 38, color: INK }}>{card.tierLine}</div>
         {card.official && <div style={{ marginTop: 8, fontSize: 32, color: INK }}>{card.official}</div>}
         {card.last && <div style={{ marginTop: 8, fontSize: 28, color: INK_2 }}>{card.last}</div>}
       </div>

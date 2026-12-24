@@ -12,6 +12,7 @@ import type { PlaceEnvelope } from "@/lib/types";
 import { AgeFlag } from "./AgeFlag";
 import { ClosedTag, ClosureBanner } from "./Closure";
 import { Rating } from "./Rating";
+import { Sign } from "./Sign";
 import { TierBadge } from "./TierBadge";
 
 const NOW = new Date("2026-11-25T12:00:00Z");
@@ -42,84 +43,84 @@ describe("TierBadge", () => {
   });
 });
 
-describe("Rating hero", () => {
-  it("shows tier A with the official line, percentile, trend and confidence", () => {
-    render(<Rating rating={ratingFromPlace(place(tierA))} variant="hero" now={NOW} />);
-    expect(screen.getByRole("img", { name: "Klybite A" })).toBeInTheDocument();
-    const official = screen.getByRole("link", { name: /Officially Excellent · King County/ });
-    expect(official).toHaveAttribute("href", place(tierA).links.official);
-    expect(screen.getByText(/better than 46% of rated places/)).toBeInTheDocument();
-    expect(screen.getByText("Steady")).toBeInTheDocument();
-    expect(screen.getByText("Based on 2 routine inspections in the last 2 years.")).toBeInTheDocument();
+describe("Sign", () => {
+  it("shows the whole scale, what the letter means, the reason, then the official result", () => {
+    const { container } = render(<Sign rating={ratingFromPlace(place(tierA))} reason now={NOW} />);
+    expect(screen.getByRole("img", { name: "Klybite A, on a scale from A to D" })).toHaveTextContent("ABCD");
+    expect(screen.getByText("Few problems lately")).toBeInTheDocument();
+    expect(screen.getByText(/^Its last 2 routine inspections averaged .* red points?\. 5 or fewer is an A\.$/)).toBeInTheDocument();
+    const text = container.textContent!;
+    expect(text.indexOf("Few problems lately")).toBeLessThan(text.indexOf("Officially Excellent"));
+    expect(screen.getByText("King County's own result")).toBeInTheDocument();
     expect(screen.queryByText("Why different?")).not.toBeInTheDocument();
-  });
-
-  it("shows B and C with a slipping trend", () => {
-    for (const sample of [tierB, tierC]) {
-      const { unmount } = render(<Rating rating={ratingFromPlace(place(sample))} variant="hero" now={NOW} />);
-      expect(screen.getByText("Slipping")).toBeInTheDocument();
-      expect(screen.getByText("↓")).toHaveAttribute("aria-hidden", "true");
-      unmount();
-    }
+    expect(screen.queryByText(/% of rated places/)).not.toBeInTheDocument();
   });
 
   it("explains why the ratings differ in one tap", async () => {
-    render(<Rating rating={ratingFromPlace(place(tierD))} variant="hero" now={NOW} />);
-    expect(screen.getByRole("img", { name: "Klybite D" })).toBeInTheDocument();
-    expect(screen.getByText(/Officially Okay/)).toBeInTheDocument();
+    render(<Sign rating={ratingFromPlace(place(tierD))} reason now={NOW} />);
+    expect(screen.getByRole("img", { name: /^Klybite D/ })).toBeInTheDocument();
+    expect(screen.getByText("Officially Okay")).toBeInTheDocument();
     await userEvent.click(screen.getByText("Why different?"));
     expect(screen.getByText(/King County rates this place Okay\. Klybite gives it a D/)).toBeVisible();
   });
 
-  it("explains a difference for a place with no map location too", () => {
-    render(<Rating rating={ratingFromPlace(place(noLocation))} variant="hero" now={NOW} />);
-    expect(screen.getByText("Why different?")).toBeInTheDocument();
-    expect(screen.getByText("Improving")).toBeInTheDocument();
-  });
-
-  it("makes clear NEW is about inspections, not a new place", async () => {
-    render(<Rating rating={ratingFromPlace(place(tierNew))} variant="hero" now={NOW} />);
+  it("makes clear NEW is about inspections, not a new place", () => {
+    render(<Sign rating={ratingFromPlace(place(tierNew))} reason now={NOW} />);
     expect(screen.getByRole("img", { name: "Not enough recent inspections" })).toBeInTheDocument();
-    expect(screen.getByText("Not enough recent inspections for a Klybite rating yet.")).toBeInTheDocument();
-    expect(screen.getByText("On King County's records since 2006.")).toBeInTheDocument();
-    expect(screen.getByText(/Officially Good/)).toBeInTheDocument();
-    expect(screen.queryByText(/% of rated places/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Based on/)).not.toBeInTheDocument();
-    await userEvent.click(screen.getByText("What does this mean?"));
-    expect(screen.getByText(/doesn't mean the place is new/)).toBeVisible();
+    expect(screen.getByText("Not enough inspections yet")).toBeInTheDocument();
+    expect(screen.getByText(/doesn't mean the place is new.*On King County's records since 2006\./)).toBeInTheDocument();
+    expect(screen.getByText("Officially Good")).toBeInTheDocument();
   });
 
-  it("shows no trend for a recent closure with too little data", () => {
-    const rating = { ...ratingFromPlace(place(closure)), trend: "not_enough_data" as const };
-    render(<Rating rating={rating} variant="hero" now={NOW} />);
-    expect(screen.getByRole("img", { name: "Klybite D" })).toBeInTheDocument();
-    expect(screen.queryByText(/Improving|Steady|Slipping/)).not.toBeInTheDocument();
+  it("says a closure is why it's a D", () => {
+    const rating = { ...ratingFromPlace(place(closure)), overrideReason: "recent_closure" };
+    render(<Sign rating={rating} reason now={NOW} />);
+    expect(screen.getByText(/closed it in the last 90 days/)).toBeInTheDocument();
   });
 
-  it("notes repeat follow-ups", () => {
-    const rating = { ...ratingFromPlace(place(tierC)), overrideReason: "repeat_followups" };
-    render(<Rating rating={rating} variant="hero" now={NOW} />);
-    expect(screen.getByText("Needed several follow-up visits recently.")).toBeInTheDocument();
+  it("says when a county has no rating of its own", () => {
+    const rating = { ...ratingFromPlace(place(tierC)), county: "Snohomish County", nativeLabel: null, nativeRank: null };
+    render(<Sign rating={rating} reason now={NOW} />);
+    expect(screen.getByText("Snohomish County doesn't publish its own rating for this place.")).toBeInTheDocument();
+    expect(screen.queryByText("Why different?")).not.toBeInTheDocument();
+  });
+
+  it("flags an old inspection", () => {
+    const rating = { ...ratingFromPlace(place(tierC)), lastInspection: "2025-05-21" };
+    render(<Sign rating={rating} now={NOW} />);
+    expect(screen.getByText("Last inspected 1 year 6 months ago")).toBeInTheDocument();
   });
 });
 
 describe("Rating card", () => {
   it("keeps it short and adds the closed tag", () => {
-    const rating = { ...ratingFromPlace(place(closure)) };
-    render(<Rating rating={rating} variant="card" now={NOW} />);
+    render(<Rating rating={ratingFromPlace(place(closure))} now={NOW} />);
     expect(screen.getByText("Closed")).toBeInTheDocument();
+    expect(screen.getByText("Serious problems lately")).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
   it("shows the trend and how sure we are when it has the full place", () => {
-    render(<Rating rating={ratingFromPlace(place(tierC))} variant="card" now={NOW} />);
+    render(<Rating rating={ratingFromPlace(place(tierC))} now={NOW} />);
     expect(screen.getByText(/Improving|Steady|Slipping/)).toBeInTheDocument();
     expect(screen.getByText(/Based on/)).toBeInTheDocument();
   });
 
+  it("shows an improving trend for a place with no map location too", () => {
+    render(<Rating rating={ratingFromPlace(place(noLocation))} now={NOW} />);
+    expect(screen.getByText("Improving")).toBeInTheDocument();
+    expect(screen.getByText("↑")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("shows no trend with too little data", () => {
+    const rating = { ...ratingFromPlace(place(tierB)), trend: "not_enough_data" };
+    render(<Rating rating={rating} now={NOW} />);
+    expect(screen.queryByText(/Improving|Steady|Slipping/)).not.toBeInTheDocument();
+  });
+
   it("leaves them out for a list row, which doesn't have them", () => {
     const rating = { ...ratingFromPlace(place(tierC)), trend: null, inspectionsUsed: 0 };
-    render(<Rating rating={rating} variant="card" now={NOW} />);
+    render(<Rating rating={rating} now={NOW} />);
     expect(screen.queryByText(/Improving|Steady|Slipping|Based on/)).not.toBeInTheDocument();
   });
 });

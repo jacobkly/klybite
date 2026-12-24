@@ -190,7 +190,7 @@ export function PlaceSheet({ pin, onClose, now }: { pin: Pin; onClose: () => voi
             <p className={map.meta}>
               {[typeLabel(place.type), formatAddress(place.address.line1)].filter(Boolean).join(" · ")}
             </p>
-            <Rating rating={ratingFromPlace(place)} variant="card" now={now} />
+            <Rating rating={ratingFromPlace(place)} now={now} />
             {lastInspectedLine(place.last_inspection_date) && (
               <p className={map.meta}>{lastInspectedLine(place.last_inspection_date)}</p>
             )}
