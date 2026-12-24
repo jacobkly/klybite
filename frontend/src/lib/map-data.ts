@@ -6,8 +6,21 @@ type Point = { type: "Point"; coordinates: [number, number] };
 type Feature<P> = { type: "Feature"; geometry: Point; properties: P };
 type Collection<P> = { type: "FeatureCollection"; features: Feature<P>[] };
 
+/** What a ring counts. Places with no letter, NEW and UNRATED, share the last one. */
+export const MIX_KEYS = ["A", "B", "C", "D", "NEW"] as const;
+export type Mix = Record<(typeof MIX_KEYS)[number], number>;
+
+const mixKey = (tier: Tier): keyof Mix => (tier === "UNRATED" ? "NEW" : tier);
+
+/** How many places have each letter. */
+export function mixOf(places: readonly { tier: Tier }[]): Mix {
+  const mix: Mix = { A: 0, B: 0, C: 0, D: 0, NEW: 0 };
+  for (const p of places) mix[mixKey(p.tier)] += 1;
+  return mix;
+}
+
 /** A single pin, or a stack of places at one spot (with `stack` set and no `pid`). */
-export type PlaceProps = {
+export type PlaceProps = Mix & {
   pid?: string;
   stack?: string;
   tier?: Tier;
@@ -67,14 +80,14 @@ export function buildMapData(pins: readonly Pin[]): MapData {
       places.push({
         type: "Feature",
         geometry: point(first.lat, first.lng),
-        properties: { pid: first.id, tier: first.tier, n: 1, order: ORDER[first.tier] ?? 0 },
+        properties: { pid: first.id, tier: first.tier, ...mixOf(group), n: 1, order: ORDER[first.tier] ?? 0 },
       });
     } else {
       stacks.set(key, group);
       places.push({
         type: "Feature",
         geometry: point(first.lat, first.lng),
-        properties: { stack: key, n: group.length, order: ORDER.D! + 1 },
+        properties: { stack: key, ...mixOf(group), n: group.length, order: ORDER.D! + 1 },
       });
     }
   }

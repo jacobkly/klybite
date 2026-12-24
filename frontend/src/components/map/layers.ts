@@ -1,14 +1,16 @@
 // Pin layers for the map. Pure data, so the drawing rules from the brief are tested without a map.
 //
-// Draw order, bottom to top: clusters and stacks, dots (far out), letter badges (close in),
-// recent closures, then the selected pin. Closures never cluster and always sit on top.
+// One place is always its letter. Places too close to tell apart become a ring that shows their mix.
+// Draw order, bottom to top: letters, rings, recent closures, then the selected pin. Closures never
+// go into a ring and always sit on top.
 import type {
   ExpressionSpecification,
   GeoJSONSourceSpecification,
   LayerSpecification,
 } from "maplibre-gl";
 import type { FeatureCollection, Point } from "geojson";
-import type { MapData } from "@/lib/map-data";
+import { MIX_KEYS, type MapData } from "@/lib/map-data";
+import { ringSize } from "./rings";
 
 export const SOURCE = {
   /** An area's outline, on its own page. */
@@ -23,9 +25,7 @@ export const SOURCE = {
 export const LAYER = {
   areaFill: "kly-area-fill",
   areaLine: "kly-area-line",
-  clusters: "kly-clusters",
-  clusterCount: "kly-cluster-count",
-  dots: "kly-dots",
+  rings: "kly-rings",
   badges: "kly-badges",
   closures: "kly-closures",
   lifted: "kly-lifted",
@@ -33,35 +33,26 @@ export const LAYER = {
 } as const;
 
 /** Layers a tap or hover can land on. */
-export const INTERACTIVE = [LAYER.clusters, LAYER.dots, LAYER.badges, LAYER.closures];
+export const INTERACTIVE = [LAYER.rings, LAYER.badges, LAYER.closures];
 
-/** Dots turn into letter badges from about neighborhood zoom. */
-export const BADGE_ZOOM = 14;
 /** Past this zoom every place stands on its own. */
-export const CLUSTER_MAX_ZOOM = 12;
-export const CLUSTER_RADIUS = 36;
+export const CLUSTER_MAX_ZOOM = 14;
+/** Wide enough that two rings side by side don't touch. */
+export const CLUSTER_RADIUS = 64;
+/** A list this short, like one page of search results, shows every place on its own. */
+export const FEW_PLACES = 50;
+/** From here in there's room to write out "Closed". Further out a closure is a black dot. */
+export const CLOSED_WORD_ZOOM = 13;
 
-/** How much the pins simplify when the map is zoomed out. */
-export type PinDetail = { cluster: boolean; badgeZoom: number };
-/** The full map, with every place in the county. */
-export const FULL_MAP: PinDetail = { cluster: true, badgeZoom: BADGE_ZOOM };
-
-/**
- * The map beside a list has far fewer places, so it can show more of each one. A short list is
- * all letter badges, a few hundred are dots until you zoom in, and a city clusters. A narrow map
- * has no room for a few hundred, so it clusters those too.
- */
-export function pinDetail(places: number, narrow = false): PinDetail {
-  const few = places <= 40;
-  return { cluster: narrow ? !few : places > 400, badgeZoom: few ? 0 : BADGE_ZOOM };
+/** How the places group on the map. */
+export function clustering(places: number) {
+  return { cluster: places > FEW_PLACES, clusterRadius: CLUSTER_RADIUS, clusterMaxZoom: CLUSTER_MAX_ZOOM };
 }
 
 /** Seattle, the contract's default view when we don't know where someone is. */
 export const DEFAULT_VIEW = { center: [-122.3321, 47.6062] as [number, number], zoom: 12 };
 /** How close to zoom when opening the map on one place. */
 export const PLACE_ZOOM = 16;
-
-export const FONT = ["Noto Sans Bold"];
 
 export type PinColors = {
   A: string;
@@ -76,9 +67,9 @@ export type PinColors = {
   onNEW: string;
   closure: string;
   onClosure: string;
-  cluster: string;
-  clusterText: string;
-  clusterRing: string;
+  /** White, around every pin and inside every ring. */
+  paper: string;
+  ink: string;
 };
 
 /** Matches tokens.css. The map reads the live tokens, these are the fallback. */
@@ -95,81 +86,68 @@ export const DEFAULT_COLORS: PinColors = {
   onNEW: "#14171b",
   closure: "#14171b",
   onClosure: "#ffffff",
-  cluster: "#ffffff",
-  clusterText: "#14171b",
-  clusterRing: "rgba(17, 20, 24, 0.22)",
+  paper: "#ffffff",
+  ink: "#14171b",
 };
 
 // ---- Pin images ----
 
 export type PinImage = {
   name: string;
-  kind: "letter" | "none" | "closed";
+  kind: "letter" | "none" | "closedDot" | "closedWord";
   tier: string;
-  /** Size in CSS pixels. */
-  size: number;
+  /** Size in CSS pixels, with the white edge. */
+  width: number;
+  height: number;
   selected: boolean;
 };
 
-/** Badge sizes from the brief: A is calm, B to D stand out, closures are never small. */
-export const BADGE_SIZE: Record<string, number> = { A: 22, B: 28, C: 28, D: 28, NEW: 12, UNRATED: 12 };
-export const CLOSED_SIZE = 30;
-export const SELECTED_SCALE = 1.2;
-/** A selected NEW or UNRATED pin grows into a full hollow badge, so the tap clearly landed. */
-const SELECTED_HOLLOW = 22;
+const LETTER_SIZE = 30;
+/** Places with no letter have less to say, so they sit back a little. */
+const NONE_SIZE = 22;
+const SELECTED_SIZE = 46;
+const CLOSED_DOT = 22;
+const CLOSED_WORD = { width: 64, height: 28 };
+const CLOSED_SELECTED = { width: 88, height: 40 };
 
 const TIERS = ["A", "B", "C", "D", "NEW", "UNRATED"] as const;
+const isLetter = (tier: string) => tier.length === 1;
 
 export const imageName = (tier: string, selected = false) =>
   `${selected ? "kly-sel" : "kly-pin"}-${tier}`;
 export const CLOSED_IMAGE = "kly-pin-closed";
+export const CLOSED_DOT_IMAGE = "kly-pin-closed-dot";
 export const CLOSED_SELECTED_IMAGE = "kly-sel-closed";
 
 export function pinImages(): PinImage[] {
-  const out: PinImage[] = [];
-  for (const selected of [false, true]) {
-    for (const tier of TIERS) {
-      const letter = tier.length === 1;
-      const base = BADGE_SIZE[tier]!;
-      out.push({
-        name: imageName(tier, selected),
-        kind: letter ? "letter" : "none",
-        tier,
-        size: selected ? Math.round((letter ? base : SELECTED_HOLLOW) * SELECTED_SCALE) : base,
-        selected,
-      });
-    }
-    out.push({
-      name: selected ? CLOSED_SELECTED_IMAGE : CLOSED_IMAGE,
-      kind: "closed",
-      tier: "closed",
-      size: selected ? Math.round(CLOSED_SIZE * SELECTED_SCALE) : CLOSED_SIZE,
-      selected,
-    });
-  }
-  return out;
+  const letters = [false, true].flatMap((selected) =>
+    TIERS.map((tier): PinImage => {
+      const size = selected ? SELECTED_SIZE : isLetter(tier) ? LETTER_SIZE : NONE_SIZE;
+      return { name: imageName(tier, selected), kind: isLetter(tier) ? "letter" : "none", tier, width: size, height: size, selected };
+    }),
+  );
+  const closed = { tier: "closed", selected: false };
+  return [
+    ...letters,
+    { ...closed, name: CLOSED_DOT_IMAGE, kind: "closedDot", width: CLOSED_DOT, height: CLOSED_DOT },
+    { ...closed, name: CLOSED_IMAGE, kind: "closedWord", ...CLOSED_WORD },
+    { ...closed, name: CLOSED_SELECTED_IMAGE, kind: "closedWord", ...CLOSED_SELECTED, selected: true },
+  ];
 }
 
 // ---- Sources ----
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 
-export function sources(
-  data: MapData,
-  attribution: string,
-  { cluster }: PinDetail = FULL_MAP,
-): Record<string, GeoJSONSourceSpecification> {
+/** `places` is how many there will be, which decides if they group. */
+export function sources(data: MapData, attribution: string, places = Infinity): Record<string, GeoJSONSourceSpecification> {
   return {
     [SOURCE.places]: {
       type: "geojson",
       data: data.places as FeatureCollection,
-      ...(cluster && {
-        cluster,
-        clusterRadius: CLUSTER_RADIUS,
-        clusterMaxZoom: CLUSTER_MAX_ZOOM,
-        // A stack counts as every place in it, so the bubble shows real numbers.
-        clusterProperties: { n: ["+", ["get", "n"]] },
-      }),
+      ...clustering(places),
+      // A stack counts as every place in it, so a ring shows real numbers.
+      clusterProperties: Object.fromEntries(["n", ...MIX_KEYS].map((k) => [k, ["+", ["get", k]]])),
       attribution,
     },
     [SOURCE.closures]: { type: "geojson", data: data.closures as FeatureCollection },
@@ -180,112 +158,51 @@ export function sources(
 
 // ---- Layers ----
 
-const tier = ["get", "tier"] as ExpressionSpecification;
-const n = ["get", "n"] as ExpressionSpecification;
 const isGroup = ["any", ["has", "point_count"], ["has", "stack"]] as ExpressionSpecification;
 const isPlace = ["all", ["!", ["has", "point_count"]], ["has", "pid"]] as ExpressionSpecification;
+/** The same name ringName makes, so the ring gets drawn when the map first asks for it. */
+const ringImage = [
+  "concat",
+  "kly-ring",
+  ...MIX_KEYS.flatMap((k) => ["|", ["to-string", ["get", k]]]),
+] as unknown as ExpressionSpecification;
+/** Every pin is drawn, even where they overlap. */
+const ALWAYS = { "icon-allow-overlap": true, "icon-ignore-placement": true } as const;
 
-/** Dot radius in pixels: A about 8 px across, B to D about 12, NEW and UNRATED small. */
-export const DOT_RADIUS: Record<string, number> = { A: 4, B: 6, C: 6, D: 6, NEW: 3.5, UNRATED: 3.5 };
-
-const byTier = (values: Record<string, string | number>, fallback: string | number) =>
-  ["match", tier, ...Object.entries(values).flat(), fallback] as unknown as ExpressionSpecification;
-
-/** "1234" reads as "1.2k" inside a bubble. */
-const countLabel = [
-  "case",
-  [">=", n, 1000],
-  ["concat", ["to-string", ["/", ["round", ["/", n, 100]], 10]], "k"],
-  ["to-string", n],
-] as ExpressionSpecification;
-
-export function pinLayers(c: PinColors = DEFAULT_COLORS, { badgeZoom }: PinDetail = FULL_MAP): LayerSpecification[] {
-  const hollow = ["match", tier, ["NEW", "UNRATED"], true, false] as ExpressionSpecification;
+export function pinLayers(): LayerSpecification[] {
   return [
-    {
-      id: LAYER.clusters,
-      type: "circle",
-      source: SOURCE.places,
-      filter: isGroup,
-      paint: {
-        "circle-color": c.cluster,
-        "circle-radius": ["step", n, 13, 10, 16, 100, 20, 1000, 24],
-        "circle-stroke-color": c.clusterRing,
-        "circle-stroke-width": 1,
-      },
-    },
-    {
-      id: LAYER.clusterCount,
-      type: "symbol",
-      source: SOURCE.places,
-      filter: isGroup,
-      layout: {
-        "text-field": countLabel,
-        "text-font": FONT,
-        "text-size": 12,
-        "text-allow-overlap": true,
-        "text-ignore-placement": true,
-      },
-      paint: { "text-color": c.clusterText },
-    },
-    {
-      id: LAYER.dots,
-      type: "circle",
-      source: SOURCE.places,
-      filter: isPlace,
-      maxzoom: badgeZoom,
-      layout: { "circle-sort-key": ["get", "order"] },
-      paint: {
-        "circle-radius": byTier(DOT_RADIUS, 3.5),
-        "circle-color": byTier({ A: c.A, B: c.B, C: c.C, D: c.D }, c.NEW),
-        "circle-stroke-color": ["case", hollow, c.onNEW, "#ffffff"],
-        "circle-stroke-width": ["case", hollow, 1.5, 1],
-      },
-    },
     {
       id: LAYER.badges,
       type: "symbol",
       source: SOURCE.places,
       filter: isPlace,
-      minzoom: badgeZoom,
-      layout: {
-        "icon-image": ["concat", "kly-pin-", tier],
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true,
-        "symbol-sort-key": ["get", "order"],
-      },
+      layout: { ...ALWAYS, "icon-image": ["concat", "kly-pin-", ["get", "tier"]], "symbol-sort-key": ["get", "order"] },
+    },
+    {
+      id: LAYER.rings,
+      type: "symbol",
+      source: SOURCE.places,
+      filter: isGroup,
+      layout: { ...ALWAYS, "icon-image": ringImage, "symbol-sort-key": ["get", "n"] },
     },
     {
       id: LAYER.closures,
       type: "symbol",
       source: SOURCE.closures,
-      layout: {
-        "icon-image": CLOSED_IMAGE,
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 9, 0.8, BADGE_ZOOM, 1],
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true,
-      },
+      layout: { ...ALWAYS, "icon-image": ["step", ["zoom"], CLOSED_DOT_IMAGE, CLOSED_WORD_ZOOM, CLOSED_IMAGE] },
     },
     // Drawn with the selected image, so it lifts at once (the brief: no animation needed)
     {
       id: LAYER.lifted,
       type: "symbol",
       source: SOURCE.lifted,
-      layout: {
-        "icon-image": ["get", "image"],
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true,
-      },
+      layout: { ...ALWAYS, "icon-image": ["get", "image"] },
     },
     {
       id: LAYER.selected,
       type: "symbol",
       source: SOURCE.selected,
-      layout: {
-        "icon-image": ["get", "image"],
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true,
-      },
+      layout: { ...ALWAYS, "icon-image": ["get", "image"] },
     },
   ];
 }
@@ -293,18 +210,28 @@ export function pinLayers(c: PinColors = DEFAULT_COLORS, { badgeZoom }: PinDetai
 // ---- Taps ----
 
 /** A pin near a tap, in screen pixels from it. */
-export type TapTarget = { layer: string; tier?: string; order?: number; dx: number; dy: number; size: number };
+export type TapTarget = {
+  layer: string;
+  /** How bad the letter is. Worse ones draw on top. */
+  order?: number;
+  dx: number;
+  dy: number;
+  width: number;
+  height: number;
+};
 
-/** What draws on top where pins overlap: closures, then groups, then the worst letter. */
-const height = (t: TapTarget) =>
-  t.layer === LAYER.closures ? 1000 : t.layer === LAYER.clusters ? -1 : (t.order ?? 0);
+/** What draws on top where pins overlap: closures, then rings, then the worst letter. */
+const level = (t: TapTarget) =>
+  t.layer === LAYER.closures ? 1000 : t.layer === LAYER.rings ? 100 : (t.order ?? 0);
 
-/** How wide a pin is drawn, so a tap can tell on it from beside it. */
-export function drawnSize(layer: string, tier = "NEW"): number {
-  if (layer === LAYER.closures) return CLOSED_SIZE;
-  if (layer === LAYER.dots) return (DOT_RADIUS[tier] ?? 3.5) * 2;
-  return BADGE_SIZE[tier] ?? BADGE_SIZE.NEW!;
+/** How big a pin is drawn, so a tap can tell on it from beside it. */
+export function drawnSize(layer: string, { tier = "NEW", n = 0, zoom }: { tier?: string; n?: number; zoom: number }) {
+  if (layer === LAYER.closures) return zoom < CLOSED_WORD_ZOOM ? square(CLOSED_DOT) : CLOSED_WORD;
+  if (layer === LAYER.rings) return square(ringSize(n));
+  return square(isLetter(tier) ? LETTER_SIZE : NONE_SIZE);
 }
+
+const square = (size: number) => ({ width: size, height: size });
 
 /**
  * Which pin a tap meant. MapLibre lists overlapping symbols in data order, not in the order they're
@@ -312,11 +239,11 @@ export function drawnSize(layer: string, tier = "NEW"): number {
  * beside it, then the one drawn on top, then the nearest.
  */
 export function pickTarget<T extends TapTarget>(targets: T[]): T | null {
-  const on = (t: T) => Math.max(Math.abs(t.dx), Math.abs(t.dy)) <= t.size / 2;
+  const on = (t: T) => Math.abs(t.dx) <= t.width / 2 && Math.abs(t.dy) <= t.height / 2;
   const far = (t: T) => Math.hypot(t.dx, t.dy);
   return (
     [...targets].sort(
-      (a, b) => Number(on(b)) - Number(on(a)) || (on(a) ? height(b) - height(a) : 0) || far(a) - far(b),
+      (a, b) => Number(on(b)) - Number(on(a)) || (on(a) ? level(b) - level(a) : 0) || far(a) - far(b),
     )[0] ?? null
   );
 }
@@ -328,14 +255,14 @@ export function outlineLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification
       id: LAYER.areaFill,
       type: "fill",
       source: SOURCE.area,
-      paint: { "fill-color": c.clusterText, "fill-opacity": 0.05 },
+      paint: { "fill-color": c.ink, "fill-opacity": 0.05 },
     },
     {
       id: LAYER.areaLine,
       type: "line",
       source: SOURCE.area,
       layout: { "line-join": "round" },
-      paint: { "line-color": c.clusterText, "line-opacity": 0.55, "line-width": 1.5 },
+      paint: { "line-color": c.ink, "line-opacity": 0.55, "line-width": 1.5 },
     },
   ];
 }

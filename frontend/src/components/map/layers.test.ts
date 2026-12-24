@@ -1,56 +1,50 @@
 import { describe, expect, it } from "vitest";
 import { buildMapData } from "@/lib/map-data";
 import {
-  BADGE_ZOOM,
+  CLOSED_DOT_IMAGE,
   CLOSED_IMAGE,
   CLOSED_SELECTED_IMAGE,
-  DOT_RADIUS,
-  FULL_MAP,
+  CLOSED_WORD_ZOOM,
+  FEW_PLACES,
   LAYER,
   SOURCE,
+  clustering,
   drawnSize,
   imageName,
   inView,
   pickTarget,
-  pinDetail,
   pinImages,
   pinLayers,
   selectedFeature,
   sources,
 } from "./layers";
+import { ringMix } from "./rings";
 
 describe("pin layers", () => {
   const layers = pinLayers();
   const ids = layers.map((l) => l.id);
 
   it("draws closures above every other pin and the selection above all", () => {
-    expect(ids.indexOf(LAYER.closures)).toBeGreaterThan(ids.indexOf(LAYER.badges));
-    expect(ids.indexOf(LAYER.closures)).toBeGreaterThan(ids.indexOf(LAYER.dots));
-    expect(ids.indexOf(LAYER.closures)).toBeGreaterThan(ids.indexOf(LAYER.clusters));
-    expect(ids.at(-1)).toBe(LAYER.selected);
-  });
-
-  it("lifts a hovered result's pin above the rest, just under the selection", () => {
-    expect(ids.at(-2)).toBe(LAYER.lifted);
-    expect(layers.find((l) => l.id === LAYER.lifted)).toMatchObject({ source: SOURCE.lifted });
+    expect(ids).toEqual([LAYER.badges, LAYER.rings, LAYER.closures, LAYER.lifted, LAYER.selected]);
     expect(Object.keys(sources(buildMapData([]), ""))).toContain(SOURCE.lifted);
   });
 
-  it("shows dots far out and letter badges from neighborhood zoom", () => {
-    const dots = layers.find((l) => l.id === LAYER.dots);
-    const badges = layers.find((l) => l.id === LAYER.badges);
-    expect(dots?.maxzoom).toBe(BADGE_ZOOM);
-    expect(badges?.minzoom).toBe(BADGE_ZOOM);
-    expect(DOT_RADIUS.A! * 2).toBe(8);
-    expect(DOT_RADIUS.D! * 2).toBe(12);
-    expect(DOT_RADIUS.NEW).toBeLessThan(DOT_RADIUS.A!);
+  it("shows every kind of pin at every zoom, so nothing relies on a colored dot", () => {
+    for (const l of layers) {
+      expect(l.minzoom).toBeUndefined();
+      expect(l.maxzoom).toBeUndefined();
+    }
   });
 
-  it("shows closures at every zoom", () => {
-    const closures = layers.find((l) => l.id === LAYER.closures);
-    expect(closures?.minzoom).toBeUndefined();
-    expect(closures?.maxzoom).toBeUndefined();
-    expect(closures && "source" in closures && closures.source).toBe(SOURCE.closures);
+  it("names a ring's image the way the ring drawer reads it", () => {
+    const rings = layers.find((l) => l.id === LAYER.rings);
+    const image = rings?.type === "symbol" ? (rings.layout?.["icon-image"] as unknown[]) : [];
+    const counts: Record<string, number> = { A: 9, B: 3, C: 0, D: 1, NEW: 2 };
+    const name = image
+      .slice(1)
+      .map((part) => (Array.isArray(part) ? String(counts[part[1][1]]) : part))
+      .join("");
+    expect(ringMix(name)).toEqual(counts);
   });
 });
 
@@ -61,24 +55,18 @@ describe("pin sources", () => {
   ]);
   const s = sources(data, "King County");
 
-  it("draws each place on its own when a map only has a list's worth", () => {
-    const few = pinDetail(24);
-    expect(sources(data, "", few)[SOURCE.places]?.cluster).toBeFalsy();
-    const at = (id: string) => pinLayers(undefined, few).find((l) => l.id === id);
-    // Letters from the start, so nothing relies on color
-    expect(at(LAYER.badges)?.minzoom).toBe(0);
-    expect(at(LAYER.dots)?.maxzoom).toBe(0);
-    // A chain: dots, then letters. A city: clusters, like the full map.
-    expect(pinDetail(291)).toEqual({ cluster: false, badgeZoom: BADGE_ZOOM });
-    expect(pinDetail(4902)).toEqual(FULL_MAP);
-    // A tablet's small map has no room for a whole chain, but a short list still fits.
-    expect(pinDetail(291, true)).toEqual(FULL_MAP);
-    expect(pinDetail(24, true)).toEqual(few);
+  it("draws each place on its own when there's only a list's worth", () => {
+    expect(clustering(FEW_PLACES).cluster).toBe(false);
+    expect(clustering(FEW_PLACES + 1).cluster).toBe(true);
   });
 
-  it("clusters places but never closures", () => {
+  it("groups places but never closures", () => {
     expect(s[SOURCE.places]?.cluster).toBe(true);
     expect(s[SOURCE.closures]?.cluster).toBeFalsy();
+  });
+
+  it("adds up each letter for the rings", () => {
+    expect(Object.keys(s[SOURCE.places]?.clusterProperties ?? {})).toEqual(["n", "A", "B", "C", "D", "NEW"]);
   });
 
   it("credits the data source on the map", () => {
@@ -89,22 +77,20 @@ describe("pin sources", () => {
 describe("pin images", () => {
   const images = Object.fromEntries(pinImages().map((i) => [i.name, i]));
 
-  it("sizes badges like the brief: A calm, B to D bigger, NEW and UNRATED small", () => {
-    expect(images[imageName("A")]?.size).toBe(22);
-    for (const t of ["B", "C", "D"]) expect(images[imageName(t)]?.size).toBe(28);
-    expect(images[imageName("NEW")]?.size).toBeLessThan(22);
-    expect(images[imageName("UNRATED")]?.kind).toBe("none");
+  it("gives every letter the same size, and no letter a smaller one", () => {
+    for (const t of ["A", "B", "C", "D"]) expect(images[imageName(t)]).toMatchObject({ kind: "letter", width: 30 });
+    for (const t of ["NEW", "UNRATED"]) expect(images[imageName(t)]).toMatchObject({ kind: "none", width: 22 });
   });
 
-  it("never makes a closure small", () => {
-    expect(images[CLOSED_IMAGE]?.size).toBeGreaterThanOrEqual(28);
-    expect(images[CLOSED_IMAGE]?.kind).toBe("closed");
+  it("writes closed out up close, and marks it from far away", () => {
+    expect(images[CLOSED_IMAGE]?.kind).toBe("closedWord");
+    expect(images[CLOSED_DOT_IMAGE]?.kind).toBe("closedDot");
   });
 
-  it("grows the selected pin about 1.2 times", () => {
-    expect(images[imageName("A", true)]?.size).toBe(26);
-    expect(images[imageName("D", true)]?.size).toBe(34);
-    expect(images[CLOSED_SELECTED_IMAGE]?.size).toBe(36);
+  it("makes the chosen pin big enough to cover the one under it", () => {
+    for (const t of ["A", "D", "NEW"]) expect(images[imageName(t, true)]?.width).toBeGreaterThan(40);
+    expect(images[CLOSED_SELECTED_IMAGE]!.width).toBeGreaterThan(images[CLOSED_IMAGE]!.width);
+    expect(images[CLOSED_SELECTED_IMAGE]!.height).toBeGreaterThan(images[CLOSED_IMAGE]!.height);
   });
 
   it("picks the selected image for a pin", () => {
@@ -134,14 +120,13 @@ describe("inView", () => {
 });
 
 describe("which pin a tap means", () => {
-  const at = (id: string, tier: string, order: number, dx: number, dy = 0, layer: string = LAYER.badges) => ({
+  const at = (id: string, tier: string, order: number, dx: number, layer: string = LAYER.badges, n = 1) => ({
     id,
     layer,
-    tier,
     order,
     dx,
-    dy,
-    size: drawnSize(layer, tier),
+    dy: 0,
+    ...drawnSize(layer, { tier, n, zoom: 12 }),
   });
 
   it("picks the pin drawn on top, whatever order the map lists them in", () => {
@@ -155,13 +140,21 @@ describe("which pin a tap means", () => {
     expect(pickTarget([at("d", "D", 5, 19), at("a", "A", 2, 4)])?.id).toBe("a");
   });
 
-  it("puts a closure above everything", () => {
-    const closed = at("x", "D", 0, 10, 0, LAYER.closures);
-    expect(pickTarget([at("d", "D", 5, 1), closed])?.id).toBe("x");
+  it("puts a ring above letters, and a closure above everything", () => {
+    const ring = at("ring", "", 0, 12, LAYER.rings, 30);
+    const closed = at("x", "D", 0, 10, LAYER.closures);
+    expect(pickTarget([at("d", "D", 5, 1), ring])?.id).toBe("ring");
+    expect(pickTarget([at("d", "D", 5, 1), ring, closed])?.id).toBe("x");
+  });
+
+  it("knows a closure is wider once it's written out", () => {
+    expect(drawnSize(LAYER.closures, { zoom: CLOSED_WORD_ZOOM - 1 }).width).toBeLessThan(
+      drawnSize(LAYER.closures, { zoom: CLOSED_WORD_ZOOM }).width,
+    );
   });
 
   it("takes the nearest when the tap lands beside them all", () => {
-    expect(pickTarget([at("d", "D", 5, 18), at("a", "A", 2, 13)])?.id).toBe("a");
+    expect(pickTarget([at("d", "D", 5, 19), at("a", "A", 2, 16)])?.id).toBe("a");
     expect(pickTarget([])).toBeNull();
   });
 });

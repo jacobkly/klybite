@@ -1,95 +1,120 @@
-// Draws the pin badges on a canvas so they use the same shape, colors and font as the
-// TierBadge everywhere else. Browser only.
+// Draws the pins on a canvas so they use the same shape, colors and font as the TierBadge
+// everywhere else. Browser only.
+import type { Mix } from "@/lib/map-data";
+import { MAP } from "@/lib/copy";
 import { type PinColors, type PinImage, pinImages } from "./layers";
+import { mixTotal, ringArcs, ringMix, ringSize, shortCount } from "./rings";
 
-/** Room around each badge for its outline and shadow. */
-const PAD = 4;
-/** A selected badge needs room for its white frame and a bigger shadow. */
-const SELECTED_PAD = 10;
-/** Width of the white frame around a selected badge. */
-const FRAME = 3;
+/** Room around each pin for its shadow. */
+const PAD = 9;
+/** White edge around a pin, wider when it's the chosen one. */
+const EDGE = 2.5;
+const SELECTED_EDGE = 4;
 /** Same corner as --badge-radius. */
 const CORNER = 0.29;
-// The closed mark from icons.tsx, on a 24 unit grid.
-const CLOSED_OCTAGON = "M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z";
-const CLOSED_CROSS = "M9 9l6 6M15 9l-6 6";
+/** Overpass sits high in its line. The same nudge as --tile-nudge, for text drawn from its middle. */
+const NUDGE = 0.065;
+/** White between two letters of a ring, in px. */
+const RING_GAP = 2.4;
 
-function roundedSquare(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, size, size, size * CORNER);
+export type PinLook = { colors: PinColors; font: string; ratio: number };
+type Draw = (ctx: CanvasRenderingContext2D) => void;
+
+/** A picture with room for the shadow. Drawing starts at the pin's own top left. */
+function picture(width: number, height: number, ratio: number, draw: Draw): ImageData {
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil((width + PAD * 2) * ratio);
+  canvas.height = Math.ceil((height + PAD * 2) * ratio);
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  ctx.scale(ratio, ratio);
+  ctx.translate(PAD, PAD);
+  draw(ctx);
+  return ctx.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-function draw(img: PinImage, c: PinColors, font: string, ratio: number): ImageData {
-  const pad = img.selected ? SELECTED_PAD : PAD;
-  const full = img.size + pad * 2;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = Math.ceil(full * ratio);
-  const ctx = canvas.getContext("2d")!;
-  ctx.scale(ratio, ratio);
-  const x = pad;
-  const s = img.size;
-
+/** The white paper under every pin, with one soft shadow. `shape` draws its outline. */
+function paper(ctx: CanvasRenderingContext2D, colors: PinColors, shape: () => void) {
   ctx.save();
-  if (img.selected) {
-    // A solid white frame with a real shadow, so the chosen pin lifts off a light map.
-    ctx.shadowColor = "rgba(17, 20, 24, 0.38)";
-    ctx.shadowBlur = 7;
-    ctx.shadowOffsetY = 2;
-    roundedSquare(ctx, x - FRAME, x - FRAME, s + FRAME * 2);
-    ctx.fillStyle = "#ffffff";
-    ctx.fill();
-  } else {
-    ctx.shadowColor = "rgba(17, 20, 24, 0.18)";
-    ctx.shadowBlur = 2;
-    ctx.shadowOffsetY = 1;
-  }
-  roundedSquare(ctx, x, x, s);
-  ctx.fillStyle = img.kind === "none" ? c.NEW : img.kind === "closed" ? c.closure : c[img.tier as "A"];
+  ctx.shadowColor = "rgba(20, 23, 27, 0.26)";
+  ctx.shadowBlur = 7;
+  ctx.shadowOffsetY = 2;
+  ctx.beginPath();
+  shape();
+  ctx.fillStyle = colors.paper;
   ctx.fill();
   ctx.restore();
+}
 
-  roundedSquare(ctx, x, x, s);
-  if (!img.selected) {
-    // A thin white edge keeps neighbouring pins apart.
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "#ffffff";
-    ctx.stroke();
-  }
+function words(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, font: string) {
+  ctx.font = `800 ${size}px ${font}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, x, y + size * NUDGE);
+}
 
-  if (img.kind === "none") {
-    // The dash from the TierBadge, so it never looks empty or broken.
-    const w = s * 0.42;
-    const h = Math.max(1.5, s * 0.1);
-    ctx.fillStyle = c.onNEW;
+function drawPin(img: PinImage, { colors: c, font, ratio }: PinLook): ImageData {
+  const { width: w, height: h } = img;
+  const edge = img.selected ? SELECTED_EDGE : EDGE;
+  const round = img.kind === "letter" || img.kind === "none" ? h * CORNER : h / 2;
+
+  return picture(w, h, ratio, (ctx) => {
+    paper(ctx, c, () => ctx.roundRect(0, 0, w, h, round));
     ctx.beginPath();
-    ctx.roundRect(x + (s - w) / 2, x + (s - h) / 2, w, h, h / 2);
+    ctx.roundRect(edge, edge, w - edge * 2, h - edge * 2, round - edge * 0.7);
+    ctx.fillStyle = img.kind === "none" ? c.NEW : img.kind === "letter" ? c[img.tier as "A"] : c.closure;
     ctx.fill();
-  }
 
-  if (img.kind === "letter") {
-    ctx.fillStyle = c[`on${img.tier as "A"}`];
-    ctx.font = `800 ${Math.round(s * 0.64)}px ${font}`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    // Optical center: Overpass sits high in its line.
-    ctx.fillText(img.tier, x + s / 2, x + s / 2 + s * 0.06);
-  }
+    if (img.kind === "letter") {
+      ctx.fillStyle = c[`on${img.tier as "A"}`];
+      words(ctx, img.tier, w / 2, h / 2, Math.round(h * 0.58), font);
+    } else if (img.kind === "none") {
+      // The dash from the TierBadge, so it never looks empty or broken.
+      const long = w * 0.34;
+      const thick = Math.max(2, h * 0.08);
+      ctx.fillStyle = c.onNEW;
+      ctx.beginPath();
+      ctx.roundRect((w - long) / 2, (h - thick) / 2, long, thick, thick / 2);
+      ctx.fill();
+    } else if (img.kind === "closedWord") {
+      ctx.fillStyle = c.onClosure;
+      words(ctx, MAP.closedPin, w / 2, h / 2, img.selected ? 18 : 13, font);
+    } else {
+      const arm = 3.4;
+      ctx.strokeStyle = c.onClosure;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - arm, h / 2 - arm);
+      ctx.lineTo(w / 2 + arm, h / 2 + arm);
+      ctx.moveTo(w / 2 + arm, h / 2 - arm);
+      ctx.lineTo(w / 2 - arm, h / 2 + arm);
+      ctx.stroke();
+    }
+  });
+}
 
-  if (img.kind === "closed") {
-    const k = (s * 0.72) / 24;
-    ctx.save();
-    ctx.translate(x + (s - 24 * k) / 2, x + (s - 24 * k) / 2);
-    ctx.scale(k, k);
-    ctx.strokeStyle = c.onClosure;
-    ctx.lineWidth = 2.2;
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
-    ctx.stroke(new Path2D(CLOSED_OCTAGON));
-    ctx.stroke(new Path2D(CLOSED_CROSS));
-    ctx.restore();
-  }
+function drawRing(mix: Mix, { colors: c, font, ratio }: PinLook): ImageData {
+  const total = mixTotal(mix);
+  const size = ringSize(total);
+  const mid = size / 2;
+  const band = size >= 58 ? 10 : 8;
+  const radius = mid - 3 - band / 2;
+  const arcs = ringArcs(mix);
+  const gap = arcs.length > 1 ? RING_GAP / radius : 0;
+  const angle = (turn: number) => (turn - 0.25) * Math.PI * 2;
 
-  return ctx.getImageData(0, 0, canvas.width, canvas.height);
+  return picture(size, size, ratio, (ctx) => {
+    paper(ctx, c, () => ctx.arc(mid, mid, mid, 0, Math.PI * 2));
+    ctx.lineWidth = band;
+    for (const { key, from, to } of arcs) {
+      ctx.beginPath();
+      ctx.arc(mid, mid, radius, angle(from) + gap / 2, angle(to) - gap / 2);
+      ctx.strokeStyle = c[key];
+      ctx.stroke();
+    }
+    ctx.fillStyle = c.ink;
+    words(ctx, shortCount(total), mid, mid, size >= 68 ? 18 : size >= 58 ? 16 : 14, font);
+  });
 }
 
 type ImageTarget = {
@@ -97,17 +122,26 @@ type ImageTarget = {
   addImage(name: string, image: ImageData, options: { pixelRatio: number }): void;
 };
 
-/** Adds every pin image to the map once. */
-export function addPinImages(map: ImageTarget, colors: PinColors, font: string) {
-  const ratio = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
+/** What the pins are drawn with: the live colors, the sign font and a sharp enough scale. */
+export function pinLook(fallback: PinColors, font: string): PinLook {
+  return { colors: readPinColors(fallback), font, ratio: Math.max(2, Math.ceil(window.devicePixelRatio || 1)) };
+}
+
+/** Adds the letters and closures to the map once. */
+export function addPinImages(map: ImageTarget, look: PinLook) {
   for (const img of pinImages()) {
-    if (map.hasImage(img.name)) continue;
-    map.addImage(img.name, draw(img, colors, font, ratio), { pixelRatio: ratio });
+    if (!map.hasImage(img.name)) map.addImage(img.name, drawPin(img, look), { pixelRatio: look.ratio });
   }
 }
 
+/** Draws a ring the first time the map asks for it. There are too many mixes to draw them all up front. */
+export function addRingImage(map: ImageTarget, name: string, look: PinLook) {
+  const mix = ringMix(name);
+  if (mix && !map.hasImage(name)) map.addImage(name, drawRing(mix, look), { pixelRatio: look.ratio });
+}
+
 /** Reads the tier colors from tokens.css, so the map follows the theme. */
-export function readPinColors(fallback: PinColors): PinColors {
+function readPinColors(fallback: PinColors): PinColors {
   const css = getComputedStyle(document.documentElement);
   const v = (name: string, f: string) => css.getPropertyValue(name).trim() || f;
   return {

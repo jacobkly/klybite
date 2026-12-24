@@ -16,11 +16,10 @@ import type { Pin } from "@/lib/pins";
 import type { BoundaryFeature } from "@/lib/types";
 import {
   DEFAULT_COLORS,
-  FULL_MAP,
   INTERACTIVE,
   NO_SELECTION,
-  type PinDetail,
   SOURCE,
+  clustering,
   drawnSize,
   outlineLayers,
   pickTarget,
@@ -28,9 +27,9 @@ import {
   selectedFeature,
   sources,
 } from "./layers";
-import { addPinImages, signFont, readPinColors } from "./pin-images";
+import { addPinImages, addRingImage, pinLook, signFont } from "./pin-images";
 
-/** Taps get a little slack around each pin, so small dots are easy to hit. */
+/** Taps get a little slack around each pin, so the small ones are easy to hit. */
 const TAP_SLACK = 6;
 const CREDIT = `<a href="/about">${MAP.credit.replace("&", "&amp;")}</a>`;
 const WORKER_URL = "/vendor/maplibre-gl-worker.mjs";
@@ -76,11 +75,12 @@ export function createMap({ maplibre, style }: MapKit, container: HTMLElement, v
 }
 
 /** Adds the pin images and layers, with no pins yet. Call it once the style has loaded. */
-export function addPinLayers(m: MapLibre, font: string, detail: PinDetail = FULL_MAP) {
-  const colors = readPinColors(DEFAULT_COLORS);
-  addPinImages(m, colors, font);
-  for (const [id, source] of Object.entries(sources(buildMapData([]), CREDIT, detail))) m.addSource(id, source);
-  for (const layer of pinLayers(colors, detail)) m.addLayer(layer);
+export function addPinLayers(m: MapLibre, font: string) {
+  const look = pinLook(DEFAULT_COLORS, font);
+  addPinImages(m, look);
+  m.setMissingStyleImageResolver((name) => addRingImage(m, name, look));
+  for (const [id, source] of Object.entries(sources(buildMapData([]), CREDIT))) m.addSource(id, source);
+  for (const layer of pinLayers()) m.addLayer(layer);
 }
 
 /** Draws an area's outline. Add it before the pins, so they sit on top. */
@@ -90,7 +90,11 @@ export function addOutline(m: MapLibre, area: BoundaryFeature) {
 }
 
 export function drawPins(m: MapLibre, data: MapData) {
-  m.getSource<GeoJSONSource>(SOURCE.places)?.setData(data.places as FeatureCollection);
+  const places = m.getSource<GeoJSONSource>(SOURCE.places);
+  // A short list shows every place on its own, a long one groups them into rings.
+  const groups = clustering(data.byId.size);
+  if (places && places.getClusterOptions().cluster !== groups.cluster) void places.setClusterOptions(groups);
+  places?.setData(data.places as FeatureCollection);
   m.getSource<GeoJSONSource>(SOURCE.closures)?.setData(data.closures as FeatureCollection);
 }
 
@@ -99,7 +103,7 @@ export function raisePin(m: MapLibre, layer: "lifted" | "selected", pin: Pin | n
   m.getSource<GeoJSONSource>(SOURCE[layer])?.setData(pin ? selectedFeature(pin) : NO_SELECTION);
 }
 
-/** The pin, stack or cluster at a point on screen. */
+/** The pin or ring at a point on screen. */
 export function featureAt(m: MapLibre, p: { x: number; y: number }): MapGeoJSONFeature | null {
   const box: [PointLike, PointLike] = [
     [p.x - TAP_SLACK, p.y - TAP_SLACK],
@@ -107,9 +111,10 @@ export function featureAt(m: MapLibre, p: { x: number; y: number }): MapGeoJSONF
   ];
   const near = m.queryRenderedFeatures(box, { layers: INTERACTIVE }).map((feature) => {
     const at = m.project((feature.geometry as Point).coordinates as [number, number]);
-    const { tier, order } = feature.properties as { tier?: string; order?: number };
+    const { tier, order, n } = feature.properties as { tier?: string; order?: number; n?: number };
     const layer = feature.layer.id;
-    return { feature, layer, tier, order, dx: at.x - p.x, dy: at.y - p.y, size: drawnSize(layer, tier) };
+    const size = drawnSize(layer, { tier, n, zoom: m.getZoom() });
+    return { feature, layer, order, dx: at.x - p.x, dy: at.y - p.y, ...size };
   });
   return pickTarget(near)?.feature ?? null;
 }

@@ -177,7 +177,7 @@ export function MapView({
         } else if (props.stack) {
           setSelectedId(null);
           setStack(data.stacks.get(String(props.stack)) ?? null);
-        } else if (hit.layer.id === LAYER.clusters) {
+        } else if (hit.layer.id === LAYER.rings) {
           openCluster(m, hit);
         } else {
           const pin = data.byId.get(String(props.pid));

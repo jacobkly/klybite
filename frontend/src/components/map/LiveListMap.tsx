@@ -11,7 +11,7 @@ import type { Pin } from "@/lib/pins";
 import { placeAt } from "@/lib/place-link";
 import type { BoundaryFeature } from "@/lib/types";
 import { DESKTOP, useMedia } from "@/lib/use-media";
-import { DEFAULT_VIEW, LAYER, pinDetail } from "./layers";
+import { DEFAULT_VIEW, LAYER } from "./layers";
 import { addOutline, addPinLayers, createMap, drawPins, featureAt, loadMapKit, openCluster, raisePin } from "./live-map";
 import { HoverCard, StackPanel } from "./MapPanels";
 import styles from "./map.module.css";
@@ -74,7 +74,7 @@ export function LiveListMap({ label, load }: { label: string; load: () => Promis
       mapRef.current = m;
       m.once("style.load", () => {
         if (outline) addOutline(m, outline);
-        addPinLayers(m, kit.font, pinDetail(pins.length, narrow));
+        addPinLayers(m, kit.font);
         drawPins(m, data);
         setData(data);
         setStatus("ready");
@@ -86,7 +86,7 @@ export function LiveListMap({ label, load }: { label: string; load: () => Promis
       m.on("click", (e) => {
         const hit = featureAt(m, e.point);
         const { pid, stack } = hit?.properties ?? {};
-        if (hit && !stack && hit.layer.id === LAYER.clusters) return openCluster(m, hit);
+        if (hit && !stack && hit.layer.id === LAYER.rings) return openCluster(m, hit);
         const pin = data.byId.get(String(pid));
         setPicked(stack ? (data.stacks.get(String(stack)) ?? []) : pin ? [pin] : []);
       });

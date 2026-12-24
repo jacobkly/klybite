@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import pinsSample from "@samples/pins.json";
-import { buildMapData, stackKey } from "./map-data";
+import { buildMapData, mixOf, stackKey } from "./map-data";
 import { type Pin, decodePins } from "./pins";
 import type { Pins } from "./types";
 
@@ -13,6 +13,14 @@ const pin = (id: string, over: Partial<Pin> = {}): Pin => ({
   type: "restaurant",
   recentlyClosed: false,
   ...over,
+});
+
+describe("mixOf", () => {
+  it("counts each letter, and puts both kinds of no letter together", () => {
+    expect(mixOf([pin("a"), pin("b"), pin("c", { tier: "D" }), pin("d", { tier: "NEW" }), pin("e", { tier: "UNRATED" })])).toEqual(
+      { A: 2, B: 0, C: 0, D: 1, NEW: 2 },
+    );
+  });
 });
 
 describe("buildMapData", () => {
@@ -55,6 +63,8 @@ describe("buildMapData", () => {
     expect(data.places.features).toHaveLength(2);
     const stack = data.places.features.find((f) => f.properties.stack);
     expect(stack?.properties).toMatchObject({ n: 3, stack: stackKey(47.59521, -122.33163) });
+    // The ring shows the mix inside, so a stack carries it
+    expect(stack?.properties).toMatchObject({ A: 2, B: 0, C: 1, D: 0, NEW: 0 });
     expect(stack?.properties.pid).toBeUndefined();
     expect(data.stacks.get(stackKey(47.59521, -122.33163))?.map((p) => p.id)).toEqual(["s1", "s2", "s3"]);
   });

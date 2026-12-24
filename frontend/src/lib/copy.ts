@@ -473,6 +473,8 @@ export const MAP = {
   close: "Close",
   selected: "Selected place",
   details: "See full details",
+  /** Written on the pin of a place that was closed lately. */
+  closedPin: "Closed",
   missing: "Details for this place aren't available right now.",
   showMore: "Show more",
   /** Short credit on the map. The full source list is on the About page. */
