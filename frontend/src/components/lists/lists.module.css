@@ -138,7 +138,6 @@
 .map {
   display: none;
   overflow: hidden;
-  border: 1px solid var(--hairline);
   background: var(--map-land);
 }
 
@@ -194,8 +193,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Stays in view while the list scrolls */
-  .page[data-map] .map {
+  /* Stays in view while the list scrolls. Search has its own page but the same map. */
+  .page[data-map] .map,
+  [data-map="search"] .map {
     position: sticky;
     top: calc(var(--header-height) + var(--space-4));
     display: block;

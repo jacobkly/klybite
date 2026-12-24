@@ -568,7 +568,19 @@ export const SEARCH = {
   placeholder: "Name, street or ZIP",
   clear: "Clear search",
   back: "Back",
-  intro: "Type a name, street or ZIP code, or start with one of these.",
+  heading: "Find a place",
+  submit: "Search",
+  recent: "Recent searches",
+  recentPrivate: "Only kept on this device.",
+  clearRecent: "Clear recent searches",
+  clearShort: "Clear",
+  waysIn: "Or start here",
+  openMap: "Look around the map",
+  /** Reads as "Map of the places you found". */
+  mapLabel: "the places you found",
+  slow: "Still looking. This is taking longer than usual.",
+  offline: "You're offline. Search works again once you're connected.",
+  retry: "Try again",
   places: "Places",
   areas: "Areas",
   useLocation: "Use my location",
@@ -596,6 +608,11 @@ export const AREA_KINDS = {
   zip: "ZIP code",
   county: "County",
 } as const;
+
+/** The line over the search page's list, so it's clear which search it belongs to. */
+export function countFor(count: number, query: string): string {
+  return `${resultCount(count)} for "${query}"`;
+}
 
 export function resultCount(count: number): string {
   return count === 1 ? "1 place" : `${count.toLocaleString("en-US")} places`;
@@ -626,6 +643,15 @@ export const SEVERITY = {
 
 export function searchEmpty(query: string): string {
   return `Nothing found for "${query}". Try a street or a ZIP code.`;
+}
+
+/** A ZIP or a city matches no place's name, but there's a page for the area. */
+export function searchAreaOnly(query: string): string {
+  return `No place is called "${query}", but we have the area.`;
+}
+
+export function placesIn(area: string): string {
+  return `See places in ${area}`;
 }
 
 /** "Data from King County and Snohomish County, updated Dec 14, 2026". */
