@@ -11,12 +11,12 @@ import SearchLoading from "./search/loading";
 
 const ROUTES: [string, ComponentType, string][] = [
   ["/p/{id}", PlaceLoading, "place"],
-  ["/p/{id}/report", ReportLoading, "narrow"],
+  ["/p/{id}/report", ReportLoading, "text"],
   ["/chains/{id}", ChainLoading, "list"],
   ["/areas/{kind}/{key}", AreaLoading, "list"],
   ["/discover", DiscoverLoading, "feeds"],
   ["/discover/{feed}", FeedLoading, "narrow"],
-  ["/about", AboutLoading, "narrow"],
+  ["/about", AboutLoading, "text"],
   ["/search", SearchLoading, "search"],
 ];
 

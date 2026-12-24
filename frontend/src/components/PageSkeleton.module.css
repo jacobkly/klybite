@@ -10,7 +10,7 @@
   display: block;
   width: 100%;
   border-radius: var(--radius-sm);
-  background: var(--hairline);
+  background: var(--surface-sunken);
   animation: pulse 1.6s ease-in-out infinite;
 }
 
@@ -31,13 +31,12 @@
 }
 
 .title {
-  height: 2.25rem;
-  margin: var(--space-1) 0;
+  height: var(--text-name);
 }
 
 .card {
-  height: 11rem;
-  border-radius: var(--radius-lg);
+  height: 20rem;
+  border-radius: var(--radius-panel);
 }
 
 .pills {
@@ -52,27 +51,23 @@
 }
 
 .row {
-  height: 4.5rem;
-  border-radius: var(--radius-md);
-}
-
-.block {
-  height: 9rem;
+  height: 4.25rem;
   border-radius: var(--radius-lg);
 }
 
-/* The search page: one reading column under the search pill. */
-.searchPage {
-  max-width: var(--reading-width);
-  margin: 0 auto;
-  padding: var(--space-3) var(--gutter) var(--space-12);
+.block {
+  height: 14rem;
+  border-radius: var(--radius-xl);
 }
 
-.searchPage .shapes {
-  gap: var(--space-4);
+/* The search page: its title, the search pill, then rows */
+.searchColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
 .search {
-  height: 3rem;
+  height: 3.75rem;
   border-radius: var(--radius-pill);
 }
