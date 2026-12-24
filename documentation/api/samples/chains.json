@@ -695,7 +695,7 @@
     },
     {
       "id": "arco-am-pm",
-      "name": "Arco Am/Pm",
+      "name": "Arco AM/PM",
       "match": "name",
       "jurisdiction": {
         "slug": "us-wa-king",
