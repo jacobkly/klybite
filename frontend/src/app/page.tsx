@@ -1,98 +1,250 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ExploreMenu } from "@/components/ExploreMenu";
-import { PillNav } from "@/components/PillNav";
 import { SiteHeader } from "@/components/SiteHeader";
-import { HomeSwitch } from "@/components/home/HomeSwitch";
-import { MapPlaceholder } from "@/components/map/MapShell";
-import { FilterIcon, MapIcon, SearchIcon } from "@/components/icons";
-import { HOME } from "@/lib/copy";
+import { ShopWindow } from "@/components/home/ShopWindow";
+import { loadHome, type HomeData } from "@/components/home/home-data";
+import { ChevronIcon } from "@/components/icons";
+import { PlaceRow } from "@/components/place/PlaceRow";
+import { TierBadge } from "@/components/rating/TierBadge";
+import { api } from "@/lib/api-server";
+import { ABOUT, FEEDS, HOME, attributionLine, coversLine, placeCount, redPoints, staleBanner, tierWords } from "@/lib/copy";
+import { countyNames, lastUpdated, staleCounties } from "@/lib/jurisdiction";
+import { feedNote, type FeedSlug } from "@/lib/lists";
+import type { Jurisdiction, Tier } from "@/lib/types";
 import styles from "./home.module.css";
 
+// Render per request so a build never needs the API. The API reads are still cached for five minutes.
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 /**
- * Search first, over a picture of the map. The picture is a still image, so the page
- * stays light and fast. Tapping it, or the button, opens the live map.
- * A desktop gets the live map itself instead (see HomeSwitch).
+ * The front page at every width: search beside a drawn shop window, then what changed lately, the
+ * way into the live map, and what the letters mean. Search and links work even if the API is down.
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const now = new Date();
+  const { counties, signs, inspected, closed, picture, counts } = await loadHome(api, now);
+  const stale = staleCounties(counties);
+
   return (
-    <HomeSwitch>
-      <PhoneHome />
-      {/* What a desktop sees until the script swaps the map in. The phone home is hidden there. */}
-      <div className={styles.desktopWait} inert aria-hidden="true">
-        <SiteHeader current="map" map />
-        <MapPlaceholder />
-      </div>
-    </HomeSwitch>
+    <>
+      <SiteHeader current="home" />
+      <main id="main" data-wide className={styles.home}>
+        <section className={styles.hero}>
+          <div>
+            <h1 className={styles.title}>{HOME.title}</h1>
+            <p className={styles.lede}>{HOME.lede}</p>
+            <Search />
+          </div>
+          <ShopWindow places={signs} now={now.getTime()} />
+        </section>
+
+        {inspected.length + closed.length > 0 && (
+          <div className={styles.news}>
+            {inspected.length > 0 && (
+              <Feed slug="recently-inspected" title={HOME.inspected}>
+                {stale.length > 0 && <p className={styles.stale}>{staleBanner(stale)}</p>}
+                <ul>
+                  {inspected.map((p) => (
+                    <li key={p.id}>
+                      <PlaceRow place={p} now={now} withCity extra={feedNote("recently-inspected", p)} />
+                    </li>
+                  ))}
+                </ul>
+              </Feed>
+            )}
+            {closed.length > 0 && (
+              <Feed slug="recent-closures" title={HOME.closed} dark>
+                <ul>
+                  {/* The heading and the date already say it's closed, so the rows leave out the tag */}
+                  {closed.map((p) => (
+                    <li key={p.id}>
+                      <PlaceRow
+                        place={{ ...p, closed_on: null }}
+                        now={now}
+                        withCity
+                        extra={feedNote("recent-closures", p)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </Feed>
+            )}
+          </div>
+        )}
+
+        <section aria-labelledby="map-title">
+          <div className={styles.intro}>
+            <h2 id="map-title">{HOME.mapTitle}</h2>
+            <p>{HOME.mapNote}</p>
+          </div>
+          <MapPicture pins={picture} />
+          <ExploreMenu without={["/discover/recently-inspected", "/discover/recent-closures"]} />
+        </section>
+
+        <section aria-labelledby="letters-title">
+          <div className={styles.intro}>
+            <h2 id="letters-title">{HOME.lettersTitle}</h2>
+            <p>{HOME.lettersNote}</p>
+          </div>
+          <Letters counts={counts} />
+          <ul className={styles.rules}>
+            {ABOUT.how.rules.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ul>
+          <Link href="/about" className={styles.more}>
+            {ABOUT.how.title}
+            <ChevronIcon size={16} />
+          </Link>
+        </section>
+      </main>
+      <Sources counties={counties} />
+    </>
   );
 }
 
-function PhoneHome() {
+/** A plain GET form, so search works before the script loads. */
+function Search() {
   return (
-    <div className={styles.home}>
-      {/* The button below is the way in for keyboards and screen readers. This is the tap anywhere. */}
-      <Link href="/map" className={styles.backdrop} tabIndex={-1} aria-hidden="true">
-        <picture>
-          <source media="(min-aspect-ratio: 1/1)" srcSet="/home-map-landscape.webp" />
-          {/* A plain image on purpose. It's already sized and compressed, so there's nothing for next/image to do. */}
-          <img src="/home-map-portrait.webp" alt="" className={styles.image} decoding="async" />
-        </picture>
+    <form role="search" action="/search" method="get" className={styles.search}>
+      <label htmlFor="home-q" className="visually-hidden">
+        {HOME.searchLabel}
+      </label>
+      <input
+        id="home-q"
+        type="search"
+        name="q"
+        placeholder={HOME.searchPlaceholder}
+        enterKeyHint="search"
+        autoComplete="off"
+      />
+      <button type="submit">{HOME.search}</button>
+    </form>
+  );
+}
+
+function Feed({
+  slug,
+  title,
+  dark = false,
+  children,
+}: {
+  slug: FeedSlug;
+  title: string;
+  dark?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={slug} className={dark ? styles.closed : undefined}>
+      <h2 id={slug}>{title}</h2>
+      <p className={styles.about}>{FEEDS[slug].about}</p>
+      <div className={styles.rows}>{children}</div>
+      <Link
+        href={`/discover/${slug}`}
+        className={styles.more}
+        aria-label={`${FEEDS.seeAll} ${FEEDS[slug].title.toLowerCase()}`}
+      >
+        {FEEDS.seeAll}
+        <ChevronIcon size={16} />
       </Link>
+    </section>
+  );
+}
 
-      <header className={styles.top}>
-        <span className={styles.wordmark}>Klybite</span>
-      </header>
-
-      <main id="main" className={styles.main}>
-        <div>
-          <h1 className={styles.title}>{HOME.title}</h1>
-          <p className={styles.lede}>{HOME.lede}</p>
-        </div>
-
-        <div className={styles.searchRow}>
-          {/* A plain GET form, so search works before JavaScript loads */}
-          <form role="search" action="/search" method="get" className={`${styles.glass} ${styles.search}`}>
-            <label htmlFor="home-q" className="visually-hidden">
-              {HOME.searchLabel}
-            </label>
-            <button type="submit" className={styles.submit} aria-label={HOME.search}>
-              <SearchIcon size={20} />
-            </button>
-            <input
-              id="home-q"
-              className={styles.input}
-              type="search"
-              name="q"
-              placeholder={HOME.searchPlaceholder}
-              enterKeyHint="search"
-              autoComplete="off"
-            />
-          </form>
-          <Link href="/map?filters=open" className={`${styles.glass} ${styles.filters}`} aria-label={HOME.filters}>
-            <FilterIcon size={20} />
-          </Link>
-        </div>
-
-        <ExploreMenu glass />
-      </main>
-
-      <footer className={styles.foot}>
-        <Link href="/map" className={styles.openMap}>
-          <MapIcon size={18} />
-          {HOME.openMap}
-        </Link>
-        <p className={styles.credit}>
-          <a href="https://openfreemap.org" target="_blank" rel="noopener">
-            OpenFreeMap
-          </a>{" "}
-          <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">
-            © OpenMapTiles
-          </a>{" "}
-          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
-            © OpenStreetMap
-          </a>
-        </p>
-        <PillNav current="home" className={styles.nav} />
-      </footer>
+/** A still picture of the map with real letters on it. The live map only loads on its own page. */
+function MapPicture({ pins }: { pins: HomeData["picture"] }) {
+  return (
+    <div className={styles.map}>
+      {/* The button is the way in for keyboards and screen readers. This is the tap anywhere. */}
+      <Link href="/map" className={styles.picture} tabIndex={-1} aria-hidden="true">
+        <span className={styles.land}>
+          {/* Already sized and compressed, so there's nothing for next/image to do */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/home-map-landscape.webp" alt="" width={1600} height={1000} loading="lazy" decoding="async" />
+          {pins.map((p) => (
+            <span key={p.id} className={styles.pin} data-tier={p.tier} style={{ left: `${p.x}%`, top: `${p.y}%` }}>
+              {p.tier === "NEW" ? <span className={styles.dash} /> : p.tier}
+            </span>
+          ))}
+        </span>
+      </Link>
+      <Link href="/map" className={styles.openMap}>
+        {HOME.openMap}
+      </Link>
+      <p className={styles.credit}>
+        <a href="https://openfreemap.org" target="_blank" rel="noopener">
+          OpenFreeMap
+        </a>{" "}
+        <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">
+          © OpenMapTiles
+        </a>{" "}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+          © OpenStreetMap
+        </a>
+      </p>
     </div>
+  );
+}
+
+const LETTERS: { tier: Tier; rule: string }[] = [
+  ...ABOUT.how.cutoffs.map(({ tier, points }) => ({ tier, rule: redPoints(points) })),
+  { tier: "NEW", rule: HOME.newRule },
+];
+
+/** Every letter with its rule, and how many places on the map have it. */
+function Letters({ counts }: { counts: HomeData["counts"] }) {
+  const most = Math.max(1, ...LETTERS.map(({ tier }) => counts?.[tier] ?? 0));
+  return (
+    <ul className={styles.letters}>
+      {LETTERS.map(({ tier, rule }) => {
+        const n = counts?.[tier] ?? 0;
+        return (
+          <li key={tier}>
+            <TierBadge tier={tier} size="hero" />
+            <p className={styles.words}>{tierWords(tier)}</p>
+            <p className={styles.rule}>{rule}</p>
+            {counts && (
+              <p className={`${styles.count} num`}>
+                <span className={styles.bar} data-tier={tier} style={{ width: `calc((100% - 8rem) * ${(n / most).toFixed(4)})` }} />
+                <span className={styles.number}>{placeCount(n)}</span>
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Sources({ counties }: { counties: Jurisdiction[] }) {
+  const names = countyNames(counties);
+  return (
+    <footer className={styles.foot}>
+      <div>
+        <p>
+          {[coversLine(names), `${attributionLine(lastUpdated(counties), names)}.`].filter(Boolean).join(" ")}
+        </p>
+        <p>{ABOUT.notOfficial}</p>
+      </div>
+      <ul>
+        {counties
+          .flatMap((j) => j.sources)
+          .map((s) => (
+            <li key={s.slug}>
+              {s.url ? (
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.attribution_text}
+                </a>
+              ) : (
+                s.attribution_text
+              )}
+            </li>
+          ))}
+      </ul>
+    </footer>
   );
 }

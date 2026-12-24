@@ -16,9 +16,9 @@
   min-height: var(--header-height);
 }
 
-/* Pages with a map beside the list are wider on ultrawide screens, so the bar lines up with them */
+/* The home page and pages with a map beside the list are wider on ultrawide screens. The bar lines up with them. */
 @media (min-width: 96rem) {
-  body:has(main [data-map]) .inner {
+  body:has(main[data-wide], main [data-map]) .inner {
     max-width: var(--page-width-map);
   }
 }

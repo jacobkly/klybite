@@ -538,10 +538,37 @@ export const HOME = {
   searchLabel: "Search for a place",
   searchPlaceholder: "Name, street or ZIP",
   search: "Search",
-  filters: "Filters",
   explore: "Explore",
   openMap: "Open the map",
+  windowNote: "A drawing with real places and ratings. Klybite signs don't hang in real windows.",
+  pickSign: "See a real one",
+  pause: "Pause",
+  play: "Play",
+  noSignTitle: "Back soon",
+  noSign: "Ratings aren't loading right now. You can still search, or try again in a minute.",
+  inspected: "Just inspected",
+  closed: "Closed recently",
+  mapTitle: "See what's near you",
+  mapNote: "Find your street on the map, then tap a letter to see how the place got it.",
+  lettersTitle: "What the letters mean",
+  lettersNote:
+    "Klybite averages the red points from a place's newest routine inspections in the last 2 years. Red points come from the problems most likely to make someone sick.",
+  newRule: "Fewer than 2 routine inspections in 2 years",
 } as const;
+
+/** "Over 5, up to 15 red points", from the cutoffs in `ABOUT.how`. */
+export function redPoints(cutoff: string): string {
+  return `${cutoff} red points`;
+}
+
+export function placeCount(n: number): string {
+  return `${n.toLocaleString("en-US")} ${n === 1 ? "place" : "places"}`;
+}
+
+/** The link under the drawn window, for the place on the sign. */
+export function seeWhy(name: string, tier: Tier): string {
+  return `See why ${name} has ${tier === "A" ? "an" : "a"} ${tier}`;
+}
 
 export const EXPLORE = {
   restaurants: "Restaurants",

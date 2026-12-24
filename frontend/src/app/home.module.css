@@ -1,242 +1,424 @@
-/*
- * The phone home. Search sits in the middle over a still picture of the map.
- * Search, the menu and the nav are glass. The picture is still, so the blur costs nothing.
- */
-.home {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-  padding: env(safe-area-inset-top) var(--gutter) 0;
-  /* The basemap's land color, so nothing flashes while the picture loads */
-  background: #f3f3f1;
-}
-
-.backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.image {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-}
-
-/* A light wash keeps the words easy to read. It fades out toward the bottom, and the map shows all the way up. */
-.backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0.35) 66%, rgba(255, 255, 255, 0) 88%);
-}
-
-.top {
-  display: flex;
-  align-items: center;
-  min-height: 3.5rem;
-}
-
-.wordmark {
-  color: var(--text);
-  font-size: 1.25rem;
-  font-weight: 750;
-  letter-spacing: -0.035em;
-}
-
-/* The gaps show the map, and a tap there opens it */
-.main {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-6);
-  width: 100%;
-  max-width: 34rem;
+.home,
+.foot {
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: var(--space-4) 0 var(--space-8);
-  pointer-events: none;
+  padding: 0 var(--gutter);
 }
 
-.main > * {
-  pointer-events: auto;
+.home > * + * {
+  margin-top: var(--space-section);
+}
+
+.home h2 {
+  font-size: var(--text-page);
+  line-height: 1.06;
+}
+
+/* Search comes first. On phones it's on the first screen, with the shop starting under it. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10);
+  padding-top: var(--space-2);
 }
 
 .title {
-  margin: 0;
-  color: var(--text);
-  font-size: var(--text-name);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  text-wrap: balance;
+  max-width: 9em;
+  font-size: var(--text-hero);
+  letter-spacing: -0.028em;
+  line-height: 1;
 }
 
 .lede {
-  margin: var(--space-2) 0 0;
+  max-width: 34ch;
+  margin: var(--space-4) 0 var(--space-6);
   color: var(--text-2);
-  font-size: var(--text-secondary);
-  line-height: var(--leading-body);
-}
-
-.glass {
-  border: 1px solid transparent;
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
-}
-
-.searchRow {
-  display: flex;
-  gap: var(--space-2);
 }
 
 .search {
   display: flex;
-  flex: 1;
-  align-items: center;
-  min-width: 0;
-  height: 3.5rem;
+  max-width: 33rem;
+  padding: 0.375rem;
   border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
 }
 
-/* The whole pill shows focus, not just the text inside it */
-.search:has(.input:focus-visible) {
-  outline: 2px solid var(--focus);
+.search:focus-within {
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
-.submit {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 3.25rem;
-  height: 100%;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-2);
-}
-
-.input {
+.search input {
   flex: 1;
   min-width: 0;
-  height: 100%;
-  padding: 0 var(--space-4) 0 0;
+  height: 3.25rem;
+  padding: 0 var(--space-2) 0 var(--space-5);
   border: 0;
-  background: transparent;
-  color: var(--text);
-  /* 17 px, so iPhones don't zoom in when it's tapped */
-  font-size: var(--text-body);
+  background: none;
+  outline: 0;
+  appearance: none;
 }
 
-.input::placeholder {
-  color: var(--text-3);
+.search input::placeholder {
+  color: var(--text-2);
+  opacity: 1;
 }
 
-.input:focus-visible {
-  outline: none;
-}
-
-.filters {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 50%;
-  color: var(--text);
-}
-
-.filters:focus-visible {
-  border-radius: 50%;
-}
-
-/* Stays at the bottom while a small phone scrolls */
-.foot {
-  position: sticky;
-  bottom: 0;
-  z-index: var(--z-nav);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
-  pointer-events: none;
-}
-
-.foot > * {
-  pointer-events: auto;
-}
-
+.search button,
 .openMap {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: var(--tap);
+  min-height: 3.25rem;
   padding: 0 var(--space-5);
+  border: 0;
   border-radius: var(--radius-pill);
   background: var(--primary);
-  box-shadow: var(--shadow-md);
   color: var(--on-primary);
-  font-size: var(--text-secondary);
   font-weight: var(--weight-title);
 }
 
 .openMap:hover {
+  color: var(--on-primary);
   text-decoration: none;
 }
 
-.openMap:focus-visible {
+.openMap:focus-visible,
+.search button:focus-visible {
   border-radius: var(--radius-pill);
 }
 
-.credit {
-  align-self: flex-end;
-  margin: 0;
-  padding: 0.125rem var(--space-2);
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.82);
+.news {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.about {
+  margin: var(--space-3) 0 var(--space-4);
   color: var(--text-2);
-  font-size: 0.6875rem;
+}
+
+.stale {
+  margin-bottom: var(--space-4);
+  color: var(--age);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  margin-top: var(--space-3);
+  color: var(--text);
+  font-weight: var(--weight-title);
+}
+
+/* Closures are always black, so they never look like a rating */
+.closed {
+  --surface-raised: color-mix(in srgb, var(--closure) 86%, var(--on-closure));
+  --surface-sunken: var(--surface-raised);
+  --text: var(--on-closure);
+  --text-2: color-mix(in srgb, var(--closure) 24%, var(--on-closure));
+  --text-3: var(--text-2);
+  --focus: var(--on-closure);
+  margin: 0 calc(var(--space-3) * -1);
+  padding: var(--space-8) var(--space-6) var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--closure);
+  color: var(--text);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.intro p {
+  max-width: 56ch;
+  color: var(--text-2);
+}
+
+.map {
+  position: relative;
+  height: 24rem;
+  margin-bottom: var(--space-5);
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--map-land);
+  container-type: size;
+}
+
+.picture:focus-visible {
+  border-radius: var(--radius-panel);
+}
+
+/* The picture covers the panel at its own shape, so the letters stay on their streets */
+.land {
+  --wide: max(100cqw, 160cqh);
+  position: absolute;
+  top: calc((100cqh - var(--wide) / 1.6) / 2);
+  left: calc((100cqw - var(--wide)) * 0.62);
+  width: var(--wide);
+  aspect-ratio: 1.6;
+}
+
+.land img {
+  width: 100%;
+  height: 100%;
+}
+
+.pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding-top: var(--tile-nudge);
+  border-radius: var(--badge-radius);
+  box-shadow: 0 0 0 2px var(--surface);
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: var(--weight-tier);
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.pin[data-tier="A"],
+.bar[data-tier="A"] {
+  background: var(--tier-a);
+  color: var(--on-tier-a);
+}
+
+.pin[data-tier="B"],
+.bar[data-tier="B"] {
+  background: var(--tier-b);
+  color: var(--on-tier-b);
+}
+
+.pin[data-tier="C"],
+.bar[data-tier="C"] {
+  background: var(--tier-c);
+  color: var(--on-tier-c);
+}
+
+.pin[data-tier="D"],
+.bar[data-tier="D"] {
+  background: var(--tier-d);
+  color: var(--on-tier-d);
+}
+
+.pin[data-tier="NEW"],
+.bar[data-tier="NEW"] {
+  background: var(--tier-new);
+  color: var(--on-tier-new);
+}
+
+.dash {
+  width: 38%;
+  height: 0.1875rem;
+  margin-top: calc(var(--tile-nudge) * -1);
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.openMap {
+  position: absolute;
+  bottom: var(--space-10);
+  left: var(--space-4);
+  box-shadow: var(--shadow-lg);
+}
+
+.credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: var(--space-1) 0;
+  white-space: nowrap;
+  text-align: center;
+  background: var(--surface);
+  font-size: var(--text-caption);
 }
 
 .credit a {
-  color: inherit;
+  color: var(--text-2);
 }
 
-.nav {
-  width: 100%;
-  max-width: 22rem;
+/* Letter, words and rule, with the bar under them on phones and beside them on wider screens */
+.letters {
+  display: grid;
+  gap: var(--space-6);
 }
 
-/* Tablets get the same home, wider */
+.letters li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  column-gap: var(--space-4);
+  align-items: center;
+}
+
+.letters li > :first-child {
+  grid-row: 1 / 4;
+  align-self: start;
+}
+
+.words {
+  align-self: end;
+  font-family: var(--font-head);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.rule {
+  color: var(--text-2);
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+  font-weight: var(--weight-title);
+}
+
+/* The number keeps its own room, so the bars share one scale */
+.bar {
+  flex: none;
+  min-width: 0.3125rem;
+  height: 1.25rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.number {
+  white-space: nowrap;
+}
+
+.rules {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-10);
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--surface-sunken);
+}
+
+.foot {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-section);
+  padding-bottom: var(--space-12);
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+}
+
+.foot > * {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  max-width: 60ch;
+}
+
+.foot li {
+  overflow-wrap: anywhere;
+}
+
+.foot a {
+  display: inline-block;
+  padding: var(--space-1) 0;
+}
+
 @media (min-width: 48rem) {
-  .main {
-    max-width: 46rem;
+  .map {
+    height: 32rem;
+  }
+
+  .credit {
+    left: auto;
+    padding: var(--space-1) var(--space-6) var(--space-1) var(--space-3);
+    border-top-left-radius: var(--radius-md);
+  }
+
+  .pin {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.25rem;
+  }
+
+  .openMap {
+    bottom: var(--space-6);
+    left: var(--space-6);
+  }
+
+  .letters li {
+    grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+
+  .letters li > :first-child {
+    grid-row: 1 / 3;
+  }
+
+  .count {
+    grid-area: 1 / 3 / 3 / 4;
+    margin-top: 0;
+  }
+
+  .bar {
+    height: 1.75rem;
+  }
+
+  .rules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+
+  .foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
   }
 }
 
-/*
- * A desktop gets the live map (HomeSwitch). Until the script runs it sees the map's frame
- * instead of a flash of the phone home. Without scripts the phone home stays, and still works.
- */
-.desktopWait {
-  display: none;
-}
-
-@media (min-width: 64rem) and (scripting: enabled) {
-  .home {
-    display: none;
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: clamp(2.25rem, 5vw, 5rem);
+    align-items: center;
   }
 
-  .desktopWait {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    height: 100dvh;
+  .lede {
+    margin: var(--space-6) 0 var(--space-8);
+    font-size: 1.25rem;
+  }
+
+  .news {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .closed {
+    margin: 0;
+    padding: var(--space-10);
+  }
+
+  .intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+
+  .map {
+    height: 38rem;
+  }
+}
+
+/* Ultrawide. The header lines up through [data-wide]. */
+@media (min-width: 96rem) {
+  .home,
+  .foot {
+    max-width: var(--page-width-map);
   }
 }

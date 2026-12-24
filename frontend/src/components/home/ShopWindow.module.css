@@ -1,0 +1,349 @@
+/* A drawn shopfront. The rating on the sign lights the window and colors the awning. */
+.shop {
+  --fascia: 4.5rem;
+  --awning: 4.875rem;
+  --side: 0.875rem;
+  min-width: 0;
+}
+
+.front {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--fascia) minmax(0, 1fr);
+  height: 32rem;
+  padding: 0 var(--side);
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--surface-sunken);
+}
+
+.fascia {
+  display: grid;
+  place-items: center;
+  margin: 0 calc(var(--side) * -1);
+  padding: 0.375rem var(--space-6) 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.glass {
+  position: relative;
+  grid-area: 2 / 1;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  border: 0.5625rem solid var(--primary);
+  border-bottom-width: 1.25rem;
+}
+
+.door {
+  display: none;
+}
+
+/* Every rating's color is there from the start, so a change is only a fade */
+.tone,
+.awning > span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-sheet) linear;
+}
+
+.tone[data-tone="A"] {
+  background: var(--tier-a-soft);
+}
+
+.tone[data-tone="B"] {
+  background: var(--tier-b-soft);
+}
+
+.tone[data-tone="C"] {
+  background: var(--tier-c-soft);
+}
+
+.tone[data-tone="NEW"] {
+  background: var(--tier-new-soft);
+}
+
+.awning > span[data-tone="A"] {
+  background: var(--tier-a);
+}
+
+.awning > span[data-tone="B"] {
+  background: var(--tier-b);
+}
+
+.awning > span[data-tone="C"] {
+  background: var(--tier-c);
+}
+
+.awning > span[data-tone="NEW"] {
+  background: var(--tier-new);
+}
+
+.shop[data-tone="A"] span[data-tone="A"],
+.shop[data-tone="B"] span[data-tone="B"],
+.shop[data-tone="C"] span[data-tone="C"],
+.shop[data-tone="NEW"] span[data-tone="NEW"] {
+  opacity: 1;
+}
+
+.awning {
+  position: absolute;
+  z-index: 2;
+  inset: var(--fascia) 0 auto;
+  height: var(--awning);
+}
+
+/* Two masks of the same scallop, one stripe each, so a whole number of stripes always fits the shop */
+.awning::before,
+.awning > span {
+  position: absolute;
+  inset: 0;
+  mask: var(--stripe) 0 0 / 5.5rem var(--awning) round no-repeat;
+}
+
+.awning::before {
+  --stripe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 78' preserveAspectRatio='none'%3E%3Cpath d='M43.5 0H88V54A22 22 0 0 1 44 54Z'/%3E%3C/svg%3E");
+  background: var(--surface);
+  content: "";
+}
+
+.awning > span {
+  --stripe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 78' preserveAspectRatio='none'%3E%3Cpath d='M0 0H44V54A22 22 0 0 1 0 54Z'/%3E%3C/svg%3E");
+}
+
+.inside {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glow {
+  fill: var(--surface);
+  opacity: 0.55;
+}
+
+.lamps {
+  fill: var(--primary);
+  opacity: 0.82;
+}
+
+.tables {
+  fill: var(--primary);
+  opacity: 0.2;
+}
+
+.steam {
+  fill: none;
+  stroke: var(--surface);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.shine {
+  fill: var(--surface);
+  opacity: 0.26;
+}
+
+/* The sign hangs from under the awning */
+.hang {
+  position: relative;
+  z-index: 1;
+  grid-area: 2 / 1;
+  justify-self: center;
+  width: min(20rem, 100% - 1.5rem);
+  margin-top: calc(var(--awning) - 1.75rem);
+  perspective: 87.5rem;
+}
+
+.flip {
+  display: grid;
+  transform-style: preserve-3d;
+}
+
+.side {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+.side + .side {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flip {
+    transition: transform calc(var(--dur-sheet) * 2) var(--ease-spring);
+  }
+}
+
+/* What's in the window when no ratings loaded */
+.note {
+  margin-top: 3.375rem;
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.note p:first-child {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: var(--weight-head);
+  line-height: var(--leading-tight);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.picks {
+  display: flex;
+  gap: var(--space-4);
+  padding-left: 0.375rem;
+}
+
+.pick {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: var(--tile-nudge) 0 0;
+  border: 0;
+  border-radius: var(--badge-radius);
+  font-family: var(--font-head);
+  font-size: 1.75rem;
+  font-weight: var(--weight-tier);
+  line-height: 1;
+}
+
+.pick[data-tone="A"] {
+  background: var(--tier-a);
+  color: var(--on-tier-a);
+}
+
+.pick[data-tone="B"] {
+  background: var(--tier-b);
+  color: var(--on-tier-b);
+}
+
+.pick[data-tone="C"] {
+  background: var(--tier-c);
+  color: var(--on-tier-c);
+}
+
+.pick[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 6px var(--primary);
+}
+
+.pick:focus-visible {
+  border-radius: var(--badge-radius);
+  outline-offset: 7px;
+}
+
+.play {
+  min-width: 6rem;
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  font-weight: var(--weight-title);
+}
+
+.play:hover {
+  background: var(--hairline);
+}
+
+.play:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+/* The buttons need the script */
+@media (scripting: none) {
+  .controls {
+    display: none;
+  }
+}
+
+.caption {
+  margin-top: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-secondary);
+}
+
+/* One line, so a longer name never moves the page */
+.why {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text);
+  font-weight: var(--weight-title);
+  line-height: var(--tap);
+  text-decoration: underline;
+  text-overflow: ellipsis;
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+}
+
+/* Room for a door beside the window */
+@media (min-width: 40rem) {
+  .shop {
+    --fascia: 5.5rem;
+    --side: 1.75rem;
+  }
+
+  .front {
+    grid-template-columns: minmax(0, 1fr) 27%;
+    column-gap: var(--space-5);
+    height: clamp(35rem, 44vw, 38.75rem);
+  }
+
+  .fascia {
+    grid-column: 1 / -1;
+    font-size: 2rem;
+  }
+
+  .glass {
+    margin-bottom: 3.5rem;
+  }
+
+  .door {
+    position: relative;
+    display: block;
+    grid-area: 2 / 2;
+    background: var(--primary);
+  }
+
+  .pane {
+    position: absolute;
+    inset: 0 0.75rem 5.75rem;
+    overflow: hidden;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  }
+
+  .handle {
+    position: absolute;
+    bottom: 7.25rem;
+    left: 1.25rem;
+    width: 0.5rem;
+    height: 4.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+}
