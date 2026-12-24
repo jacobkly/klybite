@@ -8,8 +8,10 @@ import {
   FULL_MAP,
   LAYER,
   SOURCE,
+  drawnSize,
   imageName,
   inView,
+  pickTarget,
   pinDetail,
   pinImages,
   pinLayers,
@@ -128,5 +130,38 @@ describe("inView", () => {
     expect(inView({ x: 990, y: 400 }, size, 400)).toBe(false);
     expect(inView({ x: 600, y: 10 }, size, 400)).toBe(false);
     expect(inView({ x: 600, y: 790 }, size, 400)).toBe(false);
+  });
+});
+
+describe("which pin a tap means", () => {
+  const at = (id: string, tier: string, order: number, dx: number, dy = 0, layer: string = LAYER.badges) => ({
+    id,
+    layer,
+    tier,
+    order,
+    dx,
+    dy,
+    size: drawnSize(layer, tier),
+  });
+
+  it("picks the pin drawn on top, whatever order the map lists them in", () => {
+    const a = at("a", "A", 2, 2);
+    const d = at("d", "D", 5, 9);
+    expect(pickTarget([a, d])?.id).toBe("d");
+    expect(pickTarget([d, a])?.id).toBe("d");
+  });
+
+  it("prefers a pin under the finger over a worse one beside it", () => {
+    expect(pickTarget([at("d", "D", 5, 19), at("a", "A", 2, 4)])?.id).toBe("a");
+  });
+
+  it("puts a closure above everything", () => {
+    const closed = at("x", "D", 0, 10, 0, LAYER.closures);
+    expect(pickTarget([at("d", "D", 5, 1), closed])?.id).toBe("x");
+  });
+
+  it("takes the nearest when the tap lands beside them all", () => {
+    expect(pickTarget([at("d", "D", 5, 18), at("a", "A", 2, 13)])?.id).toBe("a");
+    expect(pickTarget([])).toBeNull();
   });
 });

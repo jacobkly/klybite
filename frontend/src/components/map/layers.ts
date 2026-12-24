@@ -290,6 +290,37 @@ export function pinLayers(c: PinColors = DEFAULT_COLORS, { badgeZoom }: PinDetai
   ];
 }
 
+// ---- Taps ----
+
+/** A pin near a tap, in screen pixels from it. */
+export type TapTarget = { layer: string; tier?: string; order?: number; dx: number; dy: number; size: number };
+
+/** What draws on top where pins overlap: closures, then groups, then the worst letter. */
+const height = (t: TapTarget) =>
+  t.layer === LAYER.closures ? 1000 : t.layer === LAYER.clusters ? -1 : (t.order ?? 0);
+
+/** How wide a pin is drawn, so a tap can tell on it from beside it. */
+export function drawnSize(layer: string, tier = "NEW"): number {
+  if (layer === LAYER.closures) return CLOSED_SIZE;
+  if (layer === LAYER.dots) return (DOT_RADIUS[tier] ?? 3.5) * 2;
+  return BADGE_SIZE[tier] ?? BADGE_SIZE.NEW!;
+}
+
+/**
+ * Which pin a tap meant. MapLibre lists overlapping symbols in data order, not in the order they're
+ * drawn, so its first answer can be the pin underneath. A pin under the finger wins over one
+ * beside it, then the one drawn on top, then the nearest.
+ */
+export function pickTarget<T extends TapTarget>(targets: T[]): T | null {
+  const on = (t: T) => Math.max(Math.abs(t.dx), Math.abs(t.dy)) <= t.size / 2;
+  const far = (t: T) => Math.hypot(t.dx, t.dy);
+  return (
+    [...targets].sort(
+      (a, b) => Number(on(b)) - Number(on(a)) || (on(a) ? height(b) - height(a) : 0) || far(a) - far(b),
+    )[0] ?? null
+  );
+}
+
 /** An area's outline. Gray, so the pins keep the color. Sits under every pin. */
 export function outlineLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[] {
   return [

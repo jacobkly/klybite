@@ -21,7 +21,9 @@ import {
   NO_SELECTION,
   type PinDetail,
   SOURCE,
+  drawnSize,
   outlineLayers,
+  pickTarget,
   pinLayers,
   selectedFeature,
   sources,
@@ -103,7 +105,13 @@ export function featureAt(m: MapLibre, p: { x: number; y: number }): MapGeoJSONF
     [p.x - TAP_SLACK, p.y - TAP_SLACK],
     [p.x + TAP_SLACK, p.y + TAP_SLACK],
   ];
-  return m.queryRenderedFeatures(box, { layers: INTERACTIVE })[0] ?? null;
+  const near = m.queryRenderedFeatures(box, { layers: INTERACTIVE }).map((feature) => {
+    const at = m.project((feature.geometry as Point).coordinates as [number, number]);
+    const { tier, order } = feature.properties as { tier?: string; order?: number };
+    const layer = feature.layer.id;
+    return { feature, layer, tier, order, dx: at.x - p.x, dy: at.y - p.y, size: drawnSize(layer, tier) };
+  });
+  return pickTarget(near)?.feature ?? null;
 }
 
 /** Zooms in until a cluster splits apart. */
