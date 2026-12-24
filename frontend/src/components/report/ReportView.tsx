@@ -3,10 +3,9 @@ import { REPORT, contactCounty, issueTitle, listedAs, searchCounty } from "@/lib
 import { displayName } from "@/lib/format";
 import type { Place } from "@/lib/types";
 import { ExternalIcon } from "../icons";
-import { ListHeader } from "../lists/ListParts";
+import { ListHeader, Section } from "../lists/ListParts";
 import lists from "../lists/lists.module.css";
-import { Block } from "../place/Block";
-import place from "../place/place.module.css";
+import styles from "./report.module.css";
 
 const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -20,32 +19,34 @@ export function ReportView({ place: p }: { place: Place }) {
   const issue = `${REPO_URL}/issues/new?title=${encodeURIComponent(issueTitle(name, p.id))}`;
 
   return (
-    <article className={`${lists.page} ${lists.narrow}`}>
+    <article className={lists.page}>
       <ListHeader eyebrow={name} eyebrowHref={`/p/${p.id}`} title={REPORT.title} lead={REPORT.lead} />
 
-      <Block title={contactCounty(county)}>
-        <p>{REPORT.county.body}</p>
-        <p className={place.muted}>{listedAs(p.name, county)}</p>
-        {p.links.official && (
+      <div className={styles.ways}>
+        <Section title={contactCounty(county)} look="panel">
+          <p>{REPORT.county.body}</p>
+          <p className={styles.quiet}>{listedAs(p.name, county)}</p>
+          {p.links.official && (
+            <p>
+              <a href={p.links.official} {...NEW_TAB} className={styles.button}>
+                {searchCounty(county)}
+                <ExternalIcon size={16} />
+              </a>
+            </p>
+          )}
+        </Section>
+
+        <Section title={REPORT.klybite.title} look="panel">
+          <p>{REPORT.klybite.body}</p>
+          <p className={styles.quiet}>{REPORT.klybite.privacy}</p>
           <p>
-            <a href={p.links.official} {...NEW_TAB} className={lists.external}>
-              {searchCounty(county)}
-              <ExternalIcon size={14} />
+            <a href={issue} {...NEW_TAB} className={styles.button}>
+              {REPORT.klybite.link}
+              <ExternalIcon size={16} />
             </a>
           </p>
-        )}
-      </Block>
-
-      <Block title={REPORT.klybite.title}>
-        <p>{REPORT.klybite.body}</p>
-        <p className={place.muted}>{REPORT.klybite.privacy}</p>
-        <p>
-          <a href={issue} {...NEW_TAB} className={lists.external}>
-            {REPORT.klybite.link}
-            <ExternalIcon size={14} />
-          </a>
-        </p>
-      </Block>
+        </Section>
+      </div>
     </article>
   );
 }

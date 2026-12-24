@@ -1,0 +1,39 @@
+/* The two places to go, the county first */
+.ways {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  .ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.quiet {
+  color: var(--text-2);
+  font-size: var(--text-secondary);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--text-secondary);
+  font-weight: var(--weight-title);
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button:focus-visible {
+  border-radius: var(--radius-pill);
+}
