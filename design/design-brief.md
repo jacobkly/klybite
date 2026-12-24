@@ -2,7 +2,7 @@
 
 Living document. Single source of truth for the visual design. Updated after every discovery round with Jacob.
 
-**Agreed and locked by Jacob on 2026-11-19.** Visual directions start once the backend and data are more concrete. Changes from here go in the decisions log.
+**Agreed and locked by Jacob on 2026-11-19.** Visual directions start once the backend and data are more concrete. Changes from here go in the decisions log. Where the log and a section disagree, the log wins.
 
 Status key: **empty** (not discussed yet), **draft** (discussed, not signed off), **proposed** (agent default filled in, Jacob hasn't reacted yet), **agreed** (Jacob signed off).
 
@@ -332,6 +332,31 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-11-19 | Brief agreed and locked. Directions wait until the backend and data are more concrete | all |
 | 2026-12-16 | A place the county stops listing comes off the map, lists and search. Its page stays, with a calm gray note under any closure banner, and without Directions or the map views | 9, 12 |
 | 2026-12-16 | With a second county loaded, copy about a place takes the county's name from the data instead of saying King County. Where a county publishes no official rating, the official line is left out and the link to the official record stays | 5, 12 |
+| 2026-12-24 | The look is **the window sign**: a rating reads like a sign hung in a shop window, with the whole A to D scale and the place's letter large. Picked by Jacob from two built directions (see "The look" below) | 1, 5 |
+| 2026-12-24 | No glass anywhere. Floating chrome is solid white with a soft shadow. Replaces every glass line in sections 1, 6 and 9 | 1, 6, 9 |
+| 2026-12-24 | Overpass (OFL, drawn from US road signs) for headings, the wordmark and rating letters. Inter stays for everything else | 7 |
+| 2026-12-24 | New tier colors: green A, lime B, orange C, red D, gray for no letter. Each has its own text color and a test checks the contrast. Closures are black, so they can't be mistaken for a D | 4, 5, 6 |
+| 2026-12-24 | NEW and UNRATED show a dash on a gray tile, not a hollow dot | 4, 5 |
+| 2026-12-24 | Each letter comes with a few plain words, and the sign says which numbers and rule gave it. The words are drafts until Jacob approves them | 5, 12 |
+| 2026-12-24 | No percentile on cards or the place page. It read like a score out of 100 | 5 |
+| 2026-12-24 | Clusters become rings that show the mix of ratings inside, with the count in the middle. A map key explains them | 4 |
+| 2026-12-24 | The place page has three parts: the rating, what inspectors found, and what's nearby. One nearby list instead of three | 9 |
+| 2026-12-24 | Phone home shows real places (just inspected, closed recently) and a short row of buttons instead of six icon cards | 9 |
+| 2026-12-24 | Bigger text: 17 px body, 16 px secondary, 13 px only for sources and small print. Space and soft panels separate things, not thin lines | 7, 9 |
+| 2026-12-24 | Base UI (free, MIT) is allowed for new dialogs, menus and popovers. Still CSS Modules, no Tailwind and no styled component kit | 9, 11 |
+
+---
+
+## The look (2026-12-24)
+
+**The one question:** would this work as a real sign in a shop window? If a new part of the app wouldn't, it's too fussy, too small or too clever.
+
+**How it was chosen.** Two directions were built as working pages with real data.
+
+- **A, the window sign (picked).** The rating is an object: a sign with the whole scale on it, hung in a drawn shop window on the home page and at the top of a place page.
+- **B, the map first (partly used).** The map fills the screen and a place opens on top of it. The app keeps B's way of opening a place without leaving the map.
+
+**Tried and dropped:** glass surfaces, "better than 46%" lines, a giant faded letter behind the name, six icon tiles on the home screen, "explanation is on the way" notes.
 
 ---
 

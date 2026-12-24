@@ -26,10 +26,10 @@ The brief left four things to "decide by seeing the directions". Without mockups
 
 | Open question | Default | Where to change |
 | --- | --- | --- |
-| Tier colors, muted vs monochrome | Muted: soft green A, olive B, amber C, brick D. NEW and UNRATED neutral | `src/styles/tokens.css` |
+| Tier colors, muted vs monochrome | Sign colors: green A, lime B, orange C, red D. NEW and UNRATED gray with a dash. `tokens.test.ts` checks the contrast | `src/styles/tokens.css` |
 | Klybite shape | Rounded square, so it never reads as an official round placard | `TierBadge`, map pin images |
 | Ratings-differ copy | The short line, plus the facts we have (routine inspections used, average red points) | `src/lib/copy.ts` |
-| Cluster "has a C or D" hint | Not shown, since it would sit on almost every cluster. Recent closures are never clustered and always draw on top instead | `src/components/map/layers.ts` |
+| Cluster "has a C or D" hint | Each cluster is a ring in the tier colors, sized by the real mix inside. Recent closures are never clustered and always draw on top | `src/components/map/layers.ts` |
 
 ## Build order
 
@@ -106,7 +106,7 @@ Distance sorting on `/search` also runs on the device. Your location is never se
 - On a tablet, `/map?q=` puts the query in the search box but doesn't run it. Only a desktop searches on the map.
 - The split view keeps the map's left edge when it opens, so search results on the right side of the map can end up under the place.
 - With `samples`, only the sampled places have a page. Most pins open "We couldn't find that place" in the split or on `/p/{id}`. Only Tan Dinh Deli (`k7gvt5uz`) has a summary, so the map card for any other pin says its details aren't available.
-- The link preview picture uses Geist Regular, the font `next/og` ships with, not Inter. To match the app, add Inter's TTF files (OFL) to the repo and pass them as `fonts` in `src/app/r/[id]/og.png/route.tsx`.
+- The link preview picture uses Geist Regular, the font `next/og` ships with, not Overpass. To match the app, add an Overpass TTF (OFL) to the repo and pass them as `fonts` in `src/app/r/[id]/og.png/route.tsx`.
 
 ## Maps beside a list
 
