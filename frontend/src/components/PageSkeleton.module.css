@@ -96,19 +96,32 @@
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
-.panel {
+.panel,
+.story {
   height: 38rem;
   border-radius: var(--radius-panel);
+}
+
+.story {
+  height: 112rem;
 }
 
 @media (min-width: 48rem) {
   .shop {
     height: 17rem;
   }
+
+  .story {
+    height: 80rem;
+  }
 }
 
 @media (min-width: 64rem) {
   .shop {
     height: 19rem;
+  }
+
+  .story {
+    height: 73rem;
   }
 }

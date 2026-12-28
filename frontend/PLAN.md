@@ -64,7 +64,7 @@ Each task is a vertical slice with tests and its own commit.
 | S6 Inspection | inline on S5 | from S5 |
 | S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` (the map asks for up to 500 at once) |
 | S8 Area | `/areas/{kind}/{key}` | `/areas/{kind}/{key}`, plus its boundary and `/pins` for the map |
-| S9 Feeds | `/discover`, and one feed per page at `/discover/recently-inspected`, `/discover/recent-closures` and `/discover/biggest-improvements` | `/feeds`. Discover also uses `/chains`, `/boundaries` and `/facets` for its chains, cities and counts. Each can be missing on its own |
+| S9 Feeds | `/discover`, and one feed per page at `/discover/recently-inspected`, `/discover/recent-closures` and `/discover/biggest-improvements` | `/feeds`. Discover also uses `/areas/county/{key}` for its story, and `/chains`, `/boundaries` and `/facets` for its chains, cities and counts. Each can be missing on its own |
 | S10 About | `/about` | `/jurisdictions` |
 | S11 Report | `/p/{id}/report` | none yet, `POST /corrections` isn't built |
 | S12 Share | `/r/{id}`, plus its link preview picture at `/r/{id}/og.png` | `/places/{id}` |

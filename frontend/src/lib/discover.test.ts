@@ -1,7 +1,7 @@
 import { createApi } from "./api";
-import { inspectedLately, listCities, loadDiscover, pickChains } from "./discover";
+import { inspectedLately, listCities, loadDiscover, outOf100, pickChains, toStory } from "./discover";
 import { sampleTransport } from "./samples-fs";
-import type { BoundaryCollection, ChainSummary, Facets } from "./types";
+import type { AreaEnvelope, BoundaryCollection, ChainSummary, Facets } from "./types";
 
 const api = createApi(sampleTransport);
 
@@ -16,6 +16,15 @@ const outline = (...cities: [key: string, places: number][]) =>
   }) as unknown as Pick<BoundaryCollection, "features">;
 
 const facet = (n?: number) => ({ inspected_within: n === undefined ? {} : { "6m": n } }) as unknown as Facets;
+
+const county = (tier_counts: Record<string, number>) =>
+  ({
+    name: "King County",
+    key: "king",
+    tier_counts,
+    routine_inspections_24m: 200,
+    common_violations: [],
+  }) as unknown as AreaEnvelope["data"];
 
 describe("loadDiscover", () => {
   it("brings the feeds, the chains and the cities together", async () => {
@@ -32,9 +41,20 @@ describe("loadDiscover", () => {
     const no = async () => {
       throw new Error("down");
     };
-    const bundle = await loadDiscover({ feeds: api.feeds, jurisdictions: no, chains: no, boundaries: no, facets: no });
+    const bundle = await loadDiscover({ feeds: api.feeds, jurisdictions: no, chains: no, boundaries: no, facets: no, area: no });
     expect(bundle.feeds.recent_closures.length).toBeGreaterThan(0);
-    expect(bundle).toMatchObject({ chains: null, cities: [], inspected: null });
+    expect(bundle).toMatchObject({ story: null, chains: null, cities: [], inspected: null });
+  });
+
+  it("tells the story of the county with the most places", async () => {
+    const asked: string[] = [];
+    const area = async (kind: string, key: string) => {
+      asked.push(`${kind}/${key}`);
+      return { data: county({ A: 80, B: 20 }) } as AreaEnvelope;
+    };
+    const { story } = await loadDiscover({ ...api, area });
+    expect(asked).toEqual(["county/king"]);
+    expect(story).toMatchObject({ county: "King County", key: "king", rated: 100 });
   });
 
   it("doesn't wait long for a slow part", async () => {
@@ -77,5 +97,28 @@ describe("inspectedLately", () => {
     expect(inspectedLately([facet(10), null])).toBeNull();
     expect(inspectedLately([facet(10), facet()])).toBeNull();
     expect(inspectedLately([])).toBeNull();
+  });
+});
+
+describe("outOf100", () => {
+  it("rounds to whole places that add up to 100", () => {
+    expect(outOf100([7837, 1793, 755, 162])).toEqual([74, 17, 7, 2]);
+    expect(outOf100([1, 1, 1])).toEqual([34, 33, 33]);
+  });
+
+  it("has nothing to share out when there are no places", () => {
+    expect(outOf100([0, 0])).toEqual([0, 0]);
+  });
+});
+
+describe("toStory", () => {
+  it("counts only places with a letter", () => {
+    const story = toStory(county({ A: 150, B: 30, C: 15, D: 5, NEW: 400 }));
+    expect(story?.rated).toBe(200);
+    expect(story?.letters.map((l) => l.of100)).toEqual([75, 15, 8, 2]);
+  });
+
+  it("stays quiet when too few places are rated", () => {
+    expect(toStory(county({ A: 99 }))).toBeNull();
   });
 });

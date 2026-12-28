@@ -10,7 +10,7 @@ export type SkeletonVariant = "place" | "list" | "narrow" | "text" | "discover";
 /** Which list page a map sits on. Chains get one on tablets too. */
 export type ListMapKind = "chain" | "area" | "feed";
 
-type ShapeProps = { shape: "line" | "title" | "sign" | "pill" | "row" | "block" | "shop" | "panel" | "band"; width?: string };
+type ShapeProps = { shape: "line" | "title" | "sign" | "pill" | "row" | "block" | "shop" | "panel" | "band" | "story"; width?: string };
 
 /** One gray shape. The width is a percentage so lines read as text of different lengths. */
 function Shape({ shape, width }: ShapeProps) {
@@ -98,7 +98,7 @@ function PlaceShapes() {
   );
 }
 
-/** Discover: its street of shops, the closures beside the map, then two feeds. */
+/** Discover: its street of shops, the story, the closures beside the map, then two feeds. */
 function DiscoverShapes() {
   return (
     <>
@@ -108,6 +108,7 @@ function DiscoverShapes() {
           <Shape key={i} shape="shop" />
         ))}
       </div>
+      <Shape shape="story" />
       <div className={discover.lead} data-map>
         <Shape shape="panel" />
         <div data-shape="map" className={discover.map} />

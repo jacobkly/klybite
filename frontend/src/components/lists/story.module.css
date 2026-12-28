@@ -1,0 +1,201 @@
+/* The big picture on Discover: 100 little signs, then bars. Words sit beside each picture. */
+
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.heading {
+  font-family: var(--font-head);
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.letters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.letters > li {
+  display: grid;
+  grid-template-columns: auto 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  line-height: 1.3;
+}
+
+.many {
+  font-family: var(--font-head);
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.real {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+/* Ten across, so a row is ten places */
+.signs {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(0.2rem, 1vw, 0.5rem);
+  align-self: start;
+  width: 100%;
+  max-width: 32rem;
+  container-type: inline-size;
+}
+
+.signs > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--badge-radius);
+  font-family: var(--font-head);
+  font-size: 5cqi;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.signA {
+  background: var(--tier-a);
+  color: var(--on-tier-a);
+}
+
+.signB {
+  background: var(--tier-b);
+  color: var(--on-tier-b);
+}
+
+.signC {
+  background: var(--tier-c);
+  color: var(--on-tier-c);
+}
+
+.signD {
+  background: var(--tier-d);
+  color: var(--on-tier-d);
+}
+
+/* ---- What inspectors mark most ---- */
+
+.finds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.find {
+  font-weight: var(--weight-label);
+  line-height: 1.35;
+}
+
+.track > span {
+  display: block;
+  height: 0.875rem;
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+
+.often {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+}
+
+.often > svg {
+  flex: none;
+}
+
+.severity {
+  color: var(--text);
+  font-weight: var(--weight-label);
+}
+
+.critical .track > span {
+  background: var(--critical);
+}
+
+.critical svg {
+  color: var(--critical);
+}
+
+.minor .track > span {
+  background: var(--minor);
+}
+
+.minor svg {
+  color: var(--minor);
+}
+
+@media (min-width: 48rem) {
+  .part {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-10);
+  }
+}
+
+@media (min-width: 64rem) {
+  .heading {
+    font-size: 1.75rem;
+  }
+
+  .many {
+    font-size: 2.25rem;
+  }
+
+  .letters > li {
+    grid-template-columns: auto 3.25rem minmax(0, 1fr);
+  }
+
+  /* The words on the left, the bars lined up on the right */
+  .bars > li {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-10);
+    row-gap: var(--space-1);
+    align-items: center;
+  }
+
+  .find {
+    grid-row: span 2;
+  }
+}

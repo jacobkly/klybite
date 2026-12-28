@@ -22,6 +22,48 @@ describe("DiscoverView", () => {
     expect(screen.getByText("What changed lately at places in the Seattle area.")).toBeInTheDocument();
   });
 
+  it("tells the county's numbers in words beside the pictures", () => {
+    const { container } = show({
+      ...bundle,
+      story: {
+        county: "King County",
+        key: "king",
+        rated: 1000,
+        letters: [
+          { tier: "A", places: 747, of100: 75 },
+          { tier: "B", places: 200, of100: 20 },
+          { tier: "C", places: 50, of100: 5 },
+          { tier: "D", places: 3, of100: 0 },
+        ],
+        routine: 31182,
+        finds: [
+          { code: "1", category: "cleaning", severity: "minor", text: "Wiping cloths", share_of_inspections: 0.09 },
+          { code: "2", category: "temperature", severity: "critical", text: "Cold holding", share_of_inspections: 0.06 },
+        ],
+      },
+    });
+    const story = screen.getByRole("region", { name: "The big picture" });
+    expect(container.querySelectorAll('[class*="signs"] > span')).toHaveLength(100);
+    const [letters, finds] = within(story).getAllByRole("list");
+    expect(within(letters!).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      "A75Few problems lately747 places",
+      "B20Some problems lately200 places",
+      "C5Many problems lately50 places",
+      "D<1Serious problems lately3 places",
+    ]);
+    expect(within(finds!).getByText("Cold holding")).toBeInTheDocument();
+    expect(finds).toHaveTextContent("Critical · 6 in every 100 inspections");
+    expect(within(story).getByRole("link", { name: "More about King County" })).toHaveAttribute(
+      "href",
+      "/areas/county/king",
+    );
+  });
+
+  it("leaves the story out when there are no numbers for it", () => {
+    show({ ...bundle, story: null });
+    expect(screen.queryByRole("region", { name: "The big picture" })).toBeNull();
+  });
+
   it("previews each feed and links to the whole list", () => {
     show();
     for (const [title, slug] of [

@@ -8,6 +8,7 @@ import { TierBar } from "../place/TierMix";
 import { MiniShop, Street } from "../shop/MiniShop";
 import { FEED_ORDER, FEED_TONES, FeedRows, ListFooter, ListHeader, Section } from "./ListParts";
 import { FeedMap } from "./ListMaps";
+import { DataStory } from "./DataStory";
 import styles from "./discover.module.css";
 import lists from "./lists.module.css";
 
@@ -15,11 +16,11 @@ import lists from "./lists.module.css";
 const CITIES_SHOWN = 8;
 
 /**
- * Discover (S9). A page to read: what changed lately, how the big chains do and how each city
- * does. The map is small and sits beside the closures. Searching happens on the map page.
+ * Discover (S9). A page to read: a short story told with the numbers, then what changed lately,
+ * how the big chains do and how each city does. The map is small and sits beside the closures. Searching happens on the map page.
  */
 export function DiscoverView({ bundle, now }: { bundle: DiscoverBundle; now?: Date }) {
-  const { feeds, chains, cities, inspected } = bundle;
+  const { feeds, story, chains, cities, inspected } = bundle;
   const { closures, improved, inspected: visits, cities: towns } = DISCOVER.street;
   const shown = FEED_ORDER.flatMap((slug) => preview(bundle, slug));
   const located = shown.some((p) => p.location);
@@ -54,6 +55,8 @@ export function DiscoverView({ bundle, now }: { bundle: DiscoverBundle; now?: Da
           <MiniShop href="#cities" name={towns.name} tone="NEW" count={cities.length} words={towns.count} />
         )}
       </Street>
+
+      {story && <DataStory story={story} />}
 
       <div className={styles.lead} data-map={located || undefined}>
         <FeedPreview slug="recent-closures" bundle={bundle} now={now} />

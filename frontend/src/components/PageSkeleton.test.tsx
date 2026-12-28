@@ -18,9 +18,10 @@ describe("PageSkeleton", () => {
     expect(el.querySelectorAll("[data-shape=block]")).toHaveLength(1);
   });
 
-  it("draws Discover: its street of shops, the closures and two feeds", () => {
+  it("draws Discover: its street of shops, the story, the closures and two feeds", () => {
     const el = shapes("discover");
     expect(el.querySelectorAll("[data-shape=shop]")).toHaveLength(4);
+    expect(el.querySelectorAll("[data-shape=story]")).toHaveLength(1);
     expect(el.querySelectorAll("[data-shape=panel]")).toHaveLength(1);
     expect(el.querySelectorAll("[data-shape=column]")).toHaveLength(2);
   });

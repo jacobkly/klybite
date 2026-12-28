@@ -326,6 +326,17 @@ export const DISCOVER = {
     inspected: { name: "Inspected", count: "places in the last 6 months", plain: "The newest inspections" },
     cities: { name: "Cities", count: "to look through", plain: "Look by city" },
   },
+  story: {
+    title: "The big picture",
+    signs: (county: string) => `If ${county} had 100 rated places`,
+    signsAbout: (rated: number) =>
+      `There are really ${rated.toLocaleString("en-US")}. Shrink them down to 100, and this is how many would have each letter.`,
+    finds: "What inspectors mark most",
+    findsAbout: (routine: number) =>
+      `The most common problems at ${routine.toLocaleString("en-US")} routine inspections in the last 2 years. Each one is the rule that wasn't met, in the health department's own words.`,
+    more: (county: string) => `More about ${county}`,
+    letters: "How the letters work",
+  },
   chains: "Big chains",
   chainsAbout: (county: string) =>
     `The names you see everywhere, and how their ${county} locations rate. Gray has no rating yet and isn't counted. Grouped by name, so they may not be one business.`,
@@ -333,6 +344,12 @@ export const DISCOVER = {
   citiesAbout: "How each city's places rate. Gray has no rating yet and isn't counted. Pick a city to see its map and top rated places.",
   moreCities: "More cities",
 } as const;
+
+/** "9 in every 100 inspections". A share that would round to none says so. */
+export function inEvery100(share: number): string {
+  const n = Math.round(share * 100);
+  return n < 1 ? "Fewer than 1 in every 100 inspections" : `${n} in every 100 inspections`;
+}
 
 /** "Under 1%" and "Over 99%" keep rounding from turning some into none or all. */
 export function chainShare(a: number, rated: number): string {
