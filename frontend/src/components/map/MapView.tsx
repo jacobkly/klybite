@@ -27,7 +27,7 @@ import { type Pin, decodePins } from "@/lib/pins";
 import { placeLinkId } from "@/lib/place-link";
 import { MAX_QUERY, cleanQuery } from "@/lib/search";
 import type { PlaceSummary } from "@/lib/types";
-import { DESKTOP, PHONE, WIDE, useMedia } from "@/lib/use-media";
+import { DESKTOP, PHONE, ROOMY, WIDE, useMedia } from "@/lib/use-media";
 import { detentTop, pinOffset } from "@/lib/sheet";
 import { DEFAULT_VIEW, LAYER, PLACE_ZOOM, inView } from "./layers";
 import {
@@ -48,7 +48,7 @@ import { SearchStart } from "../search/SearchStart";
 import { rememberSearch } from "../search/recent-searches";
 import { useHere } from "../search/useHere";
 import { LetterKeys } from "./LetterKeys";
-import { MapKey } from "./MapKey";
+import { MapKey, MapKeyCard } from "./MapKey";
 import { HoverCard, PinPreview, StackPanel } from "./MapPanels";
 import { MapSummary } from "./MapSummary";
 import { PlaceSheet } from "./PlaceSheet";
@@ -146,6 +146,9 @@ export function MapView({
   const phone = useMedia(PHONE);
   const desktop = useMedia(DESKTOP);
   const wide = useMedia(WIDE);
+  const roomy = useMedia(ROOMY);
+  /** Open or closed by hand. Until then it follows the room there is. */
+  const [keyOpen, setKeyOpen] = useState<boolean | null>(null);
   const { search, run, clear } = useMapSearch(initialSearch);
   const located = useHere();
   const online = useOnline();
@@ -767,6 +770,9 @@ export function MapView({
       )}
 
       {!desktop && onMap && !selected && !stack && <MapKey />}
+      {desktop && !covered && !stack && (!selected || splitOpen) && (
+        <MapKeyCard open={keyOpen ?? (roomy && !splitOpen)} onToggle={setKeyOpen} />
+      )}
 
       {hover && hover.key !== selected?.id && <HoverCard hover={hover} />}
       {selected &&

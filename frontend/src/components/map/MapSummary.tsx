@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { MAP, outOfInView, placesInView, shareWithA } from "@/lib/copy";
 import { MIX_KEYS, type Mix } from "@/lib/map-data";
-import { MapKey } from "./MapKey";
 import styles from "./MapSummary.module.css";
 import { mixTotal } from "./rings";
 
@@ -32,7 +31,6 @@ export function MapSummary({ shown, mix, children }: Props) {
       </div>
       {children}
       <p className={styles.hint}>{MAP.pickLetter}</p>
-      <MapKey inPanel />
     </section>
   );
 }

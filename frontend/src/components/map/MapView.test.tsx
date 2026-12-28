@@ -4,7 +4,7 @@ import searchSample from "@samples/search.json";
 import { ApiError } from "@/lib/api";
 import { NO_FILTERS } from "@/lib/filters";
 import type { PlaceSummary } from "@/lib/types";
-import { DESKTOP } from "@/lib/use-media";
+import { DESKTOP, ROOMY, WIDE } from "@/lib/use-media";
 import { MapView } from "./MapView";
 import type { MapSearch } from "./useMapSearch";
 
@@ -116,7 +116,7 @@ describe("MapView search", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
     expect(await screen.findByRole("navigation", { name: "Explore" })).toBeInTheDocument();
     expect(box()).toHaveFocus();
-    expect(window.location.search).toBe("");
+    await waitFor(() => expect(window.location.search).toBe(""));
   });
 
   it("filters the results and keeps the filters in the address", () => {
@@ -218,5 +218,28 @@ describe("MapView history", () => {
     expect(await screen.findByRole("navigation", { name: "Explore" })).toBeInTheDocument();
     expect(box()).toHaveValue("");
     expect(window.location.search).toBe("");
+  });
+});
+
+describe("MapView map key", () => {
+  const key = () => screen.getByRole("button", { name: "Map key" });
+
+  it("starts open on a desktop with room, and stays closed once closed", () => {
+    screenIs(DESKTOP, WIDE, ROOMY);
+    view("/map");
+    expect(key()).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(key());
+    expect(key()).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("starts closed on a smaller desktop", () => {
+    view("/map");
+    expect(key()).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("makes room for a place opened beside the map", () => {
+    screenIs(DESKTOP, WIDE, ROOMY);
+    viewPho({ initialId: results[0]!.id });
+    expect(key()).toHaveAttribute("aria-expanded", "false");
   });
 });

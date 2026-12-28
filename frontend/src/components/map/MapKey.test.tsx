@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MapKey } from "./MapKey";
+import { MapKey, MapKeyCard } from "./MapKey";
 
 describe("MapKey", () => {
   it("explains the letters, rings and closures when opened", async () => {
@@ -14,5 +14,25 @@ describe("MapKey", () => {
 
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+});
+
+describe("MapKeyCard", () => {
+  it("shows what's on the map while it's open", () => {
+    render(<MapKeyCard open onToggle={() => {}} />);
+    const card = screen.getByRole("region", { name: "Map key" });
+    for (const t of "ABCD") expect(within(card).getByRole("img", { name: `Klybite ${t}` })).toBeInTheDocument();
+    expect(card).toHaveTextContent("Several places close together");
+  });
+
+  it("asks to open and close from its top", async () => {
+    const onToggle = vi.fn();
+    const { rerender } = render(<MapKeyCard open onToggle={onToggle} />);
+    await userEvent.click(screen.getByRole("button", { name: "Map key", expanded: true }));
+    expect(onToggle).toHaveBeenLastCalledWith(false);
+    rerender(<MapKeyCard open={false} onToggle={onToggle} />);
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Map key", expanded: false }));
+    expect(onToggle).toHaveBeenLastCalledWith(true);
   });
 });

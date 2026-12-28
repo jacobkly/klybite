@@ -1,32 +1,53 @@
 "use client";
 
-import { useRef } from "react";
+import { useId } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { CLOSED_TAG, MAP, tierWords } from "@/lib/copy";
 import type { Tier } from "@/lib/types";
-import { CloseIcon, InfoIcon } from "../icons";
+import { ChevronIcon, CloseIcon, InfoIcon } from "../icons";
 import { TierBadge } from "../rating/TierBadge";
 import styles from "./MapSummary.module.css";
 import { ringArcs } from "./rings";
 
 const TIERS: Tier[] = ["A", "B", "C", "D", "NEW"];
 
-/** What everything on the map means. A round button over the map, or a line in the desktop panel. */
-export function MapKey({ inPanel = false }: { inPanel?: boolean }) {
-  const trigger = useRef<HTMLButtonElement>(null);
+/** What everything on the map means, on the map itself. A desktop has room to leave it open. */
+export function MapKeyCard({ open, onToggle }: { open: boolean; onToggle: (open: boolean) => void }) {
+  const list = useId();
+  return (
+    <section className={styles.keyPanel} aria-label={MAP.key} data-open={open || undefined}>
+      <button
+        type="button"
+        className={styles.keyHead}
+        aria-expanded={open}
+        aria-controls={open ? list : undefined}
+        onClick={() => onToggle(!open)}
+      >
+        {MAP.key}
+        <ChevronIcon size={18} />
+      </button>
+      {open && (
+        <div id={list} className={styles.keyBody}>
+          <KeyList />
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** The same on phones and tablets, behind a button that floats over the map. */
+export function MapKey() {
   return (
     <Popover.Root>
-      <Popover.Trigger ref={trigger} className={inPanel ? styles.keyLine : styles.keyButton}>
+      <Popover.Trigger className={styles.keyButton}>
         <InfoIcon size={18} />
         {MAP.key}
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner
-          // Beside the whole panel, not over it
-          anchor={inPanel ? () => trigger.current?.closest("section") ?? trigger.current : undefined}
-          side={inPanel ? "right" : "top"}
-          align={inPanel ? "end" : "start"}
-          sideOffset={inPanel ? 28 : 12}
+          side="top"
+          align="start"
+          sideOffset={12}
           collisionPadding={12}
           className={styles.keyLayer}
         >
@@ -35,32 +56,38 @@ export function MapKey({ inPanel = false }: { inPanel?: boolean }) {
             <Popover.Close className={styles.keyClose} aria-label={MAP.close}>
               <CloseIcon size={18} />
             </Popover.Close>
-            <ul className={styles.keyList}>
-              {TIERS.map((t) => (
-                <li key={t}>
-                  <span className={styles.keySign}>
-                    <TierBadge tier={t} size="row" />
-                  </span>
-                  {tierWords(t)}
-                </li>
-              ))}
-              <li>
-                <span className={styles.keySign}>
-                  <RingSign />
-                </span>
-                {MAP.keyRing}
-              </li>
-              <li>
-                <span className={styles.keySign}>
-                  <span className={styles.keyClosed}>{CLOSED_TAG}</span>
-                </span>
-                {MAP.keyClosed}
-              </li>
-            </ul>
+            <KeyList />
           </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>
+  );
+}
+
+function KeyList() {
+  return (
+    <ul className={styles.keyList}>
+      {TIERS.map((t) => (
+        <li key={t}>
+          <span className={styles.keySign}>
+            <TierBadge tier={t} size="row" />
+          </span>
+          {tierWords(t)}
+        </li>
+      ))}
+      <li>
+        <span className={styles.keySign}>
+          <RingSign />
+        </span>
+        {MAP.keyRing}
+      </li>
+      <li>
+        <span className={styles.keySign}>
+          <span className={styles.keyClosed}>{CLOSED_TAG}</span>
+        </span>
+        {MAP.keyClosed}
+      </li>
+    </ul>
   );
 }
 

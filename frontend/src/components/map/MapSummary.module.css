@@ -103,40 +103,85 @@
 
 /* ---- Map key ---- */
 
-.keyButton,
-.keyLine {
+.keyButton {
+  position: absolute;
+  z-index: var(--z-map-chrome);
+  bottom: calc(var(--nav-space) + var(--credit-room));
+  left: var(--bar-inset);
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   min-height: var(--tap);
+  padding: 0 var(--space-4) 0 var(--space-3);
   border: 0;
   border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
   color: var(--text);
   font: inherit;
   font-weight: var(--weight-label);
   cursor: pointer;
 }
 
-.keyButton {
+/* The desktop's, in the corner of the map next to the panel. Closed, only its black top is left. */
+.keyPanel {
   position: absolute;
   z-index: var(--z-map-chrome);
-  bottom: calc(var(--nav-space) + var(--credit-room));
-  left: var(--bar-inset);
-  padding: 0 var(--space-4) 0 var(--space-3);
+  bottom: var(--bar-inset);
+  left: calc(var(--side) + var(--bar-inset));
+  border-radius: var(--radius-lg);
   background: var(--surface-raised);
   box-shadow: var(--shadow-lg);
+  color: var(--text);
 }
 
-/* Bleeds left, so its icon lines up with the text above */
-.keyLine {
-  align-self: flex-start;
-  margin: calc(var(--space-2) * -1) 0 0 calc(var(--space-3) * -1);
-  padding: 0 var(--space-3);
-  background: transparent;
+.keyPanel[data-open] {
+  width: 19rem;
 }
 
-.keyLine:hover {
-  background: var(--surface-sunken);
+.keyHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.2rem var(--space-4) 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-head);
+  font-size: 1.125rem;
+  font-weight: var(--weight-head);
+  cursor: pointer;
+}
+
+.keyHead:focus-visible {
+  border-radius: var(--radius-lg);
+}
+
+.keyPanel[data-open] .keyHead {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.keyHead svg {
+  margin-top: -0.2rem;
+  transform: rotate(-90deg);
+}
+
+.keyPanel[data-open] .keyHead svg {
+  transform: rotate(90deg);
+}
+
+.keyBody {
+  padding: 0 var(--space-5) var(--space-3) var(--space-3);
+}
+
+/* Tighter than the phone's, since it stays over the map */
+.keyBody .keyList {
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .keyLayer {
