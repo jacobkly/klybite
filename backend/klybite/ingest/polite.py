@@ -1,5 +1,5 @@
 """A slow, polite HTTP client for public sources: one request at a time, a delay
-between requests, and retries with backoff on 429 and 5xx."""
+between requests, and retries with backoff on 429, 5xx and replies that aren't JSON."""
 
 from __future__ import annotations
 
@@ -48,8 +48,12 @@ class PoliteClient:
             else:
                 if r.status_code not in RETRY_STATUSES:
                     r.raise_for_status()
-                    return r.json()
-                if attempt == self.retries - 1:
+                    try:
+                        return r.json()
+                    except ValueError:  # an empty or HTML page sent as a 200
+                        if attempt == self.retries - 1:
+                            raise
+                elif attempt == self.retries - 1:
                     r.raise_for_status()
             self.sleep(2**attempt)
         raise AssertionError("unreachable")

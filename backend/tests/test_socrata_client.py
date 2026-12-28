@@ -98,3 +98,20 @@ def test_rate_limit_spaces_requests():
     c.count("a")
     c.count("a")
     assert len(slept) == 1 and 9 < slept[0] <= 10
+
+
+def test_a_reply_that_isnt_json_is_tried_again():
+    bodies = ["", "<html>Busy</html>", '[{"id": "1"}]']
+    http = httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(200, text=bodies.pop(0)))
+    )
+    c, slept = client(http)
+    assert c.get_json("https://example.org/x") == [{"id": "1"}]
+    assert slept == [1, 2]
+
+
+def test_a_source_that_never_sends_json_still_fails():
+    http = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text="")))
+    c, _ = client(http)
+    with pytest.raises(ValueError):
+        c.get_json("https://example.org/x")
