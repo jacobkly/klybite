@@ -223,7 +223,7 @@ function Letters({ counts }: { counts: HomeData["counts"] }) {
 function Sources({ counties }: { counties: Jurisdiction[] }) {
   const names = countyNames(counties);
   return (
-    <footer className={styles.foot}>
+    <section aria-label={ABOUT.sources.title} className={styles.foot}>
       <div>
         <p>
           {[coversLine(names), `${attributionLine(lastUpdated(counties), names)}.`].filter(Boolean).join(" ")}
@@ -245,6 +245,6 @@ function Sources({ counties }: { counties: Jurisdiction[] }) {
             </li>
           ))}
       </ul>
-    </footer>
+    </section>
   );
 }

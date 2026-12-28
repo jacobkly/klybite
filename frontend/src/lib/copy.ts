@@ -514,14 +514,15 @@ export function howCountyRates(county: string): string {
 
 export const REPORT = {
   title: "Report a problem",
-  lead: "Klybite can't take reports yet. Until it can, here's where to go.",
+  lead: "Where to go depends on what's wrong.",
   county: {
     body: "Inspection results come straight from the county's health department. Klybite shows them exactly as published and can't change them. If a result looks wrong, or you got sick or saw something unsafe here, tell the county.",
   },
   klybite: {
     title: "Something wrong on Klybite",
-    body: "Like a pin in the wrong spot, the wrong chain or a page that doesn't work. Tell us on GitHub. It needs a free GitHub account.",
+    body: "Like a pin in the wrong spot, the wrong chain or a page that doesn't work. Send an email, or open an issue if you use GitHub.",
     privacy: "Issues are public, so leave out anything private.",
+    email: "Send an email",
     link: "Open an issue on GitHub",
   },
 } as const;

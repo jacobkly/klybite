@@ -1,4 +1,5 @@
 import * as copy from "./copy";
+import * as legal from "./legal";
 
 const NOW = new Date("2026-11-25T12:00:00Z");
 const KING = "King County";
@@ -205,7 +206,7 @@ describe("copy", () => {
       if (typeof value === "string") outputs.push(value);
       else if (value && typeof value === "object") Object.values(value).forEach(visit);
     };
-    for (const value of Object.values(copy)) {
+    for (const value of [...Object.values(copy), ...Object.values(legal)]) {
       if (typeof value === "function") continue;
       visit(value);
     }

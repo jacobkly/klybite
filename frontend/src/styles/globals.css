@@ -18,6 +18,11 @@ html:has([data-map-page]) {
   scrollbar-gutter: auto;
 }
 
+/* Keeps the footer at the bottom of the window on a short page. 5.75rem is the footer on one line. */
+body:not(:has([data-map-page])) > main {
+  min-height: calc(100dvh - var(--header-height) - 5.75rem);
+}
+
 body {
   margin: 0;
   background: var(--bg);

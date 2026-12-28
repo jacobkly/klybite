@@ -13,7 +13,6 @@ describe("ReportView", () => {
     render(<ReportView place={await load("k7gvt5uz")} />);
     expect(screen.getByRole("heading", { level: 1, name: "Report a problem" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Tan Dinh Deli" })).toHaveAttribute("href", "/p/k7gvt5uz");
-    expect(screen.getByText(/can't take reports yet/)).toBeInTheDocument();
   });
 
   it("sends inspection problems to the county with the name it uses", async () => {
@@ -40,6 +39,14 @@ describe("ReportView", () => {
     render(<ReportView place={place} />);
     const county = screen.getByRole("region", { name: "Contact King County" });
     expect(within(county).queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("takes Klybite problems by email, with the place in the subject", async () => {
+    render(<ReportView place={await load("k7gvt5uz")} />);
+    const ours = screen.getByRole("region", { name: "Something wrong on Klybite" });
+    const url = new URL(within(ours).getByRole("link", { name: "Send an email" }).getAttribute("href")!);
+    expect(url.protocol + url.pathname).toBe("mailto:hello@klybite.com");
+    expect(url.searchParams.get("subject")).toBe("Problem on Tan Dinh Deli (k7gvt5uz)");
   });
 
   it("sends Klybite problems to a GitHub issue named after the place", async () => {

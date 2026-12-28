@@ -72,7 +72,7 @@ describe("home page", () => {
   });
 
   it("credits the county data", () => {
-    expect(screen.getByRole("contentinfo")).toHaveTextContent("King County");
+    expect(screen.getByRole("region", { name: "Where the data comes from" })).toHaveTextContent("King County");
   });
 
   it("marks home as the current page in the pill nav", () => {

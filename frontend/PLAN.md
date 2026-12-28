@@ -67,6 +67,7 @@ Each task is a vertical slice with tests and its own commit.
 | S9 Feeds | `/discover`, and one feed per page at `/discover/recently-inspected`, `/discover/recent-closures` and `/discover/biggest-improvements` | `/feeds`. Discover also uses `/areas/county/{key}` for its story, and `/chains`, `/boundaries` and `/facets` for its chains, cities and counts. Each can be missing on its own |
 | S10 About | `/about` | `/jurisdictions` |
 | S11 Report | `/p/{id}/report` | none yet, `POST /corrections` isn't built |
+| Contact, Privacy, Terms | `/contact`, `/privacy`, `/terms` | none, the words are in `src/lib/legal.ts` |
 | S12 Share | `/r/{id}`, plus its link preview picture at `/r/{id}/og.png` | `/places/{id}` |
 
 ### Filter params
