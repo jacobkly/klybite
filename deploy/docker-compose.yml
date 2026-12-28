@@ -1,0 +1,108 @@
+# Klybite on a server: the web app, the API and Postgres. The images come from GitHub, so the
+# server only needs this file and a .env next to it (see .env.example).
+#
+# A shared "edge" stack runs next to this one, with one Cloudflare Tunnel and one Watchtower for
+# every app on the server. The tunnel reaches these over the `edge` network as
+# http://klybite-web:3000 and http://klybite-api:8000. Full steps: documentation/self-hosting.md
+
+# At most 30 MB of logs for each service, oldest lines dropped first. The privacy page says how
+# logs work, so change both together.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-database-url: &database-url postgresql://klybite:${POSTGRES_PASSWORD:?set it in .env}@klybite-db:5432/klybite?sslmode=disable
+
+services:
+  klybite-web:
+    image: ghcr.io/jacobkly/klybite-web:latest
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    environment:
+      # Pages are built on the server, so they ask the API directly and skip the tunnel.
+      KLYBITE_API_URL: http://klybite-api:8000/v1
+      NODE_OPTIONS: --max-old-space-size=384
+    stop_grace_period: 20s
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    logging: *logging
+    networks: [edge]
+
+  klybite-api:
+    image: ghcr.io/jacobkly/klybite-api:latest
+    # No access log, so the server never writes down who asked for what.
+    command: ["./start.sh", "--no-access-log"]
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      DATABASE_URL: *database-url
+      # Applies new migrations before the API starts. Watchtower swaps the image without asking,
+      # so nobody is there to do it by hand.
+      KLYBITE_MIGRATE: "true"
+      KLYBITE_EXPORT_DIR: /data/export
+    volumes:
+      - export:/data/export:ro
+    stop_grace_period: 20s
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    logging: *logging
+    depends_on:
+      klybite-db:
+        condition: service_healthy
+    networks: [edge, private]
+
+  # Only the API and the ingest job can reach it. No ports, not on the edge network, and
+  # Watchtower leaves it alone.
+  klybite-db:
+    image: postgis/postgis:17-3.5
+    restart: unless-stopped
+    mem_limit: 1g
+    shm_size: 256m
+    environment:
+      POSTGRES_USER: klybite
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: klybite
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U klybite"]
+      interval: 5s
+      retries: 20
+    stop_grace_period: 30s
+    logging: *logging
+    networks: [private]
+
+  # One pass, then it exits. Cron runs it once a day:
+  #   docker compose run --rm -T klybite-ingest
+  # Only King County for now. Add a source's slug here once it's ready to go live.
+  klybite-ingest:
+    image: ghcr.io/jacobkly/klybite-api:latest
+    profiles: [ingest]
+    command: ["klybite-ingest", "run", "us-wa-king-socrata-r878", "us-wa-king-socrata-vbyt"]
+    mem_limit: 2g
+    environment:
+      DATABASE_URL: *database-url
+      SOCRATA_APP_TOKEN: ${SOCRATA_APP_TOKEN:-}
+      KLYBITE_EXPORT_DIR: /data/export
+    volumes:
+      - raw:/data/raw
+      - export:/data/export
+    logging: *logging
+    depends_on:
+      klybite-db:
+        condition: service_healthy
+    networks: [private]
+
+volumes:
+  pgdata:
+  # Pages as fetched and the bulk downloads. Both can be rebuilt, so there are no backups.
+  raw:
+  export:
+
+networks:
+  edge:
+    external: true
+  private:

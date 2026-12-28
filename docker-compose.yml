@@ -1,5 +1,5 @@
 # Local dev: Postgres with PostGIS plus the API.
-# Production runs this same stack on the home server. Postgres is never exposed publicly.
+# A server uses deploy/docker-compose.yml instead, with images built by GitHub Actions.
 services:
   db:
     image: postgis/postgis:17-3.5
@@ -20,7 +20,9 @@ services:
       retries: 10
 
   api:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     restart: unless-stopped
     env_file:
       - path: .env
@@ -40,7 +42,9 @@ services:
   # One ingest pass, then exit. Run with: docker compose run --rm ingest
   # Scheduled daily on the home server (cron or a systemd timer).
   ingest:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     profiles: [ingest]
     command: ["klybite-ingest", "run", "--all"]
     env_file:

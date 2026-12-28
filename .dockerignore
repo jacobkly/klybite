@@ -1,0 +1,20 @@
+# Both images build from the repo root. Nothing private or local goes in.
+.git
+.github
+.claude
+.worktrees
+docs
+CLAUDE.local.md
+**/.env
+**/.env.*
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.tsbuildinfo
+data
+design
+spikes
+backend/tests
