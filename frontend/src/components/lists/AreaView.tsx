@@ -35,6 +35,7 @@ export function AreaView({ bundle, now }: { bundle: AreaBundle; now?: Date }) {
         <ListHeader
           eyebrow={kind ?? ""}
           title={title}
+          look="band"
           lead={areaLead(area.places, area.rated)}
         />
 

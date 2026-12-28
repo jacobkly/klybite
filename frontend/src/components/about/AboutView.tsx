@@ -7,6 +7,7 @@ import { ExternalIcon } from "../icons";
 import { ListHeader, Section } from "../lists/ListParts";
 import lists from "../lists/lists.module.css";
 import { TierBadge } from "../rating/TierBadge";
+import { ShopBand } from "../shop/ShopBand";
 import styles from "./about.module.css";
 import { ForgetMapsApp } from "./ForgetMapsApp";
 import { ForgetSearches } from "./ForgetSearches";
@@ -14,7 +15,7 @@ import { ForgetSearches } from "./ForgetSearches";
 const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /**
- * About (S10). What the letters mean, how they're worked out and what they can't say, then each
+ * About (S10). What the letters mean, hung in a shop window, how they're worked out and what they can't say, then each
  * county's own rating, how strict each county is and where the data comes from. The method part is static, so it still shows when the API is down.
  */
 export function AboutView({ bundle }: { bundle: AboutBundle }) {
@@ -25,7 +26,12 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
     <article className={`${lists.page} ${styles.page}`}>
       <ListHeader title={ABOUT.title} lead={covers ? `${ABOUT.lead} ${covers}` : ABOUT.lead} note={ABOUT.notOfficial} />
 
-      <Section title={ABOUT.letters.title}>
+      <section aria-labelledby="letters" className={styles.shop}>
+        <ShopBand tone="blue">
+          <h2 id="letters" className={styles.shopName}>
+            {ABOUT.letters.title}
+          </h2>
+        </ShopBand>
         <table className={styles.letters} aria-label={ABOUT.letters.tableLabel}>
           <thead className="visually-hidden">
             <tr>
@@ -48,7 +54,7 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
             ))}
           </tbody>
         </table>
-      </Section>
+      </section>
 
       <Section title={ABOUT.how.title}>
         <p className={styles.lead}>{ABOUT.how.lead}</p>

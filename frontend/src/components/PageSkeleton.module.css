@@ -78,6 +78,18 @@
   border-radius: var(--radius-xl);
 }
 
+/* The band over a list page, with its awning */
+.band {
+  height: 10rem;
+  border-radius: var(--radius-panel);
+}
+
+@media (min-width: 64rem) {
+  .band {
+    height: 12.5rem;
+  }
+}
+
 /* Discover's street and its panel of closures */
 .shop {
   height: 15rem;

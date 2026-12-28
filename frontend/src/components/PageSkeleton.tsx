@@ -10,7 +10,7 @@ export type SkeletonVariant = "place" | "list" | "narrow" | "text" | "discover";
 /** Which list page a map sits on. Chains get one on tablets too. */
 export type ListMapKind = "chain" | "area" | "feed";
 
-type ShapeProps = { shape: "line" | "title" | "sign" | "pill" | "row" | "block" | "shop" | "panel"; width?: string };
+type ShapeProps = { shape: "line" | "title" | "sign" | "pill" | "row" | "block" | "shop" | "panel" | "band"; width?: string };
 
 /** One gray shape. The width is a percentage so lines read as text of different lengths. */
 function Shape({ shape, width }: ShapeProps) {
@@ -27,11 +27,12 @@ function Rows({ count = 6 }: { count?: number }) {
   );
 }
 
-function Header() {
+/** A page's title and what's around it. List pages have theirs on a shop's black band. */
+function Header({ title = "title" }: { title?: "title" | "band" }) {
   return (
     <div className={lists.header}>
       <Shape shape="line" width="30%" />
-      <Shape shape="title" width="60%" />
+      <Shape shape={title} width={title === "title" ? "60%" : undefined} />
       <Shape shape="line" width="80%" />
     </div>
   );
@@ -144,7 +145,7 @@ export function PageSkeleton({ variant, map }: { variant: SkeletonVariant; map?:
           <DiscoverShapes />
         ) : (
           <div className={`${lists.layout} ${single ? lists.single : ""}`}>
-            <Header />
+            <Header title={variant === "text" ? "title" : "band"} />
             <Body variant={variant} map={map} />
             {map && <div data-shape="map" className={lists.map} />}
           </div>

@@ -8,7 +8,10 @@ import type { FeedItem } from "@/lib/lists";
 import { ratingFromSummary } from "@/lib/place";
 import type { Tier } from "@/lib/types";
 import { useMedia } from "@/lib/use-media";
+import { LogoMark } from "../icons";
 import { Sign } from "../rating/Sign";
+import { Awning } from "../shop/Awning";
+import type { ShopTone } from "../shop/tones";
 import styles from "./ShopWindow.module.css";
 
 const FLIP_EVERY = 4500;
@@ -40,6 +43,7 @@ export function ShopWindow({ places, now }: { places: FeedItem[]; now: number })
   const count = places.length;
   const at = showing(sign);
   const place = places[at];
+  const tone = (place?.klybite.tier ?? "NEW") as ShopTone;
   const playing = count > 1 && !paused && !held && !still;
 
   useEffect(() => {
@@ -54,7 +58,7 @@ export function ShopWindow({ places, now }: { places: FeedItem[]; now: number })
   const hold = { onPointerEnter: () => setHeld(true), onPointerLeave: () => setHeld(false) };
 
   return (
-    <figure className={styles.shop} data-tone={place?.klybite.tier ?? "NEW"}>
+    <figure className={styles.shop} data-tone={tone}>
       <div className={styles.front} {...hold}>
         <p className={styles.fascia}>
           <span>{place ? displayName(place) : "Klybite"}</span>
@@ -66,14 +70,13 @@ export function ShopWindow({ places, now }: { places: FeedItem[]; now: number })
         <div className={styles.door} aria-hidden="true">
           <div className={styles.pane}>
             <Light />
+            <LogoMark width={56} height={56} className={styles.mark} />
           </div>
           <span className={styles.handle} />
         </div>
-        <div className={styles.awning} aria-hidden="true">
-          {TONES.map((t) => (
-            <span key={t} data-tone={t} />
-          ))}
-        </div>
+        <Awning tone={tone} tones={TONES} className={styles.awning} />
+        <Pot />
+        <Pot />
         <div className={styles.hang}>
           {place ? (
             <div className={styles.flip} style={{ transform: `rotateY(${sign.turn * 180}deg)` }}>
@@ -95,6 +98,7 @@ export function ShopWindow({ places, now }: { places: FeedItem[]; now: number })
           )}
         </div>
       </div>
+      <div className={styles.pavement} aria-hidden="true" />
 
       {count > 1 && (
         <div className={styles.controls}>
@@ -146,6 +150,16 @@ export function ShopWindow({ places, now }: { places: FeedItem[]; now: number })
 /** A layer for each rating's color. The one in use fades in. */
 function Light() {
   return TONES.map((t) => <span key={t} className={styles.tone} data-tone={t} />);
+}
+
+/** A round bush in a box. */
+function Pot() {
+  return (
+    <svg className={styles.pot} viewBox="0 0 80 96" aria-hidden="true">
+      <path className={styles.leaves} d="M18 62a15 15 0 0 1-7-27A17 17 0 0 1 25 12a18 18 0 0 1 31 0A17 17 0 0 1 69 35a15 15 0 0 1-7 27Z" />
+      <path className={styles.box} d="M12 58h56l-5 34q-.6 4-5 4H22q-4.4 0-5-4Z" />
+    </svg>
+  );
 }
 
 /** Two tables with something hot on them, under their lamps. */

@@ -5,6 +5,8 @@ import { PAGER, attributionLine } from "@/lib/copy";
 import { feedNote, type FeedItem, type FeedSlug } from "@/lib/lists";
 import type { PlaceSummary, Tier } from "@/lib/types";
 import { InfoIcon } from "../icons";
+import { ShopBand } from "../shop/ShopBand";
+import type { ShopTone } from "../shop/tones";
 import { PlaceRow, type RowPlace } from "../place/PlaceRow";
 import { TierBadge } from "../rating/TierBadge";
 import styles from "./lists.module.css";
@@ -12,12 +14,21 @@ import styles from "./lists.module.css";
 /** Closures lead Discover, since they matter most to someone picking a place tonight. */
 export const FEED_ORDER: FeedSlug[] = ["recent-closures", "biggest-improvements", "recently-inspected"];
 
+/** Each feed's awning, the same as its shop on Discover. */
+export const FEED_TONES: Record<FeedSlug, ShopTone> = {
+  "recent-closures": "ink",
+  "biggest-improvements": "A",
+  "recently-inspected": "blue",
+};
+
 export function ListHeader({
   eyebrow,
   eyebrowHref,
   title,
   lead,
   note,
+  look = "plain",
+  awning,
 }: {
   eyebrow?: string;
   /** Makes the eyebrow a link up a level, like a feed back to Discover. */
@@ -25,13 +36,18 @@ export function ListHeader({
   title: string;
   lead?: ReactNode;
   note?: string | null;
+  /** "band" puts the title on a black band, like the name over a shop or on a street sign. */
+  look?: "plain" | "band";
+  /** The awning under the band. */
+  awning?: ShopTone;
 }) {
+  const heading = <h1 className={styles.title}>{title}</h1>;
   return (
     <header className={styles.header}>
       {eyebrow && (
         <p className={styles.eyebrow}>{eyebrowHref ? <Link href={eyebrowHref}>{eyebrow}</Link> : eyebrow}</p>
       )}
-      <h1 className={styles.title}>{title}</h1>
+      {look === "band" ? <ShopBand tone={awning}>{heading}</ShopBand> : heading}
       {lead && <p className={styles.lead}>{lead}</p>}
       {note && (
         <p className={styles.note}>
@@ -62,7 +78,7 @@ export function Section({
       <h2 id={id} className={styles.sectionTitle}>
         {title}
       </h2>
-      {children}
+      <div className={styles.sectionBody}>{children}</div>
     </section>
   );
 }

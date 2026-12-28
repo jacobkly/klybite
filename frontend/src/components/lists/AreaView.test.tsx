@@ -26,6 +26,11 @@ describe("AreaView", () => {
     expect(screen.getByText("4,938 places. 4,273 rated.")).toBeInTheDocument();
   });
 
+  it("puts the name on a plain street sign, without an awning", () => {
+    const { container } = show(seattle);
+    expect(container.querySelector("header [data-on]")).toBeNull();
+  });
+
   it("calls a ZIP a ZIP", () => {
     show(zip);
     expect(screen.getByRole("heading", { level: 1, name: "ZIP 98101" })).toBeInTheDocument();

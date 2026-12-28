@@ -25,6 +25,18 @@ describe("FeedView", () => {
     expect(screen.getByText("6 closures in the last 30 days.")).toBeInTheDocument();
   });
 
+  it("hangs each feed's own awning under its name", () => {
+    for (const [slug, tone] of [
+      ["recent-closures", "ink"],
+      ["biggest-improvements", "A"],
+      ["recently-inspected", "blue"],
+    ] as const) {
+      const { container, unmount } = show(slug);
+      expect(container.querySelector("header [data-on]")).toHaveAttribute("data-tone", tone);
+      unmount();
+    }
+  });
+
   it("lists every place with its closure date", () => {
     show("recent-closures");
     const rows = screen.getAllByRole("listitem");

@@ -13,11 +13,24 @@
   height: 32rem;
   padding: 0 var(--side);
   overflow: hidden;
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   background: var(--surface-sunken);
 }
 
+/* The pavement the shop stands on, like the small ones on Discover */
+.shop {
+  position: relative;
+}
+
+.pavement {
+  height: 0.75rem;
+  margin: 0 -0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--hairline-strong);
+}
+
 .fascia {
+  position: relative;
   display: grid;
   place-items: center;
   margin: 0 calc(var(--side) * -1);
@@ -30,6 +43,16 @@
   line-height: 1.05;
   text-align: center;
   text-wrap: balance;
+}
+
+/* A painted line around the name, the way a sign painter finishes a board */
+.fascia::after {
+  position: absolute;
+  inset: 0.625rem;
+  border: 2px solid color-mix(in srgb, var(--on-primary) 34%, var(--primary));
+  border-bottom: 0;
+  border-radius: 1.625rem 1.625rem 0 0;
+  content: "";
 }
 
 .glass {
@@ -46,8 +69,7 @@
 }
 
 /* Every rating's color is there from the start, so a change is only a fade */
-.tone,
-.awning > span {
+.tone {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -70,22 +92,6 @@
   background: var(--tier-new-soft);
 }
 
-.awning > span[data-tone="A"] {
-  background: var(--tier-a);
-}
-
-.awning > span[data-tone="B"] {
-  background: var(--tier-b);
-}
-
-.awning > span[data-tone="C"] {
-  background: var(--tier-c);
-}
-
-.awning > span[data-tone="NEW"] {
-  background: var(--tier-new);
-}
-
 .shop[data-tone="A"] span[data-tone="A"],
 .shop[data-tone="B"] span[data-tone="B"],
 .shop[data-tone="C"] span[data-tone="C"],
@@ -93,29 +99,10 @@
   opacity: 1;
 }
 
-.awning {
+.front .awning {
   position: absolute;
   z-index: 2;
   inset: var(--fascia) 0 auto;
-  height: var(--awning);
-}
-
-/* Two masks of the same scallop, one stripe each, so a whole number of stripes always fits the shop */
-.awning::before,
-.awning > span {
-  position: absolute;
-  inset: 0;
-  mask: var(--stripe) 0 0 / 5.5rem var(--awning) round no-repeat;
-}
-
-.awning::before {
-  --stripe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 78' preserveAspectRatio='none'%3E%3Cpath d='M43.5 0H88V54A22 22 0 0 1 44 54Z'/%3E%3C/svg%3E");
-  background: var(--surface);
-  content: "";
-}
-
-.awning > span {
-  --stripe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 78' preserveAspectRatio='none'%3E%3Cpath d='M0 0H44V54A22 22 0 0 1 0 54Z'/%3E%3C/svg%3E");
 }
 
 .inside {
@@ -150,6 +137,29 @@
 .shine {
   fill: var(--surface);
   opacity: 0.26;
+}
+
+/* A bush in a pot at each end of the window */
+.pot {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0.25rem;
+  width: 3.5rem;
+  height: auto;
+}
+
+.pot + .pot {
+  right: 0.25rem;
+  left: auto;
+}
+
+.leaves {
+  fill: var(--primary);
+}
+
+.box {
+  fill: var(--hairline-strong);
 }
 
 /* The sign hangs from under the awning */
@@ -334,6 +344,24 @@
     inset: 0 0.75rem 5.75rem;
     overflow: hidden;
     border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  }
+
+  /* The mark on the door's glass */
+  .mark {
+    position: absolute;
+    inset: 38% 0 auto;
+    margin: 0 auto;
+    color: var(--primary);
+  }
+
+  .pot {
+    left: 0.5rem;
+    width: 5rem;
+  }
+
+  /* Between the window and the door */
+  .pot + .pot {
+    right: calc(27% - 0.75rem);
   }
 
   .handle {

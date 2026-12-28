@@ -119,6 +119,11 @@
   gap: var(--space-4);
 }
 
+/* Only there so a page can put it beside the title, like About does */
+.sectionBody {
+  display: contents;
+}
+
 .sectionTitle {
   font-size: var(--text-section);
   letter-spacing: -0.02em;

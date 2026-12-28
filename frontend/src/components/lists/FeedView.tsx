@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FEEDS } from "@/lib/copy";
 import { feedCount, feedItems, type FeedSlug, type FeedsBundle } from "@/lib/lists";
-import { FEED_ORDER, FeedRows, ListFooter, ListHeader } from "./ListParts";
+import { FEED_ORDER, FEED_TONES, FeedRows, ListFooter, ListHeader } from "./ListParts";
 import { FeedMap } from "./ListMaps";
 import styles from "./lists.module.css";
 
@@ -14,7 +14,14 @@ export function FeedView({ bundle, slug, now }: { bundle: FeedsBundle; slug: Fee
   return (
     <article className={styles.page} data-map={located ? "feed" : undefined}>
       <div className={`${styles.layout} ${styles.single}`}>
-        <ListHeader eyebrow={FEEDS.title} eyebrowHref="/discover" title={FEEDS[slug].title} lead={FEEDS[slug].about} />
+        <ListHeader
+          eyebrow={FEEDS.title}
+          eyebrowHref="/discover"
+          title={FEEDS[slug].title}
+          lead={FEEDS[slug].about}
+          look="band"
+          awning={FEED_TONES[slug]}
+        />
 
         <div className={styles.main}>
           <nav aria-label={FEEDS.navLabel} className={styles.tabs}>

@@ -4,6 +4,7 @@ import { redPoints } from "@/lib/format";
 import { CHAIN_PAGE_SIZE, CHAIN_SORTS, chainHref, pageRange, type ChainBundle, type ChainQuery } from "@/lib/lists";
 import type { Tier } from "@/lib/types";
 import { TierMix } from "../place/TierMix";
+import { commonTone } from "../shop/tones";
 import { Facts, ListFooter, ListHeader, Pager, Rows, Section } from "./ListParts";
 import { ChainMap } from "./ListMaps";
 import styles from "./lists.module.css";
@@ -26,6 +27,8 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
         <ListHeader
           eyebrow={CHAIN.eyebrow}
           title={chain.name}
+          look="band"
+          awning={commonTone(chain.tier_counts)}
           lead={chainLead(chain.locations, chain.rated_locations, county)}
           note={chain.match === "name" ? CHAIN.byName : null}
         />

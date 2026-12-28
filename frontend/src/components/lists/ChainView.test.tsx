@@ -25,6 +25,16 @@ describe("ChainView", () => {
     expect(screen.queryByText(/Grouped by name/)).not.toBeInTheDocument();
   });
 
+  it("takes the awning's color from the letter most locations have", () => {
+    const { container, unmount } = show(safeway);
+    expect(container.querySelector("header [data-on]")).toHaveAttribute("data-tone", "A");
+    unmount();
+
+    const mostlyC = { ...safeway.chain, tier_counts: { ...safeway.chain.tier_counts, A: 1, B: 2, C: 9 } };
+    const { container: other } = show({ ...safeway, chain: mostlyC });
+    expect(other.querySelector("header [data-on]")).toHaveAttribute("data-tone", "C");
+  });
+
   it("says when a chain is only grouped by name", () => {
     show({ ...safeway, chain: { ...safeway.chain, match: "name" } });
     expect(screen.getByText(/Grouped by name/)).toBeInTheDocument();

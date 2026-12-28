@@ -25,6 +25,12 @@ describe("PageSkeleton", () => {
     expect(el.querySelectorAll("[data-shape=column]")).toHaveLength(2);
   });
 
+  it("holds the band over a list page, and a plain title on a text page", () => {
+    expect(shapes("list").querySelector("[data-shape=band]")).not.toBeNull();
+    expect(shapes("narrow").querySelector("[data-shape=band]")).not.toBeNull();
+    expect(shapes("text").querySelector("[data-shape=band]")).toBeNull();
+  });
+
   it("holds the map's spot on pages that have one", () => {
     const { container } = render(<PageSkeleton variant="list" map="chain" />);
     expect(container.querySelector("[data-map=chain] [data-shape=map]")).not.toBeNull();

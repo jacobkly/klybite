@@ -223,3 +223,49 @@
     content: "";
   }
 }
+
+/* ---- The top of a shop, for a page's title ---- */
+
+/* In front of the window below it, and of the cords its signs hang on */
+.top {
+  position: relative;
+  z-index: 1;
+}
+
+.top .awning {
+  --awning: 3rem;
+}
+
+.name {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  padding: 1.375rem var(--space-6) 1rem;
+  border-radius: var(--radius-panel);
+  background: var(--primary);
+  color: var(--on-primary);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.top[data-awning] .name {
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+}
+
+/* The wall behind the awning, so its white stripes show on a white page */
+.top[data-awning] {
+  padding-bottom: var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--surface-sunken);
+}
+
+@media (min-width: 64rem) {
+  .top .awning {
+    --awning: 3.75rem;
+  }
+
+  .name {
+    min-height: 7.5rem;
+  }
+}

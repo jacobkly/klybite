@@ -6,7 +6,7 @@ import type { ChainSummary } from "@/lib/types";
 import { ChevronIcon } from "../icons";
 import { TierBar } from "../place/TierMix";
 import { MiniShop, Street } from "../shop/MiniShop";
-import { FEED_ORDER, FeedRows, ListFooter, ListHeader, Section } from "./ListParts";
+import { FEED_ORDER, FEED_TONES, FeedRows, ListFooter, ListHeader, Section } from "./ListParts";
 import { FeedMap } from "./ListMaps";
 import styles from "./discover.module.css";
 import lists from "./lists.module.css";
@@ -32,21 +32,21 @@ export function DiscoverView({ bundle, now }: { bundle: DiscoverBundle; now?: Da
         <MiniShop
           href="/discover/recent-closures"
           name={closures.name}
-          tone="ink"
+          tone={FEED_TONES["recent-closures"]}
           count={feeds.counts.closures_30d}
           words={feeds.counts.closures_30d === null ? closures.plain : closures.count}
         />
         <MiniShop
           href="/discover/biggest-improvements"
           name={improved.name}
-          tone="A"
+          tone={FEED_TONES["biggest-improvements"]}
           count={feeds.counts.improved_to_a_or_b_12m}
           words={improved.count}
         />
         <MiniShop
           href="/discover/recently-inspected"
           name={visits.name}
-          tone="blue"
+          tone={FEED_TONES["recently-inspected"]}
           count={inspected}
           words={inspected === null ? visits.plain : visits.count}
         />
