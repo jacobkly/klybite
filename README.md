@@ -4,7 +4,7 @@ Restaurant health inspections on a map, easy to read and free for everyone.
 
 Health departments already publish every inspection. It's just hard to find, hard to read, and every county grades differently. Klybite collects those public records, cleans them up, and shows them in one simple app.
 
-> Early days. We're starting with King County and Snohomish County in Washington.
+> Early days. We're starting with King County, Washington. Snohomish County is built but not live yet.
 
 ## What you'll see
 
@@ -59,7 +59,7 @@ Database tests run when `DATABASE_URL` points at a migrated database and skip ot
 
 ## Data
 
-Inspection data comes from public health departments and keeps their attribution. King County data is from [data.kingcounty.gov](https://data.kingcounty.gov) and is in the public domain. Snohomish County data is from the [health department's inspection site](https://snohomishonline.envisionconnect.com/#/pa1/search), which states no license, so we show it but don't offer it as a bulk download.
+Inspection data comes from public health departments and keeps their attribution. King County data is from [data.kingcounty.gov](https://data.kingcounty.gov) and is in the public domain. Snohomish County data is from the [health department's inspection site](https://snohomishonline.envisionconnect.com/#/pa1/search), which states no license, so there's no bulk download of it.
 
 The ratings and everything else Klybite works out are free to reuse under CC BY 4.0, with a link back. The [data sources](documentation/data-sources.md) page lists every source and its terms.
 
