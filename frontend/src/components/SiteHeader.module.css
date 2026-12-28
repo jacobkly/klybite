@@ -16,13 +16,6 @@
   min-height: var(--header-height);
 }
 
-/* The home page and pages with a map beside the list are wider on ultrawide screens. The bar lines up with them. */
-@media (min-width: 96rem) {
-  body:has(main[data-wide], main [data-map]) .inner {
-    max-width: var(--page-width-map);
-  }
-}
-
 /* The map fills the window, so its bar does too. The name lines up with search. */
 .bar[data-map] .inner {
   max-width: none;

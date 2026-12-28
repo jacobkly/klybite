@@ -97,11 +97,6 @@
   }
 }
 
-/* A single list, like one feed. Rows stay readable on wide screens. */
-.narrow {
-  max-width: 48rem;
-}
-
 /* Discover and the feeds have a list and no summary */
 .single {
   grid-template-columns: minmax(0, 1fr);
@@ -281,10 +276,6 @@
 }
 
 @media (min-width: 64rem) {
-  .page[data-map] {
-    max-width: var(--page-width);
-  }
-
   .page[data-map] .layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     grid-template-areas:
@@ -324,12 +315,6 @@
     height: calc(100dvh - var(--header-height) - var(--space-4) * 2);
     min-height: 20rem;
     border-radius: var(--radius-xl);
-  }
-}
-
-@media (min-width: 96rem) {
-  .page[data-map] {
-    max-width: var(--page-width-map);
   }
 }
 

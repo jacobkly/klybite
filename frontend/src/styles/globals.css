@@ -9,6 +9,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Pages with and without a scrollbar line up */
+  scrollbar-gutter: stable;
+}
+
+/* The live map fills the window and never scrolls */
+html:has([data-map-page]) {
+  scrollbar-gutter: auto;
 }
 
 body {

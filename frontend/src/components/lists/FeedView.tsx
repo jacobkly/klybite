@@ -12,7 +12,7 @@ export function FeedView({ bundle, slug, now }: { bundle: FeedsBundle; slug: Fee
   const located = items.some((p) => p.location);
 
   return (
-    <article className={`${styles.page} ${styles.narrow}`} data-map={located ? "feed" : undefined}>
+    <article className={styles.page} data-map={located ? "feed" : undefined}>
       <div className={`${styles.layout} ${styles.single}`}>
         <ListHeader eyebrow={FEEDS.title} eyebrowHref="/discover" title={FEEDS[slug].title} lead={FEEDS[slug].about} />
 

@@ -32,7 +32,7 @@ export default async function HomePage() {
   return (
     <>
       <SiteHeader current="home" />
-      <main id="main" data-wide className={styles.home}>
+      <main id="main" className={styles.home}>
         <section className={styles.hero}>
           <div>
             <h1 className={styles.title}>{HOME.title}</h1>

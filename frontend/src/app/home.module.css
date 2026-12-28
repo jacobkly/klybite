@@ -414,11 +414,3 @@
     height: 38rem;
   }
 }
-
-/* Ultrawide. The header lines up through [data-wide]. */
-@media (min-width: 96rem) {
-  .home,
-  .foot {
-    max-width: var(--page-width-map);
-  }
-}

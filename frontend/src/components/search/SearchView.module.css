@@ -472,8 +472,3 @@
   }
 }
 
-@media (min-width: 96rem) {
-  .page {
-    max-width: var(--page-width-map);
-  }
-}

@@ -118,7 +118,7 @@ export function PageSkeleton({ variant, map }: { variant: SkeletonVariant; map?:
       ? place.page
       : variant === "search"
         ? search.page
-        : `${lists.page} ${variant === "narrow" ? lists.narrow : ""}`;
+        : lists.page;
   const single = variant === "feeds" || variant === "narrow" || variant === "text";
 
   return (
