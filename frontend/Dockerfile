@@ -17,7 +17,7 @@ WORKDIR /repo/frontend
 # These end up in the browser code, so they're fixed at build time and a missing one stops the build.
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_KLYBITE_API_URL
-ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1 KLYBITE_STANDALONE=true
 RUN : "${NEXT_PUBLIC_SITE_URL:?build arg is required}" \
     && : "${NEXT_PUBLIC_KLYBITE_API_URL:?build arg is required}" \
     && npm run build

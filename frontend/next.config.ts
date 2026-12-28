@@ -9,8 +9,9 @@ const repoRoot = path.join(__dirname, "..");
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // A small server folder with only the packages it needs, for frontend/Dockerfile.
-  output: "standalone",
+  // A small server folder with only the packages it needs. Only frontend/Dockerfile asks for it,
+  // since `npm start` runs the normal build.
+  output: process.env.KLYBITE_STANDALONE === "true" ? "standalone" : undefined,
   async headers() {
     const headers = securityHeaders({
       apiUrl: process.env.NEXT_PUBLIC_KLYBITE_API_URL ?? DEFAULT_API,
