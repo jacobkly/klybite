@@ -309,16 +309,18 @@ async def capture(
 ) -> dict:
     """Fetch every sample through the app on this connection and write the files.
     Changes nothing in the database."""
-    from klybite.api import cache
+    from klybite.api import auth, cache
     from klybite.api.db import get_conn
     from klybite.api.main import app
 
     async def same_conn():
         yield conn
 
-    before = app.dependency_overrides.get(get_conn)
+    before = dict(app.dependency_overrides)
     ttl = cache.TTL
     app.dependency_overrides[get_conn] = same_conn
+    # One sample is the signed-out error, which a server without accounts doesn't give
+    app.dependency_overrides[auth.accounts_on] = lambda: None
     cache.TTL = 0
     tx = conn.transaction()
     await tx.start()
@@ -330,10 +332,8 @@ async def capture(
     finally:
         await tx.rollback()
         cache.TTL = ttl
-        if before is None:
-            app.dependency_overrides.pop(get_conn, None)
-        else:
-            app.dependency_overrides[get_conn] = before
+        app.dependency_overrides.clear()
+        app.dependency_overrides.update(before)
     stamp = datetime.now(UTC).strftime("%Y-%m-%dT00:00:00Z")
     for res in results:
         res["body"] = _freeze(res["body"], stamp)

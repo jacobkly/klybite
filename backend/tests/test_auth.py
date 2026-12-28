@@ -264,3 +264,19 @@ def test_mailer_falls_back_to_the_log_without_a_key(monkeypatch):
     monkeypatch.setenv("RESEND_API_KEY", "re_test")
     monkeypatch.setenv("KLYBITE_MAIL_FROM", "Klybite <hello@example.com>")
     assert isinstance(mail.from_env(), mail.ResendMailer)
+
+
+@pytest.mark.parametrize("setting", [None, "", "false"])
+async def test_accounts_are_off_unless_asked_for(monkeypatch, setting):
+    """No database here on purpose: nothing may run before the switch."""
+    from klybite.api.main import app
+
+    if setting is None:
+        monkeypatch.delenv("KLYBITE_ACCOUNTS")
+    else:
+        monkeypatch.setenv("KLYBITE_ACCOUNTS", setting)
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        body = {"username": "sam", "email": "sam@example.org", "password": PASSWORD}
+        assert (await client.post("/v1/auth/register", json=body)).status_code == 404
+        assert (await client.get("/v1/auth/me")).status_code == 404

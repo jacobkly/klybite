@@ -18,6 +18,12 @@ def no_response_cache(monkeypatch):
     monkeypatch.setattr(cache, "TTL", 0)
 
 
+@pytest.fixture(autouse=True)
+def accounts_on(monkeypatch):
+    """Accounts are off unless a server asks for them. test_auth.py checks the off switch."""
+    monkeypatch.setenv("KLYBITE_ACCOUNTS", "true")
+
+
 @pytest.fixture
 async def db():
     """A connection to a migrated database, inside a transaction that is rolled back.

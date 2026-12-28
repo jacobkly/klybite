@@ -5,6 +5,7 @@ httpOnly cookie, and only its SHA-256 hash is stored. Emails go out through Rese
 (klybite.mail). Links in emails point at the web app, which posts the token back here.
 
 Settings (environment):
+  KLYBITE_ACCOUNTS       "true" turns these routes on. Off by default, so they answer 404
   KLYBITE_WEB_URL        web app base URL, used in email links (default http://localhost:3001)
   KLYBITE_WEB_ORIGINS    comma list of sites allowed to call these routes (default the web URL)
   KLYBITE_COOKIE_SECURE  "false" only for local http development (default true)
@@ -49,6 +50,13 @@ _DUMMY_HASH = _hasher.hash("klybite timing guard")
 
 
 # --- settings -----------------------------------------------------------------------------
+
+
+def accounts_on() -> None:
+    """Runs before every account route. The site has no sign-in yet, so a server that doesn't
+    ask for accounts never takes an email or a password."""
+    if os.environ.get("KLYBITE_ACCOUNTS", "").lower() != "true":
+        raise HTTPException(404, "Accounts aren't open yet")
 
 
 def web_url() -> str:

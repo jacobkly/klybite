@@ -39,7 +39,8 @@ def test_leak_check_ignores_other_numbers():
     assert samples.leaked('{"lat":47.7,"lng":-122.32,"metric":47.69}', {KC_POINT}) == []
 
 
-async def test_samples_use_open_coordinates_and_change_nothing(loaded, tmp_path):
+async def test_samples_use_open_coordinates_and_change_nothing(loaded, tmp_path, monkeypatch):
+    monkeypatch.delenv("KLYBITE_ACCOUNTS")  # has to work with accounts off
     db = loaded
     before = await db.fetch(PLACES)
     out = tmp_path / "samples"

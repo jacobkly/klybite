@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from http import HTTPStatus
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -79,7 +79,7 @@ app.add_middleware(ResponseCache)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(Cors)
 app.include_router(v1.router)
-app.include_router(auth.router)
+app.include_router(auth.router, dependencies=[Depends(auth.accounts_on)])
 app.include_router(derived.router)
 app.include_router(chains.router)
 app.include_router(areas.router)
