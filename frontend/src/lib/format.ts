@@ -54,6 +54,13 @@ export function formatMonth(value: string | null | undefined): string | null {
   return ymd ? monthFormat.format(new Date(Date.UTC(ymd.y, ymd.m - 1, 1))) : null;
 }
 
+const dayFormat = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE });
+
+/** Whether a source's date has happened yet. A later one is a typo at the source. */
+export function hasHappened(date: string | null | undefined, now: Date): boolean {
+  return Boolean(date) && date! <= dayFormat.format(now);
+}
+
 export function yearOf(value: string | null | undefined): number | null {
   return parseYmd(value)?.y ?? null;
 }

@@ -348,6 +348,7 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-12-28 | The icon is a little shop with a bite out of it, Jacob's pick from ten. It has no letter, since the name is next to it almost everywhere. Dropped: a plain K, a fork, a plate pin, a colored awning, a hanging sign with a K | 6, 13 |
 | 2026-12-28 | Every page has the same content width. Only the map is full width | 9 |
 | 2026-12-28 | Search and the map are one page at `/map`: results on the left, the map on the right, and a Map/List button on phones. `/search` redirects there. Replaces the separate search screen S3 | 9 |
+| 2026-12-28 | Discover is a page to read: four small shops that lead to its parts, closures with a map beside them, improvements, new inspections, the big chains and every city. It has no search. An awning is a rating's color, ink for closures, or blue and gray for things that aren't a rating | 6, 9 |
 
 ---
 

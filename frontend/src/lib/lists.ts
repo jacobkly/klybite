@@ -1,6 +1,7 @@
 // Data for the list pages: chains, areas and feeds.
 import { ApiError, type Api } from "./api";
 import { closedOnLine, closuresCount, improvedCount, inspectedOn, upFrom } from "./copy";
+import { hasHappened } from "./format";
 import type { AreaKind, AreaStats, Chain, ChainPlace, Feeds, PlaceSummary } from "./types";
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -68,9 +69,15 @@ export type FeedItem = PlaceSummary & {
 
 export type FeedsBundle = { feeds: Feeds; attribution: string };
 
-export async function loadFeeds(api: Api, limit?: number): Promise<FeedsBundle> {
-  const env = await api.feeds(limit);
-  return { feeds: env.data, attribution: env.meta.attribution };
+/** The feeds, without visits dated in the future. Those are typos at the source. */
+export async function loadFeeds(api: Pick<Api, "feeds">, limit?: number, now = new Date()): Promise<FeedsBundle> {
+  const { data, meta } = await api.feeds(limit);
+  const feeds = {
+    ...data,
+    recently_inspected: data.recently_inspected.filter((p) => hasHappened(p.last_inspection_date, now)),
+    recent_closures: data.recent_closures.filter((p) => hasHappened(p.closed_on, now)),
+  };
+  return { feeds, attribution: meta.attribution };
 }
 
 export function feedItems(feeds: Feeds, slug: FeedSlug): FeedItem[] {

@@ -18,10 +18,21 @@ const LiveListMap = lazy(() => import("../map/LiveListMap").then((m) => ({ defau
 const ALL_LOCATIONS = 500;
 
 /** Holds the map's spot from the first paint, so nothing jumps when it loads. */
-function ListMap({ label, load, small = false }: { label: string; load: () => Promise<ListMapData>; small?: boolean }) {
+function ListMap({
+  label,
+  load,
+  small = false,
+  className = styles.map,
+}: {
+  label: string;
+  load: () => Promise<ListMapData>;
+  small?: boolean;
+  /** Its spot on the page, when that isn't the tall one beside a list. */
+  className?: string;
+}) {
   const show = useMedia(small ? TABLET : DESKTOP);
   return (
-    <div className={styles.map} data-small={small || undefined}>
+    <div className={className} data-small={small || undefined}>
       {show && (
         <Suspense fallback={null}>
           <LiveListMap label={label} load={load} />
@@ -52,10 +63,10 @@ export function AreaMap({ kind, areaKey, name, top }: { kind: AreaKind; areaKey:
 }
 
 /** The places in the feeds on this page (S9). */
-export function FeedMap({ label, places }: { label: string; places: PlaceSummary[] }) {
+export function FeedMap({ label, places, className }: { label: string; places: PlaceSummary[]; className?: string }) {
   const load = useCallback(async () => {
     seedSummaries(places);
     return { pins: pinsFromPlaces(places) };
   }, [places]);
-  return <ListMap label={mapOf(label)} load={load} />;
+  return <ListMap label={mapOf(label)} load={load} className={className} />;
 }

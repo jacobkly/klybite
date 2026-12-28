@@ -5,6 +5,17 @@ import styles from "./place.module.css";
 const ORDER: Tier[] = ["A", "B", "C", "D", "NEW"];
 const LETTER: Record<string, string> = { A: "A", B: "B", C: "C", D: "D", NEW: "New" };
 
+/** The stacked bar alone. It's a picture of numbers, so whatever uses it says them in words. */
+export function TierBar({ counts }: { counts: Partial<Record<Tier, number>> }) {
+  return (
+    <div className={styles.bar} aria-hidden="true">
+      {ORDER.filter((tier) => counts[tier]).map((tier) => (
+        <span key={tier} className={styles[`seg${tier}`]} style={{ flexGrow: counts[tier] }} />
+      ))}
+    </div>
+  );
+}
+
 /** A stacked bar of tiers plus a legend with the numbers, so color is never the only cue. */
 export function TierMix({ counts }: { counts: Partial<Record<Tier, number>> }) {
   const parts = ORDER.map((tier) => ({ tier, n: counts[tier] ?? 0 }));
@@ -12,17 +23,7 @@ export function TierMix({ counts }: { counts: Partial<Record<Tier, number>> }) {
   if (total === 0) return null;
   return (
     <div className={styles.mix}>
-      <div className={styles.bar} aria-hidden="true">
-        {parts
-          .filter((p) => p.n > 0)
-          .map((p) => (
-            <span
-              key={p.tier}
-              className={styles[`seg${p.tier}`]}
-              style={{ flexGrow: p.n }}
-            />
-          ))}
-      </div>
+      <TierBar counts={counts} />
       <ul className={styles.legend}>
         {parts.map((p) => (
           <li key={p.tier}>

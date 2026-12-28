@@ -97,7 +97,7 @@
   }
 }
 
-/* Discover and the feeds have a list and no summary */
+/* The feeds have a list and no summary */
 .single {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
@@ -109,25 +109,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-}
-
-/* Discover: one feed under the other, closures first. Two fit under it from 48rem. */
-.feeds {
-  display: grid;
-  /* minmax(0) so one-line rows shrink and ellipsize instead of widening the page. */
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 48rem) {
-  .feeds {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    column-gap: var(--space-10);
-  }
-
-  .feeds > :first-child {
-    grid-column: 1 / -1;
-  }
 }
 
 /* ---- Sections ---- */
@@ -299,10 +280,6 @@
       "head map"
       "side map"
       "main map";
-  }
-
-  .page[data-map] .feeds {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Stays in view while the list scrolls. */

@@ -18,8 +18,11 @@ describe("PageSkeleton", () => {
     expect(el.querySelectorAll("[data-shape=block]")).toHaveLength(1);
   });
 
-  it("draws three feeds side by side", () => {
-    expect(shapes("feeds").querySelectorAll("[data-shape=column]")).toHaveLength(3);
+  it("draws Discover: its street of shops, the closures and two feeds", () => {
+    const el = shapes("discover");
+    expect(el.querySelectorAll("[data-shape=shop]")).toHaveLength(4);
+    expect(el.querySelectorAll("[data-shape=panel]")).toHaveLength(1);
+    expect(el.querySelectorAll("[data-shape=column]")).toHaveLength(2);
   });
 
   it("holds the map's spot on pages that have one", () => {

@@ -1,18 +1,19 @@
 import { render, screen, within } from "@testing-library/react";
 import { createApi } from "@/lib/api";
-import { FEED_PREVIEW, loadFeeds, type FeedsBundle } from "@/lib/lists";
+import { loadDiscover, type DiscoverBundle } from "@/lib/discover";
+import { FEED_PREVIEW } from "@/lib/lists";
 import { sampleTransport } from "@/lib/samples-fs";
 import { DiscoverView } from "./DiscoverView";
 
 const api = createApi(sampleTransport);
 const NOW = new Date("2026-11-25T12:00:00Z");
 
-let bundle: FeedsBundle;
+let bundle: DiscoverBundle;
 beforeAll(async () => {
-  bundle = await loadFeeds(api);
+  bundle = await loadDiscover(api);
 });
 
-const show = (b: FeedsBundle = bundle) => render(<DiscoverView bundle={b} now={NOW} />);
+const show = (b: DiscoverBundle = bundle) => render(<DiscoverView bundle={b} now={NOW} />);
 
 describe("DiscoverView", () => {
   it("leads with what the page is", () => {
@@ -68,6 +69,50 @@ describe("DiscoverView", () => {
     const closures = screen.getByRole("region", { name: "Recent closures" });
     expect(within(closures).getByText("Nothing here right now.")).toBeInTheDocument();
     expect(within(closures).queryByRole("link", { name: /See all/ })).not.toBeInTheDocument();
+  });
+
+  it("opens with a street of shops that lead to each part", () => {
+    show({ ...bundle, inspected: 7828, feeds: { ...bundle.feeds, counts: { ...bundle.feeds.counts, closures_30d: 4 } } });
+    const street = within(screen.getByRole("navigation", { name: "On this page" }));
+    expect(street.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
+      "/discover/recent-closures",
+      "/discover/biggest-improvements",
+      "/discover/recently-inspected",
+      "#cities",
+    ]);
+    expect(street.getByRole("link", { name: "Closures. 4 in the last 30 days" })).toBeInTheDocument();
+    expect(street.getByRole("link", { name: "Inspected. 7,828 places in the last 6 months" })).toBeInTheDocument();
+  });
+
+  it("puts words in the window when a number is missing", () => {
+    show({ ...bundle, inspected: null, feeds: { ...bundle.feeds, counts: { ...bundle.feeds.counts, closures_30d: null } } });
+    const street = within(screen.getByRole("navigation", { name: "On this page" }));
+    expect(street.getByRole("link", { name: "Closures. Closed lately" })).toBeInTheDocument();
+    expect(street.getByRole("link", { name: "Inspected. The newest inspections" })).toBeInTheDocument();
+  });
+
+  it("shows how the big chains rate and links to each", () => {
+    show();
+    const chains = within(screen.getByRole("region", { name: "Big chains" }));
+    const links = chains.getAllByRole("link");
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(bundle.chains!.list.map((c) => `/chains/${c.id}`));
+    expect(links[0]).toHaveTextContent(/have an A/);
+  });
+
+  it("gives the largest cities a bar and links to the rest", () => {
+    show();
+    const cities = within(screen.getByRole("region", { name: "Around town" }));
+    expect(cities.getAllByRole("link")).toHaveLength(bundle.cities.length);
+    expect(cities.getAllByRole("link")[0]).toHaveAttribute("href", "/areas/city/seattle");
+    expect(cities.getByRole("heading", { name: "More cities" })).toBeInTheDocument();
+  });
+
+  it("leaves out chains and cities that didn't load", () => {
+    show({ ...bundle, chains: null, cities: [] });
+    expect(screen.queryByRole("region", { name: "Big chains" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Around town" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Cities/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Recent closures" })).toBeInTheDocument();
   });
 
   it("ends with the source", () => {

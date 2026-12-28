@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { useEffect, useState } from "react";
 import { createApi } from "@/lib/api";
+import { loadDiscover } from "@/lib/discover";
 import { loadArea, loadChain, loadFeeds } from "@/lib/lists";
 import { sampleTransport } from "@/lib/samples-fs";
 import { DESKTOP, TABLET } from "@/lib/use-media";
@@ -132,7 +133,7 @@ describe("the map beside an area", () => {
 describe("the map beside the feeds", () => {
   it("shows the same places as the rows on Discover", async () => {
     desktop();
-    render(<DiscoverView bundle={await loadFeeds(api)} now={NOW} />);
+    render(<DiscoverView bundle={await loadDiscover(api)} now={NOW} />);
     const ids = await pinIds();
     expect(screen.getByRole("region", { name: "Map of the places in these lists" })).toBeInTheDocument();
     const rows = screen.getAllByRole("link").map((a) => a.getAttribute("href"));

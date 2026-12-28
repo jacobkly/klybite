@@ -1,13 +1,11 @@
 // What the home page shows, worked out from the API. Every part can be missing on its own.
 import type { Api } from "@/lib/api";
-import { displayName } from "@/lib/format";
+import { displayName, hasHappened } from "@/lib/format";
 import { loadedCounties } from "@/lib/jurisdiction";
 import { FEED_MAX, type FeedItem } from "@/lib/lists";
 import { decodePins, type Pin } from "@/lib/pins";
 import type { Feeds, Jurisdiction, Tier } from "@/lib/types";
-
-/** The page never waits longer than this for the API. */
-const PATIENCE = 4000;
+import { PATIENCE, within } from "@/lib/within";
 
 const INSPECTED_ROWS = 6;
 const CLOSED_ROWS = 5;
@@ -21,21 +19,6 @@ export type HomeData = {
   /** Places on the map by letter. Null when the pins didn't load. */
   counts: Partial<Record<Tier, number>> | null;
 };
-
-/** Null when the work fails or takes too long, so the rest of the page can still show. */
-async function within<T>(ms: number, work: Promise<T>): Promise<T | null> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<null>((resolve) => {
-    timer = setTimeout(() => resolve(null), ms);
-  });
-  try {
-    return await Promise.race([work, late]);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
 
 export async function loadHome(
   api: Pick<Api, "jurisdictions" | "feeds" | "pins">,
@@ -56,11 +39,6 @@ export async function loadHome(
     counts: pins && pins.length > 0 ? countTiers(pins) : null,
   };
 }
-
-const dayFormat = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
-
-/** Whether an inspection date has happened yet. A later one is a typo at the source. */
-const hasHappened = (date: string | null, now: Date) => date !== null && date <= dayFormat.format(now);
 
 function justInspected(feeds: Feeds, now: Date): FeedItem[] {
   const closedOn = new Map(feeds.recent_closures.map((p) => [p.id, p.closed_on]));

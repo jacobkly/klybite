@@ -15,6 +15,14 @@ describe("copy", () => {
     expect(copy.officialLine(null, null, KING)).toBeNull();
   });
 
+  it("never rounds a share up to all or down to none", () => {
+    expect(copy.chainShare(88, 100)).toBe("88% have an A");
+    expect(copy.chainShare(299, 300)).toBe("Over 99% have an A");
+    expect(copy.chainShare(1, 300)).toBe("Under 1% have an A");
+    expect(copy.chainShare(5, 5)).toBe("100% have an A");
+    expect(copy.chainShare(0, 5)).toBe("0% have an A");
+  });
+
   it("has a short official line for rows", () => {
     expect(copy.officialShort("Excellent", 1)).toBe("Officially Excellent");
     expect(copy.officialShort("Not Rated", null)).toBe("Official rating: Not Rated");

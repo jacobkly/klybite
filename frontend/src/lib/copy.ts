@@ -317,6 +317,34 @@ export const FEEDS = {
   },
 } as const;
 
+/** The parts of Discover that aren't feeds. A shop's words also have to work without its number. */
+export const DISCOVER = {
+  streetLabel: "On this page",
+  street: {
+    closures: { name: "Closures", count: "in the last 30 days", plain: "Closed lately" },
+    improved: { name: "Improved", count: "moved up to an A or B this past year", plain: "Better than a year ago" },
+    inspected: { name: "Inspected", count: "places in the last 6 months", plain: "The newest inspections" },
+    cities: { name: "Cities", count: "to look through", plain: "Look by city" },
+  },
+  chains: "Big chains",
+  chainsAbout: (county: string) =>
+    `The names you see everywhere, and how their ${county} locations rate. Gray has no rating yet and isn't counted. Grouped by name, so they may not be one business.`,
+  cities: "Around town",
+  citiesAbout: "How each city's places rate. Gray has no rating yet and isn't counted. Pick a city to see its map and top rated places.",
+  moreCities: "More cities",
+} as const;
+
+/** "Under 1%" and "Over 99%" keep rounding from turning some into none or all. */
+export function chainShare(a: number, rated: number): string {
+  const share = (a / rated) * 100;
+  if (a > 0 && share < 1) return "Under 1% have an A";
+  if (a < rated && share > 99) return "Over 99% have an A";
+  return `${Math.round(share)}% have an A`;
+}
+
+export const locationsCount = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "location" : "locations"}`;
+export const placesCount = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "place" : "places"}`;
+
 export function inspectedOn(date: string | null | undefined): string | null {
   const d = formatDate(date);
   return d ? `Inspected ${d}` : null;

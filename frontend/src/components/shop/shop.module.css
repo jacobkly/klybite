@@ -1,0 +1,225 @@
+/* The drawn shopfront, shared by the home page, Discover and the list pages. */
+
+/* ---- Awning ---- */
+
+.awning {
+  --awning: 4.875rem;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--awning);
+}
+
+/* Two masks of the same scallop, one stripe each, so a whole number of stripes always fits the shop */
+.awning::before,
+.awning > span {
+  position: absolute;
+  inset: 0;
+  mask: var(--stripe) 0 0 / calc(var(--awning) * 1.128) var(--awning) round no-repeat;
+}
+
+.awning::before {
+  --stripe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 78' preserveAspectRatio='none'%3E%3Cpath d='M43.5 0H88V54A22 22 0 0 1 44 54Z'/%3E%3C/svg%3E");
+  background: var(--surface);
+  content: "";
+}
+
+.awning > span {
+  --stripe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 78' preserveAspectRatio='none'%3E%3Cpath d='M0 0H44V54A22 22 0 0 1 0 54Z'/%3E%3C/svg%3E");
+  background: var(--tone);
+  opacity: 0;
+  transition: opacity var(--dur-sheet) linear;
+}
+
+.awning > span[data-on] {
+  opacity: 1;
+}
+
+.awning > [data-tone="A"] {
+  --tone: var(--tier-a);
+}
+
+.awning > [data-tone="B"] {
+  --tone: var(--tier-b);
+}
+
+.awning > [data-tone="C"] {
+  --tone: var(--tier-c);
+}
+
+.awning > [data-tone="D"] {
+  --tone: var(--tier-d);
+}
+
+.awning > [data-tone="NEW"] {
+  --tone: var(--tier-new);
+}
+
+.awning > [data-tone="ink"] {
+  --tone: var(--closure);
+}
+
+.awning > [data-tone="blue"] {
+  --tone: var(--accent);
+}
+
+/* ---- A street of small shops ---- */
+
+.street {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+}
+
+.mini {
+  --light: var(--tier-new-soft);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 15rem;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--surface-sunken);
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The pavement. Each shop's piece reaches halfway to its neighbor. */
+.mini::after {
+  position: absolute;
+  inset: auto calc(var(--space-4) / -2) 0;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--hairline-strong);
+  content: "";
+}
+
+.mini[data-tone="A"] {
+  --light: var(--tier-a-soft);
+}
+
+.mini[data-tone="ink"] {
+  --light: var(--closure-soft);
+}
+
+.mini[data-tone="blue"] {
+  --light: var(--accent-soft);
+}
+
+.band {
+  grid-column: 1 / -1;
+  padding: 0.95rem var(--space-3) 0.6rem;
+  border-radius: inherit;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.mini .awning {
+  --awning: 2.375rem;
+  z-index: 1;
+  grid-column: 1 / -1;
+}
+
+/* The glass starts behind the awning */
+.window {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: -2.375rem var(--space-3) 1.25rem;
+  padding: 2.75rem var(--space-2) var(--space-3);
+  border: 0.375rem solid var(--primary);
+  border-top: 0;
+  border-bottom-width: 0.75rem;
+  background: var(--light);
+}
+
+.number {
+  font-family: var(--font-head);
+  font-size: clamp(1.75rem, 9.5vw, 3rem);
+  font-weight: var(--weight-head);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.words {
+  color: var(--text-2);
+  font-size: var(--text-footnote);
+  line-height: 1.3;
+}
+
+.words[data-alone] {
+  color: var(--text);
+  font-family: var(--font-head);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.mini:hover .words {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.miniDoor {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .mini {
+    min-height: 17rem;
+  }
+
+  .window {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .street {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mini {
+    grid-template-columns: minmax(0, 1fr) 4.25rem;
+    min-height: 19rem;
+  }
+
+  .band {
+    font-size: 1.5rem;
+  }
+
+  .window {
+    margin-right: 0;
+  }
+
+  .number {
+    font-size: 3.5rem;
+  }
+
+  /* A narrow door with its glass and a handle */
+  .miniDoor {
+    position: relative;
+    display: block;
+    margin: -2.375rem var(--space-3) 0.5rem var(--space-2);
+    border: 0.375rem solid var(--primary);
+    border-top: 0;
+    border-bottom-width: 2.25rem;
+    background: var(--light);
+  }
+
+  .miniDoor::after {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.25rem;
+    width: 0.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    content: "";
+  }
+}

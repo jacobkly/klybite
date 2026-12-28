@@ -13,6 +13,7 @@ import {
   formatDayIn,
   formatDistance,
   isAgeFlagged,
+  hasHappened,
   monthsBetween,
   typeLabel,
   yearOf,
@@ -50,6 +51,18 @@ describe("yearOf", () => {
   it("reads the year", () => {
     expect(yearOf("2014-03-02")).toBe(2014);
     expect(yearOf(null)).toBeNull();
+  });
+});
+
+describe("hasHappened", () => {
+  it("goes by the day in Seattle", () => {
+    const lateEvening = new Date("2026-12-29T05:00:00Z"); // 9 pm on Dec 28
+    expect(hasHappened("2026-12-28", lateEvening)).toBe(true);
+    expect(hasHappened("2026-12-29", lateEvening)).toBe(false);
+  });
+
+  it("is false without a date", () => {
+    expect(hasHappened(null, new Date())).toBe(false);
   });
 });
 

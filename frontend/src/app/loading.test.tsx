@@ -13,7 +13,7 @@ const ROUTES: [string, ComponentType, string][] = [
   ["/p/{id}/report", ReportLoading, "text"],
   ["/chains/{id}", ChainLoading, "list"],
   ["/areas/{kind}/{key}", AreaLoading, "list"],
-  ["/discover", DiscoverLoading, "feeds"],
+  ["/discover", DiscoverLoading, "discover"],
   ["/discover/{feed}", FeedLoading, "narrow"],
   ["/about", AboutLoading, "text"],
 ];

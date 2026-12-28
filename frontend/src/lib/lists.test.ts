@@ -116,6 +116,13 @@ describe("feeds", () => {
     expect(attribution).toMatch(/King County/);
   });
 
+  it("leaves out dates that haven't happened yet, which are typos at the source", async () => {
+    const { feeds } = await loadFeeds(api, undefined, new Date("2026-12-01T20:00:00Z"));
+    expect(feeds.recent_closures.every((p) => p.closed_on! <= "2026-12-01")).toBe(true);
+    expect(feeds.recent_closures.length).toBeGreaterThan(0);
+    expect(feeds.recently_inspected.every((p) => p.last_inspection_date! <= "2026-12-01")).toBe(true);
+  });
+
   it("gives each row the fact that put it in the feed", async () => {
     const { feeds } = await loadFeeds(api);
     const first = (slug: (typeof FEED_SLUGS)[number]) => feedItems(feeds, slug)[0]!;

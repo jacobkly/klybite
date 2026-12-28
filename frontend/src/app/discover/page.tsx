@@ -3,7 +3,7 @@ import { DiscoverView } from "@/components/lists/DiscoverView";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api-server";
 import { FEEDS } from "@/lib/copy";
-import { loadFeeds } from "@/lib/lists";
+import { loadDiscover } from "@/lib/discover";
 
 // Render per request so a build never needs the API. The API reads are still cached for five minutes.
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DiscoverPage() {
-  const bundle = await loadFeeds(api);
+  const bundle = await loadDiscover(api);
   return (
     <>
       <SiteHeader current="discover" />

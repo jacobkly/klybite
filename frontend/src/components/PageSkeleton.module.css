@@ -77,3 +77,26 @@
   height: 14rem;
   border-radius: var(--radius-xl);
 }
+
+/* Discover's street and its panel of closures */
+.shop {
+  height: 15rem;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.panel {
+  height: 38rem;
+  border-radius: var(--radius-panel);
+}
+
+@media (min-width: 48rem) {
+  .shop {
+    height: 17rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .shop {
+    height: 19rem;
+  }
+}
