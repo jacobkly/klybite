@@ -1,6 +1,6 @@
 """Command line entry point.
 
-klybite-ingest run us-wa-king-socrata-r878 [--force]
+klybite-ingest run us-wa-king-socrata-r878 [another-source ...] [--force]
 klybite-ingest run us-wa-snohomish-envision
 klybite-ingest run --all
 klybite-ingest geocode
@@ -76,10 +76,11 @@ async def _main(args: argparse.Namespace) -> int:
         return 0
     failed = 0
     try:
-        for slug in list(ADAPTERS) if args.all else [args.source]:
-            if slug not in ADAPTERS:
-                print(f"no adapter for {slug}. Known: {', '.join(sorted(ADAPTERS))}")
-                return 2
+        slugs = list(ADAPTERS) if args.all else args.sources
+        if unknown := [s for s in slugs if s not in ADAPTERS]:
+            print(f"no adapter for {', '.join(unknown)}. Known: {', '.join(sorted(ADAPTERS))}")
+            return 2
+        for slug in slugs:
             try:
                 result = await ADAPTERS[slug](conn, force=args.force)
             except Exception as e:  # logged in source_run already
@@ -105,8 +106,8 @@ async def _main(args: argparse.Namespace) -> int:
 def main() -> None:
     p = argparse.ArgumentParser(prog="klybite-ingest")
     sub = p.add_subparsers(dest="cmd", required=True)
-    run = sub.add_parser("run", help="pull a source and rebuild its ratings")
-    run.add_argument("source", nargs="?", help="source slug")
+    run = sub.add_parser("run", help="pull sources and rebuild their ratings")
+    run.add_argument("sources", nargs="*", metavar="source", help="one or more source slugs")
     run.add_argument("--all", action="store_true", help="every source with an adapter")
     run.add_argument("--force", action="store_true", help="pull even if the source is unchanged")
     sub.add_parser("geocode", help="fill in missing coordinates")
@@ -120,7 +121,7 @@ def main() -> None:
     oas = sub.add_parser("openapi", help="save the OpenAPI description")
     oas.add_argument("--out", type=Path, help="default documentation/api/openapi.json")
     args = p.parse_args()
-    if args.cmd == "run" and not args.all and not args.source:
+    if args.cmd == "run" and not args.all and not args.sources:
         p.error("give a source slug or --all")
     # Progress goes to stderr, results to stdout.
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
