@@ -359,7 +359,7 @@ async def feeds(
           from inspection i join establishment e2 on e2.id = i.establishment_id
           join jurisdiction j2 on j2.id = e2.jurisdiction_id
           where {here.format("e2")} and i.closed_business
-            and i.inspection_date >= {today} - 90
+            and i.inspection_date between {today} - 90 and {today}
           group by 1
         ) c on c.establishment_id = e.id
         where {OPEN}
@@ -389,7 +389,7 @@ async def feeds(
            join establishment e on e.id = i.establishment_id
            join jurisdiction j2 on j2.id = e.jurisdiction_id
            where {here.format("e")} and {OPEN} and i.closed_business
-             and i.inspection_date >= {today} - 30) as closures_30d,
+             and i.inspection_date between {today} - 30 and {today}) as closures_30d,
           (select count(*) from klybite_trend t
            join klybite_rating k on k.establishment_id = t.establishment_id
              and k.is_current and k.method_version = t.method_version

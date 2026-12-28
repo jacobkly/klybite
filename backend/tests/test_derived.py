@@ -275,6 +275,23 @@ async def test_recently_inspected_skips_future_dates_and_lists_rated_places_firs
     assert ids_of(two) == ids_of(feed)[:2]
 
 
+async def test_closures_skip_future_dates(api, db):
+    today = await db.fetchval("select (now() at time zone 'America/Los_Angeles')::date")
+    await db.execute("update inspection set closed_business = false")
+    ids = {b: await pid(db, b) for b in (SCOOTERS, WIRED)}
+    for b, days in ((SCOOTERS, -3), (WIRED, 5)):
+        await db.execute(
+            "update inspection set closed_business = true, inspection_date = $2 where id = "
+            "(select i.id from inspection i join establishment e on e.id = i.establishment_id "
+            "where e.public_id = $1 limit 1)",
+            ids[b],
+            today + timedelta(days=days),
+        )
+    d = (await api.get("/v1/feeds")).json()["data"]
+    assert ids_of(d["recent_closures"]) == [ids[SCOOTERS]]
+    assert d["counts"]["closures_30d"] == 1
+
+
 async def test_facets(api):
     d = (await api.get("/v1/facets", params={"jurisdiction": "us-wa-king"})).json()["data"]
     assert d["tier"] == {"A": 3, "B": 1, "D": 1, "NEW": 1}
