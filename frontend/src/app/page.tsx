@@ -110,7 +110,7 @@ export default async function HomePage() {
 /** A plain GET form, so search works before the script loads. */
 function Search() {
   return (
-    <form role="search" action="/search" method="get" className={styles.search}>
+    <form role="search" action="/map" method="get" className={styles.search}>
       <label htmlFor="home-q" className="visually-hidden">
         {HOME.searchLabel}
       </label>

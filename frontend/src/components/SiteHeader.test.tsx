@@ -12,8 +12,7 @@ describe("SiteHeader", () => {
     const bar = screen.getByRole("banner");
     expect(links(bar)).toEqual([
       ["Klybite", "/"],
-      ["Search", "/search"],
-      ["Map", "/map"],
+      ["Search the map", "/map?view=list"],
       ["Discover", "/discover"],
       ["About", "/about"],
     ]);
@@ -46,11 +45,11 @@ describe("SiteHeader", () => {
     }
   });
 
-  it("marks search, which isn't in the pill", () => {
-    render(<SiteHeader current="search" />);
-    expect(screen.getByRole("link", { name: "Search" })).toHaveAttribute("aria-current", "page");
+  it("marks search and the map as one page", () => {
+    render(<SiteHeader current="map" />);
+    expect(screen.getByRole("link", { name: "Search the map" })).toHaveAttribute("aria-current", "page");
     const [, pill] = screen.getAllByRole("navigation", { name: "Main" });
-    expect(pill!.querySelector("[aria-current]")).toBeNull();
+    expect(within(pill!).getByRole("link", { name: "Map" })).toHaveAttribute("aria-current", "page");
   });
 
   it("marks nothing on a page that isn't in the nav", () => {

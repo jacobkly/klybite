@@ -27,11 +27,4 @@ describe("PageSkeleton", () => {
     expect(container.querySelector("[data-map=chain] [data-shape=map]")).not.toBeNull();
     expect(shapes("list").querySelector("[data-shape=map]")).toBeNull();
   });
-
-  it("draws the title and the search bar above the rows", () => {
-    const el = shapes("search");
-    const order = [...el.querySelectorAll("[data-shape]")].map((s) => s.getAttribute("data-shape"));
-    expect(order.slice(0, 3)).toEqual(["title", "search", "row"]);
-    expect(el.querySelectorAll("[data-shape=row]")).toHaveLength(6);
-  });
 });

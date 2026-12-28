@@ -1,5 +1,6 @@
 import { PageSkeleton, type ListMapKind, type SkeletonVariant } from "./PageSkeleton";
-import { SiteHeader, type SitePage } from "./SiteHeader";
+import type { NavItem } from "./PillNav";
+import { SiteHeader } from "./SiteHeader";
 
 /**
  * The real page arrives in the same response, hidden until a script swaps it in for these shapes.
@@ -14,7 +15,7 @@ export function LoadingPage({
   map,
 }: {
   variant: SkeletonVariant;
-  current?: SitePage;
+  current?: NavItem;
   map?: ListMapKind;
 }) {
   return (

@@ -1,14 +1,19 @@
 import { act, renderHook } from "@testing-library/react";
+import areaSample from "@samples/area-search.json";
 import searchSample from "@samples/search.json";
 import { ApiError } from "@/lib/api";
 import { BUSY, SEARCH } from "@/lib/copy";
-import type { PlaceSummary } from "@/lib/types";
+import type { AreaRef, PlaceSummary } from "@/lib/types";
 import { roundHere, useMapSearch } from "./useMapSearch";
 
 const search = vi.fn();
-vi.mock("@/lib/api-client", () => ({ clientApi: { search: (p: unknown) => search(p) } }));
+const areas = vi.fn();
+vi.mock("@/lib/api-client", () => ({
+  clientApi: { search: (p: unknown) => search(p), areas: (p: unknown) => areas(p) },
+}));
 
 const results = searchSample.data as PlaceSummary[];
+const areaRefs = areaSample.data as AreaRef[];
 
 function deferred<T>() {
   let resolve!: (v: T) => void;
@@ -16,7 +21,10 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-beforeEach(() => search.mockReset());
+beforeEach(() => {
+  search.mockReset();
+  areas.mockReset().mockResolvedValue({ data: areaRefs });
+});
 
 describe("useMapSearch", () => {
   it("searches without a location and keeps the results", async () => {
@@ -26,10 +34,33 @@ describe("useMapSearch", () => {
 
     await act(() => result.current.run("pho"));
     expect(search).toHaveBeenCalledWith({ q: "pho", limit: 50 });
-    expect(result.current.search).toEqual({ q: "pho", status: "ready", places: results, error: null, fit: true });
+    expect(areas).toHaveBeenCalledWith({ q: "pho", limit: 3 });
+    expect(result.current.search).toEqual({
+      q: "pho",
+      status: "ready",
+      places: results,
+      areas: areaRefs,
+      error: null,
+      fit: true,
+    });
   });
 
-  it("shows it's loading, and a new search doesn't show the old one's places", async () => {
+  it("starts with what the server found", () => {
+    const initial = { q: "pho", status: "ready" as const, places: results, areas: [], error: null, fit: true };
+    const { result } = renderHook(() => useMapSearch(initial));
+    expect(result.current.search).toBe(initial);
+    expect(search).not.toHaveBeenCalled();
+  });
+
+  it("still shows the places when the areas fail", async () => {
+    search.mockResolvedValue({ data: results });
+    areas.mockRejectedValue(new Error("down"));
+    const { result } = renderHook(() => useMapSearch());
+    await act(() => result.current.run("pho"));
+    expect(result.current.search).toMatchObject({ status: "ready", places: results, areas: [] });
+  });
+
+  it("shows it's loading, and keeps the old list until the new one is ready", async () => {
     search.mockResolvedValueOnce({ data: results });
     const { result } = renderHook(() => useMapSearch());
     await act(() => result.current.run("pho"));
@@ -37,7 +68,7 @@ describe("useMapSearch", () => {
     const next = deferred<{ data: PlaceSummary[] }>();
     search.mockReturnValueOnce(next.promise);
     act(() => void result.current.run("tacos"));
-    expect(result.current.search).toMatchObject({ q: "tacos", status: "loading", places: [] });
+    expect(result.current.search).toMatchObject({ q: "tacos", status: "loading", places: results });
     await act(async () => next.resolve({ data: [] }));
     expect(result.current.search).toMatchObject({ q: "tacos", status: "ready", places: [] });
   });
@@ -53,7 +84,7 @@ describe("useMapSearch", () => {
     expect(search).toHaveBeenLastCalledWith({ q: "pho", limit: 50, lat: 47.612, lng: -122.335 });
     expect(result.current.search).toMatchObject({ status: "loading", places: results });
     await act(async () => next.resolve({ data: results.slice(0, 2) }));
-    expect(result.current.search).toMatchObject({ status: "ready", places: results.slice(0, 2), fit: false });
+    expect(result.current.search).toMatchObject({ status: "ready", places: results.slice(0, 2), areas: areaRefs, fit: false });
   });
 
   it("only shows the latest search when answers come back out of order", async () => {

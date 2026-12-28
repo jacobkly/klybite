@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { type Facts, MAP_DIMS, NO_FILTERS, SEARCH_DIMS } from "@/lib/filters";
+import { type Facts, MAP_DIMS, NO_FILTERS, RESULT_DIMS } from "@/lib/filters";
 import { FilterSheet } from "./FilterSheet";
 
 const NOW = new Date("2026-11-25T12:00:00Z");
@@ -112,12 +112,11 @@ describe("FilterSheet", () => {
   });
 
   it("offers last inspected on search, as one choice", () => {
-    const { onApply } = setup({ dims: SEARCH_DIMS });
+    const { onApply } = setup({ dims: RESULT_DIMS });
     const group = screen.getByRole("radiogroup", { name: "Last inspected" });
     expect(within(group).getByRole("radio", { name: "Any time" })).toBeChecked();
     expect(within(group).getByRole("radio", { name: "In the last 6 months 2" })).toBeInTheDocument();
     fireEvent.click(within(group).getByRole("radio", { name: "In the last 12 months 3" }));
-    expect(screen.queryByRole("group", { name: "Closures" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Show 3 places" }));
     expect(onApply).toHaveBeenCalledWith({ ...NO_FILTERS, within: "12m" });
   });

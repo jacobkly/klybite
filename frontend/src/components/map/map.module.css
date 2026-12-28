@@ -25,16 +25,16 @@
   }
 }
 
-/* A desktop has one panel on the left, for search and what the map shows */
+/* A desktop has a column down the left, for search and what it found or what the map shows */
 @media (min-width: 64rem) {
   .frame {
     --bar-inset: var(--space-4);
-    --panel-width: 25rem;
+    --panel-width: clamp(25rem, 32vw, 30rem);
     --below-bar: var(--bar-top);
   }
 
   .frame:not(.beside) {
-    --side: calc(var(--bar-inset) + var(--panel-width));
+    --side: var(--panel-width);
   }
 }
 
@@ -107,6 +107,23 @@
   font-size: var(--text-body);
 }
 
+/* The browser's own clear button is small and doesn't match. Ours is a full tap target. */
+.searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+
+.searchClear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: 100%;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-2);
+}
+
 .searchInput::placeholder {
   color: var(--text-3);
 }
@@ -141,23 +158,73 @@
   border-radius: 50%;
 }
 
-/* ---- The panel (desktop) ---- */
+/* ---- Beside the map on a desktop, over it on smaller screens ---- */
+
+.sideBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-2) var(--bar-inset) var(--space-6);
+}
+
+@media (max-width: 63.99rem) {
+  /* The numbers for the part of the map on screen need the map beside them */
+  .inView {
+    display: none;
+  }
+
+  .frame:not([data-list]) .sideBody {
+    display: none;
+  }
+
+  .frame[data-list] .side {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-map-chrome);
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--below-bar);
+    background: var(--surface);
+  }
+
+  .frame[data-list] .sideBody {
+    flex: 1;
+    min-height: 0;
+    padding: var(--space-3) var(--gutter) calc(var(--nav-space) + var(--space-16));
+  }
+
+  .frame[data-list] .bar .chrome {
+    background: var(--surface-sunken);
+    box-shadow: none;
+  }
+}
+
+/* A tablet's list lines up with its search bar, in the middle */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .frame[data-list] .bar {
+    right: var(--bar-inset);
+    left: var(--bar-inset);
+    width: auto;
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  .frame[data-list] .sideBody {
+    padding-right: max(var(--bar-inset), calc(50% - 21rem));
+    padding-left: max(var(--bar-inset), calc(50% - 21rem));
+  }
+}
 
 @media (min-width: 64rem) {
   .side {
     position: absolute;
     z-index: var(--z-map-chrome);
-    top: var(--bar-top);
-    left: var(--bar-inset);
+    top: 0;
+    bottom: 0;
+    left: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    width: var(--panel-width);
-    /* Hugs what's in it, and a long list scrolls inside */
-    max-height: calc(100% - var(--bar-top) - var(--bar-inset));
-    padding: var(--space-4);
-    border-radius: var(--radius-xl);
-    background: var(--surface-raised);
+    width: var(--side);
+    background: var(--surface);
     box-shadow: var(--shadow-lg);
   }
 
@@ -170,6 +237,7 @@
     position: static;
     flex: none;
     width: auto;
+    padding: var(--space-4) var(--space-6) var(--space-3);
   }
 
   .bar .chrome {
@@ -177,9 +245,44 @@
     box-shadow: none;
   }
 
+  .sideBody {
+    flex: 1;
+    min-height: 0;
+    padding: var(--space-3) var(--space-6) var(--space-8);
+  }
+
+  .inView {
+    margin-bottom: var(--space-8);
+  }
+
   .filterButton:hover:not(:disabled) {
     background: var(--hairline);
   }
+}
+
+/* Between the list and the map, on the same line as the map key and clear of the credit */
+.toggle {
+  position: absolute;
+  z-index: var(--z-map-chrome);
+  right: var(--bar-inset);
+  bottom: calc(var(--nav-space) + var(--credit-room));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  box-shadow: var(--shadow-md);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: var(--weight-title);
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  border-radius: var(--radius-pill);
 }
 
 .badge {
@@ -472,63 +575,37 @@
   cursor: pointer;
 }
 
-/* ---- Search results (desktop) ---- */
+/* ---- Search results ---- */
 
-/* Fills what search leaves of the panel. The list scrolls inside it. */
 .results {
   display: flex;
   flex-direction: column;
-  min-height: 0;
-}
-
-.resultsHead {
-  position: relative;
-  padding: 0 var(--space-12) 0 var(--space-2);
-}
-
-.resultsHead .close {
-  top: 0;
-  right: 0;
+  gap: var(--space-4);
 }
 
 .resultsTitle {
-  overflow: hidden;
   font-family: var(--font-head);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: var(--weight-head);
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.resultsKeys {
-  padding: var(--space-3) var(--space-2) 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .resultsCount {
-  min-height: 1.25rem;
+  min-height: 1.5rem;
   color: var(--text-2);
-  font-size: var(--text-footnote);
-}
-
-.resultsBody {
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: var(--space-3) calc(var(--space-4) * -1) calc(var(--space-4) * -1);
-  padding: 0 var(--space-4) var(--space-4);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  font-size: var(--text-secondary);
 }
 
 /* A slim scrollbar, so long lists stay calm */
-.resultsBody,
+.sideBody,
 .stackList,
 .splitBody {
   scrollbar-color: var(--hairline-strong) transparent;
   scrollbar-width: thin;
 }
 
-/* The old list stays while the same search loads for a new area */
+/* The old list stays until the new one is ready */
 .results[aria-busy="true"] .resultsList {
   opacity: 0.55;
 }
@@ -543,18 +620,11 @@
 }
 
 .resultsNote {
-  margin-top: var(--space-3);
   color: var(--text-2);
-  font-size: var(--text-footnote);
-  line-height: var(--leading-body);
-}
-
-.resultsNote .more {
-  width: 100%;
+  font-size: var(--text-secondary);
 }
 
 .resultsCredit {
-  margin-top: var(--space-4);
   color: var(--text-3);
   font-size: var(--text-caption);
 }
@@ -581,6 +651,13 @@
   font-weight: var(--weight-label);
   cursor: pointer;
   animation: pop var(--dur-view) var(--ease-out);
+}
+
+/* Under the search bar, which goes across the top of a phone */
+@media (max-width: 63.99rem) {
+  .thisArea {
+    top: calc(var(--below-bar) + var(--space-1));
+  }
 }
 
 .thisArea:focus-visible {
@@ -720,13 +797,9 @@
 
 /* A smaller desktop: over the panel on the left */
 .split[data-over] {
-  top: var(--bar-top);
   right: auto;
-  bottom: var(--bar-inset);
-  left: var(--bar-inset);
-  width: clamp(27rem, 38vw, 32rem);
-  overflow: hidden;
-  border-radius: var(--radius-xl);
+  left: 0;
+  width: max(var(--side), 27rem);
   animation-name: pop;
 }
 

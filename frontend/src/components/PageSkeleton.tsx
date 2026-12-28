@@ -1,15 +1,14 @@
 import { LOADING } from "@/lib/copy";
 import lists from "./lists/lists.module.css";
 import place from "./place/place.module.css";
-import search from "./search/SearchView.module.css";
 import styles from "./PageSkeleton.module.css";
 
-export type SkeletonVariant = "place" | "list" | "narrow" | "text" | "feeds" | "search";
+export type SkeletonVariant = "place" | "list" | "narrow" | "text" | "feeds";
 
 /** Which list page a map sits on. Chains get one on tablets too. */
 export type ListMapKind = "chain" | "area" | "feed";
 
-type ShapeProps = { shape: "line" | "title" | "sign" | "pill" | "row" | "block" | "search"; width?: string };
+type ShapeProps = { shape: "line" | "title" | "sign" | "pill" | "row" | "block"; width?: string };
 
 /** One gray shape. The width is a percentage so lines read as text of different lengths. */
 function Shape({ shape, width }: ShapeProps) {
@@ -113,12 +112,7 @@ function PlaceShapes() {
  * beside a list, the same way the page does.
  */
 export function PageSkeleton({ variant, map }: { variant: SkeletonVariant; map?: ListMapKind }) {
-  const outer =
-    variant === "place"
-      ? place.page
-      : variant === "search"
-        ? search.page
-        : lists.page;
+  const outer = variant === "place" ? place.page : lists.page;
   const single = variant === "feeds" || variant === "narrow" || variant === "text";
 
   return (
@@ -129,12 +123,6 @@ export function PageSkeleton({ variant, map }: { variant: SkeletonVariant; map?:
       <div aria-hidden="true" className={`${styles.shapes} ${variant === "place" ? styles.placeShapes : ""}`}>
         {variant === "place" ? (
           <PlaceShapes />
-        ) : variant === "search" ? (
-          <div className={`${search.column} ${styles.searchColumn}`}>
-            <Shape shape="title" width="60%" />
-            <Shape shape="search" />
-            <Rows />
-          </div>
         ) : (
           <div className={`${lists.layout} ${single ? lists.single : ""}`}>
             <Header />

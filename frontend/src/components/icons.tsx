@@ -113,6 +113,12 @@ export const BackIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const ListIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
+  </Icon>
+);
+
 export const MapIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" />

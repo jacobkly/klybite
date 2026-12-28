@@ -1,102 +1,6 @@
-/*
- * Search. One column until there's something to put on a map. Then, on desktops, the list is on
- * the left and the map stays on the right, the same way the other lists do it.
- */
-.page {
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: var(--space-6) var(--gutter) var(--space-16);
-}
-
-.column {
-  min-width: 0;
-  max-width: 46rem;
-}
-
-.title {
-  font-size: var(--text-name);
-  letter-spacing: -0.028em;
-  line-height: 1;
-}
-
-/* Stays under the site header while the list scrolls */
-.bar {
-  position: sticky;
-  top: calc(var(--header-height) + env(safe-area-inset-top));
-  z-index: var(--z-map-chrome);
-  margin: var(--space-3) calc(var(--gutter) * -1) 0;
-  padding: var(--space-2) var(--gutter);
-  background: var(--bg);
-}
-
-.search {
-  display: flex;
-  align-items: center;
-  height: 3.75rem;
-  padding: 0.375rem;
-  border-radius: var(--radius-pill);
-  background: var(--surface-sunken);
-}
-
-/* The whole pill shows focus, not just the text inside it */
-.search:has(.input:focus-visible) {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.searchIcon {
-  flex: none;
-  margin: 0 var(--space-3) 0 var(--space-4);
-}
-
-.input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 1.125rem;
-}
-
-.input::placeholder {
-  color: var(--text-3);
-  opacity: 1;
-}
-
-.input:focus-visible {
-  outline: none;
-}
-
-/* The browser's own clear button is small and doesn't match. Ours is a full tap target. */
-.input::-webkit-search-cancel-button {
-  display: none;
-}
-
-.clearQuery {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--tap);
-  height: var(--tap);
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--text-2);
-}
-
-.clearQuery:focus-visible {
-  border-radius: 50%;
-}
-
-/* Phones have a Search key on the keyboard, and the box needs the room */
-.submit {
-  display: none;
-}
+/* Pieces of search: the start screen, areas, sorting and the notes, all inside the map's side panel. */
 
 .primary,
-.submit,
 .button {
   align-items: center;
   justify-content: center;
@@ -133,34 +37,8 @@
 }
 
 .primary:focus-visible,
-.submit:focus-visible,
 .button:focus-visible {
   border-radius: var(--radius-pill);
-}
-
-.badge {
-  display: grid;
-  place-items: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
-  padding: 0 0.375rem;
-  border-radius: var(--radius-pill);
-  background: var(--primary);
-  color: var(--on-primary);
-  font-size: var(--text-caption);
-  line-height: 1;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding-top: var(--space-4);
-}
-
-.content[aria-busy="true"] .list {
-  opacity: 0.5;
-  transition: opacity var(--dur-fade) var(--ease-out);
 }
 
 .quiet {
@@ -187,8 +65,7 @@
 
 .start {
   display: grid;
-  gap: var(--space-10);
-  padding-top: var(--space-4);
+  gap: var(--space-6);
 }
 
 /* Quiet, so the links under it lead */
@@ -277,13 +154,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 3.5rem;
+  min-height: 3rem;
   margin: 0 calc(var(--space-3) * -1);
   padding: 0.15em var(--space-3) 0;
   border-radius: var(--radius-lg);
   color: var(--text);
   font-family: var(--font-head);
-  font-size: 1.625rem;
+  font-size: 1.375rem;
   font-weight: var(--weight-head);
   letter-spacing: -0.012em;
   line-height: 1.1;
@@ -360,23 +237,6 @@
   font-size: var(--text-secondary);
 }
 
-.tools {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-2);
-}
-
-.found {
-  min-width: 0;
-}
-
-.count {
-  font-weight: var(--weight-title);
-  overflow-wrap: anywhere;
-}
-
 .sort {
   display: flex;
   flex-wrap: wrap;
@@ -415,60 +275,3 @@
 .emptyLinks .button {
   background: var(--surface);
 }
-
-.credit {
-  color: var(--text-3);
-  font-size: var(--text-caption);
-}
-
-@media (min-width: 40rem) {
-  .submit {
-    display: inline-flex;
-  }
-
-  .search {
-    height: 4rem;
-  }
-
-  .submit {
-    align-self: stretch;
-    margin-left: var(--space-1);
-  }
-}
-
-@media (min-width: 64rem) {
-  .page {
-    padding-top: var(--space-10);
-  }
-
-  .bar {
-    margin-top: var(--space-5);
-  }
-
-  .start {
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-    padding-top: var(--space-8);
-  }
-
-  .page[data-split] {
-    display: grid;
-    grid-template-areas: "list map";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    column-gap: var(--space-10);
-    align-items: start;
-    padding-top: var(--space-4);
-  }
-
-  .page[data-split] .column {
-    grid-area: list;
-    max-width: none;
-    padding-top: var(--space-6);
-  }
-
-  /* The map is right there, so the bar only covers its own column */
-  .page[data-split] .bar {
-    margin-right: calc(var(--space-3) * -1);
-    padding-right: var(--space-3);
-  }
-}
-

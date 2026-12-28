@@ -4,7 +4,7 @@ import {
   type Facts,
   MAP_DIMS,
   NO_FILTERS,
-  SEARCH_DIMS,
+  RESULT_DIMS,
   activeCount,
   countOptions,
   factsFromPin,
@@ -52,7 +52,7 @@ describe("parseFilters", () => {
   it("leaves out what a screen can't filter on", () => {
     const params = new URLSearchParams("closed=1&within=6m&tier=A");
     expect(parseFilters(params, MAP_DIMS)).toEqual({ ...NO_FILTERS, tier: ["A"], closed: true });
-    expect(parseFilters(params, SEARCH_DIMS)).toEqual({ ...NO_FILTERS, tier: ["A"], within: "6m" });
+    expect(parseFilters(params, RESULT_DIMS)).toEqual({ ...NO_FILTERS, tier: ["A"], closed: true, within: "6m" });
   });
 });
 
@@ -63,10 +63,11 @@ describe("mapParams", () => {
     );
     expect(mapParams(params)).toEqual({
       initialId: "k7gvt5uz",
-      initialFilters: { ...NO_FILTERS, tier: ["A"], type: ["bakery"] },
+      initialFilters: { ...NO_FILTERS, tier: ["A"], type: ["bakery"], within: "6m" },
       openFilters: true,
       initialQuery: "pho king",
       mapOnly: true,
+      startList: false,
     });
   });
 
@@ -77,6 +78,14 @@ describe("mapParams", () => {
       openFilters: false,
       initialQuery: "",
       mapOnly: false,
+      startList: false,
+    });
+  });
+
+  it("opens on the list, and leaves out filters pins can't answer when there's no search", () => {
+    expect(mapParams(new URLSearchParams("view=list&within=6m"))).toMatchObject({
+      initialFilters: NO_FILTERS,
+      startList: true,
     });
   });
 
@@ -87,6 +96,7 @@ describe("mapParams", () => {
       openFilters: false,
       initialQuery: "",
       mapOnly: false,
+      startList: false,
     });
   });
 });
@@ -105,7 +115,7 @@ describe("writeFilters", () => {
 
   it("round-trips through parse", () => {
     const f = { tier: ["NEW" as const], official: ["none"], type: ["grocery", "market"], closed: false, within: "12m" as const };
-    expect(parseFilters(writeFilters(new URLSearchParams(), f), SEARCH_DIMS)).toEqual(f);
+    expect(parseFilters(writeFilters(new URLSearchParams(), f), RESULT_DIMS)).toEqual(f);
   });
 });
 

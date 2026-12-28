@@ -1,26 +1,24 @@
 import Link from "next/link";
 import { NAV } from "@/lib/copy";
-import { PillNav, type NavItem } from "./PillNav";
+import { type NavItem, PillNav } from "./PillNav";
 import { LogoMark, SearchIcon } from "./icons";
 import styles from "./SiteHeader.module.css";
 
-export type SitePage = NavItem | "search";
-
 const LINKS = [
-  { key: "map", href: "/map" },
   { key: "discover", href: "/discover" },
   { key: "about", href: "/about" },
 ] as const;
 
 /**
  * The site's navigation. Desktops get a bar with every link. Phones and tablets get a bar with
- * the name and search, and the pill nav floating at the bottom.
+ * the name and search, and the pill nav floating at the bottom. Search and the map are one page,
+ * so they share one link. On a phone it opens on search, ready to type.
  *
  * `map` is for pages filled by the live map. The bar runs the full width there, and smaller
  * screens drop it so the map gets the whole screen.
  */
-export function SiteHeader({ current, map = false }: { current?: SitePage; map?: boolean }) {
-  const page = (key: SitePage) => (key === current ? "page" : undefined);
+export function SiteHeader({ current, map = false }: { current?: NavItem; map?: boolean }) {
+  const page = (key: NavItem) => (key === current ? "page" : undefined);
 
   return (
     <>
@@ -31,7 +29,7 @@ export function SiteHeader({ current, map = false }: { current?: SitePage; map?:
             Klybite
           </Link>
           <div className={styles.links}>
-            <Link href="/search" className={`${styles.link} ${styles.search}`} aria-current={page("search")}>
+            <Link href="/map?view=list" className={`${styles.link} ${styles.search}`} aria-current={page("map")}>
               <SearchIcon />
               {NAV.search}
             </Link>
@@ -46,7 +44,7 @@ export function SiteHeader({ current, map = false }: { current?: SitePage; map?:
         </div>
       </header>
       <div className={styles.pill} data-map={map || undefined}>
-        <PillNav current={current === "search" ? undefined : current} className={styles.pillNav} />
+        <PillNav current={current} className={styles.pillNav} />
       </div>
     </>
   );

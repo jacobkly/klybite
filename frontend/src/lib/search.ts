@@ -1,10 +1,27 @@
 // Search (S3). Ranking by distance happens here, on the device, so a location never goes to the API.
-import type { PlaceSummary } from "./types";
+import type { AreaRef, PlaceSummary } from "./types";
 
 /** The API takes 1 to 100 characters. */
 export const MAX_QUERY = 100;
 /** The API's most per search. There's no next page. */
 export const SEARCH_LIMIT = 50;
+
+/** The area search takes up to 60 characters. */
+export const MAX_AREA_QUERY = 60;
+
+type SearchApi = {
+  search: (p: { q: string; limit: number; lat?: number; lng?: number }) => Promise<{ data: PlaceSummary[] }>;
+  areas: (p: { q: string; limit: number }) => Promise<{ data: AreaRef[] }>;
+};
+
+/** Places and areas for one search. The areas are extra, so the places still show when those fail. */
+export async function findPlaces(api: SearchApi, q: string): Promise<{ places: PlaceSummary[]; areas: AreaRef[] }> {
+  const [places, areas] = await Promise.all([
+    api.search({ q, limit: SEARCH_LIMIT }),
+    q.length <= MAX_AREA_QUERY ? api.areas({ q, limit: 3 }).catch(() => null) : null,
+  ]);
+  return { places: places.data, areas: areas?.data ?? [] };
+}
 
 export type Here = { lat: number; lng: number };
 

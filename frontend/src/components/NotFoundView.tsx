@@ -8,7 +8,7 @@ export function NotFoundView({ title, body }: { title: string; body: string }) {
     <div className={styles.wrap}>
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.body}>{body}</p>
-      <form role="search" action="/search" className={styles.form}>
+      <form role="search" action="/map" className={styles.form}>
         <input
           type="search"
           name="q"

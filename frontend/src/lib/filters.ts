@@ -21,8 +21,8 @@ export type Dim = keyof Filters;
 
 /** Pins have no inspection date. */
 export const MAP_DIMS: readonly Dim[] = ["tier", "official", "type", "closed"];
-/** Search results have no closure flag. */
-export const SEARCH_DIMS: readonly Dim[] = ["tier", "official", "type", "within"];
+/** Search results on the map have both: the closure flag from the pin and the date from the result. */
+export const RESULT_DIMS: readonly Dim[] = ["tier", "official", "type", "closed", "within"];
 
 export const NO_FILTERS: Filters = Object.freeze({
   tier: [],
@@ -107,22 +107,26 @@ export type MapParams = {
   initialFilters: Filters;
   openFilters: boolean;
   initialQuery: string;
-  /** `view=map`: a wide screen shows the place's card, not the split. */
+  /** `view=map`: a wide screen shows the place's card, not the split. A phone starts on the map. */
   mapOnly: boolean;
+  /** `view=list`: a phone starts on search, ready to type. */
+  startList: boolean;
 };
 
 /**
  * What the map opens on: the place in `p`, the map's filters, the sheet if `filters=open`,
- * a search in `q` (desktop only) and map only in `view=map` (wide screens only).
+ * a search in `q` and how to show it in `view`.
  */
 export function mapParams(params: ParamSource): MapParams {
   const ids = all(params, "p");
+  const q = cleanQuery(all(params, "q"));
   return {
     initialId: ids.length === 1 ? ids[0] : null,
-    initialFilters: parseFilters(params, MAP_DIMS),
+    initialFilters: parseFilters(params, q ? RESULT_DIMS : MAP_DIMS),
     openFilters: all(params, "filters").includes("open"),
-    initialQuery: cleanQuery(all(params, "q")),
+    initialQuery: q,
     mapOnly: all(params, "view").includes("map"),
+    startList: all(params, "view").includes("list"),
   };
 }
 

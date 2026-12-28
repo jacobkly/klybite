@@ -125,8 +125,6 @@ describe("copy", () => {
     expect(copy.activeFilters(1)).toBe("Filters, 1 on");
     expect(copy.resultCount(1)).toBe("1 place");
     expect(copy.resultCount(1200)).toBe("1,200 places");
-    expect(copy.countFor(50, "pho", true)).toBe('First 50 places for "pho"');
-    expect(copy.countFor(12, "pho", true)).toBe('12 of the first 50 places for "pho"');
   });
 
   it("sums up a chain", () => {

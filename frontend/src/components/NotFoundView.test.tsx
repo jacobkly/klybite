@@ -9,7 +9,7 @@ describe("NotFoundView", () => {
     expect(screen.getByText(NOT_FOUND_BODY)).toBeInTheDocument();
 
     const search = screen.getByRole("search");
-    expect(search).toHaveAttribute("action", "/search");
+    expect(search).toHaveAttribute("action", "/map");
     expect(screen.getByRole("searchbox", { name: "Search places" })).toHaveAttribute("name", "q");
     expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open the map" })).toHaveAttribute("href", "/map");

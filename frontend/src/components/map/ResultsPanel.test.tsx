@@ -1,11 +1,13 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import areaSample from "@samples/area-search.json";
 import searchSample from "@samples/search.json";
-import type { PlaceSummary } from "@/lib/types";
+import type { AreaRef, PlaceSummary } from "@/lib/types";
 import { ResultsPanel } from "./ResultsPanel";
 import type { MapSearch } from "./useMapSearch";
 
 const results = searchSample.data as PlaceSummary[];
-const ready: MapSearch = { q: "pho", status: "ready", places: results, error: null, fit: true };
+const ready: MapSearch = { q: "pho", status: "ready", places: results, areas: [], error: null, fit: true };
+const areaRefs = areaSample.data as AreaRef[];
 
 function panel(over: Partial<Parameters<typeof ResultsPanel>[0]> = {}) {
   const props = {
@@ -13,8 +15,10 @@ function panel(over: Partial<Parameters<typeof ResultsPanel>[0]> = {}) {
     places: results,
     active: null,
     credit: "Data from King County, updated Nov 20, 2026",
+    located: { here: null, locating: "off" as const, locate: vi.fn() },
     onHover: vi.fn(),
-    onClose: vi.fn(),
+    onOpen: vi.fn(),
+    onRetry: vi.fn(),
     onClearFilters: vi.fn(),
     onLeaveTop: vi.fn(),
     ...over,
@@ -72,10 +76,45 @@ describe("ResultsPanel", () => {
     expect(screen.getByText(/These are the 50 best matches/)).toBeInTheDocument();
   });
 
-  it("closes", () => {
-    const props = panel();
-    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
-    expect(props.onClose).toHaveBeenCalled();
+  it("links matching areas above the places", () => {
+    const props = panel({ search: { ...ready, areas: areaRefs } });
+    const link = within(screen.getByRole("list", { name: "Areas" })).getByRole("link", { name: /^Seattle/ });
+    expect(link).toHaveAttribute("href", "/areas/city/seattle");
+    fireEvent.click(link);
+    expect(props.onOpen).toHaveBeenCalled();
+  });
+
+  it("points to the area when only the area matches", () => {
+    const zip = { ...areaRefs[0]!, kind: "zip", key: "98101", name: "98101" } as AreaRef;
+    panel({ search: { ...ready, q: "98101", places: [], areas: [zip] }, places: [] });
+    expect(screen.queryByText(/^Nothing found/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "See places in ZIP 98101" })).toHaveAttribute("href", "/areas/zip/98101");
+  });
+
+  it("puts the closest first once there's a location", () => {
+    panel({ located: { here: { lat: 47.6062, lng: -122.3321 }, locating: "on" as const, locate: vi.fn() } });
+    const mapped = results.filter((r) => r.location).length;
+    const links = screen.getAllByRole("link");
+    expect(screen.getByText("Closest first")).toBeInTheDocument();
+    expect(links[0]).toHaveAccessibleName(/away\.$/);
+    expect(links[mapped]).not.toHaveAccessibleName(/away\.$/);
+  });
+
+  it("tries again when asked", () => {
+    const props = panel({ search: { ...ready, status: "error", places: [], error: "Down." }, places: [] });
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(props.onRetry).toHaveBeenCalled();
+  });
+
+  it("says so when a search is slow", () => {
+    vi.useFakeTimers();
+    try {
+      panel({ search: { ...ready, status: "loading", places: [] }, places: [] });
+      act(() => void vi.advanceTimersByTime(4000));
+      expect(screen.getByRole("status")).toHaveTextContent("Still looking. This is taking longer than usual.");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("lifts a row's pin on hover or focus, and lets go after", () => {

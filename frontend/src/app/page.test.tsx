@@ -18,7 +18,7 @@ function hasTheBasics() {
 
   // A plain form, so search works without JavaScript
   const form = screen.getByRole("search");
-  expect(form).toHaveAttribute("action", "/search");
+  expect(form).toHaveAttribute("action", "/map");
   expect(form).toHaveAttribute("method", "get");
   expect(within(form).getByRole("searchbox", { name: "Search for a place" })).toHaveAttribute("name", "q");
   expect(within(form).getByRole("button", { name: "Search" })).toHaveAttribute("type", "submit");

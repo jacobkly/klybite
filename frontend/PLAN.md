@@ -57,10 +57,9 @@ Each task is a vertical slice with tests and its own commit.
 | Screen | Route | Endpoints |
 | --- | --- | --- |
 | S1 Home | `/` at every width | `/feeds`, `/jurisdictions`, `/pins` |
-| S1 Map | `/map` | `/pins`, `/jurisdictions` |
+| S1 Map and S3 Search | `/map`, with `?q=` plus the filter params for a search. `view=list` opens the list on a phone, `view=map` the map. `/search` redirects here | `/pins`, `/jurisdictions`, `/search` (50 results, no paging), `/areas?q=` |
 | S2 Pin preview | inside `/map`. The phone sheet's full stop is `/p/{id}` | `/places/{id}/summary` (desktop card), `/places/{id}` (phone sheet) |
-| S3 Search | `/search?q=` plus the filter params. The map's search bar sends you here | `/search` (50 results, no paging), `/areas?q=` |
-| S4 Filters | a sheet on `/search` and `/map`. `filters=open` opens it on load | none, see below |
+| S4 Filters | a sheet on `/map`. `filters=open` opens it on load | none, see below |
 | S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/areas/zip/{zip}` |
 | S6 Inspection | inline on S5 | from S5 |
 | S7 Chain | `/chains/{id}` | `/chains/{id}`, `/chains/{id}/places` (the map asks for up to 500 at once) |
@@ -72,17 +71,17 @@ Each task is a vertical slice with tests and its own commit.
 
 ### Filter params
 
-Shared by `/map` and `/search`, so a filtered link can be shared or reloaded. Values repeat. OR inside a group, AND across groups.
+Kept in the address of `/map`, so a filtered link can be shared or reloaded. Values repeat. OR inside a group, AND across groups.
 
 - `tier`: `A`, `B`, `C`, `D`, `NEW`, `UNRATED`
 - `official`: the official rank (`1` to `4` in King County) or `none`, which is every place in Snohomish County
 - `type`: the API's place type, like `restaurant` or `grocery`
 - `closed=1`: recent closures only. Map only, since search results don't carry a closure flag
-- `within=6m` or `12m`: last inspected. Search only, since pins don't carry a date
+- `within=6m` or `12m`: last inspected. Only counts during a search, since pins don't carry a date
 
 Filtering and the counts beside each option run on the device, over the pins or the search results already loaded. `/facets` isn't used: its counts don't narrow as other filters are picked, and search results can't be filtered on the server. Each group's counts ignore that group's own picks, so you can see what adding one would show.
 
-Distance sorting on `/search` also runs on the device. Your location is never sent to the API.
+Distance sorting also runs on the device. Your location is never sent to the API.
 
 ### Link previews
 

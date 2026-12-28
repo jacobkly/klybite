@@ -719,20 +719,14 @@ export const SEARCH = {
   label: "Search for a place",
   placeholder: "Name, street or ZIP",
   clear: "Clear search",
-  heading: "Find a place",
-  submit: "Search",
   recent: "Recent searches",
   recentPrivate: "Only kept on this device.",
   clearRecent: "Clear recent searches",
   clearShort: "Clear",
   waysIn: "Or start here",
-  openMap: "Look around the map",
-  /** Reads as "Map of the places you found". */
-  mapLabel: "the places you found",
   slow: "Still looking. This is taking longer than usual.",
   offline: "You're offline. Search works again once you're connected.",
   retry: "Try again",
-  places: "Places",
   areas: "Areas",
   useLocation: "Use my location",
   locating: "Finding you",
@@ -742,12 +736,13 @@ export const SEARCH = {
   locationFailed: "We couldn't get your location. Results are in best match order.",
   failed: "Search isn't working right now. Try again in a minute.",
   capped: "These are the 50 best matches. Add a street or ZIP to narrow it down.",
-  close: "Close search",
   searching: "Searching",
+  showMap: "Map",
+  showList: "List",
   thisArea: "Search this area",
 } as const;
 
-/** The heading over the desktop map's results. */
+/** The heading over the results. */
 export function resultsFor(query: string): string {
   return `Results for "${query}"`;
 }
@@ -760,11 +755,6 @@ export const AREA_KINDS = {
   county: "County",
 } as const;
 
-/** The line over the search page's list, so it's clear which search it belongs to. */
-export function countFor(count: number, query: string, capped = false): string {
-  return `${resultCount(count, capped)} for "${query}"`;
-}
-
 /** `capped` when the search stopped at its limit, so the number isn't how many there are. */
 export function resultCount(count: number, capped = false): string {
   if (capped) return count < SEARCH_LIMIT ? `${count} of the first ${SEARCH_LIMIT} places` : `First ${SEARCH_LIMIT} places`;
@@ -774,7 +764,7 @@ export function resultCount(count: number, capped = false): string {
 export const NAV = {
   label: "Main",
   home: "Home",
-  search: "Search",
+  search: "Search the map",
   map: "Map",
   discover: "Discover",
   about: "About",

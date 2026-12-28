@@ -112,11 +112,6 @@
   .bar[data-map] {
     display: none;
   }
-
-  /* The search page is already search */
-  .search[aria-current] {
-    display: none;
-  }
 }
 
 @media (min-width: 64rem) {

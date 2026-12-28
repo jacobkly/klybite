@@ -7,7 +7,6 @@ import FeedLoading from "./discover/[feed]/loading";
 import DiscoverLoading from "./discover/loading";
 import PlaceLoading from "./p/[id]/loading";
 import ReportLoading from "./p/[id]/report/loading";
-import SearchLoading from "./search/loading";
 
 const ROUTES: [string, ComponentType, string][] = [
   ["/p/{id}", PlaceLoading, "place"],
@@ -17,7 +16,6 @@ const ROUTES: [string, ComponentType, string][] = [
   ["/discover", DiscoverLoading, "feeds"],
   ["/discover/{feed}", FeedLoading, "narrow"],
   ["/about", AboutLoading, "text"],
-  ["/search", SearchLoading, "search"],
 ];
 
 describe("loading pages", () => {

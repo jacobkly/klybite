@@ -6,7 +6,7 @@ import { HOME, SEARCH } from "@/lib/copy";
 import { WAYS_IN } from "@/lib/ways-in";
 import { ChevronIcon, ClockIcon } from "../icons";
 import { forgetSearches, useRecentSearches } from "./recent-searches";
-import styles from "./SearchView.module.css";
+import styles from "./search.module.css";
 
 /** What search shows before anything is typed: this device's last searches, then some ways in. */
 export function SearchStart({ onPick }: { onPick: (query: string) => void }) {
