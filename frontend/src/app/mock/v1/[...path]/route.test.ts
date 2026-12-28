@@ -1,8 +1,12 @@
-import { GET } from "./route";
-
-function get(url: string) {
+/** The route picks its mode when it loads, so each call loads it again. */
+async function get(url: string, apiUrl = "samples") {
+  vi.stubEnv("NEXT_PUBLIC_KLYBITE_API_URL", apiUrl);
+  vi.resetModules();
+  const { GET } = await import("./route");
   return GET(new Request(`http://localhost:3001${url}`));
 }
+
+afterEach(() => vi.unstubAllEnvs());
 
 describe("mock api route", () => {
   it("serves a sample as json", async () => {
@@ -31,5 +35,11 @@ describe("mock api route", () => {
     expect(res.status).toBe(404);
     const body = (await res.json()) as { detail: string };
     expect(body.detail).toBe("No sample for /v1/nothing-here");
+  });
+
+  it("is closed when the site uses a real api", async () => {
+    const res = await get("/mock/v1/places/kkrip2ze", "https://api.klybite.com");
+    expect(res.status).toBe(404);
+    expect(await res.text()).toBe("Not found");
   });
 });
