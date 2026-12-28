@@ -83,7 +83,7 @@ export function DiscoverView({ bundle, now }: { bundle: DiscoverBundle; now?: Da
 
       {cities.length > 0 && (
         <div id="cities" className={styles.anchor}>
-          <Section title={DISCOVER.cities} look="panel">
+          <Section title={DISCOVER.cities} look="band">
             <p className={lists.muted}>{DISCOVER.citiesAbout}</p>
             <ul className={styles.cities}>
               {cities.slice(0, CITIES_SHOWN).map((c) => (

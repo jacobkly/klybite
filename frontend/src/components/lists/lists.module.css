@@ -140,6 +140,12 @@
   background: var(--surface-sunken);
 }
 
+/* As wide as the window. Its text starts where the rest of the page does. */
+.section[data-look="band"] {
+  padding-block: var(--space-10);
+  border-image: var(--band);
+}
+
 .section[data-look="black"] {
   background: var(--closure);
   color: var(--on-closure);
@@ -162,6 +168,10 @@
   .section[data-look="black"] {
     padding: var(--space-8);
     border-radius: var(--radius-panel);
+  }
+
+  .section[data-look="band"] {
+    padding-block: var(--space-16);
   }
 }
 

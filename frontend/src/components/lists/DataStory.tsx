@@ -18,7 +18,7 @@ export function DataStory({ story }: { story: Story }) {
   const longest = Math.max(...finds.map((f) => f.share_of_inspections));
 
   return (
-    <Section title={words.title} look="panel">
+    <Section title={words.title} look="band">
       <div className={styles.part}>
         <div className={styles.text}>
           <h3 className={styles.heading}>{words.signs(county)}</h3>

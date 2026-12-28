@@ -91,8 +91,10 @@
   --space-section: clamp(4rem, 9vw, 8rem);
   --gutter: 1.25rem;
   --reading-width: 42rem;
-  /* Every page and the header. Only the live map is wider, it fills the window. */
-  --page-width: 76rem;
+  /* Every page and the header, growing with the window. Only the live map is wider, it fills the window. */
+  --page-width: clamp(76rem, 86vw, 110rem);
+  /* For border-image: a soft gray band across the window, so what's on it lines up with the rest of the page */
+  --band: conic-gradient(var(--surface-sunken) 0 0) fill 0 / 0 / 0 100vw;
   --header-height: 4.5rem;
   /* Positron's land color, so a map's first paint doesn't flash */
   --map-land: #f2f3f0;
@@ -134,13 +136,6 @@
   --z-sheet: 30; /* Over the nav, so a place covers it */
   --z-overlay: 50;
   --z-toast: 60;
-}
-
-/* Big screens get a little more, on every page alike */
-@media (min-width: 110rem) {
-  :root {
-    --page-width: 88rem;
-  }
 }
 
 @media (min-width: 64rem) {

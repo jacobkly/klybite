@@ -300,9 +300,8 @@
   display: grid;
   gap: var(--space-5);
   margin-top: var(--space-10);
-  padding: var(--space-6);
-  border-radius: var(--radius-panel);
-  background: var(--surface-sunken);
+  padding-block: var(--space-8);
+  border-image: var(--band);
 }
 
 .foot {
@@ -373,7 +372,7 @@
   .rules {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-8);
-    padding: var(--space-8);
+    padding-block: var(--space-10);
   }
 
   .foot {

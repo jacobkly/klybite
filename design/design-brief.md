@@ -351,6 +351,8 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-12-28 | Discover is a page to read: four small shops that lead to its parts, closures with a map beside them, improvements, new inspections, the big chains and every city. It has no search. An awning is a rating's color, ink for closures, or blue and gray for things that aren't a rating | 6, 9 |
 | 2026-12-28 | More of the home page's shop on other pages. A chain or a feed has its name on a shop's black band over an awning, a city or a ZIP has a plain street sign, and About hangs the four letters in a shop window. The home shop gets a painted line around its name, the mark on its door, two bushes and a pavement. Place pages and the report keep their plain header, since the sign is the hero there | 6, 9 |
 | 2026-12-28 | The site has two sides. Someone checking one place gets the answer first and simply. Someone curious gets the numbers after it, told as a story. Discover starts that: 100 little signs for how a county's rated places do, then bars from zero for what inspectors mark most. Every picture has its numbers in words beside it. Keep stories short and simple, one or two pictures each | 6, 9 |
+| 2026-12-28 | The shared content width grows with the window, from 76rem to 110rem, so a 1080p screen and an ultrawide both feel filled. Lines of text keep their own limit | 9 |
+| 2026-12-28 | Text starts at the same left edge down the whole page. A full-width gray part is a band across the window, not a card that pushes its text in. Cards are for things that sit in a column or a grid | 6, 9 |
 
 ---
 

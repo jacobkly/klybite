@@ -60,8 +60,8 @@ export function ListHeader({
 }
 
 /**
- * A titled part of a page. Plain by default, on a soft gray panel, or on black, which is only
- * for closures. Screen readers find it by its title.
+ * A titled part of a page. Plain by default, on a gray band across the window, on a soft gray
+ * panel in a column, or on black, which is only for closures. Screen readers find it by its title.
  */
 export function Section({
   title,
@@ -69,7 +69,7 @@ export function Section({
   children,
 }: {
   title: string;
-  look?: "plain" | "panel" | "black";
+  look?: "plain" | "band" | "panel" | "black";
   children: ReactNode;
 }) {
   const id = `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;

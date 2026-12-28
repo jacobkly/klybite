@@ -72,7 +72,7 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
         </p>
       </Section>
 
-      <Section title={ABOUT.limits.title} look="panel">
+      <Section title={ABOUT.limits.title} look="band">
         <Parts parts={ABOUT.limits.parts} />
       </Section>
 

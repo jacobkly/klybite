@@ -398,9 +398,8 @@
 .source {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-6) var(--space-5);
-  border-radius: var(--radius-xl);
-  background: var(--surface-sunken);
+  padding-block: var(--space-8);
+  border-image: var(--band);
   color: var(--text-2);
   font-size: var(--text-caption);
   overflow-wrap: break-word;
@@ -441,6 +440,6 @@
   .source {
     grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
     gap: var(--space-16);
-    padding: var(--space-8);
+    padding-block: var(--space-12);
   }
 }
