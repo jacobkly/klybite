@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>path{fill:#14171c}@media(prefers-color-scheme:dark){path{fill:#fff}}</style>
-  <path d="M14 4H23V26.5H27L43.5 4H50A10 10 0 0 1 60 14V17A7 7 0 0 0 53.08 25.06A7 7 0 0 0 53.08 38.94A7 7 0 0 0 60 47V50A10 10 0 0 1 50 60H43.5L27 37.5H23V60H14A10 10 0 0 1 4 50V14A10 10 0 0 1 14 4Z"/>
+  <style>g{fill:#14171c;stroke:#14171c}@media(prefers-color-scheme:dark){g{fill:#fff;stroke:#fff}}</style>
+  <mask id="k">
+    <path fill="#fff" d="M0 0H64V64H0z"/>
+    <path fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M22 29.5V50.5M37 29.5 23 41M28 37.5 37 50.5"/>
+  </mask>
+  <g mask="url(#k)">
+    <path style="fill:none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M13 22 32 7 51 22"/>
+    <circle cx="32" cy="7" r="5" stroke="none"/>
+    <path stroke="none" d="M14 20H50A10 10 0 0 1 60 30V37.5A5.5 5.5 0 0 0 54.71 44.5A6 6 0 0 0 49.23 53.36A7 7 0 0 0 40 60H14A10 10 0 0 1 4 50V30A10 10 0 0 1 14 20Z"/>
+  </g>
 </svg>

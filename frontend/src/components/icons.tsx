@@ -23,10 +23,24 @@ function Icon({ size = 18, children, ...rest }: IconProps) {
   );
 }
 
-/** The Klybite mark, a K with a bite out of it. Keep it the same as `src/app/icon.svg`. */
+/** The Klybite mark, a hanging sign with a bite out of it. Keep it the same as `src/app/icon.svg`. */
 export const LogoMark = (p: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false" {...p}>
-    <path d="M14 4H23V26.5H27L43.5 4H50A10 10 0 0 1 60 14V17A7 7 0 0 0 53.08 25.06A7 7 0 0 0 53.08 38.94A7 7 0 0 0 60 47V50A10 10 0 0 1 50 60H43.5L27 37.5H23V60H14A10 10 0 0 1 4 50V14A10 10 0 0 1 14 4Z" />
+  <svg
+    viewBox="0 0 64 64"
+    fill="none"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    focusable="false"
+    {...p}
+  >
+    <path d="M13 22 32 7 51 22" stroke="currentColor" strokeWidth="4" />
+    <circle cx="32" cy="7" r="5" fill="currentColor" />
+    <path
+      d="M14 20H50A10 10 0 0 1 60 30V37.5A5.5 5.5 0 0 0 54.71 44.5A6 6 0 0 0 49.23 53.36A7 7 0 0 0 40 60H14A10 10 0 0 1 4 50V30A10 10 0 0 1 14 20Z"
+      fill="currentColor"
+    />
+    <path d="M22 29.5V50.5M37 29.5 23 41M28 37.5 37 50.5" stroke="var(--surface)" strokeWidth="6" />
   </svg>
 );
 
