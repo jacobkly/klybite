@@ -345,7 +345,7 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-12-24 | `/` is the window home at every width: a drawn shop window whose sign flips between real places, search, then real lists. The live map stays at `/map`, one tap away. Replaces "Desktop `/` becomes the live map" | 9 |
 | 2026-12-24 | Bigger text: 17 px body, 16 px secondary, 13 px only for sources and small print. Space and soft panels separate things, not thin lines | 7, 9 |
 | 2026-12-24 | Base UI (free, MIT) is allowed for new dialogs, menus and popovers. Still CSS Modules, no Tailwind and no styled component kit | 9, 11 |
-| 2026-12-28 | Jacob asked for an icon. Five drawn, and he picked the hanging sign with a bite out of it. Five more without the letter K are drawn for him to compare | 6, 13 |
+| 2026-12-28 | The icon is a little shop with a bite out of it, Jacob's pick from ten. It has no letter, since the name is next to it almost everywhere. Dropped: a plain K, a fork, a plate pin, a colored awning, a hanging sign with a K | 6, 13 |
 | 2026-12-28 | Every page has the same content width. Only the map is full width | 9 |
 | 2026-12-28 | Search and the map are one page at `/map`: results on the left, the map on the right, and a Map/List button on phones. `/search` redirects there. Replaces the separate search screen S3 | 9 |
 
