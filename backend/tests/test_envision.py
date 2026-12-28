@@ -160,6 +160,18 @@ def test_a_stopped_load_picks_up_where_it_left_off(tmp_path):
     assert len(out) == len(listed) and fetched < len(listed)
 
 
+@pytest.mark.parametrize("broken", [b"", b"\x00" * 1050, b'{"fetched": "2026-'])
+def test_a_place_with_a_broken_saved_file_is_fetched_again(tmp_path, broken):
+    portal = FakePortal(all_places())
+    listed = [p["facility"] for p in portal.places]
+    first, _ = crawl.fetch_places(portal.client, listed, tmp_path, TODAY)
+    saved = tmp_path / f"{listed[0]['FacilityId']}.json"
+    saved.write_bytes(broken)
+
+    assert crawl.fetch_places(portal.client, listed, tmp_path, TODAY) == (first, 1)
+    assert json.loads(saved.read_text("utf-8"))["facility"] == listed[0]
+
+
 def test_the_oldest_places_are_refreshed_a_few_at_a_time(tmp_path):
     portal = FakePortal([place(f"A{i:02}") for i in range(24)])
     listed = [p["facility"] for p in portal.places]

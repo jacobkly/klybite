@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -98,8 +99,23 @@ def _fetch(client: EnvisionClient, facility: dict, today: date) -> dict:
 def _write(path: Path, record: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+    with tmp.open("w", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False))
+        # Without this, losing power can leave a renamed file full of zeros.
+        f.flush()
+        os.fsync(f.fileno())
     tmp.replace(path)
+
+
+def _read(path: Path) -> dict | None:
+    """A saved place, or None if it isn't saved or the file is broken."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except ValueError:
+        log.warning("%s is broken, fetching that place again", path.name)
+        return None
 
 
 def fetch_places(
@@ -109,11 +125,9 @@ def fetch_places(
     facilities = sorted(facilities, key=lambda f: f["FacilityId"])
     have: dict[str, dict] = {}
     for f in facilities:
-        path = cache / f"{f['FacilityId']}.json"
-        if path.exists():
-            record = json.loads(path.read_text(encoding="utf-8"))
-            if _version(record["facility"]) == _version(f):
-                have[f["FacilityId"]] = record
+        record = _read(cache / f"{f['FacilityId']}.json")
+        if record and _version(record["facility"]) == _version(f):
+            have[f["FacilityId"]] = record
 
     old = sorted(
         (r["fetched"], fid)
