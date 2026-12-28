@@ -19,6 +19,12 @@ describe("SiteHeader", () => {
     ]);
   });
 
+  it("shows the mark beside the name without reading it out", () => {
+    render(<SiteHeader />);
+    const home = screen.getByRole("link", { name: "Klybite" });
+    expect(home.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("brings the pill nav along for phones and tablets", () => {
     render(<SiteHeader />);
     const [, pill] = screen.getAllByRole("navigation", { name: "Main" });

@@ -38,6 +38,14 @@
   font-size: 1.75rem;
   font-weight: var(--weight-head);
   letter-spacing: -0.02em;
+  gap: var(--space-2);
+}
+
+/* Undoes the name's nudge, so the mark sits level with the letters */
+.mark {
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: -0.13em;
 }
 
 .wordmark:hover {

@@ -23,6 +23,13 @@ function Icon({ size = 18, children, ...rest }: IconProps) {
   );
 }
 
+/** The Klybite mark, a K with a bite out of it. Keep it the same as `src/app/icon.svg`. */
+export const LogoMark = (p: SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false" {...p}>
+    <path d="M14 4H23V26.5H27L43.5 4H50A10 10 0 0 1 60 14V17A7 7 0 0 0 53.08 25.06A7 7 0 0 0 53.08 38.94A7 7 0 0 0 60 47V50A10 10 0 0 1 50 60H43.5L27 37.5H23V60H14A10 10 0 0 1 4 50V14A10 10 0 0 1 14 4Z" />
+  </svg>
+);
+
 export const ClockIcon = (p: IconProps) => (
   <Icon {...p}>
     <circle cx="12" cy="12" r="9" />

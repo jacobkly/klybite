@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NAV } from "@/lib/copy";
 import { PillNav, type NavItem } from "./PillNav";
-import { SearchIcon } from "./icons";
+import { LogoMark, SearchIcon } from "./icons";
 import styles from "./SiteHeader.module.css";
 
 export type SitePage = NavItem | "search";
@@ -27,6 +27,7 @@ export function SiteHeader({ current, map = false }: { current?: SitePage; map?:
       <header className={styles.bar} data-map={map || undefined}>
         <div className={styles.inner}>
           <Link href="/" className={styles.wordmark}>
+            <LogoMark className={styles.mark} />
             Klybite
           </Link>
           <div className={styles.links}>
