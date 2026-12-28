@@ -58,12 +58,15 @@ def _word(w: str, first: bool, last: bool = False) -> str:
         # "7-ELEVEN" -> "7-Eleven", "#2360-14360A" stays as is
         return "-".join(_word(p, first, last) for p in w.split("-"))
     if any(c.isdigit() for c in w) or w.upper() in _KEEP_UPPER:
-        return w.upper()
+        # "12TH" -> "12th", the rest stays in capitals: "KC1176"
+        return re.sub(r"\b(\d+)(ST|ND|RD|TH)\b", lambda m: m[1] + m[2].lower(), w.upper())
     lw = w.lower()
     if not first and not last and lw in _SMALL:
         return lw
     # Capitalize each part split by - / ( . & so "TERIYAKI-HOUSE" becomes "Teriyaki-House".
     out = re.sub(r"(^|[-/(.&])([a-z])", lambda m: m.group(1) + m.group(2).upper(), lw)
+    # "O'DONNELL" -> "O'Donnell", "D'ARTE" -> "D'Arte"
+    out = re.sub(r"\b([ODL]')([a-z]{3,})", lambda m: m[1] + m[2].capitalize(), out)
     out = re.sub(r"[A-Za-z]{2,}", _initials, out)
     out = re.sub(r"\bAm(?=[-/]PM\b)", "AM", out)
     if re.match(r"mc[a-z]", lw):

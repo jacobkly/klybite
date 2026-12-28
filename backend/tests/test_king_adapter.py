@@ -161,6 +161,12 @@ def test_violation_code(desc, code):
         ("CABERNET, LLC.", "Cabernet, LLC."),
         ("SKY GYM CAFE", "Sky Gym Cafe"),
         ("Dq Twin Lakes", "Dq Twin Lakes"),
+        ("12TH AVE CAFE", "12th Ave Cafe"),
+        ("CHEVRON BASE-2ND FLOOR", "Chevron Base-2nd Floor"),
+        ("THE COFFEE POT SEATTLE - KC1176", "The Coffee Pot Seattle - KC1176"),
+        ("SHAWN O'DONNELL'S", "Shawn O'Donnell's"),
+        ("CAFFE D'ARTE", "Caffe D'Arte"),
+        ("PAPA JOHN'S", "Papa John's"),
     ],
 )
 def test_display_name(raw, shown):
