@@ -7,7 +7,7 @@ import Loading from "@/app/p/[id]/loading";
 import { ApiError, createApi } from "@/lib/api";
 import { loadPlace, type PlaceBundle } from "@/lib/place-data";
 import { sampleTransport } from "@/lib/samples-fs";
-import type { InspectionPage, SummaryListEnvelope } from "@/lib/types";
+import type { InspectionPage, Place, SummaryListEnvelope } from "@/lib/types";
 import { History } from "./History";
 import { PlaceRow } from "./PlaceRow";
 import { PlaceView } from "./PlaceView";
@@ -264,6 +264,14 @@ describe("a counter of a store", () => {
     expect(links[0]).toHaveAttribute("href", `/p/${b.place.id}`);
     expect(links[0]).toHaveAttribute("aria-current", "page");
     expect(section.querySelector("details")).toBeNull();
+  });
+
+  it("says its type once when the counter has the same name", async () => {
+    const b = await bundle("kb2cagoj");
+    const place: Place = { ...b.place, counter: "Grocery", type: "grocery", seating: null };
+    render(<PlaceView bundle={{ ...b, place }} now={NOW} />);
+    const header = screen.getByRole("heading", { level: 1 }).closest("header")!;
+    expect(within(header).getAllByText("Grocery")).toHaveLength(1);
   });
 
   it("tucks the rest away past eight", async () => {

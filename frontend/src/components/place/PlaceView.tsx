@@ -150,7 +150,9 @@ function Header({ place, name }: { place: Place; name: string }) {
   const note = place.location ? null : place.type === "food_truck" ? FOOD_TRUCK_NO_LOCATION : NO_LOCATION;
   // The note already says it's a food truck
   const type = note === FOOD_TRUCK_NO_LOCATION ? null : typeLabel(place.type);
-  const meta = [type, seatingLabel(place.seating)].filter(Boolean);
+  // A counter named "Grocery" doesn't need its type under it
+  const counter = place.counter?.toLowerCase();
+  const meta = [type, seatingLabel(place.seating)].filter((m) => m && m.toLowerCase() !== counter);
 
   return (
     <header className={styles.header}>
