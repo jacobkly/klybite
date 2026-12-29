@@ -17,14 +17,13 @@ import type { BoundaryFeature } from "@/lib/types";
 import {
   DEFAULT_COLORS,
   INTERACTIVE,
-  NO_SELECTION,
   SOURCE,
   clustering,
   drawnSize,
   outlineLayers,
   pickTarget,
   pinLayers,
-  selectedFeature,
+  liftedFeature,
   sources,
 } from "./layers";
 import { addPinImages, addRingImage, pinLook, signFont } from "./pin-images";
@@ -98,9 +97,9 @@ export function drawPins(m: MapLibre, data: MapData) {
   m.getSource<GeoJSONSource>(SOURCE.closures)?.setData(data.closures as FeatureCollection);
 }
 
-/** Draws one pin bigger and on top, or none. */
-export function raisePin(m: MapLibre, layer: "lifted" | "selected", pin: Pin | null | undefined) {
-  m.getSource<GeoJSONSource>(SOURCE[layer])?.setData(pin ? selectedFeature(pin) : NO_SELECTION);
+/** Draws one pin bigger and on top, or a store's ring, or nothing. */
+export function raisePin(m: MapLibre, layer: "lifted" | "selected", pins: readonly Pin[]) {
+  m.getSource<GeoJSONSource>(SOURCE[layer])?.setData(liftedFeature(pins));
 }
 
 /** The pin or ring at a point on screen. */

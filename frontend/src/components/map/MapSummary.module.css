@@ -281,3 +281,10 @@
   stroke: var(--tier);
   stroke-width: 7;
 }
+
+.ring text {
+  fill: var(--text);
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: var(--weight-tier);
+}

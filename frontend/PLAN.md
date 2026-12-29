@@ -95,7 +95,7 @@ Distance sorting also runs on the device. Your location is never sent to the API
 - The server deploy (T32) hasn't started. Vercel previews use `samples`.
 - Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.
 - Chains are per county. A chain in both has one page each (`/chains/{id}?county=us-wa-king`), linked to each other, and no combined page.
-- Several permits at one address can share a name, like the counters inside a supermarket, so a list can show the same name and address more than once.
+- Permits with the same name and address are one store. Lists, search and chains show it once with its counters inside, and each counter keeps its own page, letter and pin. A store has no letter of its own. The place counts on the map, areas and counties still count permits, so they match the pins.
 - The "closures in the last 30 days" line on Discover is hidden while any loaded county doesn't publish closures. Snohomish doesn't. The closures list stays.
 - No list by type. A type filter works on the map and inside search results, but there's no "every bakery" list. Home's type tiles open the map filtered instead.
 - Food trucks have no pins, so they can't be filtered on the map. Home has no Food trucks tile until there's a list to send it to. They're still found by search.

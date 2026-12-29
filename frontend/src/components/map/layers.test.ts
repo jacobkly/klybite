@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildMapData } from "@/lib/map-data";
+import { buildMapData, mixOf } from "@/lib/map-data";
 import {
   CLOSED_DOT_IMAGE,
   CLOSED_IMAGE,
@@ -12,13 +12,14 @@ import {
   drawnSize,
   imageName,
   inView,
+  liftedFeature,
   pickTarget,
   pinImages,
   pinLayers,
   selectedFeature,
   sources,
 } from "./layers";
-import { ringMix } from "./rings";
+import { ringMix, ringName } from "./rings";
 
 describe("pin layers", () => {
   const layers = pinLayers();
@@ -100,6 +101,20 @@ describe("pin images", () => {
       CLOSED_SELECTED_IMAGE,
     );
     expect(selectedFeature(pin).features[0]?.geometry.coordinates).toEqual([2, 1]);
+  });
+});
+
+describe("liftedFeature", () => {
+  const pin = (id: string, tier: "A" | "B") =>
+    ({ id, lat: 1, lng: 2, tier, nativeRank: 1, type: "restaurant", recentlyClosed: false }) as const;
+
+  it("lifts nothing, one pin, or the ring of a store", () => {
+    expect(liftedFeature([]).features).toEqual([]);
+    expect(liftedFeature([pin("a", "B")])).toEqual(selectedFeature(pin("a", "B")));
+    const { features } = liftedFeature([pin("a", "A"), pin("b", "A"), pin("c", "B")]);
+    expect(features).toHaveLength(1);
+    expect(features[0]?.geometry).toEqual({ type: "Point", coordinates: [2, 1] });
+    expect(features[0]?.properties?.image).toBe(ringName(mixOf([pin("a", "A"), pin("b", "A"), pin("c", "B")])));
   });
 });
 

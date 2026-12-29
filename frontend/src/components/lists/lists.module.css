@@ -383,7 +383,7 @@
   align-items: center;
 }
 
-.rows > li > a {
+.rows > li > :is(a, details) {
   flex: 1;
   min-width: 0;
 }

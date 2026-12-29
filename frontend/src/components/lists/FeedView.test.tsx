@@ -41,14 +41,14 @@ describe("FeedView", () => {
     show("recent-closures");
     const rows = screen.getAllByRole("listitem");
     expect(rows).toHaveLength(bundle.feeds.recent_closures.length);
-    expect(within(rows[0]!).getByText("Closed Dec 3, 2026")).toBeInTheDocument();
-    expect(within(rows[2]!).getByText("Closed Nov 30, 2026")).toBeInTheDocument();
+    expect(within(rows[0]!).getByText("Closed Dec 22, 2026")).toBeInTheDocument();
+    expect(within(rows[2]!).getByText("Closed Dec 2, 2026")).toBeInTheDocument();
   });
 
   it("shows where an improved place started", () => {
     show("biggest-improvements");
-    expect(screen.getByText("313 places moved up to an A or B in the last 12 months.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^Lune Cafe\. .*Up from a D in Nov 2025\.$/ })).toHaveAttribute(
+    expect(screen.getByText("485 places moved up to an A or B in the last 12 months.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Lune Cafe\. .*Up from a D in Dec 2025\.$/ })).toHaveAttribute(
       "href",
       "/p/k5zax62c",
     );
@@ -56,7 +56,7 @@ describe("FeedView", () => {
 
   it("dates the newest inspections", () => {
     show("recently-inspected");
-    expect(screen.getAllByText("Inspected Dec 15, 2026").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Inspected Dec 25, 2026").length).toBeGreaterThan(0);
     expect(screen.queryByText(/closures in the last 30 days/)).not.toBeInTheDocument();
   });
 

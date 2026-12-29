@@ -72,7 +72,7 @@ describe("DiscoverView", () => {
       ["Biggest improvements", "biggest-improvements"],
     ] as const) {
       const section = screen.getByRole("region", { name: title });
-      expect(within(section).getAllByRole("listitem")).toHaveLength(FEED_PREVIEW);
+      expect(section.querySelectorAll("li:not(details li)")).toHaveLength(FEED_PREVIEW);
       expect(within(section).getByRole("link", { name: `See all ${title.toLowerCase()}` })).toHaveAttribute(
         "href",
         `/discover/${slug}`,
@@ -83,15 +83,15 @@ describe("DiscoverView", () => {
   it("gives each row the fact that put it there", () => {
     show();
     const inspected = screen.getByRole("region", { name: "Recently inspected" });
-    expect(within(inspected).getAllByText("Inspected Dec 15, 2026").length).toBeGreaterThan(0);
+    expect(within(inspected).getAllByText("Inspected Dec 25, 2026").length).toBeGreaterThan(0);
 
     const closures = screen.getByRole("region", { name: "Recent closures" });
     const first = within(closures).getAllByRole("link")[0]!;
-    expect(first).toHaveAttribute("href", "/p/kzdugh5b");
-    expect(within(first).getByText("Closed Dec 3, 2026")).toBeInTheDocument();
+    expect(first).toHaveAttribute("href", "/p/k53a464x");
+    expect(within(first).getByText("Closed Dec 22, 2026")).toBeInTheDocument();
 
     const improved = screen.getByRole("region", { name: "Biggest improvements" });
-    expect(within(improved).getByRole("link", { name: /^Lune Cafe\. .*Up from a D in Nov 2025\.$/ })).toBeInTheDocument();
+    expect(within(improved).getByRole("link", { name: /^Lune Cafe\. .*Up from a D in Dec 2025\.$/ })).toBeInTheDocument();
   });
 
   it("puts the counts with their feeds", () => {
@@ -101,7 +101,7 @@ describe("DiscoverView", () => {
     ).toBeInTheDocument();
     expect(
       within(screen.getByRole("region", { name: "Biggest improvements" })).getByText(
-        "313 places moved up to an A or B in the last 12 months.",
+        "485 places moved up to an A or B in the last 12 months.",
       ),
     ).toBeInTheDocument();
   });

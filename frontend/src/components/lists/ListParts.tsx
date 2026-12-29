@@ -3,11 +3,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PAGER, attributionLine } from "@/lib/copy";
 import { feedNote, type FeedItem, type FeedSlug } from "@/lib/lists";
-import type { PlaceSummary, Tier } from "@/lib/types";
+import type { Tier } from "@/lib/types";
 import { InfoIcon } from "../icons";
 import { ShopBand } from "../shop/ShopBand";
 import type { ShopTone } from "../shop/tones";
-import { PlaceRow, type RowPlace } from "../place/PlaceRow";
+import type { RowPlace } from "../place/PlaceRow";
+import { ListRow } from "../place/StoreRow";
 import { TierBadge } from "../rating/TierBadge";
 import styles from "./lists.module.css";
 
@@ -99,7 +100,7 @@ export function Facts({ facts }: { facts: { label: string; value: string | null 
   );
 }
 
-export function Rows<P extends PlaceSummary | RowPlace>({
+export function Rows<P extends RowPlace>({
   places,
   now,
   extra,
@@ -114,7 +115,7 @@ export function Rows<P extends PlaceSummary | RowPlace>({
       {places.map((p) => (
         <li key={p.id}>
           <OldLetter was={(p as FeedItem).was} />
-          <PlaceRow place={p} now={now} withCity extra={extra?.(p)} />
+          <ListRow place={p} now={now} withCity extra={extra?.(p)} />
         </li>
       ))}
     </ul>

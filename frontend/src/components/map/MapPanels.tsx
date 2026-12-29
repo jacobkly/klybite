@@ -7,8 +7,11 @@ import { displayName, formatAddress, typeLabel } from "@/lib/format";
 import { MIX_KEYS, type Mix } from "@/lib/map-data";
 import { ratingFromSummary } from "@/lib/place";
 import type { Pin } from "@/lib/pins";
+import { countersCount, isStore, permitsOf } from "@/lib/stores";
+import type { StoreSummary } from "@/lib/types";
 import { ChevronIcon, CloseIcon } from "../icons";
 import { PlaceRow } from "../place/PlaceRow";
+import { CounterList, ListRow } from "../place/StoreRow";
 import rowStyles from "../place/PlaceRow.module.css";
 import { ClosedTag } from "../rating/Closure";
 import { Rating } from "../rating/Rating";
@@ -31,6 +34,7 @@ export function PinPreview({ pin, onClose, now }: { pin: Pin; onClose: () => voi
       {state === "ok" ? (
         <>
           <h2 className={styles.name}>{displayName(place)}</h2>
+          {place.counter && <p className={styles.counter}>{place.counter}</p>}
           <p className={styles.meta}>
             {[typeLabel(place.type), formatAddress(place.address.line1)].filter(Boolean).join(" · ")}
           </p>
@@ -100,6 +104,7 @@ function PinGlance({ pin }: { pin: Pin }) {
         {state === "ok" ? (
           <>
             <span className={styles.hoverName}>{displayName(place)}</span>
+            {place.counter && <span className={styles.hoverCounter}>{place.counter}</span>}
             {official && <span className={styles.hoverMeta}>{official}</span>}
           </>
         ) : state === "loading" ? (
@@ -115,8 +120,16 @@ function PinGlance({ pin }: { pin: Pin }) {
 
 const PAGE = 20;
 
+/** The counters of a store that have a pin here, since the filters can hide some. */
+function countersAt(store: StoreSummary, pins: readonly Pin[]) {
+  const here = new Map(pins.map((p) => [p.id, p]));
+  const counters = store.counters.filter((c) => here.has(c.id));
+  return { counters, closed: new Set(counters.filter((c) => here.get(c.id)?.recentlyClosed).map((c) => c.id)) };
+}
+
 /**
- * Every place at one spot, like the 88 stands at Lumen Field. The small maps beside lists use it
+ * Every place at one spot, like the 88 stands at Lumen Field. When they're all counters of one
+ * store it goes by the store's name. The small maps beside lists use it
  * for a single place too, where it's just that place's row.
  */
 export function StackPanel({ pins, onClose, now }: { pins: Pin[]; onClose: () => void; now?: Date }) {
@@ -124,6 +137,8 @@ export function StackPanel({ pins, onClose, now }: { pins: Pin[]; onClose: () =>
   const first = useSummary(pins[0]?.id ?? null);
   const titleId = `stack-${pins[0]?.id ?? "none"}`;
   const single = pins.length === 1;
+  const at = !single && first.place && isStore(first.place) ? countersAt(first.place, pins) : null;
+  const store = at?.counters.length === pins.length ? first.place : null;
 
   return (
     <section
@@ -138,18 +153,33 @@ export function StackPanel({ pins, onClose, now }: { pins: Pin[]; onClose: () =>
       {!single && (
         <>
           <h2 id={titleId} className={styles.name}>
-            {stackTitle(pins.length)}
+            {store ? displayName(store) : stackTitle(pins.length)}
           </h2>
-          {first.place && <p className={styles.meta}>{formatAddress(first.place.address.line1)}</p>}
+          {first.place && (
+            <p className={styles.meta}>
+              {[store && at && countersCount(at.counters, first.place.counters), formatAddress(first.place.address.line1)]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          )}
         </>
       )}
-      <ul className={styles.stackList}>
-        {pins.slice(0, shown).map((p) => (
-          <li key={p.id}>
-            <StackRow pin={p} now={now} />
-          </li>
-        ))}
-      </ul>
+      {store && at ? (
+        <CounterList permits={permitsOf({ ...store, counters: at.counters }).slice(0, shown)} closed={at.closed} now={now} />
+      ) : (
+        <ul className={styles.stackList}>
+          {/* The first one may be a store that covers the rest, so they wait for it */}
+          {pins.slice(0, shown).map((p, i) =>
+            first.state === "loading" ? (
+              <li key={p.id}>
+                <PinRow pin={p} loading />
+              </li>
+            ) : (
+              <StackRow key={p.id} pin={p} at={i} pins={pins} now={now} />
+            ),
+          )}
+        </ul>
+      )}
       {shown < pins.length && (
         <button type="button" className={styles.more} onClick={() => setShown((s) => s + PAGE)}>
           {MAP.showMore}
@@ -159,14 +189,39 @@ export function StackPanel({ pins, onClose, now }: { pins: Pin[]; onClose: () =>
   );
 }
 
-function StackRow({ pin, now }: { pin: Pin; now?: Date }) {
+/** One place. A store with several counters here gets one row, in the place of the first of them. */
+function StackRow({ pin, at, pins, now }: { pin: Pin; at: number; pins: readonly Pin[]; now?: Date }) {
   const { state, place } = useSummary(pin.id);
-  if (state === "ok") return <PlaceRow place={{ ...place, recently_closed: pin.recentlyClosed }} now={now} />;
+  if (state !== "ok") {
+    return (
+      <li>
+        <PinRow pin={pin} loading={state === "loading"} />
+      </li>
+    );
+  }
+  const { counters, closed } = countersAt(place, pins);
+  if (counters.length < 2) {
+    return (
+      <li>
+        <PlaceRow place={{ ...place, recently_closed: pin.recentlyClosed }} now={now} />
+      </li>
+    );
+  }
+  if (pins.findIndex((p) => counters.some((c) => c.id === p.id)) < at) return null;
   return (
-    <Link href={`/p/${pin.id}`} className={rowStyles.row} aria-busy={state === "loading"}>
+    <li>
+      <ListRow place={{ ...place, counters, all_counters: place.counters, closed_counters: [...closed] }} now={now} />
+    </li>
+  );
+}
+
+/** What the pin alone can say, while the rest loads or when it can't. */
+function PinRow({ pin, loading }: { pin: Pin; loading: boolean }) {
+  return (
+    <Link href={`/p/${pin.id}`} className={rowStyles.row} aria-busy={loading}>
       <TierBadge tier={pin.tier} size="row" />
       <span className={rowStyles.body}>
-        {state === "loading" ? (
+        {loading ? (
           <span className={styles.skeleton} aria-label={MAP.loading} />
         ) : (
           <span className={rowStyles.meta}>{typeLabel(pin.type) ?? MAP.missing}</span>

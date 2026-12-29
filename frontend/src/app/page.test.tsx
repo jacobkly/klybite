@@ -48,7 +48,8 @@ describe("home page", () => {
 
   it("lists what was just inspected, with a way to the rest", () => {
     const list = screen.getByRole("region", { name: "Just inspected" });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(6);
+    // A store counts once, with its counters inside
+    expect(list.querySelectorAll("li:not(details li)")).toHaveLength(6);
     expect(within(list).getByRole("link", { name: "See all recently inspected" })).toHaveAttribute(
       "href",
       "/discover/recently-inspected",

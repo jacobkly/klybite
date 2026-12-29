@@ -240,7 +240,10 @@ export const CHAIN = {
   byName:
     "Grouped by name. These places share a name but may not be one business.",
   summary: "How the locations rate",
+  /** When the county rates each counter of a store on its own. */
+  summaryCounters: "How their counters rate",
   average: "Average per location:",
+  averageCounters: "Average per counter:",
   best: "Best rated locations",
   worst: "Lowest rated locations",
   all: "All locations",
@@ -251,9 +254,11 @@ export const CHAIN = {
   elsewhere: "Also in",
 } as const;
 
-export function chainLead(locations: number, rated: number, county: string): string {
+export function chainLead(locations: number, rated: number, county: string, permits = locations): string {
   const n = locations.toLocaleString("en-US");
-  return `${n} ${locations === 1 ? "location" : "locations"} in ${county}. ${rated.toLocaleString("en-US")} rated.`;
+  return `${n} ${locations === 1 ? "location" : "locations"} in ${county}. ${rated.toLocaleString("en-US")} rated.${
+    permits > locations ? ` Together they have ${permits.toLocaleString("en-US")} health permits, one for each counter.` : ""
+  }`;
 }
 
 export function chainPercentileLine(percentile: number | null | undefined, county: string): string | null {
@@ -352,11 +357,12 @@ export function inEvery100(share: number): string {
 }
 
 /** "Under 1%" and "Over 99%" keep rounding from turning some into none or all. */
-export function chainShare(a: number, rated: number): string {
+export function chainShare(a: number, rated: number, who = ""): string {
   const share = (a / rated) * 100;
-  if (a > 0 && share < 1) return "Under 1% have an A";
-  if (a < rated && share > 99) return "Over 99% have an A";
-  return `${Math.round(share)}% have an A`;
+  const have = `${who && `of ${who} `}have an A`;
+  if (a > 0 && share < 1) return `Under 1% ${have}`;
+  if (a < rated && share > 99) return `Over 99% ${have}`;
+  return `${Math.round(share)}% ${have}`;
 }
 
 export const locationsCount = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "location" : "locations"}`;
@@ -819,6 +825,25 @@ export function lastInspectedLine(date: string | null | undefined): string | nul
 
 export function stackTitle(count: number): string {
   return `${count} places at this spot`;
+}
+
+/** A store whose counters each have their own permit and their own page. */
+export const STORE = {
+  about: "The health department inspects each one on its own, so each has its own rating.",
+  more: "Show the rest",
+  fewer: "Show fewer",
+} as const;
+
+/** "8 counters here" on a counter's page, over all of them. */
+export const countersHere = (counters: string) => `${counters} here`;
+
+/** "7 with an A and 1 with a B", after how many counters a store has. The ring in words. */
+export function storeMix(mix: Record<string, number>): string {
+  const parts = Object.entries(mix).filter(([, n]) => n > 0);
+  const words = ([t, n]: [string, number], count: string) =>
+    isLetter(t as Tier) ? `${count} with ${t === "A" ? "an" : "a"} ${t}` : n && parts.length > 1 ? `${n} not rated yet` : "not rated yet";
+  if (parts.length === 1) return words(parts[0]!, "all");
+  return listFormat.format(parts.map((p) => words(p, String(p[1]))));
 }
 
 export const SEVERITY = {

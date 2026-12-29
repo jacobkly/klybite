@@ -45,7 +45,10 @@ function justInspected(feeds: Feeds, now: Date): FeedItem[] {
   return feeds.recently_inspected
     .filter((p) => hasHappened(p.last_inspection_date, now))
     .slice(0, INSPECTED_ROWS)
-    .map((p) => (closedOn.has(p.id) ? { ...p, closed_on: closedOn.get(p.id) } : p));
+    .map((p) => {
+      if (p.counters.length > 1) return { ...p, closed_counters: p.counters.map((c) => c.id).filter((id) => closedOn.has(id)) };
+      return closedOn.has(p.id) ? { ...p, closed_on: closedOn.get(p.id) } : p;
+    });
 }
 
 /** Longer names don't fit over the shop. */
@@ -56,7 +59,8 @@ const HOUR = 36e5;
 
 /**
  * The places on the big sign: one A, one B and one C, and a different set each hour. A place with a
- * D or a closure never gets put up there. Those belong in the lists, with their dates.
+ * D or a closure never gets put up there. Those belong in the lists, with their dates. Neither does
+ * a store, which has no letter of its own.
  */
 export function pickSigns(feeds: Feeds, now: Date): FeedItem[] {
   const closed = new Set(feeds.recent_closures.map((p) => p.id));
@@ -64,7 +68,8 @@ export function pickSigns(feeds: Feeds, now: Date): FeedItem[] {
     [...feeds.recently_inspected, ...feeds.biggest_improvements].map((p) => [p.id, p]),
   );
   const fits = [...byId.values()].filter(
-    (p) => !closed.has(p.id) && displayName(p).length <= NAME_MAX && hasHappened(p.last_inspection_date, now),
+    (p) =>
+      p.permits < 2 && !closed.has(p.id) && displayName(p).length <= NAME_MAX && hasHappened(p.last_inspection_date, now),
   );
   const hour = Math.floor(now.getTime() / HOUR);
   return (["A", "B", "C"] as const).flatMap((tier) => {

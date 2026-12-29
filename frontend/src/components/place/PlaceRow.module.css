@@ -46,6 +46,12 @@
   line-height: 1.35;
 }
 
+/* Which counter of a store it is */
+.counter {
+  font-weight: var(--weight-label);
+  line-height: 1.4;
+}
+
 .meta,
 .extra,
 .distance {

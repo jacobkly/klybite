@@ -4,11 +4,13 @@ import {
   FOOD_TRUCK_NO_LOCATION,
   NO_LOCATION,
   PLACE,
+  STORE,
   allInChain,
   allInCity,
   allInZip,
   attributionLine,
   chainRank,
+  countersHere,
   nearbyLine,
   officialRecord,
   recordCount,
@@ -30,6 +32,7 @@ import { mapsLinks } from "@/lib/directions";
 import { chainHref } from "@/lib/lists";
 import { ratingFromPlace, tierSpans } from "@/lib/place";
 import type { PlaceBundle } from "@/lib/place-data";
+import { countersCount, fullName, isStore, permitsOf } from "@/lib/stores";
 import type { Place, Tier } from "@/lib/types";
 import { Directions } from "../actions/Directions";
 import { ShareButton } from "../actions/ShareButton";
@@ -40,7 +43,7 @@ import { Sign } from "../rating/Sign";
 import { TierBadge } from "../rating/TierBadge";
 import { UnlistedNote } from "../rating/UnlistedNote";
 import { History } from "./History";
-import { PlaceRow } from "./PlaceRow";
+import { CounterList, ListRow } from "./StoreRow";
 import { TierMix } from "./TierMix";
 import { ViewSwitch } from "./ViewSwitch";
 import styles from "./place.module.css";
@@ -85,7 +88,7 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
           </section>
           <div role="group" aria-label="Actions" className={`${actions.actions} ${actions.row} ${styles.actions}`}>
             {maps && <Directions links={maps} />}
-            <ShareButton url={shareUrl(place.id)} title={name} />
+            <ShareButton url={shareUrl(place.id)} title={fullName(place)} />
             {place.links.official && (
               <a href={place.links.official} target="_blank" rel="noopener noreferrer" className={actions.action}>
                 <ExternalIcon />
@@ -113,6 +116,7 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
         </div>
       </section>
 
+      <Counters place={place} now={now} />
       <Nearby bundle={bundle} now={now} />
 
       <footer className={styles.source}>
@@ -151,6 +155,7 @@ function Header({ place, name }: { place: Place; name: string }) {
   return (
     <header className={styles.header}>
       <h1 className={styles.name}>{name}</h1>
+      {place.counter && <p className={styles.counter}>{place.counter}</p>}
       {(street || city) && (
         <address className={styles.address}>
           {street && <span>{street}</span>}
@@ -191,6 +196,40 @@ function RatingOverTime({ trend }: { trend: Place["trend"] | undefined }) {
   );
 }
 
+/** How many counters show before the rest fold away. Lumen Field has 88. */
+const COUNTERS_SHOWN = 8;
+
+/** The other counters of the same store, with this one first. */
+function Counters({ place, now }: { place: Place; now?: Date }) {
+  if (!isStore(place)) return null;
+  const all = permitsOf(place);
+  const permits = [...all.filter((p) => p.id === place.id), ...all.filter((p) => p.id !== place.id)];
+  const rest = permits.slice(COUNTERS_SHOWN);
+
+  return (
+    <section aria-labelledby="place-counters" className={styles.part}>
+      <div className={styles.intro}>
+        <h2 id="place-counters" className={styles.partTitle}>
+          {countersHere(countersCount(place.counters))}
+        </h2>
+        <p className={styles.soft}>{STORE.about}</p>
+      </div>
+      <div>
+        <CounterList permits={permits.slice(0, COUNTERS_SHOWN)} current={place.id} now={now} />
+        {rest.length > 0 && (
+          <details className={styles.rest}>
+            <summary>
+              <span>{STORE.more}</span>
+              <span>{STORE.fewer}</span>
+            </summary>
+            <CounterList permits={rest} now={now} />
+          </details>
+        )}
+      </div>
+    </section>
+  );
+}
+
 /**
  * One list: the closest places of any kind. It works for every rating, and the letters show which
  * ones do better. The ZIP, city and chain pages hold the rest, so they only get a link.
@@ -223,7 +262,7 @@ function Nearby({ bundle, now }: { bundle: PlaceBundle; now?: Date }) {
           <ul>
             {nearby.map((p) => (
               <li key={p.id}>
-                <PlaceRow place={p} now={now} />
+                <ListRow place={p} now={now} />
               </li>
             ))}
           </ul>

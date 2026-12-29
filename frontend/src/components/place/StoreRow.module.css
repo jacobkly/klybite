@@ -1,0 +1,77 @@
+.store {
+  min-width: 0;
+}
+
+.store > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.store > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The same spot and size as a letter in the rows around it */
+.ring {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+
+.shut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-secondary);
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-3);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.store[open] > summary .chevron {
+  transform: rotate(90deg);
+}
+
+.counters {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* In from the store's name, so it's clear whose counters these are */
+.store > .counters {
+  padding: 0 0 var(--space-3) var(--space-6);
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+}
+
+.counter:hover,
+.counter:active,
+.counter[aria-current] {
+  background: var(--surface-sunken);
+  text-decoration: none;
+}
+
+.name {
+  font-weight: var(--weight-label);
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

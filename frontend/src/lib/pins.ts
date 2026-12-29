@@ -1,5 +1,6 @@
 import { ratingFromSummary } from "./place";
-import type { PlaceSummary, Pins, Tier } from "./types";
+import { type MaybeStore, permitsOf } from "./stores";
+import type { Pins, Tier } from "./types";
 
 export type Pin = {
   id: string;
@@ -45,12 +46,12 @@ export function decodePins(pins: Pins): Pin[] {
 }
 
 /** A place from a list. Feeds say when it closed, other lists don't know. */
-type ListPlace = PlaceSummary & { closed_on?: string | null; recently_closed?: boolean };
+type ListPlace = MaybeStore & { closed_on?: string | null; recently_closed?: boolean };
 
-/** Pins for the places in a list. One each, and none for a place we couldn't put on the map. */
+/** Pins for the places in a list, one for each counter in a store. None for a place we couldn't put on the map. */
 export function pinsFromPlaces(places: readonly ListPlace[]): Pin[] {
   const out = new Map<string, Pin>();
-  for (const p of places) {
+  for (const p of places.flatMap(permitsOf)) {
     if (!p.location) continue;
     const { recentlyClosed, tier, nativeRank } = ratingFromSummary(p);
     const seen = out.get(p.id);

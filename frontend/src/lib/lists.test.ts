@@ -111,7 +111,7 @@ describe("feeds", () => {
     const { feeds, attribution } = await loadFeeds(api, FEED_MAX);
     expect(calls).toEqual([`/feeds?limit=${FEED_MAX}`]);
     expect(feedItems(feeds, "recently-inspected")).toHaveLength(10);
-    expect(feedItems(feeds, "recent-closures")[0]?.closed_on).toBe("2026-12-03");
+    expect(feedItems(feeds, "recent-closures")[0]?.closed_on).toBe("2026-12-22");
     expect(feedItems(feeds, "biggest-improvements")[0]?.was?.tier).toBe("D");
     expect(attribution).toMatch(/King County/);
   });
@@ -126,16 +126,16 @@ describe("feeds", () => {
   it("gives each row the fact that put it in the feed", async () => {
     const { feeds } = await loadFeeds(api);
     const first = (slug: (typeof FEED_SLUGS)[number]) => feedItems(feeds, slug)[0]!;
-    expect(feedNote("recently-inspected", first("recently-inspected"))).toBe("Inspected Dec 15, 2026");
-    expect(feedNote("recent-closures", first("recent-closures"))).toBe("Closed Dec 3, 2026");
-    expect(feedNote("biggest-improvements", first("biggest-improvements"))).toBe("Up from a D in Nov 2025");
+    expect(feedNote("recently-inspected", first("recently-inspected"))).toBe("Inspected Dec 25, 2026");
+    expect(feedNote("recent-closures", first("recent-closures"))).toBe("Closed Dec 22, 2026");
+    expect(feedNote("biggest-improvements", first("biggest-improvements"))).toBe("Up from a D in Dec 2025");
   });
 
   it("puts the count with the feed it belongs to", async () => {
     const { feeds } = await loadFeeds(api);
     const counted = { ...feeds, counts: { ...feeds.counts, closures_30d: 6 } };
     expect(feedCount("recent-closures", counted)).toBe("6 closures in the last 30 days.");
-    expect(feedCount("biggest-improvements", feeds)).toBe("313 places moved up to an A or B in the last 12 months.");
+    expect(feedCount("biggest-improvements", feeds)).toBe("485 places moved up to an A or B in the last 12 months.");
     expect(feedCount("recently-inspected", feeds)).toBeNull();
   });
 
@@ -151,8 +151,10 @@ describe("loadChain", () => {
     const { api, calls } = spyApi();
     const c = await loadChain(api, "safeway", { sort: "best", page: 1, county: null });
     expect(c?.chain.name).toBe("Safeway");
-    expect(c?.places?.length).toBe(CHAIN_PAGE_SIZE);
-    expect(c?.total).toBe(291);
+    expect(c?.places?.length).toBe(58);
+    expect(c?.total).toBe(58);
+    // Each store once, with all of its permits inside
+    expect(c?.places?.reduce((n, p) => n + Math.max(p.counters.length, 1), 0)).toBe(c?.chain.permits);
     expect(c?.attribution).toMatch(/King County/);
     expect(calls).toEqual(["/chains/safeway", `/chains/safeway/places?limit=${CHAIN_PAGE_SIZE}`]);
   });

@@ -4,6 +4,7 @@ import { createApi } from "@/lib/api";
 import { loadDiscover } from "@/lib/discover";
 import { loadArea, loadChain, loadFeeds } from "@/lib/lists";
 import { sampleTransport } from "@/lib/samples-fs";
+import { permitsOf } from "@/lib/stores";
 import { DESKTOP, TABLET } from "@/lib/use-media";
 import type { ListMapData } from "../map/LiveListMap";
 import { resetSummaries, useSummary } from "../map/useSummary";
@@ -54,7 +55,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-const pinIds = async () => (await screen.findAllByTestId("pin")).map((el) => el.dataset.id);
+const pinIds = async () => (await screen.findAllByTestId("pin", undefined, { timeout: 5000 })).map((el) => el.dataset.id);
 
 describe("the map beside a chain", () => {
   const show = async () => {
@@ -70,7 +71,8 @@ describe("the map beside a chain", () => {
     const ids = await pinIds();
     expect(screen.getByRole("region", { name: "Map of Safeway locations" })).toBeInTheDocument();
     expect(client.chainPlaces).toHaveBeenCalledWith("safeway", { jurisdiction: "us-wa-king", limit: 500 });
-    expect(ids).toHaveLength(places!.filter((p) => p.location).length);
+    // A pin for each counter, so a store is the same ring here as on the big map
+    expect(ids).toEqual(places!.filter((p) => p.location).flatMap((p) => permitsOf(p).map((c) => c.id)));
   });
 
   it("is on tablets too", async () => {

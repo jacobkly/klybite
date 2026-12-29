@@ -5,6 +5,7 @@ import { SITE_URL } from "./config";
 import { lastInspectedLine, officialLine, tierName } from "./copy";
 import { displayName, typeLabel } from "./format";
 import { placeDescription, ratingFromPlace } from "./place";
+import { fullName } from "./stores";
 import type { Place, Tier } from "./types";
 
 /** The size every link preview expects. */
@@ -34,7 +35,7 @@ export async function loadShare(api: Api, id: string): Promise<{ place: Place; a
  * place page, and only the place page is indexed. The share page is a summary of it.
  */
 export function placeMetadata(place: Place, page: "place" | "share"): Metadata {
-  const title = displayName(place);
+  const title = fullName(place);
   const description = placeDescription(ratingFromPlace(place));
   const images = [{ url: shareImagePath(place.id), ...OG_SIZE, alt: `${title}. ${description}` }];
   return {
@@ -70,7 +71,7 @@ export type ShareCard = {
 /** What the social image shows, in the same order as the page: closure, who, Klybite, official. */
 export function shareCard(place: Place): ShareCard {
   const r = ratingFromPlace(place);
-  const where = [typeLabel(place.type), place.address.city].filter(Boolean).join(" · ");
+  const where = [place.counter ?? typeLabel(place.type), place.address.city].filter(Boolean).join(" · ");
   return {
     name: displayName(place),
     where: where || null,

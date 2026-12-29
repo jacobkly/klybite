@@ -27,7 +27,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const county = chain.other_jurisdictions.length > 0 ? chain.jurisdiction.slug : null;
   return {
     title: `${chain.name} locations`,
-    description: chainLead(chain.locations, chain.rated_locations, chain.jurisdiction.short_name),
+    description: chainLead(chain.locations, chain.rated_locations, chain.jurisdiction.short_name, chain.permits),
     alternates: { canonical: chainHref(chain.id, { sort: "best", page: 1, county }) },
   };
 }

@@ -34,8 +34,8 @@ describe("loadPlace", () => {
   });
 
   it("finds the closure date in the inspections", async () => {
-    const b = await loadPlace(api, "kl6wogrg");
-    expect(b?.closedOn).toBe("2026-12-02");
+    const b = await loadPlace(api, "k53a464x");
+    expect(b?.closedOn).toBe("2026-12-22");
   });
 
   it("skips nearby for a place with no location", async () => {

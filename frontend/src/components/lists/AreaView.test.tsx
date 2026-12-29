@@ -23,7 +23,7 @@ describe("AreaView", () => {
     show(seattle);
     expect(screen.getByRole("heading", { level: 1, name: "Seattle" })).toBeInTheDocument();
     expect(screen.getByText("City")).toBeInTheDocument();
-    expect(screen.getByText("4,938 places. 4,273 rated.")).toBeInTheDocument();
+    expect(screen.getByText("4,941 places. 4,292 rated.")).toBeInTheDocument();
   });
 
   it("puts the name on a plain street sign, without an awning", () => {
@@ -40,11 +40,11 @@ describe("AreaView", () => {
   it("compares the area with the county and says how places were counted", () => {
     show(hood);
     const summary = screen.getByRole("region", { name: "How places here rate" });
-    expect(within(summary).getByText("Klybite A: 211")).toBeInTheDocument();
-    expect(within(summary).getByText("4.5 red points")).toBeInTheDocument();
+    expect(within(summary).getByText("Klybite A: 212")).toBeInTheDocument();
+    expect(within(summary).getByText("4.4 red points")).toBeInTheDocument();
     expect(within(summary).getByText("4.8 red points")).toBeInTheDocument();
     const fact = (label: string) => within(summary).getByText(label).nextElementSibling?.textContent;
-    expect(fact("Routine inspections in the last 2 years:")).toBe("811");
+    expect(fact("Routine inspections in the last 2 years:")).toBe("805");
     expect(fact("Closures in the last 12 months:")).toBe("1");
     expect(within(summary).getByText("Counts the places inside the area's boundary.")).toBeInTheDocument();
   });

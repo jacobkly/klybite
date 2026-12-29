@@ -84,6 +84,14 @@
   line-height: 1.05;
 }
 
+/* Which counter of a store this is */
+.counter {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-section);
+  font-weight: var(--weight-label);
+  line-height: 1.2;
+}
+
 /* Street and city stack on phones and share a line once there's room */
 .address {
   font-style: normal;
@@ -228,6 +236,24 @@
 .around {
   display: grid;
   gap: var(--space-5);
+}
+
+/* The counters past the first few */
+.rest > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-left: var(--space-3);
+  font-weight: var(--weight-title);
+  text-decoration: underline;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rest > summary::-webkit-details-marker,
+.rest[open] > summary > :first-child,
+.rest:not([open]) > summary > :last-child {
+  display: none;
 }
 
 /* The way to everything else, one line each */

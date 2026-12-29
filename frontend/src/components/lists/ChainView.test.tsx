@@ -21,7 +21,9 @@ describe("ChainView", () => {
   it("leads with the chain and how many places it has", () => {
     show(safeway);
     expect(screen.getByRole("heading", { level: 1, name: "Safeway" })).toBeInTheDocument();
-    expect(screen.getByText("291 locations in King County. 290 rated.")).toBeInTheDocument();
+    expect(
+      screen.getByText(/^58 locations in King County.* Together they have 291 health permits, one for each counter\.$/),
+    ).toBeInTheDocument();
     expect(screen.queryByText(/Grouped by name/)).not.toBeInTheDocument();
   });
 
@@ -40,9 +42,9 @@ describe("ChainView", () => {
     expect(screen.getByText(/Grouped by name/)).toBeInTheDocument();
   });
 
-  it("sums up the locations with the tier mix, the average and the percentile", () => {
+  it("sums up the counters with the tier mix, the average and the percentile", () => {
     show(safeway);
-    const summary = screen.getByRole("region", { name: "How the locations rate" });
+    const summary = screen.getByRole("region", { name: "How their counters rate" });
     expect(within(summary).getByText("Klybite A: 254")).toBeInTheDocument();
     expect(within(summary).getByText("2.4 red points")).toBeInTheDocument();
     expect(within(summary).getByText(/better than 53% of chains in King County/)).toBeInTheDocument();
@@ -52,23 +54,24 @@ describe("ChainView", () => {
     show(safeway);
     const best = screen.getByRole("region", { name: "Best rated locations" });
     const worst = screen.getByRole("region", { name: "Lowest rated locations" });
-    expect(within(best).getAllByRole("link")).toHaveLength(safeway.chain.best.length);
-    expect(within(worst).getAllByRole("link")[0]).toHaveAttribute("href", "/p/kkjytj4k");
+    const stores = (el: HTMLElement) => [...el.querySelectorAll("summary")].map((s) => s.textContent);
+    expect(stores(best)).toHaveLength(safeway.chain.best.length);
+    expect(stores(worst)[0]).toMatch(/^.*Safeway INC #1551.*5 counters/);
   });
 
   it("lists one page of locations with the city, and links to the next page", () => {
-    show(safeway);
+    show({ ...safeway, total: 158 });
     const all = screen.getByRole("region", { name: "All locations" });
-    expect(within(all).getByText("Showing 1 to 100 of 291")).toBeInTheDocument();
-    const rows = within(all).getAllByRole("listitem");
-    expect(rows).toHaveLength(100);
-    expect(within(rows[0]!).getByText(/North Bend/)).toBeInTheDocument();
+    expect(within(all).getByText("Showing 1 to 100 of 158")).toBeInTheDocument();
+    const rows = all.querySelectorAll<HTMLElement>("li:not(details li)");
+    expect(rows).toHaveLength(safeway.places!.length);
+    expect(within(rows[0]!).getByText(/Seattle/)).toBeInTheDocument();
     expect(within(all).getByRole("link", { name: "Next" })).toHaveAttribute("href", "/chains/safeway?page=2");
     expect(within(all).queryByRole("link", { name: "Previous" })).not.toBeInTheDocument();
   });
 
   it("keeps the sort when paging and marks the current sort", () => {
-    show(safeway, { ...FIRST, sort: "worst", page: 2 });
+    show({ ...safeway, total: 291 }, { ...FIRST, sort: "worst", page: 2 });
     const all = screen.getByRole("region", { name: "All locations" });
     expect(within(all).getByRole("link", { name: "Lowest first" })).toHaveAttribute("aria-current", "true");
     expect(within(all).getByRole("link", { name: "Best first" })).toHaveAttribute("href", "/chains/safeway");
@@ -89,7 +92,7 @@ describe("ChainView", () => {
         { slug: "us-wa-snohomish", name: "Snohomish County, Washington", short_name: "Snohomish County" },
       ],
     };
-    show({ ...safeway, chain }, { ...FIRST, sort: "worst", county: "us-wa-king" });
+    show({ ...safeway, total: 158, chain }, { ...FIRST, sort: "worst", county: "us-wa-king" });
     expect(screen.getByText(/^Also in/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Snohomish County" })).toHaveAttribute(
       "href",
@@ -102,14 +105,14 @@ describe("ChainView", () => {
   });
 
   it("says nothing about other counties when the chain is only in one", () => {
-    show(safeway);
+    show({ ...safeway, chain: { ...safeway.chain, other_jurisdictions: [] } });
     expect(screen.queryByText(/^Also in/)).not.toBeInTheDocument();
   });
 
   it("still shows the summary when the list fails", () => {
     show({ ...safeway, places: null });
     expect(screen.getByText("Couldn't load the locations. Try again in a moment.")).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "How the locations rate" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "How their counters rate" })).toBeInTheDocument();
   });
 
   it("credits the source", () => {

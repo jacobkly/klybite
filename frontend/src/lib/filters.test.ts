@@ -6,6 +6,7 @@ import {
   NO_FILTERS,
   RESULT_DIMS,
   activeCount,
+  applyFilters,
   countOptions,
   factsFromPin,
   factsFromSummary,
@@ -212,6 +213,42 @@ describe("countOptions", () => {
   it("counts inspected within for places that have a date", () => {
     const dated = [fact({ inspected: "2026-10-01" }), fact({ inspected: "2026-02-01" }), fact({ inspected: "2024-01-01" })];
     expect(countOptions(dated, NO_FILTERS, NOW).within).toEqual({ "6m": 1, "12m": 2 });
+  });
+});
+
+describe("a store with several counters", () => {
+  const deli = fact({ tier: "B", official: 2, type: "deli" });
+  const bakery = fact({ tier: "A", official: 1, type: "bakery" });
+  const store = [deli, bakery, fact({ tier: "A", official: 1, type: "grocery" })];
+
+  it("stays when any one counter passes every filter", () => {
+    const keep = (f: Partial<typeof NO_FILTERS>) => applyFilters([store], (x) => x, { ...NO_FILTERS, ...f }, NOW).length;
+    expect(keep({ tier: ["B"] })).toBe(1);
+    expect(keep({ tier: ["B"], type: ["deli"] })).toBe(1);
+    // The deli has the B and the bakery has the A, so no one counter is both
+    expect(keep({ tier: ["B"], type: ["bakery"] })).toBe(0);
+    expect(keep({ tier: ["D"] })).toBe(0);
+  });
+
+  it("counts once for each option, however many counters have it", () => {
+    const c = countOptions([store], NO_FILTERS, NOW);
+    expect(c.total).toBe(1);
+    expect(c.tier).toEqual({ A: 1, B: 1 });
+    expect(c.type).toEqual({ deli: 1, bakery: 1, grocery: 1 });
+  });
+
+  it("counts what you'd see after adding an option", () => {
+    const picked = { ...NO_FILTERS, tier: ["B" as const] };
+    const c = countOptions([store, bakery], picked, NOW);
+    expect(c.total).toBe(1);
+    for (const type of ["deli", "bakery", "grocery"]) {
+      expect(c.type[type] ?? 0).toBe(applyFilters([store, bakery], (x) => x, { ...picked, type: [type] }, NOW).length);
+    }
+  });
+
+  it("offers every option its counters have", () => {
+    expect(optionsIn([store]).tier).toEqual(["A", "B"]);
+    expect(optionsIn([store]).official).toEqual(["1", "2"]);
   });
 });
 

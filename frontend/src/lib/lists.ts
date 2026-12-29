@@ -2,7 +2,8 @@
 import { ApiError, type Api } from "./api";
 import { closedOnLine, closuresCount, improvedCount, inspectedOn, upFrom } from "./copy";
 import { hasHappened } from "./format";
-import type { AreaKind, AreaStats, Chain, ChainPlace, Feeds, PlaceSummary } from "./types";
+import type { MaybeStore } from "./stores";
+import type { AreaKind, AreaStats, Chain, ChainPlace, Feeds } from "./types";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -62,8 +63,10 @@ export function isFeedSlug(slug: string): slug is FeedSlug {
 export const FEED_MAX = 20;
 export const FEED_PREVIEW = 5;
 
-export type FeedItem = PlaceSummary & {
+export type FeedItem = MaybeStore & {
   closed_on?: string | null;
+  /** The counters of a store that are closed. */
+  closed_counters?: readonly string[];
   was?: { tier: string; as_of: string } | null;
 };
 

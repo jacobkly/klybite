@@ -19,6 +19,8 @@ const CITIES_SHOWN = 8;
  * Discover (S9). A page to read: a short story told with the numbers, then what changed lately,
  * how the big chains do and how each city does. The map is small and sits beside the closures. Searching happens on the map page.
  */
+const LETTERS = ["A", "B", "C", "D"] as const;
+
 export function DiscoverView({ bundle, now }: { bundle: DiscoverBundle; now?: Date }) {
   const { feeds, story, chains, cities, inspected } = bundle;
   const { closures, improved, inspected: visits, cities: towns } = DISCOVER.street;
@@ -142,6 +144,8 @@ function FeedPreview({ slug, bundle, now }: { slug: FeedSlug; bundle: FeedsBundl
 
 /** The chain's name on a black band, like the board over its door, and how its locations rate. */
 function ChainCard({ chain }: { chain: ChainSummary }) {
+  // Letters count permits, and a store can have several
+  const rated = LETTERS.reduce((sum, t) => sum + (chain.tier_counts[t] ?? 0), 0);
   return (
     <Link href={`/chains/${chain.id}`} className={styles.chain}>
       <span className={styles.board}>
@@ -149,7 +153,9 @@ function ChainCard({ chain }: { chain: ChainSummary }) {
       </span>
       <div className={styles.facts}>
         <TierBar counts={chain.tier_counts} />
-        <span className={styles.share}>{chainShare(chain.tier_counts.A ?? 0, chain.rated_locations)}</span>
+        <span className={styles.share}>
+          {chainShare(chain.tier_counts.A ?? 0, rated, chain.permits > chain.locations ? "counters" : "")}
+        </span>
         <span className={styles.size}>{locationsCount(chain.locations)}</span>
       </div>
     </Link>

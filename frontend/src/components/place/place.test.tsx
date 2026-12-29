@@ -26,13 +26,13 @@ const IDS = {
   a: "k7gvt5uz",
   b: "kkrip2ze",
   c: "kpg2peon",
-  d: "k63od7q6",
+  d: "k6vmhuwk",
   new: "ken2x35y",
   noLocation: "klxpruaw",
   truck: "kz5ryqnp",
   chain: "kqbj32vq",
-  closure: "kl6wogrg",
-  snohomish: "kd5wx6rz",
+  closure: "k53a464x",
+  snohomish: "k7wzsphq",
 };
 
 describe("PlaceView", () => {
@@ -48,7 +48,7 @@ describe("PlaceView", () => {
   it("puts the closure banner above everything else", async () => {
     const { container } = render(<PlaceView bundle={await bundle(IDS.closure)} now={NOW} />);
     const alert = screen.getByRole("alert");
-    expect(alert).toHaveTextContent("Closed by the health department on Dec 2, 2026.");
+    expect(alert).toHaveTextContent("Closed by the health department on Dec 22, 2026.");
     expect(container.querySelector("article")?.firstElementChild?.firstElementChild).toBe(alert);
   });
 
@@ -130,8 +130,8 @@ describe("PlaceView", () => {
   it("sums up the letters nearby, with numbers", async () => {
     render(<PlaceView bundle={await bundle(IDS.chain)} now={NOW} />);
     const nearby = screen.getByRole("region", { name: "Nearby" });
-    expect(nearby).toHaveTextContent("44 of the 74 rated places within 0.3 mi have an A.");
-    expect(within(nearby).getByText("44")).toBeInTheDocument();
+    expect(nearby).toHaveTextContent("45 of the 75 rated places within 0.3 mi have an A.");
+    expect(within(nearby).getByText("45")).toBeInTheDocument();
   });
 
   it("doesn't sum up a spot with too few rated places", async () => {
@@ -189,7 +189,7 @@ describe("PlaceView", () => {
       "href",
       "/chains/portage-bay-cafe?county=us-wa-king",
     );
-    expect(screen.getByText("This one ranks 2 of 3")).toBeInTheDocument();
+    expect(screen.getByText("This one ranks 1 of 3")).toBeInTheDocument();
     unmount();
 
     const place = { ...b.place, chain: { ...b.place.chain!, rank: null } };
@@ -224,7 +224,7 @@ describe("PlaceView", () => {
   it("shows the source and how fresh it is", async () => {
     const b = await bundle(IDS.a);
     render(<PlaceView bundle={b} now={NOW} />);
-    expect(screen.getByText("Data from King County, updated Dec 16, 2026")).toBeInTheDocument();
+    expect(screen.getByText("Data from King County, updated Dec 28, 2026")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /data\.kingcounty\.gov/ })).toHaveAttribute("href", b.place.source.url);
   });
 
@@ -253,6 +253,35 @@ describe("PlaceView", () => {
   });
 });
 
+describe("a counter of a store", () => {
+  it("says which counter it is, and links the others with itself first", async () => {
+    const b = await bundle("kb2cagoj");
+    render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("H Mart");
+    const section = screen.getByRole("region", { name: "6 counters here" });
+    const links = within(section).getAllByRole("link");
+    expect(links).toHaveLength(6);
+    expect(links[0]).toHaveAttribute("href", `/p/${b.place.id}`);
+    expect(links[0]).toHaveAttribute("aria-current", "page");
+    expect(section.querySelector("details")).toBeNull();
+  });
+
+  it("tucks the rest away past eight", async () => {
+    const b = await bundle("kb2cagoj");
+    const extra = Array.from({ length: 5 }, (_, i) => ({ ...b.place.counters[1]!, id: `kextra${i}` }));
+    const place = { ...b.place, counters: [...b.place.counters, ...extra], permits: 11 };
+    render(<PlaceView bundle={{ ...b, place }} now={NOW} />);
+    const section = screen.getByRole("region", { name: "11 counters here" });
+    expect(section.querySelectorAll("li")).toHaveLength(11);
+    expect(section.querySelectorAll("details li")).toHaveLength(3);
+  });
+
+  it("leaves the section out for a place with one permit", async () => {
+    render(<PlaceView bundle={await bundle(IDS.a)} now={NOW} />);
+    expect(screen.queryByRole("region", { name: /(counters|kitchens) here/ })).not.toBeInTheDocument();
+  });
+});
+
 describe("the loading shapes", () => {
   it("step aside for the real page when scripts are off", () => {
     const html = renderToStaticMarkup(<Loading />);
@@ -275,8 +304,8 @@ describe("a county with no rating of its own", () => {
     const b = await bundle(IDS.snohomish);
     render(<History placeId={IDS.snohomish} county="Snohomish County" initial={b.inspections} />);
     const first = screen.getAllByRole("listitem")[0]!;
-    expect(first).toHaveTextContent("45 points");
-    expect(first).toHaveTextContent("40 red");
+    expect(first).toHaveTextContent("23 points");
+    expect(first).toHaveTextContent("20 red");
     expect(first).not.toHaveTextContent(/satisfactory|unknown/i);
   });
 });

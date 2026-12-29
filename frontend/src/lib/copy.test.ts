@@ -256,3 +256,21 @@ describe("copy", () => {
     }
   });
 });
+
+describe("words for a store", () => {
+  it("says the mix, and says it shorter when they're all the same", () => {
+    expect(copy.storeMix({ A: 7, B: 1 })).toBe("7 with an A and 1 with a B");
+    expect(copy.storeMix({ A: 1, B: 2, NEW: 3 })).toBe("1 with an A, 2 with a B, and 3 not rated yet");
+    expect(copy.storeMix({ A: 0, B: 4 })).toBe("all with a B");
+    expect(copy.storeMix({ NEW: 2 })).toBe("not rated yet");
+  });
+
+  it("only talks about counters for a chain that has them", () => {
+    expect(copy.chainLead(58, 57, "King County", 291)).toBe(
+      "58 locations in King County. 57 rated. Together they have 291 health permits, one for each counter.",
+    );
+    expect(copy.chainLead(3, 3, "King County")).toBe("3 locations in King County. 3 rated.");
+    expect(copy.chainShare(3, 4, "counters")).toBe("75% of counters have an A");
+    expect(copy.chainShare(3, 4)).toBe("75% have an A");
+  });
+});

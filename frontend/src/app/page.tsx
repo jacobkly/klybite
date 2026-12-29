@@ -7,6 +7,7 @@ import { ShopWindow } from "@/components/home/ShopWindow";
 import { loadHome, type HomeData } from "@/components/home/home-data";
 import { ChevronIcon } from "@/components/icons";
 import { PlaceRow } from "@/components/place/PlaceRow";
+import { ListRow } from "@/components/place/StoreRow";
 import { TierBadge } from "@/components/rating/TierBadge";
 import { api } from "@/lib/api-server";
 import { ABOUT, FEEDS, HOME, attributionLine, coversLine, placeCount, redPoints, staleBanner, tierWords } from "@/lib/copy";
@@ -50,7 +51,7 @@ export default async function HomePage() {
                 <ul>
                   {inspected.map((p) => (
                     <li key={p.id}>
-                      <PlaceRow place={p} now={now} withCity extra={feedNote("recently-inspected", p)} />
+                      <ListRow place={p} now={now} withCity extra={feedNote("recently-inspected", p)} />
                     </li>
                   ))}
                 </ul>

@@ -130,7 +130,8 @@ export function LiveListMap({ label, load }: { label: string; load: () => Promis
   }, [desktop, status]);
 
   useEffect(() => {
-    if (status === "ready" && mapRef.current) raisePin(mapRef.current, "lifted", data?.byId.get(rowId ?? ""));
+    const pin = data?.byId.get(rowId ?? "");
+    if (status === "ready" && mapRef.current) raisePin(mapRef.current, "lifted", pin ? [pin] : []);
   }, [rowId, data, status]);
 
   // The clicked pin stands out, and moves clear of its card if the card covers it.
@@ -138,7 +139,7 @@ export function LiveListMap({ label, load }: { label: string; load: () => Promis
     const m = mapRef.current;
     if (status !== "ready" || !m) return;
     const pin = picked[0];
-    raisePin(m, "selected", picked.length === 1 ? pin : null);
+    raisePin(m, "selected", picked.length === 1 ? picked : []);
     const card = frame.current?.querySelector("section")?.getBoundingClientRect();
     if (!pin || !card) return;
     const top = m.getContainer().getBoundingClientRect();

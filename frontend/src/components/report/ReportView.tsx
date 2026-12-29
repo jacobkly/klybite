@@ -1,6 +1,6 @@
 import { REPORT, contactCounty, listedAs, reportSubject, searchCounty } from "@/lib/copy";
-import { displayName } from "@/lib/format";
 import { mailto } from "@/lib/legal";
+import { fullName } from "@/lib/stores";
 import type { Place } from "@/lib/types";
 import { ExternalIcon } from "../icons";
 import { ListHeader, Section } from "../lists/ListParts";
@@ -14,7 +14,7 @@ const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
  * right place: the county for the inspection itself, an email for something Klybite got wrong.
  */
 export function ReportView({ place: p }: { place: Place }) {
-  const name = displayName(p);
+  const name = fullName(p);
   const county = p.jurisdiction.short_name;
 
   return (

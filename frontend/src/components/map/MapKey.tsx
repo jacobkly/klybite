@@ -7,7 +7,7 @@ import type { Tier } from "@/lib/types";
 import { ChevronIcon, CloseIcon, InfoIcon } from "../icons";
 import { TierBadge } from "../rating/TierBadge";
 import styles from "./MapSummary.module.css";
-import { ringArcs } from "./rings";
+import { RingSign } from "./RingSign";
 
 const TIERS: Tier[] = ["A", "B", "C", "D", "NEW"];
 
@@ -77,7 +77,7 @@ function KeyList() {
       ))}
       <li>
         <span className={styles.keySign}>
-          <RingSign />
+          <RingSign mix={{ A: 6, B: 2, C: 1, D: 1, NEW: 0 }} />
         </span>
         {MAP.keyRing}
       </li>
@@ -88,26 +88,5 @@ function KeyList() {
         {MAP.keyClosed}
       </li>
     </ul>
-  );
-}
-
-/** A small ring like the ones on the map. */
-function RingSign() {
-  return (
-    <svg viewBox="0 0 36 36" width={36} height={36} aria-hidden="true" className={styles.ring}>
-      {ringArcs({ A: 6, B: 2, C: 1, D: 1, NEW: 0 }).map(({ key, from, to }) => (
-        <circle
-          key={key}
-          data-tier={key}
-          cx={18}
-          cy={18}
-          r={14}
-          pathLength={100}
-          strokeDasharray={`${(to - from) * 100 - 2.5} 100`}
-          strokeDashoffset={-from * 100}
-          transform="rotate(-90 18 18)"
-        />
-      ))}
-    </svg>
   );
 }

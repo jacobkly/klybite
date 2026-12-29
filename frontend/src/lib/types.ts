@@ -8,6 +8,8 @@ export type Problem = Schemas["Problem"];
 
 export type Place = Schemas["Place"];
 export type PlaceSummary = Schemas["PlaceSummary"];
+export type StoreSummary = Schemas["StoreSummary"];
+export type Counter = Schemas["Counter"];
 export type Inspection = Schemas["Inspection"];
 export type Violation = Schemas["Violation"];
 export type KlybiteRating = Schemas["KlybiteRating"];

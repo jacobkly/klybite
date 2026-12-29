@@ -102,7 +102,7 @@ describe("ratingFromSummary", () => {
 
 describe("closureDate", () => {
   it("finds the newest inspection that closed the business", () => {
-    expect(closureDate((closureInspections as InspectionPage).data)).toBe("2026-12-02");
+    expect(closureDate((closureInspections as InspectionPage).data)).toBe("2026-12-22");
   });
 
   it("is null when nothing closed it", () => {

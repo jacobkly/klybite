@@ -5,7 +5,7 @@ import { type ReactNode, useId, useMemo, useState } from "react";
 import { CLEAR_FILTERS, FILTERS, isLetter, showPlaces, tierName } from "@/lib/copy";
 import {
   type Dim,
-  type Facts,
+  type PlaceFacts,
   type Filters,
   NONE,
   NO_FILTERS,
@@ -28,7 +28,7 @@ type Props = {
   /** What's on now. The sheet works on a copy until "Show places" is pressed. */
   value: Filters;
   /** The places being filtered, so every option can show a count. */
-  items: readonly Facts[];
+  items: readonly PlaceFacts[];
   /** The filters this screen can use. */
   dims: readonly Dim[];
   /** Official labels by rank, exactly as the health department publishes them. */

@@ -187,6 +187,7 @@ export function PlaceSheet({ pin, onClose, now }: { pin: Pin; onClose: () => voi
         {state === "ok" ? (
           <>
             <h2 className={map.name}>{displayName(place)}</h2>
+            {place.counter && <p className={map.counter}>{place.counter}</p>}
             <p className={map.meta}>
               {[typeLabel(place.type), formatAddress(place.address.line1)].filter(Boolean).join(" · ")}
             </p>

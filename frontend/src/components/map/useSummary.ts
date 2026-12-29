@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { clientApi } from "@/lib/api-client";
 import { ApiError } from "@/lib/api";
-import type { Place, PlaceSummary } from "@/lib/types";
+import type { MaybeStore } from "@/lib/stores";
+import type { Place, StoreSummary } from "@/lib/types";
 
 export type Loaded<T> = { state: "idle" | "loading" | "missing"; place: null } | { state: "ok"; place: T };
 
@@ -67,10 +68,12 @@ function createLoader<T>(fetchOne: (id: string) => Promise<{ data: T }>) {
   return { load, useLoaded, seed, reset };
 }
 
-const summaries = createLoader<PlaceSummary>((id) => clientApi.placeSummary(id));
+const summaries = createLoader<StoreSummary>((id) => clientApi.placeSummary(id));
 const places = createLoader<Place>((id) => clientApi.place(id));
 
-export const seedSummaries = summaries.seed;
+/** A counter that came without the rest of its store gets loaded when it's wanted. */
+export const seedSummaries = (all: readonly MaybeStore[]) =>
+  summaries.seed(all.filter((p): p is StoreSummary => p.counters !== undefined || p.permits < 2));
 
 /** The summary for a pin, loaded on demand. */
 export const useSummary = summaries.useLoaded;

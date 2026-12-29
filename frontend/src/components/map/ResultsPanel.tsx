@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type KeyboardEvent, type ReactNode, useEffect, useId, useMemo, useState } from "react";
+import { type KeyboardEvent, type ReactNode, type SyntheticEvent, useEffect, useId, useMemo, useState } from "react";
 import {
   AREA_KINDS,
   CLEAR_FILTERS,
@@ -14,11 +14,13 @@ import {
   searchAreaOnly,
   searchEmpty,
 } from "@/lib/copy";
+import { placeAt } from "@/lib/place-link";
 import { SEARCH_LIMIT, rankResults } from "@/lib/search";
-import type { AreaRef, PlaceSummary } from "@/lib/types";
+import { type MaybeStore, permitsOf } from "@/lib/stores";
+import type { AreaRef } from "@/lib/types";
 import { MapIcon } from "../icons";
 import { useOnline } from "../OfflineBanner";
-import { PlaceRow } from "../place/PlaceRow";
+import { ListRow } from "../place/StoreRow";
 import { Sort } from "../search/Sort";
 import find from "../search/search.module.css";
 import type { Located } from "../search/useHere";
@@ -35,13 +37,14 @@ const SHAPES = [0, 1, 2, 3, 4, 5];
 type Props = {
   search: MapSearch;
   /** What the map's filters let through. */
-  places: PlaceSummary[];
+  places: MaybeStore[];
   /** The place whose pin is under the mouse. */
   active: string | null;
   /** Where the data is from and how fresh it is. */
   credit: string;
   located: Located;
-  onHover: (id: string | null) => void;
+  /** The pins to lift: a place's own, or every counter of a store. */
+  onHover: (ids: readonly string[]) => void;
   /** A result or an area was opened, so the search is worth remembering. */
   onOpen: () => void;
   onRetry: () => void;
@@ -79,8 +82,11 @@ export function ResultsPanel({
 
   function onKeyDown(e: KeyboardEvent<HTMLOListElement>) {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-    const links = [...e.currentTarget.querySelectorAll("a")];
-    const at = links.indexOf(document.activeElement as HTMLAnchorElement);
+    // A closed store keeps its counters out of the way
+    const links = [...e.currentTarget.querySelectorAll<HTMLElement>("li > a, summary")].filter(
+      (el) => el.matches("summary") || !el.closest("details:not([open])"),
+    );
+    const at = links.indexOf(document.activeElement as HTMLElement);
     if (at < 0) return;
     e.preventDefault();
     if (e.key === "ArrowUp" && at === 0) return onLeaveTop();
@@ -147,18 +153,25 @@ export function ResultsPanel({
             onKeyDown={onKeyDown}
             onClick={onOpen}
           >
-            {ranked.map((p) => (
-              <li
-                key={p.id}
-                data-active={p.id === active || undefined}
-                onMouseEnter={() => onHover(p.id)}
-                onMouseLeave={() => onHover(null)}
-                onFocus={() => onHover(p.id)}
-                onBlur={() => onHover(null)}
-              >
-                <PlaceRow place={p} withCity />
-              </li>
-            ))}
+            {ranked.map((p) => {
+              const ids = permitsOf(p).map((c) => c.id);
+              const lift = (e: SyntheticEvent) => {
+                const one = placeAt(e.target);
+                onHover(one ? [one] : ids);
+              };
+              return (
+                <li
+                  key={p.id}
+                  data-active={(active !== null && ids.includes(active)) || undefined}
+                  onMouseOver={lift}
+                  onMouseLeave={() => onHover([])}
+                  onFocus={lift}
+                  onBlur={() => onHover([])}
+                >
+                  <ListRow place={p} withCity />
+                </li>
+              );
+            })}
           </ol>
         </div>
       )}

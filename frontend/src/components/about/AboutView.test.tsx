@@ -8,7 +8,7 @@ import { AboutView } from "./AboutView";
 
 const list = jurisdictionsSample as unknown as JurisdictionList;
 const [king, snohomish] = loadedCounties(list) as [Jurisdiction, Jurisdiction];
-const BOTH: AboutBundle = { counties: [king, snohomish], methodVersion: "kly-wa-v1" };
+const BOTH: AboutBundle = { counties: [king, snohomish], methodVersion: "kly-wa-v2" };
 const DOWN: AboutBundle = { counties: [], methodVersion: null };
 
 const show = (bundle: AboutBundle = BOTH) => render(<AboutView bundle={bundle} />);
@@ -42,7 +42,7 @@ describe("AboutView", () => {
     expect(within(how).getByText(/can't rate above a C/)).toBeInTheDocument();
     expect(within(how).getByText(/fewer than 2 routine inspections/)).toBeInTheDocument();
     expect(within(how).getByText(/closed in the last 90 days gets a D/)).toBeInTheDocument();
-    expect(within(how).getByText("kly-wa-v1")).toBeInTheDocument();
+    expect(within(how).getByText("kly-wa-v2")).toBeInTheDocument();
   });
 
   it("says what a letter can't tell you", () => {
@@ -74,10 +74,10 @@ describe("AboutView", () => {
     const counties = within(table).getAllByRole("columnheader").map((c) => c.textContent);
     const fact = (county: string, label: string) =>
       within(table).getByRole("rowheader", { name: label }).parentElement!.children[counties.indexOf(county)]!.textContent;
-    expect(fact("King County", "Routine inspections")).toBe("31,081");
+    expect(fact("King County", "Routine inspections")).toBe("31,182");
     expect(fact("King County", "Red points per inspection")).toBe("4.8");
     expect(fact("King County", "Inspections with no red points")).toBe("70%");
-    expect(fact("Snohomish County", "Red points per inspection")).toBe("7.3");
+    expect(fact("Snohomish County", "Red points per inspection")).toBe("7.4");
   });
 
   it("lists each source with its dates on the local calendar", () => {
@@ -89,7 +89,7 @@ describe("AboutView", () => {
       "href",
       "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
     );
-    expect(within(items[0]!).getByText("Last checked").nextElementSibling?.textContent).toBe("Dec 16, 2026");
+    expect(within(items[0]!).getByText("Last checked").nextElementSibling?.textContent).toBe("Dec 28, 2026");
     expect(within(items[1]!).getByText("Last updated").nextElementSibling?.textContent).toBe("Jul 15, 2026");
     expect(within(items[2]!).getByRole("link", { name: /Snohomish County Health Department/ })).toBeInTheDocument();
     expect(within(sources).queryByText(/is behind/)).not.toBeInTheDocument();

@@ -9,8 +9,9 @@ import type {
   LayerSpecification,
 } from "maplibre-gl";
 import type { FeatureCollection, Point } from "geojson";
-import { MIX_KEYS, type MapData } from "@/lib/map-data";
-import { ringSize } from "./rings";
+import { MIX_KEYS, type MapData, mixOf } from "@/lib/map-data";
+import type { Pin } from "@/lib/pins";
+import { ringName, ringSize } from "./rings";
 
 export const SOURCE = {
   /** An area's outline, on its own page. */
@@ -196,7 +197,7 @@ export function pinLayers(): LayerSpecification[] {
       id: LAYER.lifted,
       type: "symbol",
       source: SOURCE.lifted,
-      layout: { ...ALWAYS, "icon-image": ["get", "image"] },
+      layout: { ...ALWAYS, "icon-image": ["get", "image"], "icon-size": ["coalesce", ["get", "size"], 1] },
     },
     {
       id: LAYER.selected,
@@ -279,6 +280,23 @@ export function selectedFeature(pin: { id: string; lat: number; lng: number; tie
           pid: pin.id,
           image: pin.recentlyClosed ? CLOSED_SELECTED_IMAGE : imageName(pin.tier, true),
         },
+      },
+    ],
+  };
+}
+
+/** A store's counters lift together, as the ring they make. */
+export function liftedFeature(pins: readonly Pin[]): FeatureCollection {
+  const [first] = pins;
+  if (!first) return NO_SELECTION;
+  if (pins.length === 1) return selectedFeature(first);
+  return {
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [first.lng, first.lat] },
+        properties: { image: ringName(mixOf(pins)), size: 1.25 },
       },
     ],
   };

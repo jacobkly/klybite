@@ -5,7 +5,7 @@ import { ReportView } from "@/components/report/ReportView";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api-server";
 import { REPORT } from "@/lib/copy";
-import { displayName } from "@/lib/format";
+import { fullName } from "@/lib/stores";
 import { loadReportPlace } from "@/lib/place-data";
 
 type Props = { params: Promise<{ id: string }> };
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const place = await getPlace(id);
   if (!place) return { title: "Place not found" };
   return {
-    title: `${REPORT.title} with ${displayName(place)}`,
+    title: `${REPORT.title} with ${fullName(place)}`,
     description: REPORT.lead,
     alternates: { canonical: `/p/${place.id}/report` },
     // One of these per place adds nothing to search results.

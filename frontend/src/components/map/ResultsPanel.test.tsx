@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import areaSample from "@samples/area-search.json";
+import storeSample from "@samples/place-store-counter.json";
 import searchSample from "@samples/search.json";
-import type { AreaRef, PlaceSummary } from "@/lib/types";
+import type { AreaRef, Place, PlaceSummary } from "@/lib/types";
 import { ResultsPanel } from "./ResultsPanel";
 import type { MapSearch } from "./useMapSearch";
 
@@ -120,14 +121,14 @@ describe("ResultsPanel", () => {
   it("lifts a row's pin on hover or focus, and lets go after", () => {
     const props = panel();
     const row = screen.getAllByRole("listitem")[1];
-    fireEvent.mouseEnter(row);
-    expect(props.onHover).toHaveBeenLastCalledWith(results[1].id);
+    fireEvent.mouseOver(row);
+    expect(props.onHover).toHaveBeenLastCalledWith([results[1].id]);
     fireEvent.mouseLeave(row);
-    expect(props.onHover).toHaveBeenLastCalledWith(null);
+    expect(props.onHover).toHaveBeenLastCalledWith([]);
     fireEvent.focus(within(row).getByRole("link"));
-    expect(props.onHover).toHaveBeenLastCalledWith(results[1].id);
+    expect(props.onHover).toHaveBeenLastCalledWith([results[1].id]);
     fireEvent.blur(within(row).getByRole("link"));
-    expect(props.onHover).toHaveBeenLastCalledWith(null);
+    expect(props.onHover).toHaveBeenLastCalledWith([]);
   });
 
   it("marks the row whose pin is under the mouse", () => {
@@ -150,5 +151,15 @@ describe("ResultsPanel", () => {
     links[19].focus();
     fireEvent.keyDown(links[19], { key: "ArrowDown" });
     expect(links[19]).toHaveFocus();
+  });
+
+  it("lifts a store's whole ring from its row, and one pin from a counter", () => {
+    const store = (storeSample as unknown as { data: Place }).data;
+    const props = panel({ search: { ...ready, places: [store] }, places: [store] });
+    const details = screen.getByRole("group");
+    fireEvent.mouseOver(details.querySelector("summary")!);
+    expect(props.onHover).toHaveBeenLastCalledWith(store.counters.map((c) => c.id));
+    fireEvent.mouseOver(details.querySelectorAll("li a")[1]!);
+    expect(props.onHover).toHaveBeenLastCalledWith([store.counters[1]!.id]);
   });
 });

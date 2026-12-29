@@ -80,7 +80,8 @@ export interface paths {
         /**
          * Search
          * @description Search names and street addresses of the places the health department still lists.
-         *     Sorted by match, then distance when you send `lat` and `lng`.
+         *     Sorted by match, then distance when you send `lat` and `lng`. A store whose counters
+         *     each have a permit shows once, with its counters inside.
          */
         get: operations["search_v1_search_get"];
         put?: never;
@@ -326,8 +327,8 @@ export interface paths {
         /**
          * Nearby
          * @description The closest places to this one, with their ratings and distance in meters.
-         *     Leaves out permanently closed places and ones the health department no longer lists.
-         *     Empty when this place has no map location.
+         *     Leaves out permanently closed places and ones the health department no longer lists. A
+         *     store shows once, and never as its own neighbor. Empty when this place has no map location.
          */
         get: operations["nearby_v1_places__pid__nearby_get"];
         put?: never;
@@ -398,7 +399,8 @@ export interface paths {
          *
          *     Recently inspected skips inspections the county dated in the future, so
          *     `last_inspection_date` there is the latest one up to today. Within a day, places
-         *     with a Klybite tier come first.
+         *     with a Klybite tier come first. An inspector often sees every counter of a store in one
+         *     visit, so a store shows once there.
          */
         get: operations["feeds_v1_feeds_get"];
         put?: never;
@@ -903,18 +905,29 @@ export interface components {
             jurisdiction: components["schemas"]["JurisdictionRef"];
             /**
              * Locations
-             * @description Open locations in this jurisdiction.
+             * @description Open locations in this jurisdiction. Counters of one store, each with its own permit, are one location.
              */
             locations: number;
-            /** Rated Locations */
+            /**
+             * Rated Locations
+             * @description Locations with at least one rated permit.
+             */
             rated_locations: number;
-            /** Tier Counts */
+            /**
+             * Permits
+             * @description Permits at those locations. Each has its own letter.
+             */
+            permits: number;
+            /**
+             * Tier Counts
+             * @description Permits by letter. Adds up to `permits`.
+             */
             tier_counts: {
                 [key: string]: number;
             };
             /**
              * Avg Metric
-             * @description Average red points of rated locations. Null under 3 rated locations.
+             * @description Average red points of rated permits. Null under 3 rated locations.
              */
             avg_metric: number | null;
             /**
@@ -927,10 +940,13 @@ export interface components {
              * @description Other jurisdictions with a chain of the same id.
              */
             other_jurisdictions: components["schemas"]["JurisdictionRef"][];
-            /** Best */
-            best: components["schemas"]["PlaceSummary"][];
+            /**
+             * Best
+             * @description A location with several permits stands where its lowest letter puts it, then by average red points.
+             */
+            best: components["schemas"]["StoreSummary"][];
             /** Worst */
-            worst: components["schemas"]["PlaceSummary"][];
+            worst: components["schemas"]["StoreSummary"][];
         };
         /** ChainBrief */
         ChainBrief: {
@@ -940,19 +956,22 @@ export interface components {
             name: string;
             /**
              * Locations
-             * @description Open locations in this jurisdiction.
+             * @description Open locations in this jurisdiction. Counters of one store, each with its own permit, are one location.
              */
             locations: number;
-            /** Rated Locations */
+            /**
+             * Rated Locations
+             * @description Locations with at least one rated permit.
+             */
             rated_locations: number;
             /**
              * Rank
-             * @description Where this location stands among the chain's rated locations. 1 is best. Null when it isn't rated.
+             * @description Where this location stands among the chain's rated locations. 1 is best. Null when it isn't rated. A location with several permits stands where its lowest letter puts it, then by average red points.
              */
             rank: number | null;
             /**
              * Avg Metric
-             * @description Average red points of rated locations. Null under 3 rated locations.
+             * @description Average red points of rated permits. Null under 3 rated locations.
              */
             avg_metric: number | null;
         };
@@ -990,6 +1009,17 @@ export interface components {
             klybite: components["schemas"]["KlybiteBrief"];
             native: components["schemas"]["NativeBrief"];
             /**
+             * Permits
+             * @description How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places.
+             */
+            permits: number;
+            /**
+             * Counter
+             * @description Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.
+             * @example Deli
+             */
+            counter: string | null;
+            /**
              * First Inspection Date
              * @description On record since. The earliest inspection Klybite has, which can be later than the day the place opened.
              */
@@ -999,8 +1029,13 @@ export interface components {
             /** Distance M */
             distance_m?: number | null;
             /**
+             * Counters
+             * @description Every permit of the store, this one too, each with its own letter. Empty when there's only one. A store has no letter of its own, because nobody inspected it as a whole.
+             */
+            counters: components["schemas"]["Counter"][];
+            /**
              * Metric
-             * @description Average red points behind the tier.
+             * @description Average red points of its rated permits.
              */
             metric: number | null;
             /**
@@ -1035,18 +1070,29 @@ export interface components {
             jurisdiction: components["schemas"]["JurisdictionRef"];
             /**
              * Locations
-             * @description Open locations in this jurisdiction.
+             * @description Open locations in this jurisdiction. Counters of one store, each with its own permit, are one location.
              */
             locations: number;
-            /** Rated Locations */
+            /**
+             * Rated Locations
+             * @description Locations with at least one rated permit.
+             */
             rated_locations: number;
-            /** Tier Counts */
+            /**
+             * Permits
+             * @description Permits at those locations. Each has its own letter.
+             */
+            permits: number;
+            /**
+             * Tier Counts
+             * @description Permits by letter. Adds up to `permits`.
+             */
             tier_counts: {
                 [key: string]: number;
             };
             /**
              * Avg Metric
-             * @description Average red points of rated locations. Null under 3 rated locations.
+             * @description Average red points of rated permits. Null under 3 rated locations.
              */
             avg_metric: number | null;
         };
@@ -1072,6 +1118,17 @@ export interface components {
             type: string | null;
             klybite: components["schemas"]["KlybiteBrief"];
             native: components["schemas"]["NativeBrief"];
+            /**
+             * Permits
+             * @description How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places.
+             */
+            permits: number;
+            /**
+             * Counter
+             * @description Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.
+             * @example Deli
+             */
+            counter: string | null;
             /**
              * First Inspection Date
              * @description On record since. The earliest inspection Klybite has, which can be later than the day the place opened.
@@ -1099,6 +1156,32 @@ export interface components {
              * @enum {string}
              */
             status: "approved" | "draft";
+        };
+        /** Counter */
+        Counter: {
+            /**
+             * Id
+             * @description The counter's own place ID. It has its own page.
+             */
+            id: string;
+            /**
+             * Name
+             * @description Like Deli. Null when none was published.
+             */
+            name: string | null;
+            /**
+             * Official Name
+             * @description The counter's name exactly as published.
+             */
+            official_name: string | null;
+            /** Type */
+            type: string | null;
+            /** Seating */
+            seating: string | null;
+            klybite: components["schemas"]["KlybiteBrief"];
+            native: components["schemas"]["NativeBrief"];
+            /** Last Inspection Date */
+            last_inspection_date: string | null;
         };
         /** Counts */
         Counts: {
@@ -1163,7 +1246,7 @@ export interface components {
         /** Feeds */
         Feeds: {
             /** Recently Inspected */
-            recently_inspected: components["schemas"]["PlaceSummary"][];
+            recently_inspected: components["schemas"]["StoreSummary"][];
             /** Recent Closures */
             recent_closures: components["schemas"]["ClosureSummary"][];
             /** Biggest Improvements */
@@ -1263,6 +1346,17 @@ export interface components {
             type: string | null;
             klybite: components["schemas"]["KlybiteBrief"];
             native: components["schemas"]["NativeBrief"];
+            /**
+             * Permits
+             * @description How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places.
+             */
+            permits: number;
+            /**
+             * Counter
+             * @description Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.
+             * @example Deli
+             */
+            counter: string | null;
             /**
              * First Inspection Date
              * @description On record since. The earliest inspection Klybite has, which can be later than the day the place opened.
@@ -1591,6 +1685,17 @@ export interface components {
             klybite: components["schemas"]["KlybiteBrief"];
             native: components["schemas"]["NativeBrief"];
             /**
+             * Permits
+             * @description How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places.
+             */
+            permits: number;
+            /**
+             * Counter
+             * @description Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.
+             * @example Deli
+             */
+            counter: string | null;
+            /**
              * First Inspection Date
              * @description On record since. The earliest inspection Klybite has, which can be later than the day the place opened.
              */
@@ -1599,6 +1704,11 @@ export interface components {
             last_inspection_date: string | null;
             /** Distance M */
             distance_m?: number | null;
+            /**
+             * Counters
+             * @description Every permit of the store, this one too, each with its own letter. Empty when there's only one. A store has no letter of its own, because nobody inspected it as a whole.
+             */
+            counters: components["schemas"]["Counter"][];
             /**
              * Risk Level
              * @enum {string}
@@ -1653,6 +1763,17 @@ export interface components {
             type: string | null;
             klybite: components["schemas"]["KlybiteBrief"];
             native: components["schemas"]["NativeBrief"];
+            /**
+             * Permits
+             * @description How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places.
+             */
+            permits: number;
+            /**
+             * Counter
+             * @description Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.
+             * @example Deli
+             */
+            counter: string | null;
             /**
              * First Inspection Date
              * @description On record since. The earliest inspection Klybite has, which can be later than the day the place opened.
@@ -1716,7 +1837,7 @@ export interface components {
         /** SearchEnvelope */
         SearchEnvelope: {
             /** Data */
-            data: components["schemas"]["PlaceSummary"][];
+            data: components["schemas"]["StoreSummary"][];
             meta: components["schemas"]["Meta"];
             /** Query */
             query: string;
@@ -1743,7 +1864,7 @@ export interface components {
              * Same Type Nearby
              * @description Same type of place within 1.5 km, closest first.
              */
-            same_type_nearby: components["schemas"]["PlaceSummary"][];
+            same_type_nearby: components["schemas"]["StoreSummary"][];
             /**
              * Better Nearby
              * @description Same type within 1.5 km with a better Klybite tier, best first. For an A place, A places with fewer red points. For a place that isn't rated yet, A places.
@@ -1807,6 +1928,57 @@ export interface components {
             /** Sources */
             sources: components["schemas"]["SourceStatus"][];
         };
+        /**
+         * StoreSummary
+         * @description A place in a list that shows each store once.
+         */
+        StoreSummary: {
+            /** Id */
+            id: string;
+            /**
+             * Name
+             * @description As published by the source. Often ALL CAPS.
+             */
+            name: string;
+            /**
+             * Display Name
+             * @description Friendlier casing. Best effort.
+             */
+            display_name: string | null;
+            address: components["schemas"]["Address"];
+            location: components["schemas"]["Location"] | null;
+            /** @description Whose inspections these are. */
+            jurisdiction: components["schemas"]["JurisdictionRef"];
+            /** Type */
+            type: string | null;
+            klybite: components["schemas"]["KlybiteBrief"];
+            native: components["schemas"]["NativeBrief"];
+            /**
+             * Permits
+             * @description How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places.
+             */
+            permits: number;
+            /**
+             * Counter
+             * @description Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.
+             * @example Deli
+             */
+            counter: string | null;
+            /**
+             * First Inspection Date
+             * @description On record since. The earliest inspection Klybite has, which can be later than the day the place opened.
+             */
+            first_inspection_date: string | null;
+            /** Last Inspection Date */
+            last_inspection_date: string | null;
+            /** Distance M */
+            distance_m?: number | null;
+            /**
+             * Counters
+             * @description Every permit of the store, this one too, each with its own letter. Empty when there's only one. A store has no letter of its own, because nobody inspected it as a whole.
+             */
+            counters: components["schemas"]["Counter"][];
+        };
         /** Strictness */
         Strictness: {
             /** Window */
@@ -1824,13 +1996,13 @@ export interface components {
         };
         /** SummaryEnvelope */
         SummaryEnvelope: {
-            data: components["schemas"]["PlaceSummary"];
+            data: components["schemas"]["StoreSummary"];
             meta: components["schemas"]["Meta"];
         };
         /** SummaryListEnvelope */
         SummaryListEnvelope: {
             /** Data */
-            data: components["schemas"]["PlaceSummary"][];
+            data: components["schemas"]["StoreSummary"][];
             meta: components["schemas"]["Meta"];
         };
         /** TierCounts */

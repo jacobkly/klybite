@@ -26,7 +26,7 @@ import { type MapData, type Mix, buildMapData } from "@/lib/map-data";
 import { type Pin, decodePins } from "@/lib/pins";
 import { placeLinkId } from "@/lib/place-link";
 import { MAX_QUERY, cleanQuery } from "@/lib/search";
-import type { PlaceSummary } from "@/lib/types";
+import { type MaybeStore, permitsOf } from "@/lib/stores";
 import { DESKTOP, PHONE, ROOMY, WIDE, useMedia } from "@/lib/use-media";
 import { detentTop, pinOffset } from "@/lib/sheet";
 import { DEFAULT_VIEW, LAYER, PLACE_ZOOM, inView } from "./layers";
@@ -139,8 +139,8 @@ export function MapView({
   const [stack, setStack] = useState<Pin[] | null>(null);
   const [hover, setHover] = useState<Hover | null>(null);
   const [query, setQuery] = useState(() => cleanQuery(initialQuery));
-  /** The result whose pin is lifted, from a hovered or focused row. */
-  const [lifted, setLifted] = useState<string | null>(null);
+  /** The pins that are lifted, from a hovered or focused row. Their IDs with spaces between. */
+  const [lifted, setLifted] = useState("");
   /** The map moved by hand since the last search, so "Search this area" shows. */
   const [moved, setMoved] = useState(false);
   const phone = useMedia(PHONE);
@@ -165,14 +165,16 @@ export function MapView({
   const splitId = desktop && (split || !wide) ? selectedId : null;
   const splitOpen = wide && splitId !== null;
   const covered = splitId !== null && !wide;
-  const resultFacts = useCallback(
-    (r: PlaceSummary) => {
+  const permitFacts = useCallback(
+    (r: MaybeStore) => {
       const pin = byId.get(r.id);
       const known = factsFromSummary(r);
       return pin ? { ...factsFromPin(pin), inspected: known.inspected } : known;
     },
     [byId],
   );
+  // A store is in when any one of its counters is
+  const resultFacts = useCallback((r: MaybeStore) => permitsOf(r).map(permitFacts), [permitFacts]);
 
   const facts = useMemo(
     () => (results ? results.map(resultFacts) : pins ? pins.map(factsFromPin) : []),
@@ -185,9 +187,9 @@ export function MapView({
   const visible = useMemo(() => {
     if (!pins) return [];
     if (!results) return applyFilters(pins, factsFromPin, filters);
-    const ids = new Set(shownResults.map((r) => r.id));
+    const ids = new Set(applyFilters(results.flatMap(permitsOf), permitFacts, filters).map((r) => r.id));
     return pins.filter((p) => ids.has(p.id));
-  }, [pins, results, shownResults, filters]);
+  }, [pins, results, permitFacts, filters]);
   const active = activeCount(filters);
   // The letters count what the panel is about: the results, or the places in view.
   const counts = useMemo(() => {
@@ -371,7 +373,7 @@ export function MapView({
 
   // The map draws whatever React says is selected.
   useEffect(() => {
-    if (status === "ready" && mapRef.current) raisePin(mapRef.current, "selected", selected);
+    if (status === "ready" && mapRef.current) raisePin(mapRef.current, "selected", selected ? [selected] : []);
   }, [selected, status]);
 
   // The URL keeps the open place and which view is showing. A place with no pin and no split has
@@ -448,7 +450,13 @@ export function MapView({
 
   // Hovering or focusing a result lifts its pin.
   useEffect(() => {
-    if (status === "ready" && mapRef.current) raisePin(mapRef.current, "lifted", byId.get(lifted ?? ""));
+    if (status === "ready" && mapRef.current) {
+      raisePin(
+        mapRef.current,
+        "lifted",
+        lifted.split(" ").flatMap((id) => byId.get(id) ?? []),
+      );
+    }
   }, [lifted, byId, status]);
 
   // A new search brings its results into view, clear of whatever covers the map. Once per search.
@@ -477,7 +485,7 @@ export function MapView({
   const closeSearch = useCallback(() => {
     asked.current = "";
     clear();
-    setLifted(null);
+    setLifted("");
     setMoved(false);
     // Pins don't know when a place was inspected, so that filter only works on results
     setFilters((f) => (f.within ? { ...f, within: null } : f));
@@ -486,7 +494,7 @@ export function MapView({
   const ask = useCallback(
     (next: string) => {
       asked.current = next;
-      setLifted(null);
+      setLifted("");
       setMoved(false);
       void run(next);
     },
@@ -701,7 +709,7 @@ export function MapView({
               active={hover?.pin?.id ?? selectedId}
               credit={credit}
               located={located}
-              onHover={setLifted}
+              onHover={(ids) => setLifted(ids.join(" "))}
               onOpen={() => rememberSearch(search.q)}
               onRetry={() => ask(search.q)}
               onClearFilters={() => setFilters(NO_FILTERS)}

@@ -2,42 +2,46 @@ import Link from "next/link";
 import { FOOD_TRUCK_NO_LOCATION, NO_LOCATION, officialShort, ratingSentence } from "@/lib/copy";
 import { displayName, formatAddress, formatDistance } from "@/lib/format";
 import { ratingFromSummary } from "@/lib/place";
-import type { PlaceSummary } from "@/lib/types";
+import { counterOf, fullName, type MaybeStore } from "@/lib/stores";
 import { ChevronIcon } from "../icons";
 import { ClosedTag } from "../rating/Closure";
 import { TierBadge } from "../rating/TierBadge";
 import styles from "./PlaceRow.module.css";
 
-export type RowPlace = PlaceSummary & { closed_on?: string | null; recently_closed?: boolean };
+export type RowPlace = MaybeStore & {
+  closed_on?: string | null;
+  recently_closed?: boolean;
+  /** The counters of a store that were closed lately, by ID. */
+  closed_counters?: readonly string[];
+  /** Every counter of the store, when `counters` only has the ones the filters left. */
+  all_counters?: MaybeStore["counters"];
+};
 
-/** One place in a list. The whole row is the link, and it reads as one sentence. */
-export function PlaceRow({
-  place,
-  now,
-  withCity = false,
-  extra,
-}: {
+export type RowProps = {
   place: RowPlace;
   now?: Date;
   withCity?: boolean;
   /** One more fact, like when it was inspected. Shows on its own line. */
   extra?: string | null;
-}) {
+};
+
+/** The street, with the city when it helps, or why there's no address. */
+export function whereLine(place: RowPlace, withCity: boolean): string | null {
+  if (!place.location) return place.type === "food_truck" ? FOOD_TRUCK_NO_LOCATION : NO_LOCATION;
+  const street = formatAddress(place.address.line1);
+  return withCity && place.address.city ? [street, place.address.city].filter(Boolean).join(", ") : street;
+}
+
+/** One place in a list. The whole row is the link, and it reads as one sentence. */
+export function PlaceRow({ place, now, withCity = false, extra }: RowProps) {
   const r = ratingFromSummary(place);
-  const name = displayName(place);
+  const counter = counterOf(place);
   const distance = formatDistance(place.distance_m);
   const official = officialShort(r.nativeLabel, r.nativeRank);
-  const street = formatAddress(place.address.line1);
-  const where = place.location
-    ? withCity && place.address.city
-      ? [street, place.address.city].filter(Boolean).join(", ")
-      : street
-    : place.type === "food_truck"
-      ? FOOD_TRUCK_NO_LOCATION
-      : NO_LOCATION;
+  const where = whereLine(place, withCity);
 
   const sentence = [
-    ratingSentence({ name, ...r, now }),
+    ratingSentence({ name: fullName(place), ...r, now }),
     distance ? `${distance} away.` : null,
     extra ? `${extra}.` : null,
   ]
@@ -48,7 +52,8 @@ export function PlaceRow({
     <Link href={`/p/${place.id}`} className={styles.row} aria-label={sentence}>
       <TierBadge tier={r.tier} size="row" />
       <span className={styles.body}>
-        <span className={styles.name}>{name}</span>
+        <span className={styles.name}>{displayName(place)}</span>
+        {counter && <span className={styles.counter}>{counter}</span>}
         {r.recentlyClosed && <ClosedTag />}
         <span className={styles.meta}>
           {official && <span>{official}</span>}

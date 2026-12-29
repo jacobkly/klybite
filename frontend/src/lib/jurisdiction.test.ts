@@ -33,9 +33,9 @@ describe("jurisdiction", () => {
   });
 
   it("dates a county by its newest source, and several by the one furthest behind", () => {
-    expect(lastUpdated([king])).toBe("2026-12-16T15:15:41Z");
-    expect(lastUpdated([snohomish])).toBe("2026-12-04T08:00:00Z");
-    expect(lastUpdated([king, snohomish])).toBe("2026-12-04T08:00:00Z");
+    expect(lastUpdated([king])).toBe("2026-12-28T15:17:32Z");
+    expect(lastUpdated([snohomish])).toBe("2026-12-24T08:00:00Z");
+    expect(lastUpdated([king, snohomish])).toBe("2026-12-24T08:00:00Z");
     expect(lastUpdated([])).toBeNull();
   });
 
@@ -53,7 +53,7 @@ describe("jurisdiction", () => {
   it("loads the About page data with the method version", async () => {
     const about = await loadAbout({ jurisdictions: async () => list });
     expect(about.counties).toEqual(counties);
-    expect(about.methodVersion).toBe("kly-wa-v1");
+    expect(about.methodVersion).toBe("kly-wa-v2");
     expect(await loadAbout(down)).toEqual({ counties: [], methodVersion: null });
   });
 });

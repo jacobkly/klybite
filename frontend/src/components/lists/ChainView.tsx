@@ -18,6 +18,8 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
   const { chain, places, total, attribution } = bundle;
   const range = places ? pageRange(query.page, CHAIN_PAGE_SIZE, total) : null;
   const county = chain.jurisdiction.short_name;
+  // Letters count permits, so with more of those than locations the words say counters
+  const byCounter = chain.permits > chain.locations;
   const percentile = chainPercentileLine(chain.chain_percentile, county);
   const href = (q: Partial<ChainQuery>) => chainHref(chain.id, { ...query, ...q });
 
@@ -29,7 +31,7 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
           title={chain.name}
           look="band"
           awning={commonTone(chain.tier_counts)}
-          lead={chainLead(chain.locations, chain.rated_locations, county)}
+          lead={chainLead(chain.locations, chain.rated_locations, county, chain.permits)}
           note={chain.match === "name" ? CHAIN.byName : null}
         />
 
@@ -44,9 +46,9 @@ export function ChainView({ bundle, query, now }: { bundle: ChainBundle; query: 
               <Rows places={chain.worst} now={now} />
             </Section>
           )}
-          <Section title={CHAIN.summary} look="panel">
+          <Section title={byCounter ? CHAIN.summaryCounters : CHAIN.summary} look="panel">
             <TierMix counts={chain.tier_counts as Partial<Record<Tier, number>>} />
-            <Facts facts={[{ label: CHAIN.average, value: redPoints(chain.avg_metric) }]} />
+            <Facts facts={[{ label: byCounter ? CHAIN.averageCounters : CHAIN.average, value: redPoints(chain.avg_metric) }]} />
             {percentile && <p className={styles.muted}>{percentile}</p>}
             {chain.other_jurisdictions.length > 0 && (
               <p className={styles.elsewhere}>

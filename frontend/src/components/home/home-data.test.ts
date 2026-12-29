@@ -53,6 +53,10 @@ describe("pickSigns", () => {
     expect(picked.map((p) => p.id)).toEqual(["y"]);
   });
 
+  it("leaves out a store, which has no letter of its own", () => {
+    expect(pickSigns(only([place("counter", "A", { permits: 3 })]), now)).toEqual([]);
+  });
+
   it("changes places each hour and stays put within it", () => {
     const some = only([place("one", "A"), place("two", "A")]);
     const at = (ms: number) => pickSigns(some, new Date(now.getTime() + ms))[0]!.id;
@@ -107,6 +111,16 @@ describe("loadHome", () => {
     const home = await loadHome({ ...working, feeds: async () => ({ data }) } as unknown as HomeApi, now);
     expect(home.inspected.map((p) => p.id)).toEqual(["today"]);
     expect(home.closed).toEqual([]);
+  });
+
+  it("says which counter of a store is closed", async () => {
+    const [one] = feeds.recently_inspected.filter((p) => p.counters.length > 1);
+    const ids = one!.counters.map((c) => c.id);
+    const store = place(ids[0]!, "A", { counters: one!.counters, permits: ids.length });
+    const data = only([store], [place(ids[1]!, "D", { closed_on: "2026-12-19" })]);
+    const home = await loadHome({ ...working, feeds: async () => ({ data }) } as unknown as HomeApi, now);
+    expect(home.inspected[0]!.closed_counters).toEqual([ids[1]]);
+    expect(home.inspected[0]!.closed_on).toBeUndefined();
   });
 
   it("keeps the other parts when one fails", async () => {

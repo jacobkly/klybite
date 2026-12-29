@@ -1,6 +1,7 @@
 import pinsSample from "@samples/pins.json";
 import feedsSample from "@samples/feeds.json";
 import { decodePins, pinsFromPlaces } from "./pins";
+import { permitsOf } from "./stores";
 import type { FeedsEnvelope, Pins } from "./types";
 
 const sample = pinsSample as unknown as Pins;
@@ -22,7 +23,7 @@ describe("decodePins", () => {
 
   it("marks recent closures", () => {
     const closed = decodePins(sample).filter((p) => p.recentlyClosed);
-    expect(closed.length).toBe(11);
+    expect(closed.length).toBe(10);
   });
 
   it("follows the field order the API sends, not a fixed one", () => {
@@ -63,7 +64,7 @@ describe("pinsFromPlaces", () => {
 
   it("makes a pin for each place that has a spot on the map", () => {
     const pins = pinsFromPlaces(inspected);
-    expect(pins).toHaveLength(inspected.filter((p) => p.location).length);
+    expect(pins).toHaveLength(inspected.filter((p) => p.location).flatMap(permitsOf).length);
     const first = inspected.find((p) => p.location)!;
     expect(pins[0]).toEqual({
       id: first.id,
@@ -78,6 +79,13 @@ describe("pinsFromPlaces", () => {
 
   it("marks places from the closures feed as recently closed", () => {
     expect(pinsFromPlaces(closures).every((p) => p.recentlyClosed)).toBe(true);
+  });
+
+  it("gives each counter of a store its own pin, in its own letter", () => {
+    const store = inspected.find((p) => p.location && p.counters.length > 1)!;
+    const pins = pinsFromPlaces([store]);
+    expect(pins.map((p) => [p.id, p.tier])).toEqual(store.counters.map((c) => [c.id, c.klybite.tier]));
+    expect(new Set(pins.map((p) => `${p.lat},${p.lng}`)).size).toBe(1);
   });
 
   it("gives a place in two lists one pin, and keeps its closure", () => {

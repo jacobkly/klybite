@@ -200,13 +200,20 @@ export function matches(x: Facts, f: Filters, now: Date = new Date()): boolean {
   return Object.values(tests(f, now)).every((test) => test(x));
 }
 
-export function applyFilters<T>(items: readonly T[], facts: (item: T) => Facts, f: Filters, now: Date = new Date()): T[] {
+/** One place, or the counters of a store. A store counts when any one of its counters does. */
+export type PlaceFacts = Facts | readonly Facts[];
+
+const factsList = (x: PlaceFacts): readonly Facts[] => (Array.isArray(x) ? x : [x as Facts]);
+
+export function applyFilters<T>(
+  items: readonly T[],
+  facts: (item: T) => PlaceFacts,
+  f: Filters,
+  now: Date = new Date(),
+): T[] {
   const active = Object.values(tests(f, now));
   if (!active.length) return [...items];
-  return items.filter((item) => {
-    const x = facts(item);
-    return active.every((test) => test(x));
-  });
+  return items.filter((item) => factsList(facts(item)).some((x) => active.every((test) => test(x))));
 }
 
 export type Counts = {
@@ -225,29 +232,40 @@ function bump(rec: Record<string, number>, key: string) {
 
 /**
  * Counts for every option, the way shops do it. An option's count is how many places you'd
- * see if you added it, so a group never narrows its own counts, only the other groups'.
+ * see if you added it, so a group never narrows its own counts, only the other groups'. A store
+ * counts once for each option its counters have.
  */
-export function countOptions(items: readonly Facts[], f: Filters, now: Date = new Date()): Counts {
+export function countOptions(items: readonly PlaceFacts[], f: Filters, now: Date = new Date()): Counts {
   const t = tests(f, now);
   const active = Object.entries(t) as [Dim, Test][];
   const counts: Counts = { total: 0, tier: {}, official: {}, type: {}, closed: 0, within: {} };
   const six = monthsBack(now, 6);
   const twelve = monthsBack(now, 12);
 
-  for (const x of items) {
-    const failed = active.filter(([, test]) => !test(x));
-    if (failed.length > 1) continue;
-    const miss = failed[0]?.[0];
-    if (!miss) counts.total += 1;
-    // A place that only misses one group still counts toward that group's options.
-    const countsFor = (d: Dim) => miss === undefined || miss === d;
-    if (countsFor("tier")) bump(counts.tier, x.tier);
-    if (countsFor("official")) bump(counts.official, officialKey(x.official));
-    if (countsFor("type") && x.type) bump(counts.type, x.type);
-    if (countsFor("closed") && x.closed) counts.closed += 1;
-    if (countsFor("within") && x.inspected) {
-      if (x.inspected >= six) bump(counts.within, "6m");
-      if (x.inspected >= twelve) bump(counts.within, "12m");
+  for (const item of items) {
+    const seen = new Set<string>();
+    const once = (key: string, add: () => void) => {
+      if (seen.has(key)) return;
+      seen.add(key);
+      add();
+    };
+    for (const x of factsList(item)) {
+      const failed = active.filter(([, test]) => !test(x));
+      if (failed.length > 1) continue;
+      const miss = failed[0]?.[0];
+      if (!miss) once("total", () => (counts.total += 1));
+      // A place that only misses one group still counts toward that group's options.
+      const option = (d: Dim, value: string, add: () => void) => {
+        if (miss === undefined || miss === d) once(`${d} ${value}`, add);
+      };
+      const official = officialKey(x.official);
+      const { type, inspected } = x;
+      option("tier", x.tier, () => bump(counts.tier, x.tier));
+      option("official", official, () => bump(counts.official, official));
+      if (type) option("type", type, () => bump(counts.type, type));
+      if (x.closed) option("closed", "", () => (counts.closed += 1));
+      if (inspected && inspected >= six) option("within", "6m", () => bump(counts.within, "6m"));
+      if (inspected && inspected >= twelve) option("within", "12m", () => bump(counts.within, "12m"));
     }
   }
   return counts;
@@ -256,13 +274,13 @@ export function countOptions(items: readonly Facts[], f: Filters, now: Date = ne
 export type Present = { tier: Tier[]; official: string[]; type: string[]; closed: boolean; within: boolean };
 
 /** Which options exist at all in this data, in display order. Options with none are left out. */
-export function optionsIn(items: readonly Facts[]): Present {
+export function optionsIn(items: readonly PlaceFacts[]): Present {
   const tier = new Set<Tier>();
   const official = new Set<string>();
   const type = new Set<string>();
   let closed = false;
   let within = false;
-  for (const x of items) {
+  for (const x of items.flatMap(factsList)) {
     tier.add(x.tier);
     official.add(officialKey(x.official));
     if (x.type) type.add(x.type);

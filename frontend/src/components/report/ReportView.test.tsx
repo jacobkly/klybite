@@ -27,7 +27,7 @@ describe("ReportView", () => {
   });
 
   it("names the county the place is in", async () => {
-    render(<ReportView place={await load("kd5wx6rz")} />);
+    render(<ReportView place={await load("k7wzsphq")} />);
     const county = screen.getByRole("region", { name: "Contact Snohomish County" });
     expect(within(county).getByRole("link", { name: /Search Snohomish County's records/ })).toBeInTheDocument();
     expect(screen.queryByText(/King County/)).not.toBeInTheDocument();
