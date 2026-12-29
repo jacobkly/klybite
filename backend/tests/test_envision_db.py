@@ -123,7 +123,8 @@ async def test_counts_of_closures_are_null_where_the_county_doesnt_publish_them(
 
     q = "?jurisdiction=us-wa-snohomish"
     assert (await both.get(f"/v1/facets{q}")).json()["data"]["recent_closure"] is None
-    assert (await both.get(f"/v1/feeds{q}")).json()["data"]["counts"]["closures_30d"] is None
+    counts = (await both.get(f"/v1/feeds{q}")).json()["data"]["counts"]
+    assert counts["closures_30d"] is None and counts["closures_in"] == []
     assert (await both.get("/v1/areas/city/edmonds")).json()["data"]["closures_12m"] is None
     assert (await both.get("/v1/areas/city/seattle")).json()["data"]["closures_12m"] is not None
 
@@ -171,7 +172,10 @@ async def test_pins_and_feeds_cover_every_county_when_none_is_asked_for(both, db
 
     every = {r["id"] for r in (await feed("?limit=20"))["recent_closures"]}
     assert every == {r["id"] for r in (await feed("?jurisdiction=us-wa-king"))["recent_closures"]}
-    assert (await feed())["counts"]["closures_30d"] is None
+    # Only King publishes closures, so the count is King's and says so
+    counts, king_counts = [(await feed(q))["counts"] for q in ("", "?jurisdiction=us-wa-king")]
+    assert counts["closures_30d"] == king_counts["closures_30d"] is not None
+    assert [j["short_name"] for j in counts["closures_in"]] == ["King County"]
     assert (await both.get("/v1/feeds?jurisdiction=us-xx-nowhere")).status_code == 404
 
 

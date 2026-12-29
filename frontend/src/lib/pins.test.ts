@@ -23,7 +23,7 @@ describe("decodePins", () => {
 
   it("marks recent closures", () => {
     const closed = decodePins(sample).filter((p) => p.recentlyClosed);
-    expect(closed.length).toBe(10);
+    expect(closed.length).toBe(9);
   });
 
   it("follows the field order the API sends, not a fixed one", () => {

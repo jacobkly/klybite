@@ -99,9 +99,8 @@ export function feedNote(slug: FeedSlug, item: FeedItem): string | null {
 /** The count that goes with a feed, when it has one. */
 export function feedCount(slug: FeedSlug, feeds: Feeds): string | null {
   if (slug === "recent-closures") {
-    // Null when a county here doesn't publish closures, since a count would miss some.
-    const closures = feeds.counts.closures_30d;
-    return closures === null ? null : closuresCount(closures);
+    const { closures_30d: closures, closures_in: where } = feeds.counts;
+    return closures === null ? null : closuresCount(closures, where.map((j) => j.short_name));
   }
   if (slug === "biggest-improvements") return improvedCount(feeds.counts.improved_to_a_or_b_12m);
   return null;

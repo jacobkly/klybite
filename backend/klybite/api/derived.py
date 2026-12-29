@@ -420,6 +420,13 @@ async def feeds(
         jid,
     )
     sources = _loaded(await _sources(conn, jid))
+    # Not every county publishes closures. The count goes with the ones that do, by name.
+    publish = [s["jurisdiction_id"] for s in sources if s["closures"]]
+    closures_in = await conn.fetch(
+        "select slug, name, admin_area as short_name from jurisdiction "
+        "where id = any($1::uuid[]) order by name, slug",
+        publish,
+    )
     response.headers["Cache-Control"] = CACHE
     return {
         "data": {
@@ -433,7 +440,8 @@ async def feeds(
                 for x in improved
             ],
             "counts": {
-                "closures_30d": _closures(sources, counts["closures_30d"]),
+                "closures_30d": counts["closures_30d"] if publish else None,
+                "closures_in": [dict(j) for j in closures_in],
                 "improved_to_a_or_b_12m": counts["improved"],
             },
         },

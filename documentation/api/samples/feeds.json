@@ -2,6 +2,41 @@
   "data": {
     "recently_inspected": [
       {
+        "id": "k6t4p3qs",
+        "name": "SIZZLE & CRUNCH",
+        "display_name": "Sizzle & Crunch",
+        "address": {
+          "line1": "500 9TH AVE N, 150",
+          "city": "Seattle",
+          "zip": "98109"
+        },
+        "location": {
+          "lat": 47.623269,
+          "lng": -122.339668,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2019-08-07",
+        "last_inspection_date": "2026-12-29",
+        "distance_m": null,
+        "counters": []
+      },
+      {
         "id": "k6kwvgkb",
         "name": "Old Stove Brewing Company, LLC",
         "display_name": "Old Stove Brewing Company, LLC",
@@ -378,41 +413,6 @@
         "permits": 1,
         "counter": null,
         "first_inspection_date": "2006-04-12",
-        "last_inspection_date": "2026-12-24",
-        "distance_m": null,
-        "counters": []
-      },
-      {
-        "id": "kkjrrwcl",
-        "name": "KEDAI MAKAN BELLTOWN",
-        "display_name": "Kedai Makan Belltown",
-        "address": {
-          "line1": "2234 1ST AVE",
-          "city": "Seattle",
-          "zip": "98121"
-        },
-        "location": {
-          "lat": 47.612926,
-          "lng": -122.34563,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 39
-        },
-        "native": {
-          "label": "Good",
-          "rank": 2
-        },
-        "permits": 1,
-        "counter": null,
-        "first_inspection_date": "2024-06-04",
         "last_inspection_date": "2026-12-24",
         "distance_m": null,
         "counters": []
@@ -1137,7 +1137,14 @@
       }
     ],
     "counts": {
-      "closures_30d": null,
+      "closures_30d": 4,
+      "closures_in": [
+        {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        }
+      ],
       "improved_to_a_or_b_12m": 485
     }
   },

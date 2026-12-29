@@ -53,7 +53,7 @@
       "rated_places": 10545,
       "strictness": {
         "window": "24 months",
-        "routine_inspections": 31182,
+        "routine_inspections": 31180,
         "avg_violations": 0.98,
         "avg_critical_violations": 0.47,
         "avg_red_points": 4.79,

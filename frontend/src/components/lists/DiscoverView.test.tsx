@@ -97,7 +97,7 @@ describe("DiscoverView", () => {
   it("puts the counts with their feeds", () => {
     show({ ...bundle, feeds: { ...bundle.feeds, counts: { ...bundle.feeds.counts, closures_30d: 6 } } });
     expect(
-      within(screen.getByRole("region", { name: "Recent closures" })).getByText("6 closures in the last 30 days."),
+      within(screen.getByRole("region", { name: "Recent closures" })).getByText("6 closures in King County in the last 30 days."),
     ).toBeInTheDocument();
     expect(
       within(screen.getByRole("region", { name: "Biggest improvements" })).getByText(
@@ -122,7 +122,7 @@ describe("DiscoverView", () => {
       "/discover/recently-inspected",
       "#cities",
     ]);
-    expect(street.getByRole("link", { name: "Closures. 4 in the last 30 days" })).toBeInTheDocument();
+    expect(street.getByRole("link", { name: "Closures. 4 in King County in the last 30 days" })).toBeInTheDocument();
     expect(street.getByRole("link", { name: "Inspected. 7,828 places in the last 6 months" })).toBeInTheDocument();
   });
 

@@ -126,7 +126,7 @@ describe("feeds", () => {
   it("gives each row the fact that put it in the feed", async () => {
     const { feeds } = await loadFeeds(api);
     const first = (slug: (typeof FEED_SLUGS)[number]) => feedItems(feeds, slug)[0]!;
-    expect(feedNote("recently-inspected", first("recently-inspected"))).toBe("Inspected Dec 25, 2026");
+    expect(feedNote("recently-inspected", first("recently-inspected"))).toBe("Inspected Dec 29, 2026");
     expect(feedNote("recent-closures", first("recent-closures"))).toBe("Closed Dec 22, 2026");
     expect(feedNote("biggest-improvements", first("biggest-improvements"))).toBe("Up from a D in Dec 2025");
   });
@@ -134,15 +134,15 @@ describe("feeds", () => {
   it("puts the count with the feed it belongs to", async () => {
     const { feeds } = await loadFeeds(api);
     const counted = { ...feeds, counts: { ...feeds.counts, closures_30d: 6 } };
-    expect(feedCount("recent-closures", counted)).toBe("6 closures in the last 30 days.");
+    expect(feedCount("recent-closures", counted)).toBe("6 closures in King County in the last 30 days.");
     expect(feedCount("biggest-improvements", feeds)).toBe("485 places moved up to an A or B in the last 12 months.");
     expect(feedCount("recently-inspected", feeds)).toBeNull();
   });
 
-  it("counts no closures when a county here doesn't publish them", async () => {
+  it("counts no closures when no county here publishes them", async () => {
     const { feeds } = await loadFeeds(api);
-    expect(feeds.counts.closures_30d).toBeNull();
-    expect(feedCount("recent-closures", feeds)).toBeNull();
+    const none = { ...feeds, counts: { ...feeds.counts, closures_30d: null, closures_in: [] } };
+    expect(feedCount("recent-closures", none)).toBeNull();
   });
 });
 

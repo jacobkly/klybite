@@ -22,7 +22,7 @@ describe("FeedView", () => {
     });
     expect(screen.getByRole("heading", { level: 1, name: "Recent closures" })).toBeInTheDocument();
     expect(screen.getByText(/The official record says if they have reopened/)).toBeInTheDocument();
-    expect(screen.getByText("6 closures in the last 30 days.")).toBeInTheDocument();
+    expect(screen.getByText("6 closures in King County in the last 30 days.")).toBeInTheDocument();
   });
 
   it("hangs each feed's own awning under its name", () => {

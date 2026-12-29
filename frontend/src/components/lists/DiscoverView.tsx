@@ -37,7 +37,11 @@ export function DiscoverView({ bundle, now }: { bundle: DiscoverBundle; now?: Da
           name={closures.name}
           tone={FEED_TONES["recent-closures"]}
           count={feeds.counts.closures_30d}
-          words={feeds.counts.closures_30d === null ? closures.plain : closures.count}
+          words={
+            feeds.counts.closures_30d === null
+              ? closures.plain
+              : closures.count(feeds.counts.closures_in.map((j) => j.short_name))
+          }
         />
         <MiniShop
           href="/discover/biggest-improvements"

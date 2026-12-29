@@ -392,7 +392,10 @@ class ImprovedSummary(PlaceSummary):
 
 class FeedCounts(BaseModel):
     closures_30d: int | None = Field(
-        description="Null when the health department doesn't publish closures."
+        description="Null when none of the health departments asked for publishes closures."
+    )
+    closures_in: list[JurisdictionRef] = Field(
+        description="The counties `closures_30d` covers. Not every one publishes closures."
     )
     improved_to_a_or_b_12m: int
 

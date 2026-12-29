@@ -1237,9 +1237,14 @@ export interface components {
         FeedCounts: {
             /**
              * Closures 30D
-             * @description Null when the health department doesn't publish closures.
+             * @description Null when none of the health departments asked for publishes closures.
              */
             closures_30d: number | null;
+            /**
+             * Closures In
+             * @description The counties `closures_30d` covers. Not every one publishes closures.
+             */
+            closures_in: components["schemas"]["JurisdictionRef"][];
             /** Improved To A Or B 12M */
             improved_to_a_or_b_12m: number;
         };

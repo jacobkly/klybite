@@ -74,7 +74,7 @@ describe("AboutView", () => {
     const counties = within(table).getAllByRole("columnheader").map((c) => c.textContent);
     const fact = (county: string, label: string) =>
       within(table).getByRole("rowheader", { name: label }).parentElement!.children[counties.indexOf(county)]!.textContent;
-    expect(fact("King County", "Routine inspections")).toBe("31,182");
+    expect(fact("King County", "Routine inspections")).toBe("31,180");
     expect(fact("King County", "Red points per inspection")).toBe("4.8");
     expect(fact("King County", "Inspections with no red points")).toBe("70%");
     expect(fact("Snohomish County", "Red points per inspection")).toBe("7.4");

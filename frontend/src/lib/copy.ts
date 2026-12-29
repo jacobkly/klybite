@@ -326,7 +326,11 @@ export const FEEDS = {
 export const DISCOVER = {
   streetLabel: "On this page",
   street: {
-    closures: { name: "Closures", count: "in the last 30 days", plain: "Closed lately" },
+    closures: {
+      name: "Closures",
+      count: (counties: readonly string[]) => `in ${countyList(counties)} in the last 30 days`,
+      plain: "Closed lately",
+    },
     improved: { name: "Improved", count: "moved up to an A or B this past year", plain: "Better than a year ago" },
     inspected: { name: "Inspected", count: "places in the last 6 months", plain: "The newest inspections" },
     cities: { name: "Cities", count: "to look through", plain: "Look by city" },
@@ -385,8 +389,9 @@ export function upFrom(tier: string, asOf: string): string {
   return month ? `Up from ${from} in ${month}` : `Up from ${from}`;
 }
 
-export function closuresCount(n: number): string {
-  return `${n.toLocaleString("en-US")} ${n === 1 ? "closure" : "closures"} in the last 30 days.`;
+/** Names the counties it covers, since not every county publishes closures. */
+export function closuresCount(n: number, counties: readonly string[]): string {
+  return `${n.toLocaleString("en-US")} ${n === 1 ? "closure" : "closures"} in ${countyList(counties)} in the last 30 days.`;
 }
 
 export function improvedCount(n: number): string {

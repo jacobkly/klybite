@@ -151,7 +151,7 @@ describe("copy", () => {
     expect(copy.closedOnLine(null)).toBeNull();
     expect(copy.upFrom("C", "2025-11-19")).toBe("Up from a C in Nov 2025");
     expect(copy.upFrom("NEW", "2025-11-19")).toBe("Up from no rating in Nov 2025");
-    expect(copy.closuresCount(1)).toBe("1 closure in the last 30 days.");
+    expect(copy.closuresCount(1, [KING])).toBe("1 closure in King County in the last 30 days.");
     expect(copy.improvedCount(307)).toBe("307 places moved up to an A or B in the last 12 months.");
   });
 
@@ -227,7 +227,7 @@ describe("copy", () => {
       copy.areaLead(4902, 4223),
       copy.violationShare(0.078),
       copy.upFrom("D", "2025-11-19"),
-      copy.closuresCount(6),
+      copy.closuresCount(6, [KING]),
       copy.improvedCount(307),
       copy.mapsAppLine("google"),
       copy.listedAs("TAN DINH DELI", KING),
