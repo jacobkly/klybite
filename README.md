@@ -8,7 +8,7 @@
   Restaurant health inspections, made easy to read. Free for everyone.
 </p>
 
-Health departments publish every restaurant inspection, but the results are hard to find and hard to read, and every county grades differently. Klybite collects those public records and puts them on one simple map, starting with King County, Washington.
+Health departments publish every restaurant inspection, but the results are hard to find and hard to read, and every county grades differently. Klybite collects those public records and puts them on one simple map, starting with King County and Snohomish County, Washington.
 
 > **Not online yet.** The site works and runs on your own computer. See [Try it](#try-it).
 
@@ -72,6 +72,6 @@ docker compose up --build    # http://localhost:8000/docs
 
 ## Data and license
 
-Inspection records belong to the public and keep their health department's name on them. King County's come from [data.kingcounty.gov](https://data.kingcounty.gov). Klybite's own ratings are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with a link back, and the code is [Apache 2.0](LICENSE).
+Inspection records belong to the public and keep their health department's name on them. King County's come from [data.kingcounty.gov](https://data.kingcounty.gov) and Snohomish County's from its [inspection site](https://snohomishonline.envisionconnect.com/#/pa1/search). Klybite's own ratings are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with a link back, and the code is [Apache 2.0](LICENSE).
 
 Klybite isn't affiliated with any health department. If something looks off, trust the official record.

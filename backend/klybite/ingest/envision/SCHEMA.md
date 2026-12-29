@@ -9,7 +9,7 @@ EnvisionConnect is a product several health departments use for their public ins
 | Site | [snohomishonline.envisionconnect.com](https://snohomishonline.envisionconnect.com/#/pa1/search) |
 | API | `https://snohomishonline.envisionconnect.com/api/pressAgentClient/` (JSON, the one the site itself uses) |
 | License | None stated, on this site or on [snohd.org](https://www.snohd.org). So there's no bulk export of this county |
-| Terms | The county's [website terms](https://www.snohomishcountywa.gov/1965/Website-Information) ask people not to use high-volume automated tools on its databases or to mass download them. They don't name this site. Ask the health department before a public load |
+| Terms | The county's [website terms](https://www.snohomishcountywa.gov/1965/Website-Information) ask people not to use high-volume automated tools on its databases or to mass download them. They don't name this site. A maintainer decided in December 2026 to load it slowly, under the rules in `documentation/data-sources.md` |
 | Attribution | Snohomish County Health Department, linking to the search page |
 | robots.txt | None (404). The adapter waits 2 seconds between requests, meant for one pull a week |
 | Coverage | A rolling window of about 3 years |

@@ -61,15 +61,15 @@ Snohomish County Health Department, [food inspection results](https://snohomisho
 | Source slug | `us-wa-snohomish-envision` |
 | Platform | EnvisionConnect, `snohomishonline.envisionconnect.com` |
 | Coverage | About the last 3 years, one record per inspection |
-| Status | Built, not live. Paused until the terms below are settled |
-| Updates | The county adds inspections every working day. Klybite would pull once a week |
+| Status | Live, pulled once a week |
+| Updates | The county adds inspections every working day. Klybite pulls once a week |
 | License | None stated on the inspection site. Attribute the Snohomish County Health Department and link back |
 | Terms | The county's [website terms](https://www.snohomishcountywa.gov/1965/Website-Information) ask people not to use high-volume automated tools on its databases or to mass download them. They don't name this site, which a vendor hosts, so it isn't clear they cover it. Checked December 2026 |
 | Adapter | `backend/klybite/ingest/envision/`, field notes in `SCHEMA.md` there |
 
 What to know:
 
-- Don't load this county on a public server until the health department has said yes or sent a data file.
+- The terms are unclear about this site, so a maintainer decided in December 2026 to load it slowly under [our rules](#how-we-pull-from-a-source). If the county asks us to stop, we stop.
 - There's no file to download. The site has a search that returns JSON, so we read that slowly, one request every 2 seconds, and keep what we've already fetched.
 - A search shows 50 places at most and doesn't say when it was cut. We split searches until none come back full, then check the list a second way. The December 2026 check found 3,088 places and no gaps.
 - The county gives each inspection a score and the place no grade, so these places have no official rating to show. We never fill one in.

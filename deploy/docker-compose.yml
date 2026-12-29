@@ -77,11 +77,11 @@ services:
 
   # One pass, then it exits. Cron runs it once a day:
   #   docker compose run --rm -T klybite-ingest
-  # Only King County for now. Add a source's slug here once it's ready to go live.
+  # It goes through every county and only pulls the ones that are due.
   klybite-ingest:
     image: ghcr.io/jacobkly/klybite-api:latest
     profiles: [ingest]
-    command: ["klybite-ingest", "run", "us-wa-king-socrata-r878", "us-wa-king-socrata-vbyt"]
+    command: ["klybite-ingest", "run", "--all"]
     mem_limit: 2g
     environment:
       DATABASE_URL: *database-url

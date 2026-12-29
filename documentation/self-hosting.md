@@ -53,10 +53,19 @@ docker network create edge
 
    ```sh
    docker compose run --rm -T klybite-ingest klybite-ingest boundaries us-wa-king
+   docker compose run --rm -T klybite-ingest klybite-ingest run us-wa-king-socrata-r878 us-wa-king-socrata-vbyt
+   ```
+
+   This fetches all of King County and geocodes every address, so it takes a while. If it stops, run it again.
+
+   Then load the rest:
+
+   ```sh
+   docker compose run --rm -T klybite-ingest klybite-ingest boundaries us-wa-snohomish
    docker compose run --rm -T klybite-ingest
    ```
 
-   The first load fetches everything and geocodes every address, so it takes a while. If it stops, run it again.
+   Snohomish County has no download and is read slowly on purpose, so its first load takes several hours. The site can go public without it. If it stops, run it again and it picks up where it left off.
 
 6. **Add the addresses.** In the Cloudflare dashboard, open the tunnel and add two public hostnames:
 
@@ -77,12 +86,12 @@ docker network create edge
 Run it once a day with cron (`crontab -e`):
 
 ```cron
-30 4 * * * cd /srv/klybite && docker compose run --rm -T klybite-ingest >> "$HOME/klybite-ingest.log" 2>&1
+30 4 * * * cd /srv/klybite && flock -n /tmp/klybite-ingest.lock docker compose run --rm -T klybite-ingest >> "$HOME/klybite-ingest.log" 2>&1
 ```
 
-A normal day takes under a minute. Runs are idempotent, so a missed or doubled run does no harm.
+One job covers every county. King County is checked daily and downloaded when it changes. A county with no download, like Snohomish, is pulled once a week, and the other days only rebuild its ratings. A normal day takes under a minute, and a day with a weekly pull about an hour. `flock` skips a run while the last one is still going. Runs are idempotent, so a missed one does no harm.
 
-The job only pulls the sources named in its `command` in `docker-compose.yml`. A county that isn't loaded doesn't show up on the site.
+A county that turns us away pauses itself. [How we pull from a source](data-sources.md#how-we-pull-from-a-source) has the rules and the commands to pause and resume one. A county that isn't loaded doesn't show up on the site.
 
 ## Caching
 
