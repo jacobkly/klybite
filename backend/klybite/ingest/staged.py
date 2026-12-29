@@ -52,5 +52,7 @@ class StagedEstablishment:
     risk_level: str  # high | medium | low | unknown
     native_risk_category: str | None
     native_attributes: dict = field(default_factory=dict)
-    published_rating: str | None = None  # the source's own current rating, as published
+    # The source's own current rating, as published. "" when it shows none right now, None when
+    # the source says nothing about ratings.
+    published_rating: str | None = None
     inspections: tuple[StagedInspection, ...] = ()

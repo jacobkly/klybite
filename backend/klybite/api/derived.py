@@ -446,7 +446,7 @@ async def facets(jurisdiction: str, conn: Conn, response: Response) -> dict:
     j = await _jurisdiction(conn, jurisdiction)
     rows = await conn.fetch(
         f"""
-        select coalesce(k.tier, 'UNRATED') as tier, n.value as native,
+        select coalesce(k.tier, 'UNRATED') as tier, nullif(n.value, '') as native,
           coalesce(e.establishment_type, 'other') as type, e.locality as city,
           li.d as last_inspected, li.closed_recently
         from establishment e

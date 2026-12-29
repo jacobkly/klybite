@@ -44,7 +44,7 @@ def _select(extra: str = "") -> str:
       (e.first_seen_at at time zone 'UTC')::date as first_inspection_date,
       (e.last_seen_at at time zone 'UTC')::date as last_inspection_date,
       k.tier, k.metric, k.percentile, k.confidence, k.override_reason, k.as_of as k_as_of,
-      cardinality(k.inspections_used) as k_used, n.value as native_label,
+      cardinality(k.inspections_used) as k_used, nullif(n.value, '') as native_label,
       n.value_rank as native_rank, n.as_of as native_as_of, n.rating_system_id,
       1 + (select count(*) from establishment o
            where {stores.same("e", "o")} and e.status = 'active' and o.id <> e.id) as permits
@@ -500,6 +500,8 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
 
     r = await _place_row(conn, pid)
     sources = await _sources(conn, r["jurisdiction_id"])
+    if not sources:  # its county isn't on the site
+        raise HTTPException(404, f"No place with id {pid}")
     history = [
         Insp(*x)
         for x in await conn.fetch(

@@ -185,7 +185,7 @@ async def _places(conn: asyncpg.Connection, jid) -> tuple[list[list[str]], dict]
           select value, as_of from native_rating
           where establishment_id = e.id and origin = 'published'
           order by as_of desc limit 1
-        ) n on true
+        ) n on n.value <> ''
         left join klybite_rating k
           on k.establishment_id = e.id and k.method_version = $2 and k.is_current
         where e.jurisdiction_id = $1

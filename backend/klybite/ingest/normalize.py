@@ -311,8 +311,10 @@ async def normalize(
                     and n.origin = 'published'
                   order by n.as_of desc limit 1
                 ) cur on true
+                -- An empty rating means the source shows none now. It takes the place of an
+                -- older one, and isn't worth a row when there never was one.
                 where s.published_rating is not null
-                  and cur.value is distinct from s.published_rating
+                  and s.published_rating is distinct from coalesce(cur.value, '')
                 on conflict (establishment_id, rating_system_id, origin, as_of)
                   do update set value = excluded.value, value_rank = excluded.value_rank
                 """,
