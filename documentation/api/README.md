@@ -8,7 +8,7 @@ Everything here is generated from the real API and real data: all of King County
 | `samples/index.json` | Every sample, with the URL it came from, its status code and its file |
 | `samples/*.json` | Real responses, one file per URL |
 
-The live API also serves these docs at `/docs` and `/openapi.json` when it's running.
+The live API serves these docs too, at [api.klybite.com/docs](https://api.klybite.com/docs).
 
 ## What the samples cover
 

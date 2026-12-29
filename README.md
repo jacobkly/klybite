@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="documentation/images/shopfront.svg" alt="Klybite, drawn as a shopfront with the ratings A, B, C and D hanging in the window" width="840">
+  <a href="https://klybite.com"><img src="documentation/images/shopfront.svg" alt="Klybite, drawn as a shopfront with the ratings A, B, C and D hanging in the window" width="840"></a>
 </p>
 
 <h2 align="center">Check a place before you eat</h2>
@@ -8,12 +8,16 @@
   Restaurant health inspections, made easy to read. Free for everyone.
 </p>
 
+<p align="center">
+  <b><a href="https://klybite.com">klybite.com</a></b>
+</p>
+
 Health departments publish every restaurant inspection, but the results are hard to find and hard to read, and every county grades differently. Klybite collects those public records and puts them on one simple map, starting with King County and Snohomish County, Washington.
 
-> **Not online yet.** The site works and runs on your own computer. See [Try it](#try-it).
+Look up a place on [the map](https://klybite.com/map), or see [recent closures and biggest improvements](https://klybite.com/discover).
 
 <p align="center">
-  <img src="documentation/images/map.webp" alt="The map of Seattle on a computer. Rings show how many places are close together and their mix of ratings." width="840">
+  <a href="https://klybite.com/map"><img src="documentation/images/map.webp" alt="The map of Seattle on a computer. Rings show how many places are close together and their mix of ratings." width="840"></a>
 </p>
 
 <p align="center">
@@ -50,7 +54,7 @@ Good places to start reading:
 - [The API, with sample answers](documentation/api/README.md)
 - [Adding a county](documentation/adding-a-jurisdiction.md)
 
-## Try it
+## Run it yourself
 
 Just the website, with sample data. You only need Node.
 
@@ -72,6 +76,6 @@ docker compose up --build    # http://localhost:8000/docs
 
 ## Data and license
 
-Inspection records belong to the public and keep their health department's name on them. King County's come from [data.kingcounty.gov](https://data.kingcounty.gov) and Snohomish County's from its [inspection site](https://snohomishonline.envisionconnect.com/#/pa1/search). Klybite's own ratings are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with a link back, and the code is [Apache 2.0](LICENSE).
+Inspection records belong to the public and keep their health department's name on them. King County's come from [data.kingcounty.gov](https://data.kingcounty.gov) and Snohomish County's from its [inspection site](https://snohomishonline.envisionconnect.com/#/pa1/search). Klybite's own ratings are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with a link back to [klybite.com](https://klybite.com), and the code is [Apache 2.0](LICENSE).
 
 Klybite isn't affiliated with any health department. If something looks off, trust the official record.
