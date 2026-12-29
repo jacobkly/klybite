@@ -17,3 +17,31 @@
 #   keys = ["jamba juice|1350|marvin rd||", "jamba juice|1350|marvin rd||catering"]
 #
 # Never swap `keep` and `also` once a pull has run with them, since public IDs come from `keep`.
+
+# Answered Dec 29, 2026. The county inspected both halves of each pair on their own, four of
+# them on the same day.
+
+[[different]]
+keys = ["jamba juice|1350|marvin rd||", "jamba juice|1350|marvin rd||catering"]
+
+[[different]]
+keys = ["olympia center|222|n columbia||", "olympia senior center|222|n columbia st||"]
+
+[[different]]
+keys = [
+  "ranch house bbq and steakhouse|10841|kennedy creek rd sw||",
+  "ranch house bbq and steakhouse|10841|kennedy creek rd sw||catering",
+]
+
+[[different]]
+keys = ["revel lacey|333|hoh st se||", "revel lacey espresso|333|hoh st se||"]
+
+# Two permits. One got 15 red points and the other 0.
+[[different]]
+keys = [
+  "wagners bakery and deli|1013|capitol way s||",
+  "wagners bakery and deli|1013|capitol way s||bakery",
+]
+
+[[different]]
+keys = ["wetzels pretzels|625|black lake blvd sw||", "wetzels pretzels kiosk|625|black lake blvd||"]
