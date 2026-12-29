@@ -57,6 +57,12 @@ def test_all_runs_every_source_that_is_not_paused(run):
     assert run("--all") == (0, ["one", "two", "three"])
 
 
+def test_all_leaves_out_a_source_we_dont_show_yet(run, monkeypatch):
+    monkeypatch.setattr(cli, "BY_NAME_ONLY", {"two"})
+    assert run("--all") == (0, ["one", "three"])
+    assert run("two") == (0, ["one", "three", "two"])
+
+
 def test_a_paused_source_is_skipped_even_by_name(run, capsys):
     assert run("held", "--force") == (0, [])
     assert "the county asked us to stop" in capsys.readouterr().out

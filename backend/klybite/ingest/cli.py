@@ -2,6 +2,7 @@
 
 klybite-ingest run us-wa-king-socrata-r878 [another-source ...] [--force]
 klybite-ingest run us-wa-snohomish-envision
+klybite-ingest run us-wa-thurston-lookup
 klybite-ingest run --all
 klybite-ingest pause us-wa-snohomish-envision "the county asked us to stop"
 klybite-ingest resume us-wa-snohomish-envision
@@ -14,7 +15,8 @@ klybite-ingest openapi [--out FILE]
 klybite-ingest logins
 
 `run` also geocodes new or changed addresses after a successful pull, then rebuilds
-the bulk exports. It skips a source that's paused.
+the bulk exports. It skips a source that's paused. `--all` leaves out the sources in
+`run.BY_NAME_ONLY`.
 """
 
 from __future__ import annotations
@@ -32,7 +34,7 @@ import asyncpg
 from klybite import export, logins, samples
 from klybite.ingest import boundaries, violation_codes
 from klybite.ingest.geocode import geocode
-from klybite.ingest.run import ADAPTERS, paused, set_pause
+from klybite.ingest.run import ADAPTERS, BY_NAME_ONLY, paused, set_pause
 
 
 async def _main(args: argparse.Namespace) -> int:
@@ -94,7 +96,7 @@ async def _main(args: argparse.Namespace) -> int:
         return 0
     failed = 0
     try:
-        slugs = list(ADAPTERS) if args.all else args.sources
+        slugs = [s for s in ADAPTERS if s not in BY_NAME_ONLY] if args.all else args.sources
         if unknown := [s for s in slugs if s not in ADAPTERS]:
             print(f"no adapter for {', '.join(unknown)}. Known: {', '.join(sorted(ADAPTERS))}")
             return 2
@@ -130,7 +132,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     run = sub.add_parser("run", help="pull sources and rebuild their ratings")
     run.add_argument("sources", nargs="*", metavar="source", help="one or more source slugs")
-    run.add_argument("--all", action="store_true", help="every source with an adapter")
+    run.add_argument("--all", action="store_true", help="every source we show")
     run.add_argument("--force", action="store_true", help="pull even if the source is unchanged")
     pse = sub.add_parser("pause", help="stop pulling a source, and keep showing what we have")
     pse.add_argument("source")

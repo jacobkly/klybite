@@ -8,6 +8,7 @@ pull lands or none of it does.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import subprocess
 from collections import Counter
@@ -20,16 +21,20 @@ from zoneinfo import ZoneInfo
 import asyncpg
 
 from klybite import chains
-from klybite.ingest import envision, king, raw, violation_codes
+from klybite.ingest import envision, king, raw, thurston, violation_codes
 from klybite.ingest.envision import adapter as envision_adapter
 from klybite.ingest.envision import crawl
 from klybite.ingest.envision.client import EnvisionClient
 from klybite.ingest.king import adapter as king_adapter
 from klybite.ingest.king import legacy
 from klybite.ingest.normalize import normalize
-from klybite.ingest.polite import refused
+from klybite.ingest.polite import PoliteClient, refused
 from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
+from klybite.ingest.thurston import adapter as thurston_adapter
+from klybite.ingest.thurston import matches as thurston_matches
 from klybite.ratings.store import rate_jurisdiction
+
+log = logging.getLogger(__name__)
 
 MIN_ROW_RATIO = 0.5  # a pull with under half the rows of the last good one fails
 # So does one that drops more than this share of the places, unless it's only a few.
@@ -37,6 +42,7 @@ MIN_ROW_RATIO = 0.5  # a pull with under half the rows of the last good one fail
 MAX_UNLISTED_RATIO = 0.1
 MIN_UNLISTED_ALARM = 50
 ENVISION_PULL_EVERY = timedelta(days=7)
+THURSTON_PULL_EVERY = timedelta(days=7)
 
 
 class RunFailed(Exception):
@@ -503,6 +509,111 @@ async def run_envision(
     return await _finish_run(conn, run_id, status, watermark, counts, quality)
 
 
+async def run_thurston(
+    conn: asyncpg.Connection,
+    *,
+    force: bool = False,
+    client: PoliteClient | None = None,
+    root: Path | None = None,
+    today: date | None = None,
+    matches: thurston_matches.Matches | None = None,
+) -> dict:
+    """Thurston County's look-up page. See thurston/SCHEMA.md.
+
+    One request, once a week. The page only holds the last month or so, so nothing here
+    treats a missing place as gone, and the page has its own checks instead of the ones that
+    compare with the last pull. The whole page is saved before any of them, so a pull that
+    fails can still be read later.
+
+    If the site turns us away, the source is paused until a person starts it again.
+    """
+    src = await _source(conn, thurston.SOURCE_SLUG)
+    client = client or PoliteClient(delay=10, retries=3)
+    root = root or raw.raw_dir()
+    matches = thurston_matches.read() if matches is None else matches
+    as_of = today or local_today(src["timezone"])
+    last = await _last_success(conn, src["id"])
+
+    run_id = await _start_run(conn, src["id"], last)
+    counts: dict = {}
+    quality: dict = {}
+    watermark = last["watermark_to"] if last else None  # the day of the last pull
+    try:
+        recent = (
+            not force
+            and last is not None
+            and as_of < date.fromisoformat(watermark) + THURSTON_PULL_EVERY
+        )
+        if recent:
+            counts["skipped"] = f"pulled on {watermark}, next pull is a week later"
+        else:
+            html = client.get_text(thurston.PAGE_URL)
+            raw.write_page(root, f"{src['slug']}/{as_of}/{run_id}.html.gz", html)
+            pull = thurston_adapter.parse(html, as_of, matches)
+            quality |= pull.quality.as_dict()
+
+        async with conn.transaction():
+            if not recent:
+                counts["rows"] = pull.quality.rows
+                counts["establishments"] = len(pull.staged)
+                counts["inspections"] = len(pull.raw_records)
+                raw_ids, counts["raw_new"] = await raw.store(
+                    conn,
+                    root=root,
+                    source_id=src["id"],
+                    source_slug=src["slug"],
+                    run_id=run_id,
+                    run_date=as_of.isoformat(),
+                    records=pull.raw_records,
+                )
+                counts |= await normalize(
+                    conn,
+                    source_id=src["id"],
+                    jurisdiction_id=src["jurisdiction_id"],
+                    jurisdiction_slug=src["jurisdiction_slug"],
+                    rating_system_id=src["native_rating_system_id"],
+                    as_of=as_of,
+                    staged=pull.staged,
+                    raw_ids=raw_ids,
+                )
+                counts["establishments_joined"] = await thurston_matches.join(
+                    conn,
+                    source_id=src["id"],
+                    jurisdiction_slug=src["jurisdiction_slug"],
+                    matches=matches,
+                )
+                known = await conn.fetch(
+                    "select source_business_id from establishment_source_link where source_id = $1",
+                    src["id"],
+                )
+                quality["similar_names"] = thurston_matches.unanswered(
+                    (r["source_business_id"] for r in known), pull.keys, matches
+                )
+                watermark = as_of.isoformat()
+                newest = max(i.inspection_date for e in pull.staged for i in e.inspections)
+                await _mark_success(conn, src["id"], _epoch(newest, as_of, src["timezone"]))
+
+            status = await _rate(conn, src, as_of, counts, quality)
+            counts |= await chains.assign(conn, src["jurisdiction_id"])
+            quality["violation_codes"] = await violation_codes.load(conn)
+            if recent:
+                await conn.execute(
+                    "update source set last_success_at = now() where id = $1", src["id"]
+                )
+    except Exception as e:
+        await _fail_run(conn, run_id, e, counts, quality)
+        log.warning(
+            "%s failed. Last good pull: %s. Inspections leave the page after about a month, "
+            "and ones we miss are gone for good",
+            src["slug"],
+            last["watermark_to"] if last else "never",
+        )
+        if refused(e):
+            await set_pause(conn, src["slug"], f"The site turned us away on {as_of}: {e}")
+        raise
+    return await _finish_run(conn, run_id, status, watermark, counts, quality)
+
+
 def _epoch(day: date | None, today: date, tz: str) -> str | None:
     """The start of the newest inspection day, as the source's own "last updated"."""
     if day is None:
@@ -516,4 +627,7 @@ ADAPTERS = {
     king.SOURCE_SLUG: run_king,
     legacy.SOURCE_SLUG: run_king_legacy,
     envision.SNOHOMISH.source_slug: partial(run_envision, portal=envision.SNOHOMISH),
+    thurston.SOURCE_SLUG: run_thurston,
 }
+# Left out of `run --all`. We collect these but don't show them yet.
+BY_NAME_ONLY = {thurston.SOURCE_SLUG}

@@ -41,6 +41,14 @@ def write_blob(root: Path, rel: str, records: list[dict]) -> None:
     tmp.replace(path)
 
 
+def write_page(root: Path, rel: str, text: str) -> None:
+    """Save a web page as we got it, gzipped."""
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "wt", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
 def read_blob_line(root: Path, rel: str, line: int) -> dict:
     with gzip.open(root / rel, "rt", encoding="utf-8") as f:
         for i, text in enumerate(f):
