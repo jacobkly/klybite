@@ -24,6 +24,8 @@ The tier is one letter, A to D, so places can be compared on one scale. Code: `b
 | Low | Risk I (grab and go) | Low risk | 2 |
 | Unknown | none published | none published | 3 |
 
+Thurston County isn't on Klybite yet, but its rules are set. It doesn't publish a risk level, so its places will use the Unknown row. It doesn't publish a type of inspection either, so **we count every Thurston inspection as routine**. The county's page says it does routine inspections of all food places, and return visits only turn up in inspectors' notes. The type is our reading and not the county's label, and the API leaves the county's own label empty.
+
 ### The metric
 
 The metric is the **average red (critical) points** over those inspections. Red items are the ones most likely to make someone sick. Blue (minor) items don't count toward the tier, but they're always shown on the place page.
@@ -45,8 +47,8 @@ Washington counties use the same state inspection form, and the form sets the se
 
 ### Overrides
 
-- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`). Snohomish County doesn't publish closures, so this can't apply there.
-- **Repeat follow-ups.** If a counted inspection was followed by **2 or more follow-up inspections within 90 days**, the tier is capped at **C** (`repeat_followups`). Needing several return visits to fix a problem is a signal on its own.
+- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`). Snohomish and Thurston counties don't publish closures, so this can't apply there.
+- **Repeat follow-ups.** If a counted inspection was followed by **2 or more follow-up inspections within 90 days**, the tier is capped at **C** (`repeat_followups`). Needing several return visits to fix a problem is a signal on its own. Thurston County doesn't list follow-ups, so this can't apply there either.
 
 The override that applied is stored with the rating and returned by the API.
 

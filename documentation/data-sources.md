@@ -79,6 +79,32 @@ What to know:
 - With no license stated, there's no bulk export for this county. The site and the API link to the county's own record instead.
 - Every place is geocoded with the Census. The county often leaves the direction out of a street ("100th Ave" for 100th Ave W), so some can't be placed.
 
+### Thurston County, Washington
+
+Thurston County Public Health and Social Services, [Food Safety Look Up](https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/food-safety/food-safety-look-up).
+
+| | |
+| --- | --- |
+| Source slug | `us-wa-thurston-lookup` |
+| Platform | One page on the county's website |
+| Coverage | About the last month, sometimes more. Older inspections leave the page |
+| Status | Not on Klybite yet. The reader is ready, and we want more history before showing it |
+| License | None stated. Attribute Thurston County Public Health and Social Services and link back |
+| Terms | The county's [website disclaimer](https://www.thurstoncountywa.gov/website-use-disclaimer) gives no warranty and says nothing about reuse. `robots.txt` allows the page. Checked December 2026 |
+| Adapter | `backend/klybite/ingest/thurston/`, field notes in `SCHEMA.md` there |
+
+What to know:
+
+- It's one request a week for one page. We save the whole page each time.
+- **It isn't a list of every restaurant.** We only have places inspected since we started. A place we don't have isn't closed or clean, we just haven't seen it.
+- The county gives places no ID. We match them by name, address and counter. Names that look alike at one address stay apart until a person checks them.
+- It publishes red, blue and total points. When they don't add up we leave them out and keep the violations.
+- An inspection with a missing or impossible date is skipped until the county fixes it.
+- It doesn't publish a type of inspection, so we count them all as routine. See [methodology](methodology.md#which-inspections-count).
+- It doesn't publish closures or a grade, and we don't fill them in.
+- Inspectors' notes can name people. We keep them in the raw store and don't publish them.
+- With no license stated, there's no bulk export for this county.
+
 ## Coordinates
 
 | Provider | Used for | License |
@@ -100,12 +126,12 @@ An area is kept if at least 2% of it falls inside the county. Boundaries are loa
 
 ## Violation codes
 
-The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish County uses the same state form with 2-digit item numbers, so its violations map to the same codes. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
+The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish and Thurston counties use the same state form with 2-digit item numbers, so their violations map to the same codes. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
 
 ## What we publish
 
 - The **API** returns attribution for every source behind a response in `meta.sources`.
-- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish.
+- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish or Thurston.
 
 ## How we pull from a source
 
@@ -130,12 +156,11 @@ A paused county stays on the site with what we already have. After a few days th
 
 ## Next jurisdictions in Washington
 
-After King and Snohomish, the most efficient path is shared platforms:
+After King, Snohomish and Thurston, the most efficient path is shared platforms:
 
-1. **Thurston.** A plain HTML table with red, blue and total points.
-2. **Clark, Benton-Franklin and Clallam.** One MyHealthDepartment adapter.
-3. **Kitsap.** An ArcGIS map with an official placard since July 2025.
-4. **Pierce.** Moved to [Accela](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO), checked December 2026. Each place has its official score and grade, but an inspection's points and violations are only in a PDF. Ask the health department for a data file before parsing those.
-5. **Spokane.** Large but PDF only.
+1. **Clark, Benton-Franklin and Clallam.** One MyHealthDepartment adapter.
+2. **Kitsap.** An ArcGIS map with an official placard since July 2025.
+3. **Pierce.** Moved to [Accela](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO), checked December 2026. Each place has its official score and grade, but an inspection's points and violations are only in a PDF. Ask the health department for a data file before parsing those.
+4. **Spokane.** Large but PDF only.
 
 See [adding a jurisdiction](adding-a-jurisdiction.md) for the steps.
