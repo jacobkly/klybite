@@ -837,11 +837,14 @@ export const STORE = {
 /** "8 counters here" on a counter's page, over all of them. */
 export const countersHere = (counters: string) => `${counters} here`;
 
-/** "7 with an A and 1 with a B", after how many counters a store has. The ring in words. */
+/**
+ * "7 with an A and 1 with a B", after how many counters a store has. The ring in words. A line never
+ * breaks between "with" and the letter.
+ */
 export function storeMix(mix: Record<string, number>): string {
   const parts = Object.entries(mix).filter(([, n]) => n > 0);
   const words = ([t, n]: [string, number], count: string) =>
-    isLetter(t as Tier) ? `${count} with ${t === "A" ? "an" : "a"} ${t}` : n && parts.length > 1 ? `${n} not rated yet` : "not rated yet";
+    isLetter(t as Tier) ? `${count} with\u00a0${t === "A" ? "an" : "a"}\u00a0${t}` : n && parts.length > 1 ? `${n} not rated yet` : "not rated yet";
   if (parts.length === 1) return words(parts[0]!, "all");
   return listFormat.format(parts.map((p) => words(p, String(p[1]))));
 }

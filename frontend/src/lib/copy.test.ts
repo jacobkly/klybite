@@ -259,10 +259,12 @@ describe("copy", () => {
 
 describe("words for a store", () => {
   it("says the mix, and says it shorter when they're all the same", () => {
-    expect(copy.storeMix({ A: 7, B: 1 })).toBe("7 with an A and 1 with a B");
-    expect(copy.storeMix({ A: 1, B: 2, NEW: 3 })).toBe("1 with an A, 2 with a B, and 3 not rated yet");
-    expect(copy.storeMix({ A: 0, B: 4 })).toBe("all with a B");
-    expect(copy.storeMix({ NEW: 2 })).toBe("not rated yet");
+    const mix = (m: Record<string, number>) => copy.storeMix(m).replaceAll("\u00a0", " ");
+    expect(mix({ A: 7, B: 1 })).toBe("7 with an A and 1 with a B");
+    expect(mix({ A: 1, B: 2, NEW: 3 })).toBe("1 with an A, 2 with a B, and 3 not rated yet");
+    expect(mix({ A: 0, B: 4 })).toBe("all with a B");
+    expect(copy.storeMix({ B: 2 })).toBe("all with\u00a0a\u00a0B");
+    expect(mix({ NEW: 2 })).toBe("not rated yet");
   });
 
   it("only talks about counters for a chain that has them", () => {

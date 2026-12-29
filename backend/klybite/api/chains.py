@@ -131,13 +131,14 @@ async def chains(
     return {"data": [_chain(r) for r in rows], "meta": _meta(await _sources(conn, jid))}
 
 
-# One row per store of chain $2: its first permit, its place in the ranking (null when no
-# counter is rated) and the average red points of its rated counters.
+# One row per store of chain $2: its lead permit (picked like stores.lead), its place in the
+# ranking (null when no counter is rated) and the average red points of its rated counters.
 _STORES = f"""
 select *, case when low is not null then rank() over (order by low, store_metric) end
   as chain_rank
 from (
-  select min(e.public_id) as lead, array_agg(e.id) as ids,
+  select (array_agg(e.public_id order by e.geom is null, e.public_id))[1] as lead,
+    array_agg(e.id) as ids,
     max({TIER_RANK.format("k.tier")}) as low,
     avg(k.metric) filter (where k.tier = any(array{RATED})) as store_metric
   from chain_member cm

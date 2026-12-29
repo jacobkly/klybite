@@ -38,6 +38,18 @@ describe("ListRow", () => {
     expect(said.map((a) => a.getAttribute("href"))).toEqual([`/p/${shut.id}`]);
   });
 
+  it("gives its street even without a spot on the map, unless it's all food trucks", () => {
+    const where = (type: string) => {
+      const counters = store.counters.map((c) => ({ ...c, type }));
+      const { container } = render(<ListRow place={{ ...store, type: "food_truck", location: null, counters }} now={NOW} />);
+      return container.querySelector("summary")!.textContent;
+    };
+    expect(where("restaurant")).toContain("31217 Pacific Hwy S");
+    expect(where("restaurant")).not.toMatch(/food truck|No map location/);
+    expect(where("food_truck")).toContain("6 food trucks");
+    expect(where("food_truck")).not.toMatch(/Mobile food truck|Pacific Hwy/);
+  });
+
   it("is a plain row for a place with one permit", () => {
     const { container } = render(<ListRow place={{ ...store, counters: [], counter: null, permits: 1 }} now={NOW} />);
     expect(container.querySelector("details")).toBeNull();

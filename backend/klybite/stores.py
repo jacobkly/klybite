@@ -106,9 +106,10 @@ def key(e: str = "e") -> str:
 
 
 def lead(extra: str = "") -> str:
-    """SQL condition that keeps one permit `e` per store, so a list shows the store once.
+    """SQL condition that keeps one permit `e` per store, so a list shows the store once. One
+    with a map location comes first, since a stadium's carts have none and the stadium does.
     `extra` narrows which of the store's permits (as `o`) count."""
     return (
         f"not exists (select 1 from establishment o where {same('e', 'o')} "
-        f"and o.public_id < e.public_id {extra})"
+        f"and (o.geom is null, o.public_id) < (e.geom is null, e.public_id) {extra})"
     )

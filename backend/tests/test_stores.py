@@ -157,6 +157,28 @@ async def test_nearby_shows_a_store_once_and_never_its_own_counters(api, safeway
 
 
 @pytest.mark.anyio
+async def test_a_counter_on_the_map_speaks_for_the_store(api, safeway, db):
+    """A cart has no map location. It can't take the store's address or its spot nearby."""
+    mine = sorted(safeway[b] for b in (OLD_FIFTH, SCOOTERS, SEVEN_ELEVEN))
+    await db.execute("update establishment set geom = null where public_id = any($1)", mine)
+    for public_id, lat in ((mine[-1], 47.6), (safeway[ZOUAVE], 47.601)):
+        await db.execute(
+            "update establishment set geom = st_setsrid(st_makepoint(-122.3, $1), 4326) "
+            "where public_id = $2",
+            lat,
+            public_id,
+        )
+    jid = await db.fetchval("select id from jurisdiction where slug = 'us-wa-king'")
+    await chains.assign(db, jid)
+    found = (await api.get("/v1/search", params={"q": "safeway 458"})).json()["data"]
+    near = (await api.get(f"/v1/places/{safeway[ZOUAVE]}/nearby")).json()["data"]
+    listed = (await api.get("/v1/chains/safeway/places")).json()["data"]
+    for rows in (found, near, listed):
+        [store] = [x for x in rows if x["display_name"] == "Safeway #458"]
+        assert store["id"] == mine[-1] and store["location"] and len(store["counters"]) == 3
+
+
+@pytest.mark.anyio
 async def test_chain_locations_are_stores(api, safeway, db):
     jid = await db.fetchval("select id from jurisdiction where slug = 'us-wa-king'")
     await chains.assign(db, jid)

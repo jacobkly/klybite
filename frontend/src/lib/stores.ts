@@ -53,7 +53,7 @@ export function fullName(place: Which): string {
 const SHOPS = new Set(["grocery", "market", "bakery"]);
 
 /**
- * What to call the permits of a store. A stadium has kitchens, a supermarket has counters. With only
+ * What to call the permits of a store. A hotel has kitchens, a supermarket has counters. With only
  * some of them on screen, `all` still picks the word.
  */
 export function countersCount(counters: readonly Pick<Counter, "type">[], all = counters): string {

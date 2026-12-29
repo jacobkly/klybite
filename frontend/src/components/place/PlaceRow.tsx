@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FOOD_TRUCK_NO_LOCATION, NO_LOCATION, officialShort, ratingSentence } from "@/lib/copy";
 import { displayName, formatAddress, formatDistance } from "@/lib/format";
 import { ratingFromSummary } from "@/lib/place";
-import { counterOf, fullName, type MaybeStore } from "@/lib/stores";
+import { counterOf, fullName, isStore, type MaybeStore } from "@/lib/stores";
 import { ChevronIcon } from "../icons";
 import { ClosedTag } from "../rating/Closure";
 import { TierBadge } from "../rating/TierBadge";
@@ -25,9 +25,14 @@ export type RowProps = {
   extra?: string | null;
 };
 
-/** The street, with the city when it helps, or why there's no address. */
+/**
+ * The street, with the city when it helps, or why there's no address. A store always has a street.
+ * One made of food trucks already says so, and their address is where the permits are, not the trucks.
+ */
 export function whereLine(place: RowPlace, withCity: boolean): string | null {
-  if (!place.location) return place.type === "food_truck" ? FOOD_TRUCK_NO_LOCATION : NO_LOCATION;
+  const trucks = place.counters?.every((c) => c.type === "food_truck");
+  if (!place.location && isStore(place) && trucks) return null;
+  if (!place.location && !isStore(place)) return place.type === "food_truck" ? FOOD_TRUCK_NO_LOCATION : NO_LOCATION;
   const street = formatAddress(place.address.line1);
   return withCity && place.address.city ? [street, place.address.city].filter(Boolean).join(", ") : street;
 }
