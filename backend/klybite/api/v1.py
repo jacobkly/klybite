@@ -198,7 +198,7 @@ def _meta(sources: list[dict]) -> dict:
     return {
         "generated_at": datetime.now(UTC),
         "method_version": METHOD,
-        "attribution": " / ".join(dict.fromkeys(s["attribution_text"] for s in sources)),
+        "attribution": " / ".join(dict.fromkeys(s["attribution_text"] for s in _loaded(sources))),
     }
 
 

@@ -141,6 +141,19 @@ async def test_pins_credit_the_right_sources(both, db):
     assert "Snohomish County Health Department" in sno and "King County" not in sno
 
 
+async def test_a_county_isnt_credited_before_its_first_load(both, db):
+    async def credit():
+        return (await both.get("/v1/feeds")).json()["meta"]["attribution"]
+
+    assert "Snohomish County Health Department" in await credit()
+    await db.execute(
+        "update source set last_success_at = null where slug = 'us-wa-snohomish-envision'"
+    )
+    assert "King County" in await credit() and "Snohomish" not in await credit()
+    status = (await both.get("/v1/status")).json()["sources"]
+    assert "us-wa-snohomish-envision" in {s["slug"] for s in status}
+
+
 async def test_pins_and_feeds_cover_every_county_when_none_is_asked_for(both, db):
     await db.execute(
         "update establishment set geom = st_setsrid(st_makepoint(-122.2, 47.8), 4326)::geography"
