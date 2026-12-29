@@ -6,10 +6,9 @@ spikes/
 # Design references are other apps' screenshots, kept local
 design/references/
 
-# Agent worktrees
-.claude/worktrees/
+# Agent worktrees and local Claude Code files
+.claude/
 .worktrees/
-.claude/settings.local.json
 
 # Secrets
 .env
