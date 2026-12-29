@@ -75,7 +75,9 @@ class Crawl:
         if data is None:
             return {"error": "the site failed"}
         try:
-            return report.keep(data, pdf.lines(data))
+            if lines := pdf.lines(data):
+                return report.keep(data, lines)
+            return report.keep(data, pdf.ocr(data), ocr=True)
         except pdf.Unreadable as e:
             return {"error": str(e)}
 

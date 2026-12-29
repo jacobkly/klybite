@@ -10,9 +10,10 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
+from difflib import get_close_matches
 
 from klybite.ingest.accela import CODE_SET, clean, inspection_type, report, result
 from klybite.ingest.envision.adapter import Item, items
@@ -48,6 +49,7 @@ class Quality:
     unknown: dict[str, Counter] = field(default_factory=lambda: defaultdict(Counter))
     other_permits: int = 0  # in the list, but not for food
     reports_read: int = 0
+    reports_ocr: int = 0  # of those, the ones that were a picture
     reports_unread: Counter = field(default_factory=Counter)
 
     def as_dict(self) -> dict:
@@ -55,6 +57,7 @@ class Quality:
             "unknown_values": {k: dict(c.most_common(10)) for k, c in self.unknown.items()},
             "other_permits": self.other_permits,
             "reports_read": self.reports_read,
+            "reports_ocr": self.reports_ocr,
             "reports_unread": dict(self.reports_unread),
         }
 
@@ -85,17 +88,48 @@ def raw_records(listing: list[dict], places: dict[str, dict]) -> list[tuple[str,
     return out
 
 
-def _read(permit: str, row: dict, kept: dict, shown: str | None, known: dict[str, Item]):
+def _titles(places: dict[str, dict]) -> dict[str, list[str]]:
+    """Printed code -> the county's titles for it, from the reports that have text."""
+    found = defaultdict(set)
+    for place in places.values():
+        for kept in place["reports"].values():
+            if not kept.get("ocr"):
+                for v in report.printed(kept):
+                    found[v.code].add(v.title)
+    return {code: sorted(titles) for code, titles in found.items()}
+
+
+def _exact(found: report.Report, titles: dict[str, list[str]]) -> report.Report:
+    """OCR gets letters wrong. These are the county's words, so take them from a report that
+    has them as text, or don't use this one."""
+    out = []
+    for v in found.violations:
+        same = get_close_matches(v.title, titles.get(v.code, ()), n=1, cutoff=0.9)
+        if not same:
+            raise report.Unread("a picture with a title we can't check")
+        out.append(replace(v, title=same[0]))
+    return replace(found, violations=tuple(out))
+
+
+def _read(
+    permit: str,
+    row: dict,
+    kept: dict,
+    shown: str | None,
+    known: dict[str, Item],
+    titles: dict[str, list[str]],
+):
     """The report behind one row of the page. Raises Unread when anything disagrees."""
     if "error" in kept:
         raise report.Unread(kept["error"])
     found = report.parse(kept, known)
-    if found.permit != permit or found.day.isoformat() != row["date"]:
+    ours = found.id == row["id"] if found.permit is None else found.permit == permit
+    if not ours or found.day.isoformat() != row["date"]:
         raise report.Unread("another inspection's report")
     if shown and shown != str(found.red):
         # Maybe the county changed the score afterwards. We can't tell which one is right.
         raise report.Unread("the page shows another score")
-    return found
+    return _exact(found, titles) if kept.get("ocr") else found
 
 
 def _violations(rid: str, found: report.Report, known: dict[str, Item]) -> Iterator:
@@ -113,7 +147,13 @@ def _violations(rid: str, found: report.Report, known: dict[str, Item]) -> Itera
 
 
 def _inspection(
-    permit: str, row: dict, kept: dict | None, shown: str | None, known: dict, quality: Quality
+    permit: str,
+    row: dict,
+    kept: dict | None,
+    shown: str | None,
+    known: dict,
+    titles: dict,
+    quality: Quality,
 ) -> StagedInspection:
     rid = f"inspection:{permit}:{row['id']}"
     kind, outcome = inspection_type(row["type"]), result(row["result"])
@@ -125,8 +165,9 @@ def _inspection(
     found = None
     if kept is not None:
         try:
-            found = _read(permit, row, kept, shown, known)
+            found = _read(permit, row, kept, shown, known, titles)
             quality.reports_read += 1
+            quality.reports_ocr += bool(kept.get("ocr"))
         except report.Unread as e:
             quality.reports_unread[str(e)] += 1
     return StagedInspection(
@@ -157,7 +198,7 @@ def _street(address: str) -> str | None:
 def parse(
     listing: list[dict], places: dict[str, dict]
 ) -> tuple[list[StagedEstablishment], Quality]:
-    known = items(CODE_SET)
+    known, titles = items(CODE_SET), _titles(places)
     quality = Quality()
     quality.other_permits = sum(not _FOOD_PERMIT.match(r["License Number"]) for r in listing)
     out = []
@@ -197,6 +238,7 @@ def parse(
                                 place["reports"].get(r["id"]),
                                 about["score"] if n == 0 and alone else None,
                                 known,
+                                titles,
                                 quality,
                             )
                             for n, r in enumerate(rows)

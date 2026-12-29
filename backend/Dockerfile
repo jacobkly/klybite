@@ -9,6 +9,10 @@ RUN npm install --no-audit --no-fund supabase@3.2.0 \
 
 FROM python:3.12-slim
 
+# Reads the few inspection reports that are pictures (klybite/ingest/pdf.py)
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --from=ghcr.io/astral-sh/uv:0.8.0 /uv /bin/uv
 COPY --from=supabase /usr/local/bin/supabase /usr/local/bin/supabase
 

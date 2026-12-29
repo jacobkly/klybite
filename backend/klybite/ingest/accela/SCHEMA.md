@@ -33,7 +33,17 @@ A report only counts when all of this is true:
 - the permit and date are the ones we asked for
 - the score on the place's page is the same, when the page shows one for that inspection
 
-When one fails, the inspection keeps its date, type and result, its points stay empty, and it doesn't count toward a rating. `reports_unread` in the run counts each reason.
+**Some reports are pictures** (about 3 in 100), so we read those with OCR ([Tesseract](https://github.com/tesseract-ocr/tesseract), in the Docker image). It mixes up characters and can't see bold, so the checks are different:
+
+- a line is only kept when it has the state form's own words, so a note is never saved
+- it must print the ID of the inspection we asked for. The permit number and the two sums in the corner aren't used, OCR gets their zeros wrong. Reports from before July 2025 print another kind of ID, so a picture that old isn't used
+- OCR often misses a lone "5". Points are only filled in when the item has one possible value or the title names it ("5 pts if 42F to 45F")
+- the date, the page's score, the red points and the blue points still have to match
+- the title we save is the county's own, from a report in the same pull that has it as text. When there's none like it, the report isn't used
+
+`reports_ocr` counts the pictures we could use.
+
+When a check fails, the inspection keeps its date, type and result, its points stay empty, and it doesn't count toward a rating. `reports_unread` in the run counts each reason.
 
 ## Mapping
 
@@ -74,7 +84,7 @@ The source isn't `active` and `run --all` leaves it out (`BY_NAME_ONLY` in `run.
 
 On Dec 28, 2026 we tried 60 random places, not the whole county. 123 of 134 reports (92%) could be used. The other 11:
 
-- 4 are pictures with no text. Reading those needs OCR, which isn't built
+- 4 are pictures with no text. OCR was added after that and reads all 4
 - 2 show another score than the place's page
 - 2 aren't the usual form
 - 2 have no PDF. One of those visits was rescheduled

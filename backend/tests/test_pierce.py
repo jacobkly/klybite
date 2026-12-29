@@ -6,10 +6,13 @@ ones. The page markup and the rows of the list follow the real site as of Dec 28
 
 import csv
 import io
+import shutil
+import subprocess
 from datetime import date, timedelta
 from decimal import Decimal
 
 import httpx
+import pdfplumber
 import pytest
 
 from klybite.ingest import pdf
@@ -142,6 +145,165 @@ def test_a_report_that_doesnt_add_up_isnt_used(data, why):
 def test_files_we_wont_open(data, why):
     with pytest.raises(pdf.Unreadable, match=why):
         pdf.lines(data)
+
+
+# --- reports that are pictures --------------------------------------------------------
+
+
+def scan(data: bytes) -> bytes:
+    """The same report as pictures of its pages."""
+    with pdfplumber.open(io.BytesIO(data)) as doc:
+        first, *rest = [p.to_image(resolution=200).original.convert("L") for p in doc.pages]
+    out = io.BytesIO()
+    first.save(out, "PDF", resolution=200, save_all=True, append_images=rest)
+    return out.getvalue()
+
+
+def seen(values, *left, page=2) -> list[pdf.Line]:
+    """What OCR gives: loose lines, no bold, and none of the headings."""
+    out, top = [pdf.Line(1, 24, 580, 132, None, values)], 60
+    for text in left:
+        goes_on = text.startswith("  ")
+        top += 11 if goes_on else 40
+        out.append(pdf.Line(page, 56 if goes_on else 31, 580, top, None, text.strip()))
+    return out
+
+
+def read_picture(*args):
+    return report.parse(report.keep(b"", seen(*args), ocr=True), KNOWN)
+
+
+def test_words_at_the_same_height_are_one_line():
+    head = "level\tpage_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+    rows = [(2000, 402, 50, 30, "5"), (125, 400, 200, 40, "1400"), (400, 405, 90, 38, 'Raw"'),
+            (100, 300, 2, 400, "|"), (125, 460, 200, 40, "next")]  # fmt: skip
+    tsv = head + "".join(f"5\t1\t{a}\t{b}\t{c}\t{d}\t90\t{t}\n" for a, b, c, d, t in rows)
+    found = pdf.words_to_lines(2, tsv + "1\t1\t0\t0\t2550\t3300\t-1\t\n")
+    assert [(ln.text, ln.x0, ln.bold) for ln in found] == [
+        ('1400 Raw" 5', 30, None),
+        ("next", 30, None),
+    ]
+
+
+def test_a_picture_with_violations():
+    r = read_picture(
+        "12/01/2026 11:04 am 1 hr 6 min 40 35 0 694654",
+        "1100 Proper disposition of returned, unsafe, or contaminated food; proper date 10",
+        "  marking procedures for food at high risk for Listeria.",
+        "  Proper talk with Jane Inspector",
+        "2120 Proper cold ho1ding temperatures (10 pts if more than 45F),",
+        "1400 Raw meats below or away from ready-to-eat food; species separated.",
+        "1720 Jane Inspector called 555-0100 25",
+        "2500 Toxic substances properly identified, stored, used. 10",
+        "4200 Food-contact surfaces maintained, cleaned, sanitized.",
+    )
+    assert (r.permit, r.id, r.day) == (None, "694654", date(2026, 12, 1))
+    assert (r.total, r.red, r.blue) == (40, 35, 5)
+    assert [(v.code, v.points) for v in r.violations] == [
+        ("1100", 10), ("2120", 10), ("1400", 5), ("2500", 10), ("4200", 5),
+    ]  # fmt: skip
+    assert r.violations[0].title.endswith(
+        "date marking procedures for food at high risk for Listeria."
+    )
+
+
+def test_notes_in_a_picture_are_never_kept():
+    kept = report.keep(b"", seen(
+        "12/01/2026 11:04 am 46 min 0 0 0 694654 Jane",
+        "1600 Jane Inspector 5",
+        "1600 Proper cooling procedures. 25",
+        "  Jane Inspector saw chicken cooling",
+    ), ocr=True)  # fmt: skip
+    assert "Jane" not in str(kept) and "values" not in kept and len(kept["violations"]) == 1
+
+
+@pytest.mark.parametrize(
+    "values, left, why",
+    [
+        ("12/01/2026 11:04 am 46 min 25 25 0 694654", [], "the violations don't add up"),
+        ("12/01/2026 11:04 am 46 min 5 25 0 694654", [], "the totals disagree"),
+        ("12/81/2026 11:04 am 46 min 0 0 0 694654", [], "not the usual form"),
+        ("12/01/2026 11:04 am 46 min O 0 0 694654", [], "not the usual form"),
+        # Two values fit the form, and nothing on the page says which.
+        (
+            "12/01/2026 11:04 am 46 min 10 10 0 694654",
+            ["2120 Proper cold holding temperatures"],
+            "points the state form doesn't have",
+        ),
+    ],
+)
+def test_a_picture_that_doesnt_add_up_isnt_used(values, left, why):
+    with pytest.raises(report.Unread, match=why):
+        read_picture(values, *left)
+
+
+@pytest.mark.parametrize(
+    "error, why",
+    [
+        (FileNotFoundError(), "isn't installed"),
+        (subprocess.TimeoutExpired("tesseract", 1), "tesseract failed"),
+    ],
+)
+def test_without_tesseract_a_picture_is_tried_again_later(monkeypatch, tmp_path, error, why):
+    def run(*args, **kwargs):
+        raise error
+
+    monkeypatch.setattr(pdf.subprocess, "run", run)
+    site = FakeSite()
+    site.reports["13"] = scan(site.reports["13"])
+    _, places, _ = pull(site, tmp_path)
+    assert why in places[CAFE]["reports"]["13"]["error"]
+
+
+MISREAD = RAW_MEAT.replace("meats", "rneats")
+
+
+def as_picture(monkeypatch, day="12/01/2026", id="13", title=MISREAD):
+    """The cafe's newest report as a picture, with OCR's mistakes in it."""
+    monkeypatch.setattr(
+        pdf, "ocr", lambda data: seen(f"{day} 11:04 am 46 min 10 10 0 {id}", title, f"{WARM} 5")
+    )
+    site = FakeSite()
+    site.reports["13"] = scan(site.reports["13"])
+    site.reports["21"] = a_report(DINER, "12/10/2026", 5, 0, f"{WARM} 5")
+    return site
+
+
+def test_a_pictures_titles_come_from_reports_with_text(monkeypatch, tmp_path):
+    places, quality = staged(as_picture(monkeypatch), tmp_path)
+    newest = places[CAFE].inspections[-1]
+    assert [v.original_text for v in newest.violations] == [RAW_MEAT[5:], WARM[5:]]
+    assert (quality["reports_read"], quality["reports_ocr"]) == (4, 1)
+
+
+@pytest.mark.parametrize(
+    "change, why",
+    [
+        ({"id": "14"}, "another inspection's report"),
+        ({"day": "12/02/2026"}, "another inspection's report"),
+        ({"title": "2500 Toxic substances properly identified, stored, used. 5"}, "add up|have"),
+        ({"title": "1300 Food contact surfaces cleaned and sanitized; no cross contamination 5"},
+         "add up|have|check"),
+    ],
+)  # fmt: skip
+def test_a_picture_that_disagrees_leaves_the_points_empty(monkeypatch, tmp_path, change, why):
+    places, quality = staged(as_picture(monkeypatch, **change), tmp_path)
+    assert places[CAFE].inspections[-1].score is None
+    (reason,) = quality["reports_unread"]
+    assert any(w in reason for w in why.split("|"))
+
+
+@pytest.mark.skipif(not shutil.which("tesseract"), reason="needs tesseract")
+def test_reading_a_real_picture():
+    data = scan(a_report(CAFE, "05/28/2026", 15, 5, f"{RAW_MEAT} 5",
+                         "2120 Proper cold holding temperatures (10 pts if more than 45F). 10",
+                         f"{SURFACES} 5"))  # fmt: skip
+    assert pdf.lines(data) == []
+    kept = report.keep(data, pdf.ocr(data), ocr=True)
+    r = report.parse(kept, KNOWN)
+    assert (r.id, r.day, r.total, r.red, r.blue) == ("694654", date(2026, 5, 28), 20, 15, 5)
+    assert [(v.item, v.points) for v in r.violations] == [("14", 5), ("21", 10), ("42", 5)]
+    assert "Jane" not in str(kept)
 
 
 # --- a made-up site -------------------------------------------------------------------
@@ -398,7 +560,8 @@ def test_places(tmp_path):
     assert (truck.establishment_type, truck.risk_level) == ("food_truck", "high")
     assert truck.name == "TACO & CO" and truck.published_rating == "" and truck.inspections == ()
     assert quality == {
-        "unknown_values": {}, "other_permits": 1, "reports_read": 4, "reports_unread": {},
+        "unknown_values": {}, "other_permits": 1, "reports_read": 4, "reports_ocr": 0,
+        "reports_unread": {},
     }  # fmt: skip
 
 
