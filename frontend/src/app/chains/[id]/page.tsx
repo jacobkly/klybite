@@ -4,7 +4,7 @@ import { cache } from "react";
 import { ChainView } from "@/components/lists/ChainView";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api-server";
-import { chainLead } from "@/lib/copy";
+import { SEO, chainLead } from "@/lib/copy";
 import { chainHref, chainQuery, loadChain, type ChainQuery } from "@/lib/lists";
 
 type Props = {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   // A chain in two counties has two pages. One in a single county has just the plain address.
   const county = chain.other_jurisdictions.length > 0 ? chain.jurisdiction.slug : null;
   return {
-    title: `${chain.name} locations`,
+    title: SEO.chain(chain.name, chain.jurisdiction.short_name),
     description: chainLead(chain.locations, chain.rated_locations, chain.jurisdiction.short_name, chain.permits),
     alternates: { canonical: chainHref(chain.id, { sort: "best", page: 1, county }) },
   };

@@ -14,7 +14,7 @@ type Props = { searchParams: Promise<Params> };
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const q = cleanQuery((await searchParams).q);
   return {
-    title: q ? SEARCH.title : "Map",
+    title: q ? SEARCH.title : MAP.title,
     description: `Restaurants in ${COVERAGE} on one map, with a Klybite rating for each and a link to the official record. Search by name, street or ZIP code.`,
     alternates: { canonical: "/map" },
     // Result pages are endless and thin. The place pages are what should be found.

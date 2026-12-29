@@ -4,7 +4,7 @@ import { cache } from "react";
 import { AreaView } from "@/components/lists/AreaView";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api-server";
-import { areaLead, areaTitle } from "@/lib/copy";
+import { SEO, areaLead, areaTitle, inState } from "@/lib/copy";
 import { isAreaKind, loadArea } from "@/lib/lists";
 
 type Props = { params: Promise<{ kind: string; key: string }> };
@@ -17,9 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const bundle = await getArea(kind, key);
   if (!bundle) return { title: "Area not found" };
   const { area } = bundle;
+  const where = inState(areaTitle(area.kind, area.name), area.jurisdictions[0]?.name);
   return {
-    title: `Inspection ratings in ${areaTitle(area.kind, area.name)}`,
-    description: areaLead(area.places, area.rated),
+    title: SEO.area(where),
+    description: `${SEO.areaAbout(where)} ${areaLead(area.places, area.rated)}`,
     alternates: { canonical: `/areas/${area.kind}/${area.key}` },
   };
 }

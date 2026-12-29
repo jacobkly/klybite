@@ -11,6 +11,32 @@ import type { Tier } from "./types";
  */
 export const COVERAGE = "the Seattle area";
 
+/**
+ * Page titles and descriptions for search results, with the words people type. The place name comes
+ * first on a place page, since that's what they look for.
+ */
+export const SEO = {
+  home: `Restaurant inspections in ${COVERAGE}, Washington`,
+  description: `Look up health inspection results and ratings for restaurants in ${COVERAGE}, Washington. Free, and built from public county records.`,
+  feed: (title: string) => `${title} in ${COVERAGE}`,
+  place: (name: string, city: string | null | undefined) =>
+    `${name} health inspections${city ? `, ${city}` : ""}`,
+  placeAbout: (name: string, where: string) => `Health inspection results for ${name} in ${where}.`,
+  area: (where: string) => `Restaurant inspections in ${where}`,
+  areaAbout: (where: string) => `Health inspection results and ratings for places to eat in ${where}.`,
+  chain: (name: string, county: string) => `${name} health inspections in ${county}`,
+} as const;
+
+/** "Washington" from "King County, Washington". Null when the name has no state in it. */
+export function stateOf(county: string | undefined): string | null {
+  return county?.match(/, ([^,]+)$/)?.[1] ?? null;
+}
+
+/** "Renton, Washington", or whichever part we know. */
+export function inState(place: string, county: string | undefined): string {
+  return [place, stateOf(county)].filter(Boolean).join(", ");
+}
+
 const listFormat = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" });
 
 /** Past this many counties a line says how many there are instead of naming them. */
@@ -694,7 +720,7 @@ export const SIGN = { title: "Klybite rating" } as const;
 
 export const HOME = {
   title: "Check a place before you eat",
-  lede: `Health inspection results from ${COVERAGE}, made easy to read.`,
+  lede: `Restaurant health inspections from ${COVERAGE} in Washington, made easy to read.`,
   searchLabel: "Search for a place",
   searchPlaceholder: "Name, street or ZIP",
   search: "Search",

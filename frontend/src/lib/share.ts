@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { ApiError, type Api } from "./api";
 import { SITE_URL } from "./config";
-import { lastInspectedLine, officialLine, tierName } from "./copy";
+import { SEO, inState, lastInspectedLine, officialLine, tierName } from "./copy";
 import { displayName, typeLabel } from "./format";
 import { placeDescription, ratingFromPlace } from "./place";
 import { fullName } from "./stores";
@@ -37,10 +37,13 @@ export async function loadShare(api: Api, id: string): Promise<{ place: Place; a
 export function placeMetadata(place: Place, page: "place" | "share"): Metadata {
   const title = fullName(place);
   const description = placeDescription(ratingFromPlace(place));
+  const { city } = place.address;
+  const where = inState(city ?? place.jurisdiction.short_name, place.jurisdiction.name);
   const images = [{ url: shareImagePath(place.id), ...OG_SIZE, alt: `${title}. ${description}` }];
   return {
-    title,
-    description,
+    // The search result says what the page is. The link preview keeps just the name, next to its picture.
+    title: page === "place" ? SEO.place(title, city) : title,
+    description: page === "place" ? `${SEO.placeAbout(title, where)} ${description}` : description,
     alternates: { canonical: `/p/${place.id}` },
     ...(page === "share" && { robots: { index: false, follow: true } }),
     openGraph: {

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/config";
-import { COVERAGE } from "@/lib/copy";
+import { SEO } from "@/lib/copy";
 import "@/styles/globals.css";
 
 // Self-hosted at build time, one variable file each. No request to Google from the browser.
@@ -14,7 +14,8 @@ const overpass = Overpass({ subsets: ["latin"], variable: "--font-sign", display
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Klybite", template: "%s · Klybite" },
-  description: `Health inspection ratings for restaurants in ${COVERAGE}, from public records.`,
+  description: SEO.description,
+  openGraph: { type: "website", siteName: "Klybite", locale: "en_US" },
 };
 
 export const viewport: Viewport = {

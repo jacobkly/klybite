@@ -10,7 +10,8 @@ import { PlaceRow } from "@/components/place/PlaceRow";
 import { ListRow } from "@/components/place/StoreRow";
 import { TierBadge } from "@/components/rating/TierBadge";
 import { api } from "@/lib/api-server";
-import { ABOUT, FEEDS, HOME, attributionLine, coversLine, placeCount, redPoints, staleBanner, tierWords } from "@/lib/copy";
+import { SITE_URL } from "@/lib/config";
+import { ABOUT, FEEDS, HOME, SEO, attributionLine, coversLine, placeCount, redPoints, staleBanner, tierWords } from "@/lib/copy";
 import { countyNames, lastUpdated, staleCounties } from "@/lib/jurisdiction";
 import { feedNote, type FeedSlug } from "@/lib/lists";
 import type { Jurisdiction, Tier } from "@/lib/types";
@@ -19,7 +20,20 @@ import styles from "./home.module.css";
 // Render per request so a build never needs the API. The API reads are still cached for five minutes.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  title: { absolute: `${SEO.home} · Klybite` },
+  alternates: { canonical: "/" },
+};
+
+// Tells search engines what to call the site next to its results.
+const SITE = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Klybite",
+  alternateName: "klybite.com",
+  url: `${SITE_URL}/`,
+  description: SEO.description,
+});
 
 /**
  * The front page at every width: search beside a drawn shop window, then what changed lately, the
@@ -32,6 +46,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE }} />
       <SiteHeader current="home" />
       <main id="main" className={styles.home}>
         <section className={styles.hero}>

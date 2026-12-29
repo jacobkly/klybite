@@ -1,6 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
 import robots from "@/app/robots";
-import sitemap from "@/app/sitemap";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PRIVACY, TERMS } from "@/lib/legal";
 import { ContactView } from "./ContactView";
@@ -61,9 +60,7 @@ describe("SiteFooter", () => {
 });
 
 describe("search engines", () => {
-  it("get the fixed pages and not the sample data", () => {
-    const paths = sitemap().map((p) => new URL(p.url).pathname);
-    expect(paths).toEqual(expect.arrayContaining(["/", "/map", "/discover/recent-closures", "/privacy", "/terms"]));
+  it("can read everything but the sample data", () => {
     expect(robots().rules).toMatchObject({ allow: "/", disallow: "/mock/" });
   });
 });

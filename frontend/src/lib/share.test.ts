@@ -86,6 +86,10 @@ describe("placeMetadata", () => {
     const m = placeMetadata(await place("k7gvt5uz"), "place");
     expect(m.alternates?.canonical).toBe("/p/k7gvt5uz");
     expect(m.robots).toBeUndefined();
+    expect(m.title).toBe("Tan Dinh Deli health inspections, Seattle");
+    expect(m.description).toBe(
+      "Health inspection results for Tan Dinh Deli in Seattle, Washington. Klybite A. Officially Excellent. Last inspected Nov 18, 2026.",
+    );
     expect(m.openGraph).toMatchObject({ url: "/p/k7gvt5uz", images: [{ url: "/r/k7gvt5uz/og.png" }] });
   });
 

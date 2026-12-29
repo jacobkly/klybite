@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { FeedView } from "@/components/lists/FeedView";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api-server";
-import { FEEDS } from "@/lib/copy";
+import { FEEDS, SEO } from "@/lib/copy";
 import { FEED_MAX, isFeedSlug, loadFeeds } from "@/lib/lists";
 
 type Props = { params: Promise<{ feed: string }> };
@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { feed } = await params;
   if (!isFeedSlug(feed)) return { title: "Page not found" };
   return {
-    title: FEEDS[feed].title,
+    title: SEO.feed(FEEDS[feed].title),
     description: FEEDS[feed].about,
     alternates: { canonical: `/discover/${feed}` },
   };
