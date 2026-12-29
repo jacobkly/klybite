@@ -29,10 +29,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3
   "",
 );
 
-/** The public repo, for the methodology and the code. */
-export const REPO_URL = "https://github.com/jacobkly/klybite";
-export const METHODOLOGY_URL = `${REPO_URL}/blob/main/documentation/methodology.md`;
-
 /** Where people can write. The address has to forward to someone before the site goes live. */
 export const CONTACT_EMAIL = "hello@klybite.com";
 

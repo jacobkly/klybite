@@ -1,4 +1,3 @@
-import { METHODOLOGY_URL, REPO_URL } from "@/lib/config";
 import { ABOUT, coversLine, howCountyRates, ownRating, ownRatingIntro, tierWords } from "@/lib/copy";
 import { formatDayIn } from "@/lib/format";
 import { countyNames, type AboutBundle } from "@/lib/jurisdiction";
@@ -59,17 +58,11 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
       <Section title={ABOUT.how.title}>
         <p className={styles.lead}>{ABOUT.how.lead}</p>
         <Parts parts={[...ABOUT.how.parts, ...ABOUT.how.rules]} />
-        <p className={lists.muted}>
-          {bundle.methodVersion && (
-            <>
-              {ABOUT.how.method}: <code>{bundle.methodVersion}</code>.{" "}
-            </>
-          )}
-          <a href={METHODOLOGY_URL} {...NEW_TAB} className={lists.external}>
-            {ABOUT.how.more}
-            <ExternalIcon size={14} />
-          </a>
-        </p>
+        {bundle.methodVersion && (
+          <p className={lists.muted}>
+            {ABOUT.how.method}: <code>{bundle.methodVersion}</code>
+          </p>
+        )}
       </Section>
 
       <Section title={ABOUT.limits.title} look="band">
@@ -99,12 +92,6 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
 
       <Section title={ABOUT.open.title}>
         <p>{ABOUT.open.body}</p>
-        <p>
-          <a href={REPO_URL} {...NEW_TAB} className={lists.external}>
-            {ABOUT.open.code}
-            <ExternalIcon size={14} />
-          </a>
-        </p>
       </Section>
     </article>
   );

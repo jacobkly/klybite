@@ -1,7 +1,7 @@
 // The privacy page, the terms and the contact page. Same voice as copy.ts: plain and short, no em
 // dashes, no semicolons. Every claim here is about how the code and the server work today, so
 // change the words together with the thing they describe, and move the date.
-import { CONTACT_EMAIL, REPO_URL } from "./config";
+import { CONTACT_EMAIL } from "./config";
 
 export type LegalLink = { label: string; href: string };
 export type LegalSection = {
@@ -34,7 +34,7 @@ export const PRIVACY: LegalDoc = {
     {
       title: "Who runs Klybite",
       body: [
-        "Klybite is a free, open source project run by one person in Washington State, USA. It isn't a company and it isn't part of any government. For anything about privacy, send an email.",
+        "Klybite is a free project run by one person in Washington State, USA. It isn't a company and it isn't part of any government. For anything about privacy, send an email.",
       ],
       links: [EMAIL],
     },
@@ -83,13 +83,13 @@ export const PRIVACY: LegalDoc = {
     {
       title: "Links to other sites",
       body: [
-        "Klybite links to health departments, maps apps and GitHub. Once you're there, their own privacy rules apply.",
+        "Klybite links to health departments, maps apps and the services above. Once you're there, their own privacy rules apply.",
       ],
     },
     {
       title: "If you write to us",
       body: [
-        "An email reaches an ordinary inbox, forwarded by Cloudflare. We use it to answer you and to fix what you wrote about, and we delete it when you ask. Anything you post on GitHub is public.",
+        "An email reaches an ordinary inbox, forwarded by Cloudflare. We use it to answer you and to fix what you wrote about, and we delete it when you ask.",
       ],
     },
     {
@@ -115,9 +115,8 @@ export const PRIVACY: LegalDoc = {
     {
       title: "Changes",
       body: [
-        "If this page changes, the date at the top changes too. The site's code is public, so every older version of this page can be read there.",
+        "If this page changes, the date at the top changes too. Write to us if you'd like to see an older version.",
       ],
-      links: [{ label: "See the code on GitHub", href: REPO_URL }],
     },
   ],
 };
@@ -135,7 +134,7 @@ export const TERMS: LegalDoc = {
     {
       title: "What Klybite is",
       body: [
-        "Klybite collects public health inspection records, works out one simple rating from them and shows both. It's a free, open source project run by one person in Washington State, USA. It makes no money and has no ads.",
+        "Klybite collects public health inspection records, works out one simple rating from them and shows both. It's a free project run by one person in Washington State, USA. It makes no money and has no ads.",
       ],
     },
     {
@@ -168,7 +167,6 @@ export const TERMS: LegalDoc = {
           name: "Klybite ratings",
           body: "The ratings and everything else we work out are free to reuse under CC BY 4.0. Credit Klybite with a link.",
         },
-        { name: "The code", body: "Open source under the Apache License 2.0." },
         {
           name: "The map",
           body: "From OpenFreeMap and OpenMapTiles, with data © OpenStreetMap contributors. Their terms apply to it.",
@@ -176,7 +174,7 @@ export const TERMS: LegalDoc = {
       ],
       links: [
         { label: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },
-        { label: "Every source and its terms", href: `${REPO_URL}/blob/main/documentation/data-sources.md` },
+        { label: "Where the data comes from", href: "/about#section-where-the-data-comes-from" },
       ],
     },
     {
@@ -236,8 +234,7 @@ export const CONTACT = {
   },
   other: {
     title: "Anything else",
-    body: "Questions, ideas or press. You can also follow the work or open an issue on GitHub. Issues there are public.",
-    github: "Klybite on GitHub",
+    body: "Questions, ideas or press.",
   },
   privacy: "We only use your email to answer you.",
 } as const;
@@ -251,10 +248,9 @@ export function mailto(subject: string, body?: string): string {
 
 export const FOOTER = {
   label: "More about Klybite",
-  line: "A free, open project. Not a government website.",
+  line: "A free project. Not a government website.",
   about: "About",
   contact: "Contact",
   privacy: "Privacy",
   terms: "Terms",
-  github: "GitHub",
 } as const;

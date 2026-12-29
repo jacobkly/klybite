@@ -48,14 +48,4 @@ describe("ReportView", () => {
     expect(url.protocol + url.pathname).toBe("mailto:hello@klybite.com");
     expect(url.searchParams.get("subject")).toBe("Problem on Tan Dinh Deli (k7gvt5uz)");
   });
-
-  it("sends Klybite problems to a GitHub issue named after the place", async () => {
-    render(<ReportView place={await load("k7gvt5uz")} />);
-    const ours = screen.getByRole("region", { name: "Something wrong on Klybite" });
-    expect(within(ours).getByText(/Issues are public/)).toBeInTheDocument();
-    const href = within(ours).getByRole("link", { name: /Open an issue on GitHub/ }).getAttribute("href")!;
-    const url = new URL(href);
-    expect(`${url.origin}${url.pathname}`).toBe("https://github.com/jacobkly/klybite/issues/new");
-    expect(url.searchParams.get("title")).toBe("Problem on Tan Dinh Deli (k7gvt5uz)");
-  });
 });

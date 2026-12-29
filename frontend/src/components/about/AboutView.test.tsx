@@ -35,7 +35,7 @@ describe("AboutView", () => {
     expect(within(rows[4]!).getByText("Over 35")).toBeInTheDocument();
   });
 
-  it("explains how a letter is worked out and links to the full method", () => {
+  it("explains how a letter is worked out", () => {
     show();
     const how = screen.getByRole("region", { name: "How the Klybite rating works" });
     expect(within(how).getByText(/newest 4\..*rated on 2\..*we use 3\./)).toBeInTheDocument();
@@ -43,10 +43,6 @@ describe("AboutView", () => {
     expect(within(how).getByText(/fewer than 2 routine inspections/)).toBeInTheDocument();
     expect(within(how).getByText(/closed in the last 90 days gets a D/)).toBeInTheDocument();
     expect(within(how).getByText("kly-wa-v1")).toBeInTheDocument();
-    expect(within(how).getByRole("link", { name: /Read the full method/ })).toHaveAttribute(
-      "href",
-      "https://github.com/jacobkly/klybite/blob/main/documentation/methodology.md",
-    );
   });
 
   it("says what a letter can't tell you", () => {

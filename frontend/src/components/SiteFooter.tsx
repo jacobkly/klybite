@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { REPO_URL } from "@/lib/config";
 import { FOOTER } from "@/lib/legal";
 import styles from "./SiteFooter.module.css";
 
@@ -22,9 +21,6 @@ export function SiteFooter() {
               {FOOTER[key]}
             </Link>
           ))}
-          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
-            {FOOTER.github}
-          </a>
         </nav>
       </div>
     </footer>

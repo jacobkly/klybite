@@ -1,6 +1,5 @@
-import { CONTACT_EMAIL, REPO_URL } from "@/lib/config";
+import { CONTACT_EMAIL } from "@/lib/config";
 import { CONTACT, mailto } from "@/lib/legal";
-import { ExternalIcon } from "../icons";
 import { ListHeader, Section } from "../lists/ListParts";
 import lists from "../lists/lists.module.css";
 import report from "../report/report.module.css";
@@ -35,12 +34,6 @@ export function ContactView() {
         <p>
           <a href={`mailto:${CONTACT_EMAIL}`} className={lists.external}>
             {CONTACT_EMAIL}
-          </a>
-        </p>
-        <p>
-          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={lists.external}>
-            {other.github}
-            <ExternalIcon size={14} />
           </a>
         </p>
         <p className={lists.muted}>{CONTACT.privacy}</p>

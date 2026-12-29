@@ -354,9 +354,10 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-12-28 | The shared content width grows with the window, from 76rem to 110rem, so a 1080p screen and an ultrawide both feel filled. Lines of text keep their own limit | 9 |
 | 2026-12-28 | Text starts at the same left edge down the whole page. A full-width gray part is a band across the window, not a card that pushes its text in. Cards are for things that sit in a column or a grid | 6, 9 |
 | 2026-12-28 | On a desktop the map key is a card at the bottom left of the map with a black top, open when there's room. It closes to its top on smaller desktops, beside an open place, or by hand. Phones and tablets keep the button | 4 |
-| 2026-12-28 | Every page but the live map ends in a gray footer band with About, Contact, Privacy, Terms and GitHub. The sources on the home page stay above it | 9 |
+| 2026-12-28 | Every page but the live map ends in a gray footer band with About, Contact, Privacy and Terms. The sources on the home page stay above it | 9 |
 | 2026-12-28 | Privacy and Terms are plain pages in the app's own words, with the short version first. They're laid out like About | 9 |
 | 2026-12-28 | People write by email, with a button for asking for a county and one for a problem. No form for now, since a form needs spam handling and a place to keep messages | 9 |
+| 2026-12-28 | The site doesn't link to the code or mention it. The About page has every rule behind a letter, so nobody needs the repo to check one | 9 |
 
 ---
 

@@ -90,7 +90,7 @@ Distance sorting also runs on the device. Your location is never sent to the API
 
 ## Known gaps
 
-- `GET /v1/pins?bbox`, `/v1/methodology` and `POST /v1/corrections` aren't built. The map uses the snapshot, About uses the repo docs and the method version from `meta`. Report sends inspection problems to the county's own inspection search and Klybite problems to a GitHub issue. Swap in the form once `POST /corrections` exists.
+- `GET /v1/pins?bbox`, `/v1/methodology` and `POST /v1/corrections` aren't built. The map uses the snapshot, About explains the method itself and takes the version from `meta`. Report sends inspection problems to the county's own inspection search and Klybite problems to an email. Swap in the form once `POST /corrections` exists.
 - No "permanently closed" status in the data yet. Flag `2` is hidden if it ever shows up.
 - The server deploy (T32) hasn't started. Vercel previews use `samples`.
 - Dark mode tokens exist but dark mode isn't styled or tested yet. Light ships first.

@@ -441,7 +441,6 @@ export const ABOUT = {
       },
     ],
     method: "Rating method",
-    more: "Read the full method",
   },
   limits: {
     title: "What a letter can't tell you",
@@ -489,9 +488,8 @@ export const ABOUT = {
     location: "If you share your location, it stays on this device.",
   },
   open: {
-    title: "Free and open",
-    body: "Klybite is free and open source. The rating method is public, with no hidden weights. If something looks wrong on a place, use Report a problem on its page.",
-    code: "See the code on GitHub",
+    title: "Free to use",
+    body: "Klybite is free and has no ads. How a letter is worked out is on this page, with no hidden weights. If something looks wrong on a place, use Report a problem on its page.",
   },
 } as const;
 
@@ -520,10 +518,8 @@ export const REPORT = {
   },
   klybite: {
     title: "Something wrong on Klybite",
-    body: "Like a pin in the wrong spot, the wrong chain or a page that doesn't work. Send an email, or open an issue if you use GitHub.",
-    privacy: "Issues are public, so leave out anything private.",
+    body: "Like a pin in the wrong spot, the wrong chain or a page that doesn't work. Send an email and we'll look into it.",
     email: "Send an email",
-    link: "Open an issue on GitHub",
   },
 } as const;
 
@@ -540,8 +536,8 @@ export function searchCounty(county: string): string {
   return `Search ${county}'s records`;
 }
 
-/** Prefilled title for a GitHub issue about one place. */
-export function issueTitle(name: string, id: string): string {
+/** Prefilled subject for an email about one place. */
+export function reportSubject(name: string, id: string): string {
   return `Problem on ${name} (${id})`;
 }
 

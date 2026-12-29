@@ -244,7 +244,7 @@ describe("copy", () => {
       copy.searchCounty(KING),
       copy.countyList([]),
       copy.attributionLine("2026-12-04T20:00:00Z", [KING]),
-      copy.issueTitle("Tan Dinh Deli", "k7gvt5uz"),
+      copy.reportSubject("Tan Dinh Deli", "k7gvt5uz"),
       copy.showPlaces(0),
       copy.showPlaces(7553),
       copy.activeFilters(2),
