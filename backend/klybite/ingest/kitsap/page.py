@@ -10,7 +10,13 @@ import re
 from html.parser import HTMLParser
 
 TABLE_ID = "GridViewAppStatus"
-COLUMNS = ["Inspection Date", "Score", "City", "Description", "View Report"]
+COLUMNS = [
+    {"inspection date"},
+    {"score"},
+    {"city"},
+    {"description"},
+    {"view report", "report"},  # renamed on Dec 29, 2026
+]
 NOTHING_YET = "there are no inspection scores available"
 
 
@@ -57,6 +63,13 @@ class _Reader(HTMLParser):
             self.rows[-1][-1].append((self.color, data))
 
 
+def _known(header: list[str]) -> bool:
+    """The columns we know, in order. Capital letters don't matter."""
+    return len(header) == len(COLUMNS) and all(
+        h.lower() in names for h, names in zip(header, COLUMNS, strict=True)
+    )
+
+
 def rows(html: str) -> list[dict]:
     """The inspections on the page, newest first, with the text of each colored part."""
     reader = _Reader()
@@ -67,7 +80,7 @@ def rows(html: str) -> list[dict]:
             return []
         raise PageChanged("no inspection table and no message that there are none")
     cells = [[_clean("".join(t for _, t in c)) for c in row] for row in reader.rows]
-    if not cells or cells[0] != COLUMNS:
+    if not cells or not _known(cells[0]):
         raise PageChanged(f"the columns are {cells[0] if cells else 'missing'}")
     out = []
     for text, row in zip(cells[1:], reader.rows[1:], strict=True):

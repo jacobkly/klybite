@@ -9,7 +9,7 @@ import httpx
 import pytest
 
 from klybite.ingest.kitsap import HISTORY_URL, adapter, crawl
-from klybite.ingest.kitsap.page import COLUMNS, PageChanged, rows
+from klybite.ingest.kitsap.page import PageChanged, rows
 from klybite.ingest.polite import PoliteClient
 
 FIXTURES = Path(__file__).parent / "fixtures" / "kitsap"
@@ -70,7 +70,17 @@ def test_a_page_with_no_inspections_is_empty_and_a_strange_one_fails():
     with pytest.raises(PageChanged):
         rows("<html><body>Down for maintenance</body></html>")
     with pytest.raises(PageChanged):
-        rows(html(WOK).replace(f">{COLUMNS[1]}<", ">Grade<"))
+        rows(html(WOK).replace(">Score<", ">Grade<"))
+
+
+def test_the_headings_the_county_renamed_read_the_same():
+    """It went from "Inspection Date" and "View Report" to these on Dec 29, 2026."""
+    old = html(WOK)
+    new = old.replace(">Inspection Date<", ">Inspection date<").replace(
+        ">View Report</th>", ">Report</th>"
+    )
+    assert new.count(">Inspection date<") == new.count(">Report</th>") == 1
+    assert rows(new) == rows(old) != []
 
 
 def test_colors_and_text_come_out_of_the_page():

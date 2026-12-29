@@ -42,10 +42,10 @@ Inspection (a row on the history page):
 
 | Column | Notes |
 | --- | --- |
-| Inspection Date | `12/01/2026` |
+| Inspection date | `12/01/2026` |
 | Score | Out of 100, higher is better. `N/A` or blank when the visit wasn't scored |
 | Description | The type of inspection, then the violations. Red text is critical and blue is minor |
-| View Report | A PDF. Not fetched |
+| Report | A PDF. Not fetched. It was called "View Report" until Dec 29, 2026, and both names work |
 
 ## Not in the source
 
