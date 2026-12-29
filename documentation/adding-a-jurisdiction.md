@@ -67,7 +67,7 @@ Run `klybite-ingest violation-codes` and check `violation_codes_unknown` in the 
 
 If the source publishes a grade, store it as is. If its rules are written down, reproduce the grade from the inspections as a data check (King's is `backend/klybite/ratings/king_placard.py`) and measure agreement. Aim for 95% or better before trusting the data.
 
-The Klybite tier needs a method for the jurisdiction's scoring family. Washington's red and blue points use `kly-wa-v1`. A different family (100-point scores, letter grades, pass or fail) gets its own method, documented in [methodology](methodology.md).
+The Klybite tier needs a method for the jurisdiction's scoring family. Washington's red and blue points use `kly-wa-v2`. A different family (100-point scores, letter grades, pass or fail) gets its own method, documented in [methodology](methodology.md).
 
 ## 9. Test
 

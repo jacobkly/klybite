@@ -138,6 +138,28 @@ def test_partial_window_is_medium_confidence():
     assert (t.tier, t.confidence, len(t.used)) == ("A", "medium", 3)
 
 
+@pytest.mark.parametrize("flip", [False, True])
+def test_two_on_one_day_count_once_by_the_worse_one(flip):
+    # A real case from Snohomish County: 25 red points and 0 on the same day
+    day = [ins("2026-04-08", 25), ins("2026-04-08", 0)]
+    older = ins("2025-04-08", 5)
+    t = kly_wa.rate([older, *(reversed(day) if flip else day)], "medium", AS_OF, params())
+    assert t.used == [day[0].id, older.id]
+    assert (t.tier, t.metric) == ("B", Decimal("15.00"))
+
+
+def test_one_day_is_not_enough_for_a_letter():
+    history = [ins("2026-04-08", 0), ins("2026-04-08", 0)]
+    assert kly_wa.rate(history, "low", AS_OF, params()).tier == "NEW"
+
+
+def test_same_day_with_unknown_red_points_uses_the_known_one():
+    known = ins("2026-04-08", 10)
+    unknown = replace(ins("2026-04-08", 0, score=Decimal(45)), red_points=None)
+    t = kly_wa.rate([unknown, known, ins("2025-04-08", 0)], "low", AS_OF, params())
+    assert t.used[0] == known.id and t.metric == Decimal("5.00")
+
+
 def test_recent_closure_forces_d():
     history = [ins("2026-01-01"), ins("2026-02-01"), ins("2026-10-01", closed=True)]
     t = kly_wa.rate(history, "low", AS_OF, params())

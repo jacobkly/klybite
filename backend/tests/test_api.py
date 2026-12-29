@@ -36,7 +36,7 @@ async def test_place_detail(api, db):
     assert d["links"]["share"] == f"https://klybite.com/r/{p}"
     assert d["links"]["official"].startswith("https://kingcounty.gov/")
     assert d["source"]["slug"] == "us-wa-king-socrata-r878"
-    assert body["meta"]["method_version"] == "kly-wa-v1"
+    assert body["meta"]["method_version"] == "kly-wa-v2"
     assert "King County" in body["meta"]["attribution"]
     assert "max-age" in r.headers["cache-control"]
 

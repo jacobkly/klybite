@@ -6,15 +6,16 @@ How Klybite turns public inspection records into the ratings and numbers you see
 
 Klybite never changes a health department's result. Every inspection keeps its official score, result and grade exactly as published, and every page shows them next to anything Klybite works out. When we reproduce an official grade from the raw inspections, it's only a check on our data. It never replaces the published grade.
 
-## Klybite tier (method `kly-wa-v1`)
+## Klybite tier (method `kly-wa-v2`)
 
 The tier is one letter, A to D, so places can be compared on one scale. Code: `backend/klybite/ratings/kly_wa.py`. The parameters are also stored in the `rating_method` row, so every stored rating points at the exact method that made it.
 
 ### Which inspections count
 
 1. Take the place's **routine** inspections with a score from the **last 24 months**. Follow-ups, complaints and consultations don't count toward the average.
-2. If there are **fewer than 2**, the place is **NEW**. Not enough to say.
-3. Otherwise take the newest few, based on the place's risk level from the health department:
+2. **One day counts once.** When a place has two or more on the same day, the one with the most red points counts and the others don't. All of them still show on the place page.
+3. If there are **fewer than 2**, the place is **NEW**. Not enough to say.
+4. Otherwise take the newest few, based on the place's risk level from the health department:
 
 | Risk level | King County name | Snohomish County name | Inspections used |
 | --- | --- | --- | --- |
@@ -133,8 +134,9 @@ If something is missing we show nothing rather than filling it in. A place with 
 
 ## Changing the method
 
-Any change to the rules or cutoffs is a new method version (for example `kly-wa-v2`). Old ratings keep the version that made them, and this page gets a changelog entry.
+Any change to the rules or cutoffs is a new method version (for example `kly-wa-v3`). Old ratings keep the version that made them, and this page gets a changelog entry.
 
 ### Changelog
 
+- `kly-wa-v2` (December 2026): when a place has two or more routine inspections on the same day, only the worst one counts. Before, all of them counted, and which came first was up to chance.
 - `kly-wa-v1` (November 2026): first version.

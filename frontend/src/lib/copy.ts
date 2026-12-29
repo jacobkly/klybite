@@ -418,7 +418,7 @@ export const ABOUT = {
       },
       {
         title: "Only the last 2 years",
-        body: "Routine inspections from the last 2 years count. Follow-ups and complaint visits don't go into the average.",
+        body: "Routine inspections from the last 2 years count. Two on the same day count once, by the worse one. Follow-ups and complaint visits don't go into the average.",
       },
       {
         title: "The newest few",

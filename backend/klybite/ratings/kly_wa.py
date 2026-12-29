@@ -1,8 +1,10 @@
-"""Klybite tier, method kly-wa-v1. The parameters live in the rating_method row,
+"""Klybite tier, method kly-wa-v2. The parameters live in the rating_method row,
 the rule lives here and in the methodology doc.
 
 - Take scored routine inspections from the last 24 months, newest first. One whose red
   points we don't know is left out, never counted as 0.
+- One day counts once. With two or more on the same day, the one with the most red
+  points counts and the others don't.
 - Fewer than 2 gives NEW.
 - Use the newest N (by risk: high 4, medium 2, low 2, unknown 3). The metric is
   their average red (critical) points.
@@ -24,7 +26,7 @@ from uuid import UUID
 
 from klybite.ratings import Insp, routine
 
-VERSION = "kly-wa-v1"
+VERSION = "kly-wa-v2"
 TIER_ORDER = ["A", "B", "C", "D"]
 TREND_MONTHS = 12
 TREND_POINTS = 5  # change in avg red points that counts as improving or declining
@@ -67,10 +69,22 @@ def months_ago(d: date, months: int) -> date:
     raise AssertionError
 
 
+def worst_per_day(newest_first: list[Insp]) -> list[Insp]:
+    """One inspection a day, the one with the most red points. Keeps the order."""
+    days: dict[date, Insp] = {}
+    for i in newest_first:
+        kept = days.get(i.date)
+        if kept is None or (i.red_points, i.score) > (kept.red_points, kept.score):
+            days[i.date] = i
+    return list(days.values())
+
+
 def rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
     history = [i for i in history if i.date <= as_of]
     start = months_ago(as_of, p.window_months)
-    recent = [i for i in routine(history) if i.date >= start and i.red_points is not None]
+    recent = worst_per_day(
+        [i for i in routine(history) if i.date >= start and i.red_points is not None]
+    )
     n = p.inspections_by_risk.get(risk_level, p.inspections_by_risk["unknown"])
     if len(recent) < p.min_routine_inspections:
         return Tier("NEW", None, [i.id for i in recent], "low", None)
