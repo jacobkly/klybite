@@ -130,6 +130,30 @@ What to know:
 - A new inspection can take up to a month to show up.
 - With no license stated, there's no bulk export for this county.
 
+### Kitsap County, Washington
+
+Kitsap Public Health District, [food safety ratings](https://www.kitsappublichealth.org/foodsigns).
+
+| | |
+| --- | --- |
+| Source slug | `us-wa-kitsap-foodscores` |
+| Platform | A public map layer for the list of places, and one page of inspections for each |
+| Coverage | About 1,300 open places and the last 3 years of inspections |
+| Status | Not on Klybite yet. The reader is ready and tried on a small sample |
+| License | None stated. Attribute the Kitsap Public Health District and link back |
+| Terms | None found. The site we read has no `robots.txt`. Checked December 2026 |
+| Adapter | `backend/klybite/ingest/kitsap/`, field notes in `SCHEMA.md` there |
+
+What to know:
+
+- We wait 2 seconds between requests. The first load takes about 45 minutes and a weekly one about 12.
+- The county scores inspections out of 100, and higher is better. We show the score as published.
+- It describes violations in its own words, without points. The points come from the state inspection form, and we use them only when they add up to the published score. See [methodology](methodology.md#red-points-where-a-county-only-publishes-a-total).
+- It publishes closures, and a rating like "Best" or "Okay" for each place. We show its rating as published and never work one out.
+- The county's map hides the address of food trucks and some caterers, so we leave it out too.
+- A new inspection with the same score as the last one can take up to a month to show up.
+- With no license stated, there's no bulk export for this county.
+
 ## Coordinates
 
 | Provider | Used for | License |
@@ -151,12 +175,12 @@ An area is kept if at least 2% of it falls inside the county. Boundaries are loa
 
 ## Violation codes
 
-The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston and Pierce counties use the same state form, and we match their violations by the 2-digit item number and its points. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
+The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston, Pierce and Kitsap counties use the same state form, and we match their violations by the 2-digit item number and its points. Kitsap doesn't print the number, so we match its wording to the item first. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
 
 ## What we publish
 
 - The **API** returns attribution for every source behind a response in `meta.sources`.
-- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston or Pierce.
+- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston, Pierce or Kitsap.
 
 ## How we pull from a source
 
@@ -181,10 +205,13 @@ A paused county stays on the site with what we already have. After a few days th
 
 ## Next jurisdictions in Washington
 
-After King, Snohomish, Thurston and Pierce, the most efficient path is shared platforms:
+After King, Snohomish, Thurston, Pierce and Kitsap, checked in December 2026:
 
-1. **Clark, Benton-Franklin and Clallam.** One MyHealthDepartment adapter. On hold: Clark's site refused our requests in December 2026, and we don't work around that.
-2. **Kitsap.** An ArcGIS map with an official placard since July 2025.
-3. **Spokane.** Large but PDF only.
+1. **Yakima.** A public table of inspections with violations and points. Its terms still need a look.
+2. **Spokane.** Large, but one long PDF with no points, and it stopped in January 2026.
+3. **Mason, Whitman and Asotin.** Small counties with their results online in some form.
+4. **Cowlitz.** Scanned pages, so it needs text recognition.
+
+On hold: Clark, Benton-Franklin, Clallam, Grant, Island, Grays Harbor and Walla Walla share one platform, MyHealthDepartment. It refused our requests in December 2026, and we don't work around that. We didn't find any results online for Skagit, Chelan-Douglas, Lewis or Kittitas.
 
 See [adding a jurisdiction](adding-a-jurisdiction.md) for the steps.

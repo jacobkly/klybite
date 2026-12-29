@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 import asyncpg
 
 from klybite import chains
-from klybite.ingest import accela, envision, king, raw, thurston, violation_codes
+from klybite.ingest import accela, envision, king, kitsap, raw, thurston, violation_codes
 from klybite.ingest.accela import adapter as accela_adapter
 from klybite.ingest.accela import crawl as accela_crawl
 from klybite.ingest.accela.client import AccelaClient
@@ -30,6 +30,8 @@ from klybite.ingest.envision import crawl
 from klybite.ingest.envision.client import EnvisionClient
 from klybite.ingest.king import adapter as king_adapter
 from klybite.ingest.king import legacy
+from klybite.ingest.kitsap import adapter as kitsap_adapter
+from klybite.ingest.kitsap import crawl as kitsap_crawl
 from klybite.ingest.normalize import normalize
 from klybite.ingest.polite import PoliteClient, refused
 from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
@@ -46,6 +48,7 @@ MAX_UNLISTED_RATIO = 0.1
 MIN_UNLISTED_ALARM = 50
 ACCELA_PULL_EVERY = timedelta(days=7)
 ENVISION_PULL_EVERY = timedelta(days=7)
+KITSAP_PULL_EVERY = timedelta(days=7)
 THURSTON_PULL_EVERY = timedelta(days=7)
 
 
@@ -516,6 +519,97 @@ async def run_envision(
     return await _finish_run(conn, run_id, status, watermark, counts, quality)
 
 
+async def run_kitsap(
+    conn: asyncpg.Connection,
+    *,
+    force: bool = False,
+    client: PoliteClient | None = None,
+    root: Path | None = None,
+    today: date | None = None,
+) -> dict:
+    """Kitsap County: one request for the list of places, then one page for each.
+    See kitsap/SCHEMA.md.
+
+    It runs once a week, and the days between only rebuild the ratings. Each place is saved
+    as it's fetched, so a pull that stops partway picks up where it left off next time.
+
+    If the site turns us away, the source is paused until a person starts it again.
+    """
+    src = await _source(conn, kitsap.SOURCE_SLUG)
+    client = client or PoliteClient(delay=kitsap_crawl.DELAY)
+    root = root or raw.raw_dir()
+    as_of = today or local_today(src["timezone"])
+    last = await _last_success(conn, src["id"])
+    last_rows = json.loads(last["counts"])["rows"] if last else 0
+
+    run_id = await _start_run(conn, src["id"], last)
+    counts: dict = {}
+    quality: dict = {}
+    watermark = last["watermark_to"] if last else None  # the day of the last pull
+    try:
+        recent = (
+            not force
+            and last is not None
+            and as_of < date.fromisoformat(watermark) + KITSAP_PULL_EVERY
+        )
+        if recent:
+            counts["skipped"] = f"pulled on {watermark}, next pull is a week later"
+        else:
+            # All the slow requests happen before the transaction opens.
+            listing = kitsap_crawl.list_places(client)
+            _check_drop(len(listing), last_rows)
+            places, fetched = kitsap_crawl.fetch_places(
+                client, listing, root / src["slug"] / "places", as_of
+            )
+            counts |= {"places": len(places), "places_fetched": fetched}
+
+        async with conn.transaction():
+            if not recent:
+                staged, found = kitsap_adapter.parse(places, as_of)
+                quality |= found.as_dict()
+                counts["rows"] = counts["establishments"] = len(staged)
+                raw_ids, counts["raw_new"] = await raw.store(
+                    conn,
+                    root=root,
+                    source_id=src["id"],
+                    source_slug=src["slug"],
+                    run_id=run_id,
+                    run_date=as_of.isoformat(),
+                    records=kitsap_adapter.raw_records(places),
+                )
+                counts |= await normalize(
+                    conn,
+                    source_id=src["id"],
+                    jurisdiction_id=src["jurisdiction_id"],
+                    jurisdiction_slug=src["jurisdiction_slug"],
+                    rating_system_id=src["native_rating_system_id"],
+                    as_of=as_of,
+                    staged=staged,
+                    raw_ids=raw_ids,
+                )
+                if not force:
+                    _check_unlisted(counts)
+                watermark = as_of.isoformat()
+                newest = max(
+                    (i.inspection_date for e in staged for i in e.inspections), default=None
+                )
+                await _mark_success(conn, src["id"], _epoch(newest, as_of, src["timezone"]))
+
+            status = await _rate(conn, src, as_of, counts, quality)
+            counts |= await chains.assign(conn, src["jurisdiction_id"])
+            quality["violation_codes"] = await violation_codes.load(conn)
+            if recent:
+                await conn.execute(
+                    "update source set last_success_at = now() where id = $1", src["id"]
+                )
+    except Exception as e:
+        await _fail_run(conn, run_id, e, counts, quality)
+        if refused(e):
+            await set_pause(conn, src["slug"], f"The site turned us away on {as_of}: {e}")
+        raise
+    return await _finish_run(conn, run_id, status, watermark, counts, quality)
+
+
 async def run_thurston(
     conn: asyncpg.Connection,
     *,
@@ -727,7 +821,8 @@ ADAPTERS = {
     legacy.SOURCE_SLUG: run_king_legacy,
     envision.SNOHOMISH.source_slug: partial(run_envision, portal=envision.SNOHOMISH),
     thurston.SOURCE_SLUG: run_thurston,
+    kitsap.SOURCE_SLUG: run_kitsap,
     accela.SOURCE_SLUG: run_accela,
 }
 # Left out of `run --all`. We collect these but don't show them yet.
-BY_NAME_ONLY = {accela.SOURCE_SLUG, thurston.SOURCE_SLUG}
+BY_NAME_ONLY = {accela.SOURCE_SLUG, kitsap.SOURCE_SLUG, thurston.SOURCE_SLUG}

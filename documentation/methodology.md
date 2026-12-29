@@ -28,6 +28,8 @@ Thurston County isn't on Klybite yet, but its rules are set. It doesn't publish 
 
 Pierce County isn't on Klybite yet either. It names a risk level for only a few kinds of permit, like "Mobile Food Unit - High Risk". Every other place will use the Unknown row.
 
+Kitsap County isn't on Klybite yet either. It doesn't publish a risk level, so its places will use the Unknown row. Its "probation" inspections are extra visits after a bad one, so we count them as follow-ups.
+
 ### The metric
 
 The metric is the **average red (critical) points** over those inspections. Red items are the ones most likely to make someone sick. Blue (minor) items don't count toward the tier, but they're always shown on the place page.
@@ -48,6 +50,8 @@ Washington counties use the same state inspection form, and the form sets the se
 - If nothing adds up, the red points stay empty and that inspection doesn't count toward the tier. It still shows on the place page with its official score.
 
 Pierce County prints the points in a PDF report. We only use a report when its violations, its totals and the county's website agree. If they don't, the inspection shows without points and doesn't count toward the tier.
+
+Kitsap County publishes a score out of 100 and describes each violation in its own short wording. We match each wording to its item on the state form, where four points take one off the score. The points count only when they add up to the published score. We show the score as published.
 
 ### Overrides
 

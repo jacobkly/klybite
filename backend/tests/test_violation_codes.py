@@ -21,6 +21,7 @@ def test_content_files_are_valid():
         "us-wa-king-socrata-vbyt",
     )
     assert wa.item_sources == (
+        "us-wa-kitsap-foodscores",
         "us-wa-pierce-accela",
         "us-wa-snohomish-envision",
         "us-wa-thurston-lookup",
