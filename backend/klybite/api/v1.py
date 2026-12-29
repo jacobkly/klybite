@@ -235,6 +235,8 @@ async def jurisdictions(conn: Conn, response: Response) -> dict:
     out = []
     for j in await conn.fetch("select * from jurisdiction order by slug"):
         js = [s for s in sources if s["jurisdiction_id"] == j["id"]]
+        if not js:  # collected, but not shown yet
+            continue
         rs = await conn.fetchrow(
             """
             select rs.code, rs.kind, rs.labels, rs.source_url from rating_system rs
