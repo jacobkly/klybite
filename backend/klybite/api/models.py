@@ -230,7 +230,11 @@ class Inspection(BaseModel):
     date: date
     type: Literal["routine", "follow_up", "complaint", "pre_opening", "educational", "other"]
     native_type: str | None
-    score: float | None
+    score: float | None = Field(description="As the health department published it.")
+    score_direction: Literal["lower_better", "higher_better"] | None = Field(
+        description="Which way is good. `lower_better` counts violation points up from 0, and "
+        "`higher_better` counts down from 100."
+    )
     red_points: float | None
     blue_points: float | None
     result: Literal["pass", "conditional", "fail", "closed", "not_applicable", "unknown"] | None

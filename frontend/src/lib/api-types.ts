@@ -1389,8 +1389,16 @@ export interface components {
             type: "routine" | "follow_up" | "complaint" | "pre_opening" | "educational" | "other";
             /** Native Type */
             native_type: string | null;
-            /** Score */
+            /**
+             * Score
+             * @description As the health department published it.
+             */
             score: number | null;
+            /**
+             * Score Direction
+             * @description Which way is good. `lower_better` counts violation points up from 0, and `higher_better` counts down from 100.
+             */
+            score_direction: ("lower_better" | "higher_better") | null;
             /** Red Points */
             red_points: number | null;
             /** Blue Points */

@@ -3779,7 +3779,24 @@
                 "type": "null"
               }
             ],
-            "title": "Score"
+            "title": "Score",
+            "description": "As the health department published it."
+          },
+          "score_direction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "lower_better",
+                  "higher_better"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Direction",
+            "description": "Which way is good. `lower_better` counts violation points up from 0, and `higher_better` counts down from 100."
           },
           "red_points": {
             "anyOf": [
@@ -3860,6 +3877,7 @@
           "type",
           "native_type",
           "score",
+          "score_direction",
           "red_points",
           "blue_points",
           "result",

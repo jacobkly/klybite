@@ -319,6 +319,16 @@ describe("a county with no rating of its own", () => {
 });
 
 describe("History", () => {
+  it("shows a score out of 100 where a higher one is better", async () => {
+    const b = await bundle(IDS.closure);
+    const scored = b.inspections.data.find((x) => x.score)!;
+    const kitsap = { ...scored, score: 93.75, score_direction: "higher_better" as const, red_points: 25, blue_points: 0 };
+    const initial = { ...b.inspections, data: [kitsap], next_cursor: null };
+    render(<History placeId={IDS.closure} county="Kitsap County" initial={initial} />);
+    expect(screen.getByText("93.75 out of 100")).toBeInTheDocument();
+    expect(screen.queryByText(/25 red/)).toBeNull();
+  });
+
   it("shows the official result, points and each violation as published", async () => {
     const b = await bundle(IDS.a);
     render(<History placeId={IDS.a} county="King County" initial={b.inspections} />);

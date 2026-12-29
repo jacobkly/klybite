@@ -161,9 +161,10 @@ function InspectionItem({ inspection: x, county, open }: { inspection: Inspectio
 
 const isCritical = (v: Violation) => v.severity === "critical";
 
-/** "18 points, 5 red and 13 blue", as the county scored it. */
+/** "18 points, 5 red and 13 blue", or "93 out of 100", as the county scored it. */
 function Points({ inspection: x }: { inspection: Inspection }) {
   if (x.score === null || x.score === undefined) return null;
+  if (x.score_direction === "higher_better") return <span className="num">{x.score} out of 100</span>;
   const split = x.score !== 0 && x.red_points !== null && x.blue_points !== null;
   return (
     <span className="num">

@@ -636,8 +636,8 @@ async def inspections(
     rows = await conn.fetch(
         f"""
         select id, source_inspection_id, inspection_date, inspection_type,
-          native_inspection_type, score, red_points, blue_points, result_normalized,
-          native_result, closed_business
+          native_inspection_type, score, score_direction, red_points, blue_points,
+          result_normalized, native_result, closed_business
         from inspection where establishment_id = $1 {where}
         order by inspection_date desc, source_inspection_id desc
         limit $2
@@ -685,6 +685,7 @@ async def inspections(
             "type": INSPECTION_TYPE.get(i["inspection_type"], i["inspection_type"]),
             "native_type": i["native_inspection_type"],
             "score": _num(i["score"]),
+            "score_direction": i["score_direction"],
             "red_points": _num(i["red_points"]),
             "blue_points": _num(i["blue_points"]),
             "result": i["result_normalized"],
