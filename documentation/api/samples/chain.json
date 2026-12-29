@@ -8,8 +8,9 @@
       "name": "King County, Washington",
       "short_name": "King County"
     },
-    "locations": 291,
-    "rated_locations": 290,
+    "locations": 58,
+    "rated_locations": 58,
+    "permits": 291,
     "tier_counts": {
       "A": 254,
       "B": 24,
@@ -20,40 +21,14 @@
     },
     "avg_metric": 2.4,
     "chain_percentile": 53,
-    "other_jurisdictions": [],
-    "best": [
+    "other_jurisdictions": [
       {
-        "id": "k22iikzs",
-        "name": "SAFEWAY STORE #1528",
-        "display_name": "Safeway Store #1528",
-        "address": {
-          "line1": "460 SW MT SI BLVD",
-          "city": "North Bend",
-          "zip": "98045"
-        },
-        "location": {
-          "lat": 47.486997,
-          "lng": -121.792717,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "grocery",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Not Rated",
-          "rank": null
-        },
-        "first_inspection_date": "2011-11-04",
-        "last_inspection_date": "2026-02-04",
-        "distance_m": null
-      },
+        "slug": "us-wa-snohomish",
+        "name": "Snohomish County, Washington",
+        "short_name": "Snohomish County"
+      }
+    ],
+    "best": [
       {
         "id": "k24evtgx",
         "name": "SAFEWAY # 1965",
@@ -82,22 +57,384 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 6,
+        "counter": "Bakery",
         "first_inspection_date": "2006-03-20",
         "last_inspection_date": "2026-04-14",
-        "distance_m": null
+        "distance_m": null,
+        "counters": [
+          {
+            "id": "k24evtgx",
+            "name": "Bakery",
+            "official_name": "SAFEWAY - BAKERY",
+            "type": "bakery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-04-14"
+          },
+          {
+            "id": "kvsgremw",
+            "name": "China Express/ Deli",
+            "official_name": "SAFEWAY - CHINA EXPRESS/ DELI",
+            "type": "restaurant",
+            "seating": "0-12",
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-10-15"
+          },
+          {
+            "id": "k4s3ciul",
+            "name": "Fuel Kiosk",
+            "official_name": "SAFEWAY #1965 FUEL KIOSK",
+            "type": "grocery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Not Rated",
+              "rank": null
+            },
+            "last_inspection_date": "2026-04-14"
+          },
+          {
+            "id": "k4w3xuk5",
+            "name": "Grocery",
+            "official_name": "SAFEWAY #1965 - GROCERY",
+            "type": "grocery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Not Rated",
+              "rank": null
+            },
+            "last_inspection_date": "2026-04-14"
+          },
+          {
+            "id": "kkhyqyef",
+            "name": "Meat Shop",
+            "official_name": "SAFEWAY - MEAT SHOP",
+            "type": "market",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-10-15"
+          },
+          {
+            "id": "kqdr2i3c",
+            "name": "Starbucks",
+            "official_name": "SAFEWAY #1965 - STARBUCKS",
+            "type": "restaurant",
+            "seating": "0-12",
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-04-14"
+          }
+        ]
       },
       {
-        "id": "k2cligjc",
-        "name": "SAFEWAY STORE #459",
-        "display_name": "Safeway Store #459",
+        "id": "k2tavxbj",
+        "name": "SAFEWAY INC #1294",
+        "display_name": "Safeway INC #1294",
         "address": {
-          "line1": "20830 108TH AVE SE",
+          "line1": "210 WASHINGTON AVE S",
           "city": "Kent",
-          "zip": "98031"
+          "zip": "98032"
+        },
+        "location": null,
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "market",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 7,
+        "counter": "Meat",
+        "first_inspection_date": "2006-03-20",
+        "last_inspection_date": "2026-05-22",
+        "distance_m": null,
+        "counters": [
+          {
+            "id": "kw2sninu",
+            "name": "Bakery",
+            "official_name": "SAFEWAY STORE #1294 BAKERY",
+            "type": "bakery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-22"
+          },
+          {
+            "id": "ksclinsf",
+            "name": "Deli/China",
+            "official_name": "SAFEWAY STORE #1294-DELI/CHINA",
+            "type": "restaurant",
+            "seating": "0-12",
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-22"
+          },
+          {
+            "id": "kwmrlmnr",
+            "name": "FUEL KIOSK @ 1110 Meeker St",
+            "official_name": "SAFEWAY #1294 FUEL KIOSK @1110 Meeker St",
+            "type": "grocery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Not Rated",
+              "rank": null
+            },
+            "last_inspection_date": "2026-05-22"
+          },
+          {
+            "id": "kff3zt32",
+            "name": "Grocery",
+            "official_name": "SAFEWAY STORE #1294 GROCERY",
+            "type": "grocery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Not Rated",
+              "rank": null
+            },
+            "last_inspection_date": "2026-05-22"
+          },
+          {
+            "id": "k2tavxbj",
+            "name": "Meat",
+            "official_name": "SAFEWAY #1294 MEAT",
+            "type": "market",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-22"
+          },
+          {
+            "id": "kkovs3zr",
+            "name": "Seafood",
+            "official_name": "SAFEWAY #1294 SEAFOOD",
+            "type": "market",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-22"
+          },
+          {
+            "id": "kt7jjg3s",
+            "name": "Starbucks",
+            "official_name": "SAFEWAY #1294 - STARBUCKS",
+            "type": "restaurant",
+            "seating": "0-12",
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-18"
+          }
+        ]
+      },
+      {
+        "id": "k2yy4ukl",
+        "name": "SAFEWAY #1444",
+        "display_name": "Safeway #1444",
+        "address": {
+          "line1": "15100 SE 38TH ST",
+          "city": "Bellevue",
+          "zip": "98006"
         },
         "location": {
-          "lat": 47.415532,
-          "lng": -122.196961,
+          "lat": 47.576026,
+          "lng": -122.139119,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 5,
+        "counter": "Deli",
+        "first_inspection_date": "2013-07-29",
+        "last_inspection_date": "2026-05-05",
+        "distance_m": null,
+        "counters": [
+          {
+            "id": "kzsggqgm",
+            "name": "Bakery",
+            "official_name": "SAFEWAY #1444 - BAKERY",
+            "type": "bakery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-05"
+          },
+          {
+            "id": "k2yy4ukl",
+            "name": "Deli",
+            "official_name": "SAFEWAY #1444-DELI",
+            "type": "restaurant",
+            "seating": "0-12",
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-05"
+          },
+          {
+            "id": "kx5e3mjs",
+            "name": "Grocery",
+            "official_name": "SAFEWAY #1444 - GROCERY",
+            "type": "grocery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Not Rated",
+              "rank": null
+            },
+            "last_inspection_date": "2026-05-05"
+          },
+          {
+            "id": "kqew3vls",
+            "name": "Meat",
+            "official_name": "SAFEWAY #1444 - MEAT",
+            "type": "market",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-05"
+          },
+          {
+            "id": "khdz7dsp",
+            "name": "Seafood",
+            "official_name": "SAFEWAY #1444 - SEAFOOD",
+            "type": "market",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-05"
+          }
+        ]
+      }
+    ],
+    "worst": [
+      {
+        "id": "kawlgbkw",
+        "name": "SAFEWAY INC #1551",
+        "display_name": "Safeway INC #1551",
+        "address": {
+          "line1": "1410 E JOHN ST",
+          "city": "Seattle",
+          "zip": "98112"
+        },
+        "location": {
+          "lat": 47.620018,
+          "lng": -122.313358,
           "source": "census"
         },
         "jurisdiction": {
@@ -107,63 +444,113 @@
         },
         "type": "bakery",
         "klybite": {
-          "tier": "A",
-          "percentile": 100
+          "tier": "B",
+          "percentile": 13
         },
         "native": {
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2006-03-24",
-        "last_inspection_date": "2026-03-25",
-        "distance_m": null
-      }
-    ],
-    "worst": [
-      {
-        "id": "kkjytj4k",
-        "name": "SAFEWAY STORE #533",
-        "display_name": "Safeway Store #533",
-        "address": {
-          "line1": "19150 NE WOODINVILLE DUVALL RD",
-          "city": "Woodinville",
-          "zip": "98077"
-        },
-        "location": {
-          "lat": 47.755247,
-          "lng": -122.081182,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "C",
-          "percentile": 2
-        },
-        "native": {
-          "label": "Okay",
-          "rank": 3
-        },
-        "first_inspection_date": "2006-02-09",
-        "last_inspection_date": "2026-08-14",
-        "distance_m": null
+        "permits": 5,
+        "counter": "Bakery",
+        "first_inspection_date": "2006-03-01",
+        "last_inspection_date": "2026-01-20",
+        "distance_m": null,
+        "counters": [
+          {
+            "id": "kawlgbkw",
+            "name": "Bakery",
+            "official_name": "SAFEWAY #1551 - BAKERY",
+            "type": "bakery",
+            "seating": null,
+            "klybite": {
+              "tier": "B",
+              "percentile": 13
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-01-20"
+          },
+          {
+            "id": "ktojjlvo",
+            "name": "Deli",
+            "official_name": "SAFEWAY #1551 - DELI",
+            "type": "restaurant",
+            "seating": "0-12",
+            "klybite": {
+              "tier": "C",
+              "percentile": 6
+            },
+            "native": {
+              "label": "Okay",
+              "rank": 3
+            },
+            "last_inspection_date": "2026-12-10"
+          },
+          {
+            "id": "kppt7w5h",
+            "name": "Starbucks",
+            "official_name": "STARBUCKS @ SAFEWAY, #1551",
+            "type": "restaurant",
+            "seating": "0-12",
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-05-04"
+          },
+          {
+            "id": "krln7hlh",
+            "name": null,
+            "official_name": null,
+            "type": "market",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 46
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-12-10"
+          },
+          {
+            "id": "kv3rmwtt",
+            "name": null,
+            "official_name": "SAFEWAY #1551",
+            "type": "grocery",
+            "seating": null,
+            "klybite": {
+              "tier": "B",
+              "percentile": 13
+            },
+            "native": {
+              "label": "Not Rated",
+              "rank": null
+            },
+            "last_inspection_date": "2026-05-04"
+          }
+        ]
       },
       {
-        "id": "kascd4vp",
-        "name": "SAFEWAY #3006",
-        "display_name": "Safeway #3006",
+        "id": "kff34tjl",
+        "name": "SAFEWAY INC #496",
+        "display_name": "Safeway INC #496",
         "address": {
-          "line1": "1451 HIGHLANDS DR NE",
-          "city": "Issaquah",
-          "zip": "98029"
+          "line1": "15000 NE 24TH ST",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.540446,
-          "lng": -122.019182,
+          "lat": 47.631572,
+          "lng": -122.140604,
           "source": "census"
         },
         "jurisdiction": {
@@ -174,28 +561,96 @@
         "type": "restaurant",
         "klybite": {
           "tier": "C",
-          "percentile": 2
+          "percentile": 6
         },
         "native": {
           "label": "Okay",
           "rank": 3
         },
-        "first_inspection_date": "2013-12-12",
-        "last_inspection_date": "2026-04-10",
-        "distance_m": null
+        "permits": 4,
+        "counter": "Deli",
+        "first_inspection_date": "2006-03-21",
+        "last_inspection_date": "2026-10-08",
+        "distance_m": null,
+        "counters": [
+          {
+            "id": "kff34tjl",
+            "name": "Deli",
+            "official_name": "SAFEWAY STORE #496 DELI",
+            "type": "restaurant",
+            "seating": "0-12",
+            "klybite": {
+              "tier": "C",
+              "percentile": 6
+            },
+            "native": {
+              "label": "Okay",
+              "rank": 3
+            },
+            "last_inspection_date": "2026-10-08"
+          },
+          {
+            "id": "kq62ysmz",
+            "name": null,
+            "official_name": "SAFEWAY STORE #496",
+            "type": "grocery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 34
+            },
+            "native": {
+              "label": "Not Rated",
+              "rank": null
+            },
+            "last_inspection_date": "2026-10-08"
+          },
+          {
+            "id": "kqli4s26",
+            "name": null,
+            "official_name": "SAFEWAY STORE #496",
+            "type": "market",
+            "seating": null,
+            "klybite": {
+              "tier": "B",
+              "percentile": 25
+            },
+            "native": {
+              "label": "Good",
+              "rank": 2
+            },
+            "last_inspection_date": "2026-10-08"
+          },
+          {
+            "id": "kruow4lm",
+            "name": null,
+            "official_name": "SAFEWAY STORE #496",
+            "type": "bakery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 34
+            },
+            "native": {
+              "label": "Good",
+              "rank": 2
+            },
+            "last_inspection_date": "2026-10-08"
+          }
+        ]
       },
       {
-        "id": "kyv2euhu",
-        "name": "SAFEWAY #3213",
-        "display_name": "Safeway #3213",
+        "id": "k33fhjbz",
+        "name": "SAFEWAY INC #464",
+        "display_name": "Safeway INC #464",
         "address": {
-          "line1": "15332 AURORA AVE N",
-          "city": "Shoreline",
-          "zip": "98133"
+          "line1": "17246 REDMOND WAY NE",
+          "city": "Redmond",
+          "zip": "98052"
         },
         "location": {
-          "lat": 47.740654,
-          "lng": -122.345124,
+          "lat": 47.670856,
+          "lng": -122.11093,
           "source": "census"
         },
         "jurisdiction": {
@@ -203,24 +658,92 @@
           "name": "King County, Washington",
           "short_name": "King County"
         },
-        "type": "restaurant",
+        "type": "grocery",
         "klybite": {
-          "tier": "C",
-          "percentile": 2
+          "tier": "A",
+          "percentile": 34
         },
         "native": {
-          "label": "Okay",
-          "rank": 3
+          "label": "Not Rated",
+          "rank": null
         },
-        "first_inspection_date": "2016-05-02",
-        "last_inspection_date": "2026-03-10",
-        "distance_m": null
+        "permits": 4,
+        "counter": null,
+        "first_inspection_date": "2006-07-11",
+        "last_inspection_date": "2026-01-15",
+        "distance_m": null,
+        "counters": [
+          {
+            "id": "kxg3uiae",
+            "name": "Bakery",
+            "official_name": "SAFEWAY #464 - BAKERY",
+            "type": "bakery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-01-15"
+          },
+          {
+            "id": "koyuxvcy",
+            "name": "Deli",
+            "official_name": "SAFEWAY STORE #464 - DELI",
+            "type": "restaurant",
+            "seating": "0-12",
+            "klybite": {
+              "tier": "C",
+              "percentile": 3
+            },
+            "native": {
+              "label": "Needs To Improve",
+              "rank": 4
+            },
+            "last_inspection_date": "2026-01-15"
+          },
+          {
+            "id": "k33fhjbz",
+            "name": null,
+            "official_name": "SAFEWAY STORE #464",
+            "type": "grocery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 34
+            },
+            "native": {
+              "label": "Not Rated",
+              "rank": null
+            },
+            "last_inspection_date": "2026-01-15"
+          },
+          {
+            "id": "kuvq6cei",
+            "name": null,
+            "official_name": "SAFEWAY STORE #464",
+            "type": "market",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": "Excellent",
+              "rank": 1
+            },
+            "last_inspection_date": "2026-01-15"
+          }
+        ]
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

@@ -12,6 +12,7 @@ from uuid import UUID
 import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
+from klybite import stores
 from klybite.api import models as m
 from klybite.api.db import get_conn
 from klybite.ingest.geocode import RESALE_LIMITED
@@ -38,12 +39,15 @@ def _select(extra: str = "") -> str:
       e.postal_code, st_y(e.geom::geometry) as lat, st_x(e.geom::geometry) as lng,
       e.geocode_source,
       e.establishment_type, e.risk_level, e.native_attributes, e.status, e.phone,
-      e.jurisdiction_id, ju.slug as j_slug, ju.name as j_name, ju.admin_area as j_short,
+      e.jurisdiction_id, e.name_normalized, ju.slug as j_slug, ju.name as j_name,
+      ju.admin_area as j_short,
       (e.first_seen_at at time zone 'UTC')::date as first_inspection_date,
       (e.last_seen_at at time zone 'UTC')::date as last_inspection_date,
       k.tier, k.metric, k.percentile, k.confidence, k.override_reason, k.as_of as k_as_of,
       cardinality(k.inspections_used) as k_used, n.value as native_label,
-      n.value_rank as native_rank, n.as_of as native_as_of, n.rating_system_id
+      n.value_rank as native_rank, n.as_of as native_as_of, n.rating_system_id,
+      1 + (select count(*) from establishment o
+           where {stores.same("e", "o")} and e.status = 'active' and o.id <> e.id) as permits
     from establishment e
     join jurisdiction ju on ju.id = e.jurisdiction_id
     left join klybite_rating k
@@ -100,12 +104,53 @@ def summary(r: asyncpg.Record) -> dict:
         "type": r["establishment_type"],
         "klybite": {"tier": r["tier"], "percentile": _int(r["percentile"])},
         "native": {"label": r["native_label"], "rank": r["native_rank"]},
+        "permits": r["permits"],
+        "counter": _counter(r)[0] if r["permits"] > 1 else None,
         "first_inspection_date": r["first_inspection_date"],
         "last_inspection_date": r["last_inspection_date"],
     }
     if "distance_m" in r.keys():
         out["distance_m"] = _int(r["distance_m"])
     return out
+
+
+def _counter(r: asyncpg.Record) -> tuple[str | None, str | None, dict]:
+    """(friendly name, published name, native attributes) of one permit's counter."""
+    attrs = json.loads(r["native_attributes"] or "{}")
+    official = attrs.get("program_identifier")
+    return stores.counter_name(r["name"], official), official, attrs
+
+
+async def store_summaries(conn: asyncpg.Connection, rows: list[asyncpg.Record]) -> list[dict]:
+    """Summaries with each store's counters inside, named ones first."""
+    counters: dict[str, list[dict]] = {r["public_id"]: [] for r in rows}
+    many = [r["public_id"] for r in rows if r["permits"] > 1]
+    if many:
+        for s in await conn.fetch(
+            f"""
+            select l.public_id as lead, x.* from establishment l
+            join ({_select()} where {OPEN}) x on {stores.same("l", "x")}
+            where l.public_id = any($2::text[])
+            """,
+            METHOD,
+            many,
+        ):
+            name, official, attrs = _counter(s)
+            counters[s["lead"]].append(
+                {
+                    "id": s["public_id"],
+                    "name": name,
+                    "official_name": official,
+                    "type": s["establishment_type"],
+                    "seating": attrs.get("seating_range"),
+                    "klybite": {"tier": s["tier"], "percentile": _int(s["percentile"])},
+                    "native": {"label": s["native_label"], "rank": s["native_rank"]},
+                    "last_inspection_date": s["last_inspection_date"],
+                }
+            )
+    for found in counters.values():
+        found.sort(key=lambda c: (c["name"] is None, (c["name"] or "").lower(), c["id"]))
+    return [summary(r) | {"counters": counters[r["public_id"]]} for r in rows]
 
 
 async def _sources(conn: asyncpg.Connection, jurisdiction_id: UUID | None = None) -> list[dict]:
@@ -346,7 +391,8 @@ async def search(
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> dict:
     """Search names and street addresses of the places the health department still lists.
-    Sorted by match, then distance when you send `lat` and `lng`."""
+    Sorted by match, then distance when you send `lat` and `lng`. A store whose counters
+    each have a permit shows once, with its counters inside."""
     if (lat is None) != (lng is None):
         raise HTTPException(422, "Send both lat and lng, or neither")
     nq = normalize_name(q)
@@ -361,7 +407,7 @@ async def search(
                 """
             )
             + f"""
-            where {OPEN} and (e.name_normalized like '%' || $2 || '%'
+            where {OPEN} and {stores.lead()} and (e.name_normalized like '%' || $2 || '%'
                or e.name_normalized % $2
                or regexp_replace(lower(coalesce(e.address_line1, '')), '[^a-z0-9]+', ' ', 'g')
                   like '%' || $2 || '%')
@@ -377,7 +423,11 @@ async def search(
             limit,
         )
     response.headers["Cache-Control"] = CACHE
-    return {"data": [summary(r) for r in rows], "meta": _meta(await _sources(conn)), "query": q}
+    return {
+        "data": await store_summaries(conn, rows),
+        "meta": _meta(await _sources(conn)),
+        "query": q,
+    }
 
 
 # --- places --------------------------------------------------------------------------
@@ -388,7 +438,8 @@ async def place_summary(pid: str, conn: Conn, response: Response) -> dict:
     """The short version of a place, for map pin previews and lists."""
     row = await _place_row(conn, pid)
     response.headers["Cache-Control"] = CACHE
-    return {"data": summary(row), "meta": _meta(await _sources(conn, row["jurisdiction_id"]))}
+    [data] = await store_summaries(conn, [row])
+    return {"data": data, "meta": _meta(await _sources(conn, row["jurisdiction_id"]))}
 
 
 LOCAL_RADIUS_M = 500
@@ -455,7 +506,7 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
             r["id"],
         )
     ]
-    data = summary(r)
+    [data] = await store_summaries(conn, [r])
     attrs = json.loads(r["native_attributes"] or "{}")
 
     native = None

@@ -28,9 +28,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2025-09-19",
       "last_inspection_date": "2026-09-30",
-      "distance_m": 48
+      "distance_m": 48,
+      "counters": []
     },
     {
       "id": "kruagbl5",
@@ -60,9 +63,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2009-06-02",
       "last_inspection_date": "2026-11-05",
-      "distance_m": 52
+      "distance_m": 52,
+      "counters": []
     },
     {
       "id": "ks442nuu",
@@ -92,9 +98,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2006-02-15",
       "last_inspection_date": "2026-11-05",
-      "distance_m": 52
+      "distance_m": 52,
+      "counters": []
     },
     {
       "id": "kwtajfjb",
@@ -124,22 +133,25 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2015-07-14",
       "last_inspection_date": "2025-09-10",
-      "distance_m": 52
+      "distance_m": 52,
+      "counters": []
     },
     {
-      "id": "k23cydfe",
-      "name": "WONG TUNG SEAFOOD",
-      "display_name": "Wong Tung Seafood",
+      "id": "kk66uhjp",
+      "name": "UZBEK PLOV & KEBAB",
+      "display_name": "Uzbek Plov & Kebab",
       "address": {
-        "line1": "210 12TH AVE S",
+        "line1": "212 12TH AVE S",
         "city": "Seattle",
         "zip": "98144"
       },
       "location": {
-        "lat": 47.600708,
-        "lng": -122.316935,
+        "lat": 47.600693,
+        "lng": -122.31694,
         "source": "census"
       },
       "jurisdiction": {
@@ -147,23 +159,26 @@
         "name": "King County, Washington",
         "short_name": "King County"
       },
-      "type": "market",
+      "type": "restaurant",
       "klybite": {
-        "tier": "A",
-        "percentile": 46
+        "tier": "NEW",
+        "percentile": null
       },
       "native": {
-        "label": "Excellent",
-        "rank": 1
+        "label": "Rating Not Available",
+        "rank": null
       },
-      "first_inspection_date": "2014-07-22",
-      "last_inspection_date": "2026-11-05",
-      "distance_m": 74
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2026-12-22",
+      "last_inspection_date": "2026-12-22",
+      "distance_m": 73,
+      "counters": []
     }
   ],
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

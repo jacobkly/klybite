@@ -5,17 +5,17 @@
     "name": "Seattle",
     "basis": "boundary",
     "has_boundary": true,
-    "places": 4938,
-    "rated": 4273,
+    "places": 4941,
+    "rated": 4292,
     "tier_counts": {
-      "A": 3107,
-      "B": 778,
-      "C": 326,
-      "D": 62,
-      "NEW": 665
+      "A": 3116,
+      "B": 791,
+      "C": 319,
+      "D": 66,
+      "NEW": 649
     },
-    "avg_metric": 5.01,
-    "jurisdiction_avg_metric": 4.81,
+    "avg_metric": 5.04,
+    "jurisdiction_avg_metric": 4.83,
     "jurisdictions": [
       {
         "slug": "us-wa-king",
@@ -23,8 +23,8 @@
         "short_name": "King County"
       }
     ],
-    "routine_inspections_24m": 12756,
-    "closures_12m": 19,
+    "routine_inspections_24m": 12824,
+    "closures_12m": 20,
     "top_rated": [
       {
         "id": "k23xtdxn",
@@ -54,8 +54,44 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2006-01-23",
         "last_inspection_date": "2026-10-27",
+        "distance_m": null
+      },
+      {
+        "id": "k263hl2t",
+        "name": "RACHEL'S BAGELS & BURRITOS",
+        "display_name": "Rachel's Bagels & Burritos",
+        "address": {
+          "line1": "5451 LEARY AVE NW",
+          "city": "Seattle",
+          "zip": "98107"
+        },
+        "location": {
+          "lat": 47.667751,
+          "lng": -122.383512,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2014-05-23",
+        "last_inspection_date": "2026-12-18",
         "distance_m": null
       },
       {
@@ -86,6 +122,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2019-10-18",
         "last_inspection_date": "2026-09-30",
         "distance_m": null
@@ -118,6 +156,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2021-10-15",
         "last_inspection_date": "2026-09-21",
         "distance_m": null
@@ -150,40 +190,10 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2008-09-04",
         "last_inspection_date": "2026-10-09",
-        "distance_m": null
-      },
-      {
-        "id": "k2e5jz5n",
-        "name": "RAINIER VIEW ELEMENTARY SCHOOL",
-        "display_name": "Rainier View Elementary School",
-        "address": {
-          "line1": "11650 BEACON AVE S",
-          "city": "Seattle",
-          "zip": "98178"
-        },
-        "location": {
-          "lat": 47.498469,
-          "lng": -122.26385,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "school_lunch",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Not Rated",
-          "rank": null
-        },
-        "first_inspection_date": "2006-03-29",
-        "last_inspection_date": "2026-11-04",
         "distance_m": null
       }
     ],
@@ -214,20 +224,20 @@
         "category": "staff_hygiene",
         "severity": "critical",
         "text": "Adequate handwashing facilities",
-        "share_of_inspections": 0.06
+        "share_of_inspections": 0.061
       },
       {
         "code": "4200",
         "category": "cleaning",
         "severity": "minor",
         "text": "Food-contact surfaces maintained, cleaned, sanitized",
-        "share_of_inspections": 0.058
+        "share_of_inspections": 0.059
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

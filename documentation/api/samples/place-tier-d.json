@@ -1,16 +1,16 @@
 {
   "data": {
-    "id": "k63od7q6",
-    "name": "THAI GINGER",
-    "display_name": "Thai Ginger",
+    "id": "k6vmhuwk",
+    "name": "HONEY COURT RESTAURANT",
+    "display_name": "Honey Court Restaurant",
     "address": {
-      "line1": "7430 164th AVE NE, 225",
-      "city": "Redmond",
-      "zip": "98052"
+      "line1": "516 MAYNARD AVE S",
+      "city": "Seattle",
+      "zip": "98104"
     },
     "location": {
-      "lat": 47.670996,
-      "lng": -122.121393,
+      "lat": 47.598174,
+      "lng": -122.324976,
       "source": "census"
     },
     "jurisdiction": {
@@ -27,11 +27,14 @@
       "label": "Okay",
       "rank": 3
     },
-    "first_inspection_date": "2006-03-30",
-    "last_inspection_date": "2026-12-15",
+    "permits": 1,
+    "counter": null,
+    "first_inspection_date": "2008-03-07",
+    "last_inspection_date": "2026-09-04",
     "distance_m": null,
+    "counters": [],
     "risk_level": "high",
-    "seating": "13-50",
+    "seating": "51-150",
     "status": "open",
     "phone": null,
     "native_rating": {
@@ -45,78 +48,73 @@
     },
     "klybite_rating": {
       "tier": "D",
-      "metric": 37.5,
+      "metric": 38.33,
       "metric_label": "avg red points",
-      "inspections_used": 4,
-      "confidence": "high",
+      "inspections_used": 3,
+      "confidence": "medium",
       "override_reason": null,
       "percentile": 1,
       "percentile_scope": "rated places in the same jurisdiction, last 24 months",
-      "method_version": "kly-wa-v1",
-      "as_of": "2026-11-19"
+      "method_version": "kly-wa-v2",
+      "as_of": "2026-12-28"
     },
     "trend": {
-      "direction": "declining",
-      "compared_to": "2025-11-19",
+      "direction": "steady",
+      "compared_to": "2025-12-28",
       "history": [
         {
-          "as_of": "2024-02-20",
-          "tier": "C",
-          "metric": 20.0
-        },
-        {
-          "as_of": "2024-07-10",
-          "tier": "C",
-          "metric": 18.75
-        },
-        {
-          "as_of": "2025-02-24",
-          "tier": "B",
-          "metric": 15.0
-        },
-        {
-          "as_of": "2025-10-03",
-          "tier": "B",
-          "metric": 12.5
-        },
-        {
-          "as_of": "2026-02-03",
-          "tier": "C",
-          "metric": 22.5
-        },
-        {
-          "as_of": "2026-11-17",
+          "as_of": "2024-09-24",
           "tier": "D",
-          "metric": 37.5
+          "metric": 57.5
         },
         {
-          "as_of": "2026-11-19",
+          "as_of": "2024-12-18",
           "tier": "D",
-          "metric": 37.5
+          "metric": 38.33
+        },
+        {
+          "as_of": "2025-06-12",
+          "tier": "D",
+          "metric": 53.75
+        },
+        {
+          "as_of": "2025-09-30",
+          "tier": "C",
+          "metric": 35.0
+        },
+        {
+          "as_of": "2026-09-04",
+          "tier": "C",
+          "metric": 28.75
+        },
+        {
+          "as_of": "2026-12-28",
+          "tier": "D",
+          "metric": 38.33
         }
       ]
     },
     "counts": {
-      "inspections": 62,
-      "routine": 37,
+      "inspections": 64,
+      "routine": 30,
       "closures": 0
     },
     "chain": null,
     "area": {
-      "zip": "98052",
-      "city": "Redmond"
+      "zip": "98104",
+      "city": "Seattle"
     },
     "local_context": {
       "radius_m": 500,
-      "places": 80,
-      "rated": 71,
-      "avg_metric": 7.34,
+      "places": 121,
+      "rated": 99,
+      "avg_metric": 11.23,
       "tier_counts": {
-        "A": 40,
-        "B": 21,
-        "C": 9,
-        "D": 1,
-        "NEW": 9,
+        "A": 46,
+        "B": 26,
+        "C": 22,
+        "D": 5,
+        "NEW": 22,
         "UNRATED": 0
       },
       "enough_data": true
@@ -125,21 +123,21 @@
       "slug": "us-wa-king-socrata-r878",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-      "last_success_at": "2026-12-16T22:19:54.054316Z",
-      "last_source_data_at": "2026-12-16T15:15:41Z",
+      "last_success_at": "2026-12-28T21:32:12.756788Z",
+      "last_source_data_at": "2026-12-28T15:17:32Z",
       "stale": false,
       "stale_reason": null
     },
     "links": {
-      "share": "https://klybite.com/r/k63od7q6",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.670996,-122.121393",
-      "apple_maps": "https://maps.apple.com/directions?destination=47.670996,-122.121393",
+      "share": "https://klybite.com/r/k6vmhuwk",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.598174,-122.324976",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.598174,-122.324976",
       "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
     }
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

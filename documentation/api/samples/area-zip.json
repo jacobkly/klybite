@@ -6,16 +6,16 @@
     "basis": "address",
     "has_boundary": true,
     "places": 459,
-    "rated": 410,
+    "rated": 412,
     "tier_counts": {
       "A": 304,
-      "B": 71,
+      "B": 73,
       "C": 28,
       "D": 7,
-      "NEW": 49
+      "NEW": 47
     },
-    "avg_metric": 5.04,
-    "jurisdiction_avg_metric": 4.81,
+    "avg_metric": 5.06,
+    "jurisdiction_avg_metric": 4.83,
     "jurisdictions": [
       {
         "slug": "us-wa-king",
@@ -23,7 +23,7 @@
         "short_name": "King County"
       }
     ],
-    "routine_inspections_24m": 1210,
+    "routine_inspections_24m": 1205,
     "closures_12m": 2,
     "top_rated": [
       {
@@ -54,6 +54,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2013-09-24",
         "last_inspection_date": "2026-09-17",
         "distance_m": null
@@ -86,6 +88,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2022-01-05",
         "last_inspection_date": "2026-10-21",
         "distance_m": null
@@ -118,6 +122,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2024-05-07",
         "last_inspection_date": "2026-07-02",
         "distance_m": null
@@ -150,6 +156,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2018-12-07",
         "last_inspection_date": "2026-11-18",
         "distance_m": null
@@ -182,6 +190,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 9,
+        "counter": "P2 Cold Production Kitchen",
         "first_inspection_date": "2018-12-18",
         "last_inspection_date": "2026-10-14",
         "distance_m": null
@@ -193,7 +203,7 @@
         "category": "cleaning",
         "severity": "minor",
         "text": "Wiping cloths properly used, stored; sanitizer concentration",
-        "share_of_inspections": 0.173
+        "share_of_inspections": 0.172
       },
       {
         "code": "4100",
@@ -214,7 +224,7 @@
         "category": "temperature",
         "severity": "critical",
         "text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
-        "share_of_inspections": 0.083
+        "share_of_inspections": 0.084
       },
       {
         "code": "2120",
@@ -226,8 +236,8 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

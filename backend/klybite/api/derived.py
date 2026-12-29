@@ -14,7 +14,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, HTTPException, Path, Query, Response
 from fastapi.responses import FileResponse
 
-from klybite import export
+from klybite import export, stores
 from klybite.api import models as m
 from klybite.api.v1 import (
     _CODE_PREFIX,
@@ -32,6 +32,7 @@ from klybite.api.v1 import (
     _select,
     _source_info,
     _sources,
+    store_summaries,
     summary,
 )
 
@@ -57,6 +58,9 @@ _ORIGIN = "st_setsrid(st_makepoint($3, $2), 4326)::geography"
 # Sphere distance, the same one the <-> index order uses. The default spheroid
 # distance can differ by a few meters and put a farther place first. Places at the same
 # spot, like a food court, go in public ID order so the list is the same every time.
+# Not another counter of the place we start from, which is $4
+_ELSEWHERE = f"""e.id <> $4 and not exists (
+  select 1 from establishment me where me.id = $4 and {stores.same("e", "me")})"""
 DISTANCE = f"st_distance(e.geom, {_ORIGIN}, false) as distance_m,"
 
 
@@ -69,16 +73,17 @@ async def nearby(
     type: Annotated[str | None, Query(max_length=40)] = None,
 ) -> dict:
     """The closest places to this one, with their ratings and distance in meters.
-    Leaves out permanently closed places and ones the health department no longer lists.
-    Empty when this place has no map location."""
+    Leaves out permanently closed places and ones the health department no longer lists. A
+    store shows once, and never as its own neighbor. Empty when this place has no map location."""
     r = await _place_row(conn, pid)
     rows = []
     if r["lat"] is not None:
         rows = await conn.fetch(
             _select(DISTANCE)
             + f"""
-            where e.geom is not null and e.id <> $4 and {OPEN}
+            where e.geom is not null and {_ELSEWHERE} and {OPEN}
               and ($5::text is null or e.establishment_type = $5)
+              and {stores.lead("and ($5::text is null or o.establishment_type = $5)")}
             order by e.geom <-> {_ORIGIN}, e.public_id
             limit $6
             """,
@@ -91,7 +96,7 @@ async def nearby(
         )
     response.headers["Cache-Control"] = CACHE
     return {
-        "data": [summary(x) for x in rows],
+        "data": await store_summaries(conn, rows),
         "meta": _meta(await _sources(conn, r["jurisdiction_id"])),
     }
 
@@ -106,14 +111,19 @@ async def similar(pid: str, conn: Conn, response: Response, limit: Limit = 5) ->
         base = (
             _select(DISTANCE)
             + f"""
-            where e.geom is not null and e.id <> $4 and {OPEN}
+            where e.geom is not null and {_ELSEWHERE} and {OPEN}
               and e.establishment_type is not distinct from $5
               and st_dwithin(e.geom, {_ORIGIN}, {SIMILAR_RADIUS_M})
             """
         )
         args = [METHOD, r["lat"], r["lng"], r["id"], r["establishment_type"], limit]
         same = await conn.fetch(
-            base + f" order by e.geom <-> {_ORIGIN}, e.public_id limit $6", *args
+            base
+            + f"""
+              and {stores.lead("and o.establishment_type is not distinct from $5")}
+            order by e.geom <-> {_ORIGIN}, e.public_id limit $6
+            """,
+            *args,
         )
 
         # Better: a strictly better tier. An A place compares on red points instead.
@@ -138,7 +148,7 @@ async def similar(pid: str, conn: Conn, response: Response, limit: Limit = 5) ->
     response.headers["Cache-Control"] = CACHE
     return {
         "data": {
-            "same_type_nearby": [summary(x) for x in same],
+            "same_type_nearby": await store_summaries(conn, same),
             "better_nearby": [summary(x) for x in better],
         },
         "meta": _meta(await _sources(conn, r["jurisdiction_id"])),
@@ -327,7 +337,8 @@ async def feeds(
 
     Recently inspected skips inspections the county dated in the future, so
     `last_inspection_date` there is the latest one up to today. Within a day, places
-    with a Klybite tier come first."""
+    with a Klybite tier come first. An inspector often sees every counter of a store in one
+    visit, so a store shows once there."""
     jid = (await _jurisdiction(conn, jurisdiction))["id"] if jurisdiction else None
     here = "($2::uuid is null or {}.jurisdiction_id = $2)"
     today = "(now() at time zone j2.timezone)::date"
@@ -338,14 +349,18 @@ async def feeds(
         + f"""
         join (
           select i.establishment_id, max(i.inspection_date) as latest,
-            max(i.inspection_date) filter (where i.inspection_type = 'routine') as d
+            max(i.inspection_date) filter (where i.inspection_type = 'routine') as d,
+            row_number() over (
+              partition by e2.jurisdiction_id, {stores.key("e2")}
+              order by max(i.inspection_date) filter (where i.inspection_type = 'routine')
+                desc nulls last, e2.public_id) as in_store
           from inspection i join establishment e2 on e2.id = i.establishment_id
           join jurisdiction j2 on j2.id = e2.jurisdiction_id
-          where {here.format("e2")}
+          where {here.format("e2")} and e2.status = 'active'
             and i.inspection_date between {today} - 60 and {today}
-          group by 1
+          group by i.establishment_id, e2.id
         ) x on x.establishment_id = e.id
-        where {OPEN} and x.d is not null
+        where {OPEN} and x.d is not null and x.in_store = 1
         order by x.d desc, (k.tier = any(array['A','B','C','D'])) is true desc, e.public_id
         limit $3
         """,
@@ -405,7 +420,8 @@ async def feeds(
     return {
         "data": {
             "recently_inspected": [
-                summary(x) | {"last_inspection_date": x["latest"]} for x in recent
+                s | {"last_inspection_date": x["latest"]}
+                for s, x in zip(await store_summaries(conn, recent), recent, strict=True)
             ],
             "recent_closures": [summary(x) | {"closed_on": x["closed_on"]} for x in closures],
             "biggest_improvements": [

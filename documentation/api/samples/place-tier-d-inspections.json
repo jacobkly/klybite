@@ -1,237 +1,8 @@
 {
   "data": [
     {
-      "id": "PFE-RT-183568-2026",
-      "date": "2026-12-15",
-      "type": "follow_up",
-      "native_type": "Return Inspection",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "pass",
-      "native_result": "Satisfactory",
-      "closed_business": false,
-      "violations": []
-    },
-    {
-      "id": "PFE-EDU-174497-2026",
-      "date": "2026-12-09",
-      "type": "educational",
-      "native_type": "Educational Inspection",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "not_applicable",
-      "native_result": "Complete",
-      "closed_business": false,
-      "violations": []
-    },
-    {
-      "id": "PFE-RT-116751-2026",
-      "date": "2026-11-17",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 60.0,
-      "red_points": 60.0,
-      "blue_points": 0.0,
-      "result": "fail",
-      "native_result": "Unsatisfactory",
-      "closed_business": false,
-      "violations": [
-        {
-          "code": "0400",
-          "code_set": "us-wa-2024",
-          "category": "staff_hygiene",
-          "severity": "critical",
-          "points": 25.0,
-          "original_text": "Hands washed as required",
-          "plain": null
-        },
-        {
-          "code": "1600",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 25.0,
-          "original_text": "Proper cooling procedure",
-          "plain": null
-        },
-        {
-          "code": "2110",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 10.0,
-          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "PFE-EDU-174447-2026",
-      "date": "2026-10-14",
-      "type": "educational",
-      "native_type": "Educational Inspection",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "not_applicable",
-      "native_result": "Complete",
-      "closed_business": false,
-      "violations": []
-    },
-    {
-      "id": "PFE-RT-113277-2026",
-      "date": "2026-02-18",
-      "type": "follow_up",
-      "native_type": "Return Inspection",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "pass",
-      "native_result": "Satisfactory",
-      "closed_business": false,
-      "violations": []
-    },
-    {
-      "id": "PFE-RT-0459926-2026",
-      "date": "2026-02-03",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 80.0,
-      "red_points": 60.0,
-      "blue_points": 20.0,
-      "result": "fail",
-      "native_result": "Unsatisfactory",
-      "closed_business": false,
-      "violations": [
-        {
-          "code": "0400",
-          "code_set": "us-wa-2024",
-          "category": "staff_hygiene",
-          "severity": "critical",
-          "points": 25.0,
-          "original_text": "Hands washed as required",
-          "plain": null
-        },
-        {
-          "code": "1900",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 25.0,
-          "original_text": "No room temperature storage; proper use of time as a control, procedures available",
-          "plain": null
-        },
-        {
-          "code": "1400",
-          "code_set": "us-wa-2024",
-          "category": "contamination",
-          "severity": "critical",
-          "points": 5.0,
-          "original_text": "Raw meats below and away from ready-to-eat food; species separated",
-          "plain": null
-        },
-        {
-          "code": "2120",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 5.0,
-          "original_text": "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))",
-          "plain": null
-        },
-        {
-          "code": "3300",
-          "code_set": "us-wa-2024",
-          "category": "contamination",
-          "severity": "minor",
-          "points": 5.0,
-          "original_text": "Potential food contamination prevented during delivery, preparation, storage, display",
-          "plain": null
-        },
-        {
-          "code": "3400",
-          "code_set": "us-wa-2024",
-          "category": "cleaning",
-          "severity": "minor",
-          "points": 5.0,
-          "original_text": "Wiping cloths properly used, stored; sanitizer concentration",
-          "plain": null
-        },
-        {
-          "code": "4000",
-          "code_set": "us-wa-2024",
-          "category": "equipment",
-          "severity": "minor",
-          "points": 5.0,
-          "original_text": "Food and nonfood surfaces properly used and constructed; cleanable",
-          "plain": null
-        },
-        {
-          "code": "4400",
-          "code_set": "us-wa-2024",
-          "category": "facilities",
-          "severity": "minor",
-          "points": 5.0,
-          "original_text": "Plumbing properly sized, installed, and maintained; proper backflow devices, indirect drains, no cross-connections",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "PFE-DA2X0QYS1",
-      "date": "2025-10-03",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 23.0,
-      "red_points": 15.0,
-      "blue_points": 8.0,
-      "result": "fail",
-      "native_result": "Unsatisfactory",
-      "closed_business": false,
-      "violations": [
-        {
-          "code": "2110",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 10.0,
-          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
-          "plain": null
-        },
-        {
-          "code": "1400",
-          "code_set": "us-wa-2024",
-          "category": "contamination",
-          "severity": "critical",
-          "points": 5.0,
-          "original_text": "Raw meats below and away from ready-to-eat food; species separated",
-          "plain": null
-        },
-        {
-          "code": "3200",
-          "code_set": "us-wa-2024",
-          "category": "pests",
-          "severity": "minor",
-          "points": 5.0,
-          "original_text": "Insects, rodents, animals not present; entrance controlled",
-          "plain": null
-        },
-        {
-          "code": "3000",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "minor",
-          "points": 3.0,
-          "original_text": "Proper thawing methods used",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "PFE-DA7DUP9WJ",
-      "date": "2025-02-24",
+      "id": "PFE-RT-0468911-2026",
+      "date": "2026-09-04",
       "type": "routine",
       "native_type": "Routine Inspection/Field Review",
       "score": 15.0,
@@ -251,99 +22,35 @@
           "plain": null
         },
         {
-          "code": "1400",
+          "code": "0100",
           "code_set": "us-wa-2024",
-          "category": "contamination",
+          "category": "training",
           "severity": "critical",
           "points": 5.0,
-          "original_text": "Raw meats below and away from ready-to-eat food; species separated",
+          "original_text": "PIC present, demonstrates knowledge and performs duties to maintain AMC; certified manager on staff unless exempt",
           "plain": null
         }
       ]
     },
     {
-      "id": "PFE-DA885H9H8",
-      "date": "2024-07-10",
+      "id": "PFE-DAHJ00YWJ",
+      "date": "2025-09-30",
       "type": "routine",
       "native_type": "Routine Inspection/Field Review",
-      "score": 5.0,
+      "score": 15.0,
       "red_points": 0.0,
-      "blue_points": 5.0,
+      "blue_points": 15.0,
       "result": "pass",
       "native_result": "Satisfactory",
       "closed_business": false,
       "violations": [
         {
-          "code": "3400",
+          "code": "3100",
           "code_set": "us-wa-2024",
-          "category": "cleaning",
+          "category": "contamination",
           "severity": "minor",
           "points": 5.0,
-          "original_text": "Wiping cloths properly used, stored; sanitizer concentration",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "PFE-DAQ09ZIN7",
-      "date": "2024-02-20",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 23.0,
-      "red_points": 20.0,
-      "blue_points": 3.0,
-      "result": "fail",
-      "native_result": "Unsatisfactory",
-      "closed_business": false,
-      "violations": [
-        {
-          "code": "2000",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 15.0,
-          "original_text": "Proper reheating procedures for hot holding",
-          "plain": null
-        },
-        {
-          "code": "2120",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 5.0,
-          "original_text": "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))",
-          "plain": null
-        },
-        {
-          "code": "3000",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "minor",
-          "points": 3.0,
-          "original_text": "Proper thawing methods used",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "PFE-DAVDYC30T",
-      "date": "2023-10-20",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 35.0,
-      "red_points": 25.0,
-      "blue_points": 10.0,
-      "result": "fail",
-      "native_result": "Unsatisfactory",
-      "closed_business": false,
-      "violations": [
-        {
-          "code": "1600",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 25.0,
-          "original_text": "Proper cooling procedure",
+          "original_text": "Food properly labeled; proper date marking",
           "plain": null
         },
         {
@@ -367,13 +74,26 @@
       ]
     },
     {
-      "id": "PFE-DASGCHHIK",
-      "date": "2023-06-12",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 40.0,
-      "red_points": 30.0,
-      "blue_points": 10.0,
+      "id": "PFE-DAFKQHHOP",
+      "date": "2025-07-10",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-DAM8PZV4Z",
+      "date": "2025-06-26",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 55.0,
+      "red_points": 55.0,
+      "blue_points": 0.0,
       "result": "fail",
       "native_result": "Unsatisfactory",
       "closed_business": false,
@@ -388,12 +108,116 @@
           "plain": null
         },
         {
-          "code": "0200",
+          "code": "1710",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper hot holding temperatures; less than 130 degrees Fahrenheit (F) (54 degrees Celsius (C))",
+          "plain": null
+        },
+        {
+          "code": "0100",
           "code_set": "us-wa-2024",
           "category": "training",
           "severity": "critical",
           "points": 5.0,
-          "original_text": "Food Worker Cards current for all food workers; new food workers trained",
+          "original_text": "PIC present, demonstrates knowledge and performs duties to maintain AMC; certified manager on staff unless exempt",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAFXB5PII",
+      "date": "2025-06-12",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 123.0,
+      "red_points": 100.0,
+      "blue_points": 23.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1600",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper cooling procedure",
+          "plain": null
+        },
+        {
+          "code": "1710",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper hot holding temperatures; less than 130 degrees Fahrenheit (F) (54 degrees Celsius (C))",
+          "plain": null
+        },
+        {
+          "code": "1900",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "No room temperature storage; proper use of time as a control, procedures available",
+          "plain": null
+        },
+        {
+          "code": "0100",
+          "code_set": "us-wa-2024",
+          "category": "training",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "PIC present, demonstrates knowledge and performs duties to maintain AMC; certified manager on staff unless exempt",
+          "plain": null
+        },
+        {
+          "code": "1200",
+          "code_set": "us-wa-2024",
+          "category": "food_source",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper shellstock ID; wild mushroom ID; parasite destruction procedures for fish",
+          "plain": null
+        },
+        {
+          "code": "1400",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Raw meats below and away from ready-to-eat food; species separated",
+          "plain": null
+        },
+        {
+          "code": "1500",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper preparation of raw shell eggs",
+          "plain": null
+        },
+        {
+          "code": "2200",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Accurate thermometer provided and used to evaluate temperature of TCS foods",
+          "plain": null
+        },
+        {
+          "code": "3100",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Food properly labeled; proper date marking",
           "plain": null
         },
         {
@@ -406,38 +230,6 @@
           "plain": null
         },
         {
-          "code": "3400",
-          "code_set": "us-wa-2024",
-          "category": "cleaning",
-          "severity": "minor",
-          "points": 5.0,
-          "original_text": "Wiping cloths properly used, stored; sanitizer concentration",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "PFE-DARZOL59Z",
-      "date": "2022-10-03",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 10.0,
-      "red_points": 5.0,
-      "blue_points": 5.0,
-      "result": "fail",
-      "native_result": "Unsatisfactory",
-      "closed_business": false,
-      "violations": [
-        {
-          "code": "2120",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 5.0,
-          "original_text": "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))",
-          "plain": null
-        },
-        {
           "code": "4200",
           "code_set": "us-wa-2024",
           "category": "cleaning",
@@ -445,67 +237,30 @@
           "points": 5.0,
           "original_text": "Food-contact surfaces maintained, cleaned, sanitized",
           "plain": null
-        }
-      ]
-    },
-    {
-      "id": "PFE-DAYAFL2RV",
-      "date": "2022-01-24",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 15.0,
-      "red_points": 10.0,
-      "blue_points": 5.0,
-      "result": "fail",
-      "native_result": "Unsatisfactory",
-      "closed_business": false,
-      "violations": [
+        },
         {
-          "code": "2110",
+          "code": "4400",
           "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 10.0,
-          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
+          "category": "facilities",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Plumbing properly sized, installed, and maintained; proper backflow devices, indirect drains, no cross-connections",
           "plain": null
         },
         {
-          "code": "4200",
+          "code": "4300",
           "code_set": "us-wa-2024",
           "category": "cleaning",
           "severity": "minor",
-          "points": 5.0,
-          "original_text": "Food-contact surfaces maintained, cleaned, sanitized",
+          "points": 3.0,
+          "original_text": "Nonfood-contact surfaces maintained and clean",
           "plain": null
         }
       ]
     },
     {
-      "id": "PFE-DACV3REDF",
-      "date": "2021-09-08",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 10.0,
-      "red_points": 10.0,
-      "blue_points": 0.0,
-      "result": "fail",
-      "native_result": "Unsatisfactory",
-      "closed_business": false,
-      "violations": [
-        {
-          "code": "2110",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 10.0,
-          "original_text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "DA6TIA0QI",
-      "date": "2020-01-09",
+      "id": "PFE-DAQTVGKBW",
+      "date": "2024-12-18",
       "type": "routine",
       "native_type": "Routine Inspection/Field Review",
       "score": 0.0,
@@ -517,81 +272,13 @@
       "violations": []
     },
     {
-      "id": "DAGUHJJZC",
-      "date": "2019-05-24",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 15.0,
-      "red_points": 10.0,
-      "blue_points": 5.0,
-      "result": "fail",
-      "native_result": "Unsatisfactory",
-      "closed_business": false,
-      "violations": [
-        {
-          "code": "2110",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 10.0,
-          "original_text": "Proper cold holding temperatures (greater than  45° F)",
-          "plain": null
-        },
-        {
-          "code": "4200",
-          "code_set": "us-wa-2024",
-          "category": "cleaning",
-          "severity": "minor",
-          "points": 5.0,
-          "original_text": "Food-contact surfaces maintained, clean, sanitized",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "DADWPV4JI",
-      "date": "2018-12-01",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "pass",
-      "native_result": "Satisfactory",
-      "closed_business": false,
-      "violations": []
-    },
-    {
-      "id": "DA3Y1XWEI",
-      "date": "2018-01-02",
+      "id": "PFE-DAMH928WQ",
+      "date": "2024-10-25",
       "type": "follow_up",
       "native_type": "Return Inspection",
-      "score": 5.0,
-      "red_points": 0.0,
-      "blue_points": 5.0,
-      "result": "pass",
-      "native_result": "Satisfactory",
-      "closed_business": false,
-      "violations": [
-        {
-          "code": "3200",
-          "code_set": "us-wa-2024",
-          "category": "pests",
-          "severity": "minor",
-          "points": 5.0,
-          "original_text": "Insects, rodents, animals not present; entrance controlled.",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "DA19I7ZTM",
-      "date": "2017-12-12",
-      "type": "routine",
-      "native_type": "Routine Inspection/Field Review",
-      "score": 60.0,
-      "red_points": 50.0,
-      "blue_points": 10.0,
+      "score": 35.0,
+      "red_points": 35.0,
+      "blue_points": 0.0,
       "result": "fail",
       "native_result": "Unsatisfactory",
       "closed_business": false,
@@ -606,21 +293,121 @@
           "plain": null
         },
         {
-          "code": "1800",
+          "code": "1400",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Raw meats below and away from ready-to-eat food; species separated",
+          "plain": null
+        },
+        {
+          "code": "1500",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper preparation of raw shell eggs",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DACBPG7BD",
+      "date": "2024-09-24",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 45.0,
+      "red_points": 40.0,
+      "blue_points": 5.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1600",
           "code_set": "us-wa-2024",
           "category": "temperature",
           "severity": "critical",
           "points": 25.0,
-          "original_text": "Proper cooking time and temperature; proper use of non-continuous cooking",
+          "original_text": "Proper cooling procedure",
           "plain": null
         },
         {
-          "code": "3200",
+          "code": "1200",
           "code_set": "us-wa-2024",
-          "category": "pests",
+          "category": "food_source",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper shellstock ID; wild mushroom ID; parasite destruction procedures for fish",
+          "plain": null
+        },
+        {
+          "code": "1400",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Raw meats below and away from ready-to-eat food; species separated",
+          "plain": null
+        },
+        {
+          "code": "1500",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper preparation of raw shell eggs",
+          "plain": null
+        },
+        {
+          "code": "4100",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
           "severity": "minor",
           "points": 5.0,
-          "original_text": "Insects, rodents, animals not present; entrance controlled.",
+          "original_text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DA0HQC0N8",
+      "date": "2023-12-27",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 45.0,
+      "red_points": 40.0,
+      "blue_points": 5.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1710",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper hot holding temperatures; less than 130 degrees Fahrenheit (F) (54 degrees Celsius (C))",
+          "plain": null
+        },
+        {
+          "code": "0600",
+          "code_set": "us-wa-2024",
+          "category": "staff_hygiene",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Adequate handwashing facilities",
+          "plain": null
+        },
+        {
+          "code": "1400",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Raw meats below and away from ready-to-eat food; species separated",
           "plain": null
         },
         {
@@ -629,16 +416,500 @@
           "category": "cleaning",
           "severity": "minor",
           "points": 5.0,
-          "original_text": "Food-contact surfaces maintained, clean, sanitized",
+          "original_text": "Food-contact surfaces maintained, cleaned, sanitized",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DABK93ASB",
+      "date": "2023-09-14",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "PFE-DASNTSKYO",
+      "date": "2023-08-04",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 96.0,
+      "red_points": 75.0,
+      "blue_points": 21.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1710",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper hot holding temperatures; less than 130 degrees Fahrenheit (F) (54 degrees Celsius (C))",
+          "plain": null
+        },
+        {
+          "code": "1300",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 15.0,
+          "original_text": "Food contact surfaces cleaned and sanitized; no cross contamination",
+          "plain": null
+        },
+        {
+          "code": "0600",
+          "code_set": "us-wa-2024",
+          "category": "staff_hygiene",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Adequate handwashing facilities",
+          "plain": null
+        },
+        {
+          "code": "1000",
+          "code_set": "us-wa-2024",
+          "category": "food_source",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Food in good condition, safe and unadulterated; approved additives",
+          "plain": null
+        },
+        {
+          "code": "0100",
+          "code_set": "us-wa-2024",
+          "category": "training",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "PIC present, demonstrates knowledge and performs duties to maintain AMC; certified manager on staff unless exempt",
+          "plain": null
+        },
+        {
+          "code": "1400",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Raw meats below and away from ready-to-eat food; species separated",
+          "plain": null
+        },
+        {
+          "code": "2200",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Accurate thermometer provided and used to evaluate temperature of TCS foods",
+          "plain": null
+        },
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored; sanitizer concentration",
+          "plain": null
+        },
+        {
+          "code": "4100",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
+          "plain": null
+        },
+        {
+          "code": "4200",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Food-contact surfaces maintained, cleaned, sanitized",
+          "plain": null
+        },
+        {
+          "code": "3700",
+          "code_set": "us-wa-2024",
+          "category": "equipment",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "In-use utensils properly stored",
+          "plain": null
+        },
+        {
+          "code": "4300",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "Nonfood-contact surfaces maintained and clean",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAO208EQU",
+      "date": "2022-05-31",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 78.0,
+      "red_points": 70.0,
+      "blue_points": 8.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "0500",
+          "code_set": "us-wa-2024",
+          "category": "staff_hygiene",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper barriers used to prevent bare hand contact with ready-to-eat foods",
+          "plain": null
+        },
+        {
+          "code": "1710",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper hot holding temperatures; less than 130 degrees Fahrenheit (F) (54 degrees Celsius (C))",
+          "plain": null
+        },
+        {
+          "code": "0600",
+          "code_set": "us-wa-2024",
+          "category": "staff_hygiene",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Adequate handwashing facilities",
+          "plain": null
+        },
+        {
+          "code": "1200",
+          "code_set": "us-wa-2024",
+          "category": "food_source",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Proper shellstock ID; wild mushroom ID; parasite destruction procedures for fish",
+          "plain": null
+        },
+        {
+          "code": "1400",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Raw meats below and away from ready-to-eat food; species separated",
+          "plain": null
+        },
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored; sanitizer concentration",
+          "plain": null
+        },
+        {
+          "code": "4300",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "Nonfood-contact surfaces maintained and clean",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "PFE-DAZHBDMVE",
+      "date": "2021-09-02",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 25.0,
+      "red_points": 15.0,
+      "blue_points": 10.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1300",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 15.0,
+          "original_text": "Food contact surfaces cleaned and sanitized; no cross contamination",
+          "plain": null
+        },
+        {
+          "code": "3300",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Potential food contamination prevented during delivery, preparation, storage, display",
+          "plain": null
+        },
+        {
+          "code": "4100",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DATDO0WSM",
+      "date": "2020-01-16",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 5.0,
+      "red_points": 0.0,
+      "blue_points": 5.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored, proper sanitizer",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAOYRYIT1",
+      "date": "2019-03-08",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 12.0,
+      "red_points": 5.0,
+      "blue_points": 7.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1400",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Raw meats below and away from ready to eat food; species separated",
+          "plain": null
+        },
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored, proper sanitizer",
+          "plain": null
+        },
+        {
+          "code": "4800",
+          "code_set": "us-wa-2024",
+          "category": "facilities",
+          "severity": "minor",
+          "points": 2.0,
+          "original_text": "Physical facilities properly installed,...",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DADJNEPO3",
+      "date": "2018-10-19",
+      "type": "educational",
+      "native_type": "Consultation/Education - Field",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "not_applicable",
+      "native_result": "Complete",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAO8JEXIR",
+      "date": "2018-05-29",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 10.0,
+      "red_points": 0.0,
+      "blue_points": 10.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored, proper sanitizer",
+          "plain": null
+        },
+        {
+          "code": "3700",
+          "code_set": "us-wa-2024",
+          "category": "equipment",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "In-use utensils properly stored",
+          "plain": null
+        },
+        {
+          "code": "4800",
+          "code_set": "us-wa-2024",
+          "category": "facilities",
+          "severity": "minor",
+          "points": 2.0,
+          "original_text": "Physical facilities properly installed,...",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAJD1PXQR",
+      "date": "2018-01-22",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 37.0,
+      "red_points": 25.0,
+      "blue_points": 12.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1900",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "No room temperature storage; proper use of time...",
+          "plain": null
+        },
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored, proper sanitizer",
+          "plain": null
+        },
+        {
+          "code": "4300",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 3.0,
+          "original_text": "Non-food contact surfaces maintained and clean",
+          "plain": null
+        },
+        {
+          "code": "4800",
+          "code_set": "us-wa-2024",
+          "category": "facilities",
+          "severity": "minor",
+          "points": 2.0,
+          "original_text": "Physical facilities properly installed,...",
+          "plain": null
+        },
+        {
+          "code": "4900",
+          "code_set": "us-wa-2024",
+          "category": "facilities",
+          "severity": "minor",
+          "points": 2.0,
+          "original_text": "Adequate ventilation; lighting; designated area...",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "DAZTVOTBX",
+      "date": "2017-05-19",
+      "type": "follow_up",
+      "native_type": "Return Inspection",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "pass",
+      "native_result": "Satisfactory",
+      "closed_business": false,
+      "violations": []
+    },
+    {
+      "id": "DAMCNCFOF",
+      "date": "2017-04-24",
+      "type": "routine",
+      "native_type": "Routine Inspection/Field Review",
+      "score": 55.0,
+      "red_points": 50.0,
+      "blue_points": 5.0,
+      "result": "fail",
+      "native_result": "Unsatisfactory",
+      "closed_business": false,
+      "violations": [
+        {
+          "code": "1600",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Proper cooling procedure",
+          "plain": null
+        },
+        {
+          "code": "1900",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "No room temperature storage; proper use of time...",
+          "plain": null
+        },
+        {
+          "code": "3400",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Wiping cloths properly used, stored, proper sanitizer",
           "plain": null
         }
       ]
     }
   ],
-  "next_cursor": "eyJkIjoiMjAxNy0xMi0xMiIsImkiOiJEQTE5STdaVE0ifQ",
+  "next_cursor": "eyJkIjoiMjAxNy0wNC0yNCIsImkiOiJEQU1DTkNGT0YifQ",
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

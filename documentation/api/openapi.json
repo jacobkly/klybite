@@ -149,7 +149,7 @@
           "places"
         ],
         "summary": "Search",
-        "description": "Search names and street addresses of the places the health department still lists.\nSorted by match, then distance when you send `lat` and `lng`.",
+        "description": "Search names and street addresses of the places the health department still lists.\nSorted by match, then distance when you send `lat` and `lng`. A store whose counters\neach have a permit shows once, with its counters inside.",
         "operationId": "search_v1_search_get",
         "parameters": [
           {
@@ -794,7 +794,7 @@
           "places"
         ],
         "summary": "Nearby",
-        "description": "The closest places to this one, with their ratings and distance in meters.\nLeaves out permanently closed places and ones the health department no longer lists.\nEmpty when this place has no map location.",
+        "description": "The closest places to this one, with their ratings and distance in meters.\nLeaves out permanently closed places and ones the health department no longer lists. A\nstore shows once, and never as its own neighbor. Empty when this place has no map location.",
         "operationId": "nearby_v1_places__pid__nearby_get",
         "parameters": [
           {
@@ -1011,7 +1011,7 @@
           "discover"
         ],
         "summary": "Feeds",
-        "description": "Recently inspected places, recent closures by the health department, and the\nbiggest improvements over the last 12 months. Leave out `jurisdiction` for all of\nthem together.\n\nRecently inspected skips inspections the county dated in the future, so\n`last_inspection_date` there is the latest one up to today. Within a day, places\nwith a Klybite tier come first.",
+        "description": "Recently inspected places, recent closures by the health department, and the\nbiggest improvements over the last 12 months. Leave out `jurisdiction` for all of\nthem together.\n\nRecently inspected skips inspections the county dated in the future, so\n`last_inspection_date` there is the latest one up to today. Within a day, places\nwith a Klybite tier come first. An inspector often sees every counter of a store in one\nvisit, so a store shows once there.",
         "operationId": "feeds_v1_feeds_get",
         "parameters": [
           {
@@ -2531,18 +2531,25 @@
           "locations": {
             "type": "integer",
             "title": "Locations",
-            "description": "Open locations in this jurisdiction."
+            "description": "Open locations in this jurisdiction. Counters of one store, each with its own permit, are one location."
           },
           "rated_locations": {
             "type": "integer",
-            "title": "Rated Locations"
+            "title": "Rated Locations",
+            "description": "Locations with at least one rated permit."
+          },
+          "permits": {
+            "type": "integer",
+            "title": "Permits",
+            "description": "Permits at those locations. Each has its own letter."
           },
           "tier_counts": {
             "additionalProperties": {
               "type": "integer"
             },
             "type": "object",
-            "title": "Tier Counts"
+            "title": "Tier Counts",
+            "description": "Permits by letter. Adds up to `permits`."
           },
           "avg_metric": {
             "anyOf": [
@@ -2554,7 +2561,7 @@
               }
             ],
             "title": "Avg Metric",
-            "description": "Average red points of rated locations. Null under 3 rated locations."
+            "description": "Average red points of rated permits. Null under 3 rated locations."
           },
           "chain_percentile": {
             "anyOf": [
@@ -2578,14 +2585,15 @@
           },
           "best": {
             "items": {
-              "$ref": "#/components/schemas/PlaceSummary"
+              "$ref": "#/components/schemas/StoreSummary"
             },
             "type": "array",
-            "title": "Best"
+            "title": "Best",
+            "description": "A location with several permits stands where its lowest letter puts it, then by average red points."
           },
           "worst": {
             "items": {
-              "$ref": "#/components/schemas/PlaceSummary"
+              "$ref": "#/components/schemas/StoreSummary"
             },
             "type": "array",
             "title": "Worst"
@@ -2599,6 +2607,7 @@
           "jurisdiction",
           "locations",
           "rated_locations",
+          "permits",
           "tier_counts",
           "avg_metric",
           "chain_percentile",
@@ -2621,11 +2630,12 @@
           "locations": {
             "type": "integer",
             "title": "Locations",
-            "description": "Open locations in this jurisdiction."
+            "description": "Open locations in this jurisdiction. Counters of one store, each with its own permit, are one location."
           },
           "rated_locations": {
             "type": "integer",
-            "title": "Rated Locations"
+            "title": "Rated Locations",
+            "description": "Locations with at least one rated permit."
           },
           "rank": {
             "anyOf": [
@@ -2637,7 +2647,7 @@
               }
             ],
             "title": "Rank",
-            "description": "Where this location stands among the chain's rated locations. 1 is best. Null when it isn't rated."
+            "description": "Where this location stands among the chain's rated locations. 1 is best. Null when it isn't rated. A location with several permits stands where its lowest letter puts it, then by average red points."
           },
           "avg_metric": {
             "anyOf": [
@@ -2649,7 +2659,7 @@
               }
             ],
             "title": "Avg Metric",
-            "description": "Average red points of rated locations. Null under 3 rated locations."
+            "description": "Average red points of rated permits. Null under 3 rated locations."
           }
         },
         "type": "object",
@@ -2756,6 +2766,26 @@
           "native": {
             "$ref": "#/components/schemas/NativeBrief"
           },
+          "permits": {
+            "type": "integer",
+            "title": "Permits",
+            "description": "How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places."
+          },
+          "counter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counter",
+            "description": "Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.",
+            "examples": [
+              "Deli"
+            ]
+          },
           "first_inspection_date": {
             "anyOf": [
               {
@@ -2792,6 +2822,14 @@
             ],
             "title": "Distance M"
           },
+          "counters": {
+            "items": {
+              "$ref": "#/components/schemas/Counter"
+            },
+            "type": "array",
+            "title": "Counters",
+            "description": "Every permit of the store, this one too, each with its own letter. Empty when there's only one. A store has no letter of its own, because nobody inspected it as a whole."
+          },
           "metric": {
             "anyOf": [
               {
@@ -2802,7 +2840,7 @@
               }
             ],
             "title": "Metric",
-            "description": "Average red points behind the tier."
+            "description": "Average red points of its rated permits."
           },
           "rank": {
             "anyOf": [
@@ -2828,8 +2866,11 @@
           "type",
           "klybite",
           "native",
+          "permits",
+          "counter",
           "first_inspection_date",
           "last_inspection_date",
+          "counters",
           "metric",
           "rank"
         ],
@@ -2886,18 +2927,25 @@
           "locations": {
             "type": "integer",
             "title": "Locations",
-            "description": "Open locations in this jurisdiction."
+            "description": "Open locations in this jurisdiction. Counters of one store, each with its own permit, are one location."
           },
           "rated_locations": {
             "type": "integer",
-            "title": "Rated Locations"
+            "title": "Rated Locations",
+            "description": "Locations with at least one rated permit."
+          },
+          "permits": {
+            "type": "integer",
+            "title": "Permits",
+            "description": "Permits at those locations. Each has its own letter."
           },
           "tier_counts": {
             "additionalProperties": {
               "type": "integer"
             },
             "type": "object",
-            "title": "Tier Counts"
+            "title": "Tier Counts",
+            "description": "Permits by letter. Adds up to `permits`."
           },
           "avg_metric": {
             "anyOf": [
@@ -2909,7 +2957,7 @@
               }
             ],
             "title": "Avg Metric",
-            "description": "Average red points of rated locations. Null under 3 rated locations."
+            "description": "Average red points of rated permits. Null under 3 rated locations."
           }
         },
         "type": "object",
@@ -2920,6 +2968,7 @@
           "jurisdiction",
           "locations",
           "rated_locations",
+          "permits",
           "tier_counts",
           "avg_metric"
         ],
@@ -2982,6 +3031,26 @@
           "native": {
             "$ref": "#/components/schemas/NativeBrief"
           },
+          "permits": {
+            "type": "integer",
+            "title": "Permits",
+            "description": "How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places."
+          },
+          "counter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counter",
+            "description": "Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.",
+            "examples": [
+              "Deli"
+            ]
+          },
           "first_inspection_date": {
             "anyOf": [
               {
@@ -3035,6 +3104,8 @@
           "type",
           "klybite",
           "native",
+          "permits",
+          "counter",
           "first_inspection_date",
           "last_inspection_date",
           "closed_on"
@@ -3082,6 +3153,91 @@
           "status"
         ],
         "title": "CodeText"
+      },
+      "Counter": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The counter's own place ID. It has its own page."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Like Deli. Null when none was published."
+          },
+          "official_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official Name",
+            "description": "The counter's name exactly as published."
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "seating": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seating"
+          },
+          "klybite": {
+            "$ref": "#/components/schemas/KlybiteBrief"
+          },
+          "native": {
+            "$ref": "#/components/schemas/NativeBrief"
+          },
+          "last_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Inspection Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "official_name",
+          "type",
+          "seating",
+          "klybite",
+          "native",
+          "last_inspection_date"
+        ],
+        "title": "Counter"
       },
       "Counts": {
         "properties": {
@@ -3236,7 +3392,7 @@
         "properties": {
           "recently_inspected": {
             "items": {
-              "$ref": "#/components/schemas/PlaceSummary"
+              "$ref": "#/components/schemas/StoreSummary"
             },
             "type": "array",
             "title": "Recently Inspected"
@@ -3492,6 +3648,26 @@
           "native": {
             "$ref": "#/components/schemas/NativeBrief"
           },
+          "permits": {
+            "type": "integer",
+            "title": "Permits",
+            "description": "How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places."
+          },
+          "counter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counter",
+            "description": "Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.",
+            "examples": [
+              "Deli"
+            ]
+          },
           "first_inspection_date": {
             "anyOf": [
               {
@@ -3543,6 +3719,8 @@
           "type",
           "klybite",
           "native",
+          "permits",
+          "counter",
           "first_inspection_date",
           "last_inspection_date",
           "was"
@@ -4403,6 +4581,26 @@
           "native": {
             "$ref": "#/components/schemas/NativeBrief"
           },
+          "permits": {
+            "type": "integer",
+            "title": "Permits",
+            "description": "How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places."
+          },
+          "counter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counter",
+            "description": "Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.",
+            "examples": [
+              "Deli"
+            ]
+          },
           "first_inspection_date": {
             "anyOf": [
               {
@@ -4438,6 +4636,14 @@
               }
             ],
             "title": "Distance M"
+          },
+          "counters": {
+            "items": {
+              "$ref": "#/components/schemas/Counter"
+            },
+            "type": "array",
+            "title": "Counters",
+            "description": "Every permit of the store, this one too, each with its own letter. Empty when there's only one. A store has no letter of its own, because nobody inspected it as a whole."
           },
           "risk_level": {
             "type": "string",
@@ -4557,8 +4763,11 @@
           "type",
           "klybite",
           "native",
+          "permits",
+          "counter",
           "first_inspection_date",
           "last_inspection_date",
+          "counters",
           "risk_level",
           "seating",
           "status",
@@ -4647,6 +4856,26 @@
           "native": {
             "$ref": "#/components/schemas/NativeBrief"
           },
+          "permits": {
+            "type": "integer",
+            "title": "Permits",
+            "description": "How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places."
+          },
+          "counter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counter",
+            "description": "Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.",
+            "examples": [
+              "Deli"
+            ]
+          },
           "first_inspection_date": {
             "anyOf": [
               {
@@ -4695,6 +4924,8 @@
           "type",
           "klybite",
           "native",
+          "permits",
+          "counter",
           "first_inspection_date",
           "last_inspection_date"
         ],
@@ -4871,7 +5102,7 @@
         "properties": {
           "data": {
             "items": {
-              "$ref": "#/components/schemas/PlaceSummary"
+              "$ref": "#/components/schemas/StoreSummary"
             },
             "type": "array",
             "title": "Data"
@@ -4946,7 +5177,7 @@
         "properties": {
           "same_type_nearby": {
             "items": {
-              "$ref": "#/components/schemas/PlaceSummary"
+              "$ref": "#/components/schemas/StoreSummary"
             },
             "type": "array",
             "title": "Same Type Nearby",
@@ -5172,6 +5403,148 @@
         ],
         "title": "Status"
       },
+      "StoreSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "As published by the source. Often ALL CAPS."
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name",
+            "description": "Friendlier casing. Best effort."
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/JurisdictionRef",
+            "description": "Whose inspections these are."
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "klybite": {
+            "$ref": "#/components/schemas/KlybiteBrief"
+          },
+          "native": {
+            "$ref": "#/components/schemas/NativeBrief"
+          },
+          "permits": {
+            "type": "integer",
+            "title": "Permits",
+            "description": "How many permits this place's store has: same name, same address. Health departments often give each counter in a store its own. 1 for most places."
+          },
+          "counter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counter",
+            "description": "Which counter of the store this permit is for, like Deli. The store's own name is left out. Null when the store has one permit or the counter has no name.",
+            "examples": [
+              "Deli"
+            ]
+          },
+          "first_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Inspection Date",
+            "description": "On record since. The earliest inspection Klybite has, which can be later than the day the place opened."
+          },
+          "last_inspection_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Inspection Date"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "counters": {
+            "items": {
+              "$ref": "#/components/schemas/Counter"
+            },
+            "type": "array",
+            "title": "Counters",
+            "description": "Every permit of the store, this one too, each with its own letter. Empty when there's only one. A store has no letter of its own, because nobody inspected it as a whole."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "display_name",
+          "address",
+          "location",
+          "jurisdiction",
+          "type",
+          "klybite",
+          "native",
+          "permits",
+          "counter",
+          "first_inspection_date",
+          "last_inspection_date",
+          "counters"
+        ],
+        "title": "StoreSummary",
+        "description": "A place in a list that shows each store once."
+      },
       "Strictness": {
         "properties": {
           "window": {
@@ -5241,7 +5614,7 @@
       "SummaryEnvelope": {
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/PlaceSummary"
+            "$ref": "#/components/schemas/StoreSummary"
           },
           "meta": {
             "$ref": "#/components/schemas/Meta"
@@ -5258,7 +5631,7 @@
         "properties": {
           "data": {
             "items": {
-              "$ref": "#/components/schemas/PlaceSummary"
+              "$ref": "#/components/schemas/StoreSummary"
             },
             "type": "array",
             "title": "Data"

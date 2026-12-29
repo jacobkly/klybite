@@ -1,0 +1,257 @@
+{
+  "data": {
+    "id": "kb2cagoj",
+    "name": "H MART",
+    "display_name": "H Mart",
+    "address": {
+      "line1": "31217 PACIFIC HWY S",
+      "city": "Federal Way",
+      "zip": "98003"
+    },
+    "location": {
+      "lat": 47.322185,
+      "lng": -122.313508,
+      "source": "census"
+    },
+    "jurisdiction": {
+      "slug": "us-wa-king",
+      "name": "King County, Washington",
+      "short_name": "King County"
+    },
+    "type": "restaurant",
+    "klybite": {
+      "tier": "A",
+      "percentile": 46
+    },
+    "native": {
+      "label": "Excellent",
+      "rank": 1
+    },
+    "permits": 6,
+    "counter": "Deli - Korean & Japanese Restaurant",
+    "first_inspection_date": "2006-06-06",
+    "last_inspection_date": "2026-10-22",
+    "distance_m": null,
+    "counters": [
+      {
+        "id": "kb2cagoj",
+        "name": "Deli - Korean & Japanese Restaurant",
+        "official_name": "DELI - KOREAN & JAPANESE RESTAURANT",
+        "type": "restaurant",
+        "seating": "0-12",
+        "klybite": {
+          "tier": "A",
+          "percentile": 46
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "last_inspection_date": "2026-10-22"
+      },
+      {
+        "id": "kvmw3a3h",
+        "name": "Deli 2",
+        "official_name": "DELI 2",
+        "type": "restaurant",
+        "seating": "0-12",
+        "klybite": {
+          "tier": "B",
+          "percentile": 19
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "last_inspection_date": "2026-08-17"
+      },
+      {
+        "id": "kb3coik5",
+        "name": "Deli 3",
+        "official_name": "DELI 3",
+        "type": "restaurant",
+        "seating": "0-12",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "last_inspection_date": "2026-08-17"
+      },
+      {
+        "id": "kblgglhe",
+        "name": "Grocery & Produce Department",
+        "official_name": "GROCERY & PRODUCE DEPARTMENT",
+        "type": "grocery",
+        "seating": null,
+        "klybite": {
+          "tier": "B",
+          "percentile": 18
+        },
+        "native": {
+          "label": "Not Rated",
+          "rank": null
+        },
+        "last_inspection_date": "2026-04-22"
+      },
+      {
+        "id": "kpzolnud",
+        "name": "Meat Department",
+        "official_name": "MEAT DEPARTMENT",
+        "type": "market",
+        "seating": null,
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "last_inspection_date": "2026-12-10"
+      },
+      {
+        "id": "kbaryq6c",
+        "name": "Seafood Department",
+        "official_name": "SEAFOOD DEPARTMENT",
+        "type": "market",
+        "seating": null,
+        "klybite": {
+          "tier": "B",
+          "percentile": 26
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "last_inspection_date": "2026-12-10"
+      }
+    ],
+    "risk_level": "high",
+    "seating": "0-12",
+    "status": "open",
+    "phone": null,
+    "native_rating": {
+      "system": "us-wa-king-placard",
+      "value": "Excellent",
+      "label": "Excellent",
+      "rank": 1,
+      "origin": "published",
+      "as_of": "2026-11-19",
+      "reproduced": "Excellent"
+    },
+    "klybite_rating": {
+      "tier": "A",
+      "metric": 2.5,
+      "metric_label": "avg red points",
+      "inspections_used": 4,
+      "confidence": "high",
+      "override_reason": null,
+      "percentile": 46,
+      "percentile_scope": "rated places in the same jurisdiction, last 24 months",
+      "method_version": "kly-wa-v2",
+      "as_of": "2026-12-28"
+    },
+    "trend": {
+      "direction": "improving",
+      "compared_to": "2025-12-28",
+      "history": [
+        {
+          "as_of": "2024-06-17",
+          "tier": "C",
+          "metric": 16.67
+        },
+        {
+          "as_of": "2024-10-15",
+          "tier": "B",
+          "metric": 13.75
+        },
+        {
+          "as_of": "2025-06-16",
+          "tier": "B",
+          "metric": 11.25
+        },
+        {
+          "as_of": "2025-10-01",
+          "tier": "B",
+          "metric": 8.75
+        },
+        {
+          "as_of": "2026-04-09",
+          "tier": "A",
+          "metric": 2.5
+        },
+        {
+          "as_of": "2026-07-28",
+          "tier": "A",
+          "metric": 1.25
+        },
+        {
+          "as_of": "2026-10-22",
+          "tier": "A",
+          "metric": 2.5
+        },
+        {
+          "as_of": "2026-12-28",
+          "tier": "A",
+          "metric": 2.5
+        }
+      ]
+    },
+    "counts": {
+      "inspections": 57,
+      "routine": 41,
+      "closures": 1
+    },
+    "chain": {
+      "id": "h-mart",
+      "name": "H Mart",
+      "locations": 4,
+      "rated_locations": 4,
+      "rank": 3,
+      "avg_metric": 4.2
+    },
+    "area": {
+      "zip": "98003",
+      "city": "Federal Way"
+    },
+    "local_context": {
+      "radius_m": 500,
+      "places": 56,
+      "rated": 54,
+      "avg_metric": 2.24,
+      "tier_counts": {
+        "A": 47,
+        "B": 6,
+        "C": 1,
+        "D": 0,
+        "NEW": 2,
+        "UNRATED": 0
+      },
+      "enough_data": true
+    },
+    "source": {
+      "slug": "us-wa-king-socrata-r878",
+      "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
+      "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
+      "last_success_at": "2026-12-28T21:32:12.756788Z",
+      "last_source_data_at": "2026-12-28T15:17:32Z",
+      "stale": false,
+      "stale_reason": null
+    },
+    "links": {
+      "share": "https://klybite.com/r/kb2cagoj",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.322185,-122.313508",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.322185,-122.313508",
+      "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
+    }
+  },
+  "meta": {
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

@@ -54,6 +54,7 @@ Rules that always apply:
 - Every row keeps its source and the raw record it came from.
 - Public IDs are stable. Once published, a place's ID never changes.
 - Ingest is idempotent. Running twice on the same input changes nothing.
+- If the county gives each counter in a store its own permit, put the counter's own name in `native_attributes.program_identifier`. Permits with the same name and address show as one store with its counters inside.
 
 Add the source to `ADAPTERS` in `backend/klybite/ingest/run.py`.
 

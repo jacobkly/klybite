@@ -1,24 +1,24 @@
 {
   "data": [
     {
-      "id": "5efc91ff-1649-4518-9d54-b51400a22d97",
-      "date": "2026-12-02",
+      "id": "b3ff4a32-2e07-49d4-b371-b4a2008a336b",
+      "date": "2026-08-10",
       "type": "routine",
       "native_type": "ROUTINE INSPECTION",
-      "score": 45.0,
-      "red_points": 40.0,
-      "blue_points": 5.0,
+      "score": 23.0,
+      "red_points": 20.0,
+      "blue_points": 3.0,
       "result": "unknown",
       "native_result": null,
       "closed_business": null,
       "violations": [
         {
-          "code": "19",
+          "code": "11",
           "code_set": "us-wa-2024",
-          "category": "temperature",
+          "category": "food_source",
           "severity": "critical",
-          "points": 25.0,
-          "original_text": "No room temperature storage; proper use of time as a control",
+          "points": 10.0,
+          "original_text": "Proper disposition of returned, unsafe, or contaminated; proper date marking high risk for Listeria",
           "plain": null
         },
         {
@@ -31,60 +31,19 @@
           "plain": null
         },
         {
-          "code": "14",
+          "code": "37",
           "code_set": "us-wa-2024",
-          "category": "contamination",
-          "severity": "critical",
-          "points": 5.0,
-          "original_text": "Raw meats below or away from ready-to-eat food; species separated",
-          "plain": null
-        },
-        {
-          "code": "41",
-          "code_set": "us-wa-2024",
-          "category": "cleaning",
+          "category": "equipment",
           "severity": "minor",
-          "points": 5.0,
-          "original_text": "Warewashing facilities properly installed, maint, used; sanitizer conc; test strips available/used",
+          "points": 3.0,
+          "original_text": "In-use utensils properly stored",
           "plain": null
         }
       ]
     },
     {
-      "id": "ebf322b8-c43b-45a0-8459-b4430098f93d",
-      "date": "2026-05-07",
-      "type": "routine",
-      "native_type": "ROUTINE INSPECTION",
-      "score": 35.0,
-      "red_points": 35.0,
-      "blue_points": 0.0,
-      "result": "unknown",
-      "native_result": null,
-      "closed_business": null,
-      "violations": [
-        {
-          "code": "16",
-          "code_set": "us-wa-2024",
-          "category": "temperature",
-          "severity": "critical",
-          "points": 25.0,
-          "original_text": "Proper cooling procedures",
-          "plain": null
-        },
-        {
-          "code": "09",
-          "code_set": "us-wa-2024",
-          "category": "food_source",
-          "severity": "critical",
-          "points": 10.0,
-          "original_text": "Proper washing of fruits and vegetables",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "060a26f1-44bb-4321-abe7-b38a00c533d1",
-      "date": "2025-11-03",
+      "id": "9e1f9e7c-6488-4013-a94d-b3f70082366d",
+      "date": "2026-02-20",
       "type": "follow_up",
       "native_type": "REINSPECTION-FOOD  (FEE CHARGED)",
       "score": 0.0,
@@ -96,33 +55,46 @@
       "violations": []
     },
     {
-      "id": "7650a824-8be0-4739-9040-b38000bc810e",
-      "date": "2025-10-24",
+      "id": "c497a54d-646f-4ee9-9706-b3f40089fbc2",
+      "date": "2026-02-17",
+      "type": "follow_up",
+      "native_type": "REINSPECTION (NO FEE)",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": []
+    },
+    {
+      "id": "bb89ba75-b858-44a2-88fd-b3f0008967b7",
+      "date": "2026-02-13",
       "type": "routine",
       "native_type": "ROUTINE INSPECTION",
-      "score": 73.0,
-      "red_points": 70.0,
-      "blue_points": 3.0,
+      "score": 65.0,
+      "red_points": 55.0,
+      "blue_points": 10.0,
       "result": "unknown",
       "native_result": null,
       "closed_business": null,
       "violations": [
         {
-          "code": "17",
+          "code": "05",
           "code_set": "us-wa-2024",
-          "category": "temperature",
+          "category": "staff_hygiene",
           "severity": "critical",
           "points": 25.0,
-          "original_text": "Proper hot holding temperatures (5 points if 130F to 134F)",
+          "original_text": "Proper barriers used to prevent bare hand contact with ready-to-eat foods",
           "plain": null
         },
         {
-          "code": "19",
+          "code": "06",
           "code_set": "us-wa-2024",
-          "category": "temperature",
+          "category": "staff_hygiene",
           "severity": "critical",
-          "points": 25.0,
-          "original_text": "No room temperature storage; proper use of time as a control",
+          "points": 10.0,
+          "original_text": "Adequate handwashing facilities",
           "plain": null
         },
         {
@@ -144,19 +116,119 @@
           "plain": null
         },
         {
-          "code": "36",
+          "code": "41",
           "code_set": "us-wa-2024",
-          "category": "staff_hygiene",
+          "category": "cleaning",
           "severity": "minor",
-          "points": 3.0,
-          "original_text": "Proper eating, tasting, drinking, or tobacco use",
+          "points": 5.0,
+          "original_text": "Warewashing facilities properly installed, maint, used; sanitizer conc; test strips available/used",
+          "plain": null
+        },
+        {
+          "code": "42",
+          "code_set": "us-wa-2024",
+          "category": "cleaning",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Food-contact surfaces maintained, cleaned, sanitized",
           "plain": null
         }
       ]
     },
     {
-      "id": "0d4866db-c3ae-46d0-b62e-b2e3008abc9c",
-      "date": "2025-05-20",
+      "id": "7ffae01b-be90-45e5-ba51-b3f000dead08",
+      "date": "2026-02-13",
+      "type": "follow_up",
+      "native_type": "REINSPECTION (NO FEE)",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": []
+    },
+    {
+      "id": "5f780611-bce4-4ee7-95b0-b33800b1a83a",
+      "date": "2025-08-13",
+      "type": "routine",
+      "native_type": "ROUTINE INSPECTION",
+      "score": 40.0,
+      "red_points": 40.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": [
+        {
+          "code": "04",
+          "code_set": "us-wa-2024",
+          "category": "staff_hygiene",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Hands washed as required",
+          "plain": null
+        },
+        {
+          "code": "20",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 15.0,
+          "original_text": "Proper reheating procedures for hot holding",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "135814ba-06e2-423a-ba57-b2d000a3a04b",
+      "date": "2025-05-01",
+      "type": "follow_up",
+      "native_type": "REINSPECTION-FOOD  (FEE CHARGED)",
+      "score": 5.0,
+      "red_points": 5.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": [
+        {
+          "code": "01",
+          "code_set": "us-wa-2024",
+          "category": "training",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "PIC present, demonstrates knowledge and performs duties to maintain AMC. Certified manager on staff",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "0c10a2bc-55cf-4ee9-9d4a-b2c200e3445f",
+      "date": "2025-04-17",
+      "type": "follow_up",
+      "native_type": "REINSPECTION-FOOD  (FEE CHARGED)",
+      "score": 5.0,
+      "red_points": 5.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": [
+        {
+          "code": "01",
+          "code_set": "us-wa-2024",
+          "category": "training",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "PIC present, demonstrates knowledge and performs duties to maintain AMC. Certified manager on staff",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "a1178897-1c03-4a3a-87ab-b2ab00a51b09",
+      "date": "2025-03-25",
       "type": "follow_up",
       "native_type": "REINSPECTION-FOOD  (FEE CHARGED)",
       "score": 0.0,
@@ -168,8 +240,8 @@
       "violations": []
     },
     {
-      "id": "52655a35-9453-4a03-9e3f-b2d5008f9aa6",
-      "date": "2025-05-06",
+      "id": "d5969499-687b-4fcd-83e3-b2a3007bda86",
+      "date": "2025-03-17",
       "type": "follow_up",
       "native_type": "REINSPECTION-FOOD  (FEE CHARGED)",
       "score": 20.0,
@@ -200,33 +272,88 @@
       ]
     },
     {
-      "id": "992e8be0-74db-490e-8928-b2c200f05898",
-      "date": "2025-04-17",
-      "type": "routine",
-      "native_type": "ROUTINE INSPECTION",
-      "score": 80.0,
-      "red_points": 80.0,
+      "id": "b993c743-df7e-4693-ac9d-b297009c5939",
+      "date": "2025-03-05",
+      "type": "follow_up",
+      "native_type": "REINSPECTION-FOOD  (FEE CHARGED)",
+      "score": 20.0,
+      "red_points": 20.0,
       "blue_points": 0.0,
       "result": "unknown",
       "native_result": null,
       "closed_business": null,
       "violations": [
         {
-          "code": "16",
+          "code": "06",
           "code_set": "us-wa-2024",
-          "category": "temperature",
+          "category": "staff_hygiene",
           "severity": "critical",
-          "points": 25.0,
-          "original_text": "Proper cooling procedures",
+          "points": 10.0,
+          "original_text": "Adequate handwashing facilities",
           "plain": null
         },
         {
-          "code": "19",
+          "code": "21",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures (5 points if 42F to 45F)",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "be0f64c6-6188-46dc-84dc-b29500957d41",
+      "date": "2025-03-03",
+      "type": "follow_up",
+      "native_type": "REINSPECTION (NO FEE)",
+      "score": 10.0,
+      "red_points": 10.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": [
+        {
+          "code": "21",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures (5 points if 42F to 45F)",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "290aaafc-3d18-4a74-a5b6-b29100b73caa",
+      "date": "2025-02-27",
+      "type": "routine",
+      "native_type": "ROUTINE INSPECTION",
+      "score": 80.0,
+      "red_points": 75.0,
+      "blue_points": 5.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": [
+        {
+          "code": "04",
+          "code_set": "us-wa-2024",
+          "category": "staff_hygiene",
+          "severity": "critical",
+          "points": 25.0,
+          "original_text": "Hands washed as required",
+          "plain": null
+        },
+        {
+          "code": "18",
           "code_set": "us-wa-2024",
           "category": "temperature",
           "severity": "critical",
           "points": 25.0,
-          "original_text": "No room temperature storage; proper use of time as a control",
+          "original_text": "Proper cooking time and temperature; proper use of noncontinuous cooking",
           "plain": null
         },
         {
@@ -248,55 +375,6 @@
           "plain": null
         },
         {
-          "code": "25",
-          "code_set": "us-wa-2024",
-          "category": "chemicals",
-          "severity": "critical",
-          "points": 10.0,
-          "original_text": "Toxic substances properly identified, stored, used",
-          "plain": null
-        }
-      ]
-    },
-    {
-      "id": "fc9bafff-1a8a-42d1-9e70-b21900fe8eb1",
-      "date": "2024-10-30",
-      "type": "follow_up",
-      "native_type": "REINSPECTION (NO FEE)",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "unknown",
-      "native_result": null,
-      "closed_business": null,
-      "violations": []
-    },
-    {
-      "id": "f8e36b76-9414-4a0f-8bb0-b21800f096ab",
-      "date": "2024-10-29",
-      "type": "follow_up",
-      "native_type": "REINSPECTION (NO FEE)",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "unknown",
-      "native_result": null,
-      "closed_business": null,
-      "violations": []
-    },
-    {
-      "id": "33ceb538-900c-42be-a9de-b21400c49d06",
-      "date": "2024-10-25",
-      "type": "routine",
-      "native_type": "ROUTINE INSPECTION",
-      "score": 18.0,
-      "red_points": 5.0,
-      "blue_points": 13.0,
-      "result": "unknown",
-      "native_result": null,
-      "closed_business": null,
-      "violations": [
-        {
           "code": "01",
           "code_set": "us-wa-2024",
           "category": "training",
@@ -313,6 +391,144 @@
           "points": 5.0,
           "original_text": "Potential food contamination prevented during delivery, preparation, storage, display",
           "plain": null
+        }
+      ]
+    },
+    {
+      "id": "687ded26-bafa-4ff4-a76f-b1fe0094f43d",
+      "date": "2024-10-03",
+      "type": "follow_up",
+      "native_type": "REINSPECTION-FOOD  (FEE CHARGED)",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": []
+    },
+    {
+      "id": "a5504e78-7f20-40a5-8027-b1f60098f278",
+      "date": "2024-09-25",
+      "type": "follow_up",
+      "native_type": "REINSPECTION (NO FEE)",
+      "score": 15.0,
+      "red_points": 10.0,
+      "blue_points": 5.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": [
+        {
+          "code": "21",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures (5 points if 42F to 45F)",
+          "plain": null
+        },
+        {
+          "code": "29",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "minor",
+          "points": 5.0,
+          "original_text": "Adequate equipment for temperature control",
+          "plain": null
+        }
+      ]
+    },
+    {
+      "id": "64731634-8557-4ee7-84f1-b1f0009e4cbd",
+      "date": "2024-09-19",
+      "type": "follow_up",
+      "native_type": "REINSPECTION (NO FEE)",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": []
+    },
+    {
+      "id": "3a5645ab-8a4e-4b3e-87c2-b1ee00a8b277",
+      "date": "2024-09-17",
+      "type": "follow_up",
+      "native_type": "REINSPECTION (NO FEE)",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": []
+    },
+    {
+      "id": "fbb4cb7a-fc07-4194-843f-b1ea00d31aef",
+      "date": "2024-09-13",
+      "type": "follow_up",
+      "native_type": "REINSPECTION (NO FEE)",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": []
+    },
+    {
+      "id": "046a7985-f5fa-48d3-b7f7-b1e90098222c",
+      "date": "2024-09-12",
+      "type": "follow_up",
+      "native_type": "REINSPECTION (NO FEE)",
+      "score": 0.0,
+      "red_points": 0.0,
+      "blue_points": 0.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": []
+    },
+    {
+      "id": "22700419-253f-4866-bb0d-b1e6010bd7ee",
+      "date": "2024-09-10",
+      "type": "routine",
+      "native_type": "ROUTINE INSPECTION",
+      "score": 25.0,
+      "red_points": 20.0,
+      "blue_points": 5.0,
+      "result": "unknown",
+      "native_result": null,
+      "closed_business": null,
+      "violations": [
+        {
+          "code": "21",
+          "code_set": "us-wa-2024",
+          "category": "temperature",
+          "severity": "critical",
+          "points": 10.0,
+          "original_text": "Proper cold holding temperatures (5 points if 42F to 45F)",
+          "plain": null
+        },
+        {
+          "code": "01",
+          "code_set": "us-wa-2024",
+          "category": "training",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "PIC present, demonstrates knowledge and performs duties to maintain AMC. Certified manager on staff",
+          "plain": null
+        },
+        {
+          "code": "14",
+          "code_set": "us-wa-2024",
+          "category": "contamination",
+          "severity": "critical",
+          "points": 5.0,
+          "original_text": "Raw meats below or away from ready-to-eat food; species separated",
+          "plain": null
         },
         {
           "code": "41",
@@ -322,36 +538,14 @@
           "points": 5.0,
           "original_text": "Warewashing facilities properly installed, maint, used; sanitizer conc; test strips available/used",
           "plain": null
-        },
-        {
-          "code": "38",
-          "code_set": "us-wa-2024",
-          "category": "equipment",
-          "severity": "minor",
-          "points": 3.0,
-          "original_text": "Utensils, equipment, linens properly stored, used, handled",
-          "plain": null
         }
       ]
-    },
-    {
-      "id": "f87c7b9d-9314-4fca-85ea-b17e00f33260",
-      "date": "2024-05-28",
-      "type": "routine",
-      "native_type": "ROUTINE INSPECTION - CHANGE OF OWNERSHIP",
-      "score": 0.0,
-      "red_points": 0.0,
-      "blue_points": 0.0,
-      "result": "unknown",
-      "native_result": null,
-      "closed_business": null,
-      "violations": []
     }
   ],
-  "next_cursor": null,
+  "next_cursor": "eyJkIjoiMjAyNC0wOS0xMCIsImkiOiIyMjcwMDQxOS0yNTNmLTQ4NjYtYmIwZC1iMWU2MDEwYmQ3ZWUifQ",
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com)."
   }
 }

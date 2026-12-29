@@ -27,9 +27,12 @@
       "label": "Good",
       "rank": 2
     },
+    "permits": 1,
+    "counter": null,
     "first_inspection_date": "2006-04-04",
     "last_inspection_date": "2026-11-09",
     "distance_m": null,
+    "counters": [],
     "risk_level": "high",
     "seating": "13-50",
     "status": "open",
@@ -52,12 +55,12 @@
       "override_reason": null,
       "percentile": 34,
       "percentile_scope": "rated places in the same jurisdiction, last 24 months",
-      "method_version": "kly-wa-v1",
-      "as_of": "2026-11-19"
+      "method_version": "kly-wa-v2",
+      "as_of": "2026-12-28"
     },
     "trend": {
-      "direction": "declining",
-      "compared_to": "2025-11-19",
+      "direction": "steady",
+      "compared_to": "2025-12-28",
       "history": [
         {
           "as_of": "2024-02-12",
@@ -90,7 +93,7 @@
           "metric": 5.0
         },
         {
-          "as_of": "2026-11-19",
+          "as_of": "2026-12-28",
           "tier": "A",
           "metric": 5.0
         }
@@ -106,8 +109,8 @@
       "name": "Portage Bay Cafe",
       "locations": 3,
       "rated_locations": 3,
-      "rank": 2,
-      "avg_metric": 5.1
+      "rank": 1,
+      "avg_metric": 6.2
     },
     "area": {
       "zip": "98105",
@@ -115,11 +118,11 @@
     },
     "local_context": {
       "radius_m": 500,
-      "places": 86,
-      "rated": 74,
-      "avg_metric": 10.58,
+      "places": 87,
+      "rated": 75,
+      "avg_metric": 10.56,
       "tier_counts": {
-        "A": 44,
+        "A": 45,
         "B": 12,
         "C": 10,
         "D": 8,
@@ -132,8 +135,8 @@
       "slug": "us-wa-king-socrata-r878",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-      "last_success_at": "2026-12-16T22:19:54.054316Z",
-      "last_source_data_at": "2026-12-16T15:15:41Z",
+      "last_success_at": "2026-12-28T21:32:12.756788Z",
+      "last_source_data_at": "2026-12-28T15:17:32Z",
       "stale": false,
       "stale_reason": null
     },
@@ -145,8 +148,8 @@
     }
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

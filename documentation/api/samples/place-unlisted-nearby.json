@@ -1,17 +1,17 @@
 {
   "data": [
     {
-      "id": "kv4bb3nl",
-      "name": "CIRCA",
-      "display_name": "Circa",
+      "id": "kiivclba",
+      "name": "THANH TAM RESTAURANT",
+      "display_name": "Thanh Tam Restaurant",
       "address": {
-        "line1": "2605 CALIFORNIA AVE SW",
+        "line1": "1200 S JACKSON ST, #8",
         "city": "Seattle",
-        "zip": "98116"
+        "zip": "98144"
       },
       "location": {
-        "lat": 47.581066,
-        "lng": -122.386638,
+        "lat": 47.599245,
+        "lng": -122.317141,
         "source": "census"
       },
       "jurisdiction": {
@@ -22,92 +22,31 @@
       "type": "restaurant",
       "klybite": {
         "tier": "A",
-        "percentile": 39
+        "percentile": 34
       },
       "native": {
         "label": "Excellent",
         "rank": 1
       },
-      "first_inspection_date": "2016-02-17",
-      "last_inspection_date": "2026-10-22",
-      "distance_m": 23
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2006-06-12",
+      "last_inspection_date": "2026-11-18",
+      "distance_m": 0,
+      "counters": []
     },
     {
-      "id": "kckkeg3v",
-      "name": "BAKED",
-      "display_name": "Baked",
+      "id": "kg4ib7ju",
+      "name": "HUONG BINH RESTAURANT",
+      "display_name": "Huong Binh Restaurant",
       "address": {
-        "line1": "2604 CALIFORNIA AVE SW",
+        "line1": "1207 S JACKSON ST, 104",
         "city": "Seattle",
-        "zip": "98116"
+        "zip": "98144"
       },
       "location": {
-        "lat": 47.581063,
-        "lng": -122.386468,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "bakery",
-      "klybite": {
-        "tier": "A",
-        "percentile": 100
-      },
-      "native": {
-        "label": "Excellent",
-        "rank": 1
-      },
-      "first_inspection_date": "2012-01-31",
-      "last_inspection_date": "2026-05-05",
-      "distance_m": 31
-    },
-    {
-      "id": "kurgamm4",
-      "name": "TADAH",
-      "display_name": "Tadah",
-      "address": {
-        "line1": "2604 CALIFORNIA AVE SW",
-        "city": "Seattle",
-        "zip": "98116"
-      },
-      "location": {
-        "lat": 47.581063,
-        "lng": -122.386468,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "caterer",
-      "klybite": {
-        "tier": "NEW",
-        "percentile": null
-      },
-      "native": {
-        "label": "Excellent",
-        "rank": 1
-      },
-      "first_inspection_date": "2013-12-10",
-      "last_inspection_date": "2025-05-20",
-      "distance_m": 31
-    },
-    {
-      "id": "k265zdqw",
-      "name": "MENCHIE'S ADMIRAL",
-      "display_name": "Menchie's Admiral",
-      "address": {
-        "line1": "2620 CALIFORNIA AVE SW, #400",
-        "city": "Seattle",
-        "zip": "98116"
-      },
-      "location": {
-        "lat": 47.580774,
-        "lng": -122.38648,
+        "lat": 47.599131,
+        "lng": -122.317051,
         "source": "census"
       },
       "jurisdiction": {
@@ -124,22 +63,25 @@
         "label": "Excellent",
         "rank": 1
       },
-      "first_inspection_date": "2011-11-29",
-      "last_inspection_date": "2026-10-28",
-      "distance_m": 58
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2019-06-07",
+      "last_inspection_date": "2026-09-17",
+      "distance_m": 14,
+      "counters": []
     },
     {
-      "id": "k62cluh3",
-      "name": "SAFEWAY  #2932",
-      "display_name": "Safeway #2932",
+      "id": "kmtz3ewx",
+      "name": "PHO SO 1 LLC",
+      "display_name": "Pho So 1 LLC",
       "address": {
-        "line1": "2622 CALIFORNIA AVE SW",
+        "line1": "1207 S JACKSON ST, #107",
         "city": "Seattle",
-        "zip": "98116"
+        "zip": "98144"
       },
       "location": {
-        "lat": 47.580738,
-        "lng": -122.386481,
+        "lat": 47.599131,
+        "lng": -122.317051,
         "source": "census"
       },
       "jurisdiction": {
@@ -149,21 +91,143 @@
       },
       "type": "restaurant",
       "klybite": {
-        "tier": "C",
-        "percentile": 6
+        "tier": "A",
+        "percentile": 100
       },
       "native": {
-        "label": "Okay",
-        "rank": 3
+        "label": "Excellent",
+        "rank": 1
       },
-      "first_inspection_date": "2011-08-18",
-      "last_inspection_date": "2026-11-16",
-      "distance_m": 61
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2013-07-23",
+      "last_inspection_date": "2026-09-17",
+      "distance_m": 14,
+      "counters": []
+    },
+    {
+      "id": "kwetntpf",
+      "name": "HENRY'S TAIWAN ORIGINAL",
+      "display_name": "Henry's Taiwan Original",
+      "address": {
+        "line1": "1207 S JACKSON ST, #110B",
+        "city": "Seattle",
+        "zip": "98144"
+      },
+      "location": {
+        "lat": 47.599131,
+        "lng": -122.317051,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 51
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2024-01-17",
+      "last_inspection_date": "2026-12-10",
+      "distance_m": 14,
+      "counters": []
+    },
+    {
+      "id": "k6wnbd5o",
+      "name": "HAU HAU MARKET",
+      "display_name": "Hau Hau Market",
+      "address": {
+        "line1": "412 12TH AVE S",
+        "city": "Seattle",
+        "zip": "98144"
+      },
+      "location": {
+        "lat": 47.599039,
+        "lng": -122.317141,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "market",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": "Excellent",
+        "rank": 1
+      },
+      "permits": 3,
+      "counter": "Seafood",
+      "first_inspection_date": "2006-02-27",
+      "last_inspection_date": "2026-12-04",
+      "distance_m": 23,
+      "counters": [
+        {
+          "id": "kadwd4ir",
+          "name": "Grocery",
+          "official_name": "HAU HAU MARKET-GROCERY",
+          "type": "grocery",
+          "seating": null,
+          "klybite": {
+            "tier": "A",
+            "percentile": 100
+          },
+          "native": {
+            "label": "Not Rated",
+            "rank": null
+          },
+          "last_inspection_date": "2026-03-10"
+        },
+        {
+          "id": "ks5dldmg",
+          "name": "Meat",
+          "official_name": "HAU-HAU  - MEAT",
+          "type": "market",
+          "seating": null,
+          "klybite": {
+            "tier": "A",
+            "percentile": 100
+          },
+          "native": {
+            "label": "Excellent",
+            "rank": 1
+          },
+          "last_inspection_date": "2026-12-04"
+        },
+        {
+          "id": "k6wnbd5o",
+          "name": "Seafood",
+          "official_name": "HAU HAU MARKET - SEAFOOD",
+          "type": "market",
+          "seating": null,
+          "klybite": {
+            "tier": "A",
+            "percentile": 100
+          },
+          "native": {
+            "label": "Excellent",
+            "rank": 1
+          },
+          "last_inspection_date": "2026-12-04"
+        }
+      ]
     }
   ],
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

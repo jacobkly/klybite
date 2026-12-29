@@ -28,9 +28,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2013-08-22",
       "last_inspection_date": "2026-09-11",
-      "distance_m": 333
+      "distance_m": 333,
+      "counters": []
     },
     {
       "id": "kx7zarls",
@@ -60,9 +63,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2026-09-24",
       "last_inspection_date": "2026-09-24",
-      "distance_m": 353
+      "distance_m": 353,
+      "counters": []
     },
     {
       "id": "k5ldkdc4",
@@ -92,9 +98,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2025-06-05",
       "last_inspection_date": "2026-03-23",
-      "distance_m": 1073
+      "distance_m": 1073,
+      "counters": []
     },
     {
       "id": "kcerbcs5",
@@ -124,9 +133,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2026-01-28",
       "last_inspection_date": "2026-01-28",
-      "distance_m": 4390
+      "distance_m": 4390,
+      "counters": []
     },
     {
       "id": "kn7pyz6p",
@@ -156,9 +168,47 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2025-09-23",
       "last_inspection_date": "2026-06-30",
-      "distance_m": 17275
+      "distance_m": 17275,
+      "counters": []
+    },
+    {
+      "id": "keyotxz7",
+      "name": "COFFEE IZZY",
+      "display_name": "Coffee Izzy",
+      "address": {
+        "line1": "15414 ASH WY",
+        "city": "Lynnwood",
+        "zip": "98087"
+      },
+      "location": {
+        "lat": 47.858548,
+        "lng": -122.254079,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-snohomish",
+        "name": "Snohomish County, Washington",
+        "short_name": "Snohomish County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "A",
+        "percentile": 100
+      },
+      "native": {
+        "label": null,
+        "rank": null
+      },
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2024-09-24",
+      "last_inspection_date": "2026-09-30",
+      "distance_m": 28660,
+      "counters": []
     },
     {
       "id": "kppksboc",
@@ -188,9 +238,80 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2024-02-12",
       "last_inspection_date": "2026-01-13",
-      "distance_m": 32307
+      "distance_m": 32307,
+      "counters": []
+    },
+    {
+      "id": "k2exlgqv",
+      "name": "COFFEE-ISH",
+      "display_name": "Coffee-Ish",
+      "address": {
+        "line1": "4915 LAKEWOOD RD STE A",
+        "city": "Stanwood",
+        "zip": "98292"
+      },
+      "location": {
+        "lat": 48.155885,
+        "lng": -122.299641,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-snohomish",
+        "name": "Snohomish County, Washington",
+        "short_name": "Snohomish County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": null,
+        "rank": null
+      },
+      "permits": 2,
+      "counter": null,
+      "first_inspection_date": null,
+      "last_inspection_date": null,
+      "distance_m": 61170,
+      "counters": [
+        {
+          "id": "k2exlgqv",
+          "name": null,
+          "official_name": null,
+          "type": "restaurant",
+          "seating": "0-50",
+          "klybite": {
+            "tier": "NEW",
+            "percentile": null
+          },
+          "native": {
+            "label": null,
+            "rank": null
+          },
+          "last_inspection_date": null
+        },
+        {
+          "id": "kgjpivwy",
+          "name": null,
+          "official_name": null,
+          "type": "restaurant",
+          "seating": null,
+          "klybite": {
+            "tier": "A",
+            "percentile": 100
+          },
+          "native": {
+            "label": null,
+            "rank": null
+          },
+          "last_inspection_date": "2026-06-25"
+        }
+      ]
     },
     {
       "id": "kdu3mrnj",
@@ -220,9 +341,82 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2022-03-24",
       "last_inspection_date": "2026-09-17",
-      "distance_m": 16210
+      "distance_m": 16210,
+      "counters": []
+    },
+    {
+      "id": "kddl37db",
+      "name": "COFFEE DRIVEN",
+      "display_name": "Coffee Driven",
+      "address": {
+        "line1": "19505 44TH AVE",
+        "city": "Lynnwood",
+        "zip": "98036"
+      },
+      "location": {
+        "lat": 47.821859,
+        "lng": -122.292301,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-snohomish",
+        "name": "Snohomish County, Washington",
+        "short_name": "Snohomish County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": null,
+        "rank": null
+      },
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2024-09-27",
+      "last_inspection_date": "2026-05-05",
+      "distance_m": 24164,
+      "counters": []
+    },
+    {
+      "id": "krjmka5p",
+      "name": "COFFEE NEAR ME",
+      "display_name": "Coffee Near Me",
+      "address": {
+        "line1": "1202 STATE AVE",
+        "city": "Marysville",
+        "zip": "98270"
+      },
+      "location": {
+        "lat": 48.061413,
+        "lng": -122.176838,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-snohomish",
+        "name": "Snohomish County, Washington",
+        "short_name": "Snohomish County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": null,
+        "rank": null
+      },
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2024-08-28",
+      "last_inspection_date": "2024-08-28",
+      "distance_m": 51927,
+      "counters": []
     },
     {
       "id": "kyc2axz7",
@@ -248,9 +442,43 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2025-05-16",
       "last_inspection_date": "2026-02-10",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
+    },
+    {
+      "id": "knclpp3k",
+      "name": "COFFEE CABANA",
+      "display_name": "Coffee Cabana",
+      "address": {
+        "line1": "20200 71ST AVE",
+        "city": "Arlington",
+        "zip": "98223"
+      },
+      "location": null,
+      "jurisdiction": {
+        "slug": "us-wa-snohomish",
+        "name": "Snohomish County, Washington",
+        "short_name": "Snohomish County"
+      },
+      "type": "food_truck",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": null,
+        "rank": null
+      },
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2024-07-27",
+      "last_inspection_date": "2025-07-26",
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "k274ggha",
@@ -280,9 +508,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2021-10-15",
       "last_inspection_date": "2026-09-21",
-      "distance_m": 244
+      "distance_m": 244,
+      "counters": []
     },
     {
       "id": "kgzmcafq",
@@ -312,9 +543,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2016-08-09",
       "last_inspection_date": "2026-08-03",
-      "distance_m": 541
+      "distance_m": 541,
+      "counters": []
     },
     {
       "id": "ksk6gh6c",
@@ -344,9 +578,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2025-07-24",
       "last_inspection_date": "2026-11-09",
-      "distance_m": 6049
+      "distance_m": 6049,
+      "counters": []
     },
     {
       "id": "kuxdefdi",
@@ -376,9 +613,12 @@
         "label": "Okay",
         "rank": 3
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2020-10-26",
       "last_inspection_date": "2026-06-16",
-      "distance_m": 6460
+      "distance_m": 6460,
+      "counters": []
     },
     {
       "id": "kzq2k4ry",
@@ -408,9 +648,47 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2022-07-20",
       "last_inspection_date": "2026-01-15",
-      "distance_m": 9574
+      "distance_m": 9574,
+      "counters": []
+    },
+    {
+      "id": "kaqy6oad",
+      "name": "COFFEE BEAN & BOURBON",
+      "display_name": "Coffee Bean & Bourbon",
+      "address": {
+        "line1": "1709 HEWITT AVE",
+        "city": "Everett",
+        "zip": "98201"
+      },
+      "location": {
+        "lat": 47.979325,
+        "lng": -122.207023,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-snohomish",
+        "name": "Snohomish County, Washington",
+        "short_name": "Snohomish County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": null,
+        "rank": null
+      },
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2026-10-09",
+      "last_inspection_date": "2026-10-09",
+      "distance_m": 42529,
+      "counters": []
     },
     {
       "id": "k2rqgw5r",
@@ -440,206 +718,17 @@
         "label": "Okay",
         "rank": 3
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2023-04-17",
       "last_inspection_date": "2025-09-26",
-      "distance_m": 4121
-    },
-    {
-      "id": "kktnct7i",
-      "name": "Coffee Gig, Inc. (DBA Cutters Point Coffee)",
-      "display_name": "Coffee Gig, Inc. (DBA Cutters Point Coffee)",
-      "address": {
-        "line1": "125 S 348TH ST, 101",
-        "city": "Federal Way",
-        "zip": "98003"
-      },
-      "location": {
-        "lat": 47.289824,
-        "lng": -122.334169,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "restaurant",
-      "klybite": {
-        "tier": "A",
-        "percentile": 100
-      },
-      "native": {
-        "label": "Excellent",
-        "rank": 1
-      },
-      "first_inspection_date": "2025-08-21",
-      "last_inspection_date": "2026-11-24",
-      "distance_m": 35180
-    },
-    {
-      "id": "kyllcuiu",
-      "name": "OG COFFEE",
-      "display_name": "Og Coffee",
-      "address": {
-        "line1": "9229 HOLMAN RD NW",
-        "city": "Seattle",
-        "zip": "98117"
-      },
-      "location": {
-        "lat": 47.696586,
-        "lng": -122.372335,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "restaurant",
-      "klybite": {
-        "tier": "A",
-        "percentile": 46
-      },
-      "native": {
-        "label": "Good",
-        "rank": 2
-      },
-      "first_inspection_date": "2024-06-12",
-      "last_inspection_date": "2026-02-26",
-      "distance_m": 10493
-    },
-    {
-      "id": "ky6sjkyg",
-      "name": "VOXX COFFEE",
-      "display_name": "Voxx Coffee",
-      "address": {
-        "line1": "1200 6TH AVE, #150",
-        "city": "Seattle",
-        "zip": "98101"
-      },
-      "location": {
-        "lat": 47.608521,
-        "lng": -122.331968,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "restaurant",
-      "klybite": {
-        "tier": "A",
-        "percentile": 100
-      },
-      "native": {
-        "label": "Excellent",
-        "rank": 1
-      },
-      "first_inspection_date": "2012-10-25",
-      "last_inspection_date": "2026-03-05",
-      "distance_m": 258
-    },
-    {
-      "id": "k6ie2lhj",
-      "name": "QED COFFEE",
-      "display_name": "Qed Coffee",
-      "address": {
-        "line1": "1418 31ST AVE S",
-        "city": "Seattle",
-        "zip": "98144"
-      },
-      "location": {
-        "lat": 47.589868,
-        "lng": -122.292334,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "restaurant",
-      "klybite": {
-        "tier": "A",
-        "percentile": 100
-      },
-      "native": {
-        "label": "Excellent",
-        "rank": 1
-      },
-      "first_inspection_date": "2015-12-01",
-      "last_inspection_date": "2026-09-21",
-      "distance_m": 3491
-    },
-    {
-      "id": "kigxroxt",
-      "name": "QED COFFEE",
-      "display_name": "Qed Coffee",
-      "address": {
-        "line1": "6080 35TH AVE SW",
-        "city": "Seattle",
-        "zip": "98126"
-      },
-      "location": {
-        "lat": 47.547805,
-        "lng": -122.376295,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "restaurant",
-      "klybite": {
-        "tier": "A",
-        "percentile": 49
-      },
-      "native": {
-        "label": "Excellent",
-        "rank": 1
-      },
-      "first_inspection_date": "2025-09-05",
-      "last_inspection_date": "2026-12-10",
-      "distance_m": 7291
-    },
-    {
-      "id": "kg5krwhe",
-      "name": "Fred Coffee",
-      "display_name": "Fred Coffee",
-      "address": {
-        "line1": "6515 ROOSEVELT WAY NE",
-        "city": "Seattle",
-        "zip": "98115"
-      },
-      "location": {
-        "lat": 47.675972,
-        "lng": -122.317452,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "restaurant",
-      "klybite": {
-        "tier": "NEW",
-        "percentile": null
-      },
-      "native": {
-        "label": "Rating Not Available",
-        "rank": null
-      },
-      "first_inspection_date": "2026-11-24",
-      "last_inspection_date": "2026-11-24",
-      "distance_m": 7836
+      "distance_m": 4121,
+      "counters": []
     }
   ],
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain. / Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com)."
   },
   "query": "coffee"

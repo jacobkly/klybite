@@ -2,17 +2,17 @@
   "data": {
     "same_type_nearby": [
       {
-        "id": "kv4bb3nl",
-        "name": "CIRCA",
-        "display_name": "Circa",
+        "id": "kiivclba",
+        "name": "THANH TAM RESTAURANT",
+        "display_name": "Thanh Tam Restaurant",
         "address": {
-          "line1": "2605 CALIFORNIA AVE SW",
+          "line1": "1200 S JACKSON ST, #8",
           "city": "Seattle",
-          "zip": "98116"
+          "zip": "98144"
         },
         "location": {
-          "lat": 47.581066,
-          "lng": -122.386638,
+          "lat": 47.599245,
+          "lng": -122.317141,
           "source": "census"
         },
         "jurisdiction": {
@@ -23,92 +23,31 @@
         "type": "restaurant",
         "klybite": {
           "tier": "A",
-          "percentile": 39
+          "percentile": 34
         },
         "native": {
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2016-02-17",
-        "last_inspection_date": "2026-10-22",
-        "distance_m": 23
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2006-06-12",
+        "last_inspection_date": "2026-11-18",
+        "distance_m": 0,
+        "counters": []
       },
       {
-        "id": "k265zdqw",
-        "name": "MENCHIE'S ADMIRAL",
-        "display_name": "Menchie's Admiral",
+        "id": "kg4ib7ju",
+        "name": "HUONG BINH RESTAURANT",
+        "display_name": "Huong Binh Restaurant",
         "address": {
-          "line1": "2620 CALIFORNIA AVE SW, #400",
+          "line1": "1207 S JACKSON ST, 104",
           "city": "Seattle",
-          "zip": "98116"
+          "zip": "98144"
         },
         "location": {
-          "lat": 47.580774,
-          "lng": -122.38648,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2011-11-29",
-        "last_inspection_date": "2026-10-28",
-        "distance_m": 58
-      },
-      {
-        "id": "k62cluh3",
-        "name": "SAFEWAY  #2932",
-        "display_name": "Safeway #2932",
-        "address": {
-          "line1": "2622 CALIFORNIA AVE SW",
-          "city": "Seattle",
-          "zip": "98116"
-        },
-        "location": {
-          "lat": 47.580738,
-          "lng": -122.386481,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "C",
-          "percentile": 6
-        },
-        "native": {
-          "label": "Okay",
-          "rank": 3
-        },
-        "first_inspection_date": "2011-08-18",
-        "last_inspection_date": "2026-11-16",
-        "distance_m": 61
-      },
-      {
-        "id": "kku2goks",
-        "name": "AFC ZENSHI @ SAFEWAY #2932",
-        "display_name": "Afc Zenshi @ Safeway #2932",
-        "address": {
-          "line1": "2622 CALIFORNIA AVE SW",
-          "city": "Seattle",
-          "zip": "98116"
-        },
-        "location": {
-          "lat": 47.580738,
-          "lng": -122.386481,
+          "lat": 47.599131,
+          "lng": -122.317051,
           "source": "census"
         },
         "jurisdiction": {
@@ -125,22 +64,25 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2011-08-18",
-        "last_inspection_date": "2026-01-09",
-        "distance_m": 61
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2019-06-07",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": 14,
+        "counters": []
       },
       {
-        "id": "kvz35ul6",
-        "name": "SAFEWAY  #2932",
-        "display_name": "Safeway #2932",
+        "id": "kmtz3ewx",
+        "name": "PHO SO 1 LLC",
+        "display_name": "Pho So 1 LLC",
         "address": {
-          "line1": "2622 CALIFORNIA AVE SW",
+          "line1": "1207 S JACKSON ST, #107",
           "city": "Seattle",
-          "zip": "98116"
+          "zip": "98144"
         },
         "location": {
-          "lat": 47.580738,
-          "lng": -122.386481,
+          "lat": 47.599131,
+          "lng": -122.317051,
           "source": "census"
         },
         "jurisdiction": {
@@ -157,24 +99,97 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2011-08-18",
-        "last_inspection_date": "2026-01-09",
-        "distance_m": 61
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2013-07-23",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": 14,
+        "counters": []
+      },
+      {
+        "id": "kwetntpf",
+        "name": "HENRY'S TAIWAN ORIGINAL",
+        "display_name": "Henry's Taiwan Original",
+        "address": {
+          "line1": "1207 S JACKSON ST, #110B",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599131,
+          "lng": -122.317051,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 51
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2024-01-17",
+        "last_inspection_date": "2026-12-10",
+        "distance_m": 14,
+        "counters": []
+      },
+      {
+        "id": "kxsywteu",
+        "name": "Bo Ne House",
+        "display_name": "Bo Ne House",
+        "address": {
+          "line1": "1226 S JACKSON ST",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.599247,
+          "lng": -122.316758,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2025-12-11",
+        "last_inspection_date": "2026-10-06",
+        "distance_m": 29,
+        "counters": []
       }
     ],
     "better_nearby": [
       {
-        "id": "k265zdqw",
-        "name": "MENCHIE'S ADMIRAL",
-        "display_name": "Menchie's Admiral",
+        "id": "kg4ib7ju",
+        "name": "HUONG BINH RESTAURANT",
+        "display_name": "Huong Binh Restaurant",
         "address": {
-          "line1": "2620 CALIFORNIA AVE SW, #400",
+          "line1": "1207 S JACKSON ST, 104",
           "city": "Seattle",
-          "zip": "98116"
+          "zip": "98144"
         },
         "location": {
-          "lat": 47.580774,
-          "lng": -122.38648,
+          "lat": 47.599131,
+          "lng": -122.317051,
           "source": "census"
         },
         "jurisdiction": {
@@ -191,22 +206,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2011-11-29",
-        "last_inspection_date": "2026-10-28",
-        "distance_m": 58
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2019-06-07",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": 14
       },
       {
-        "id": "kku2goks",
-        "name": "AFC ZENSHI @ SAFEWAY #2932",
-        "display_name": "Afc Zenshi @ Safeway #2932",
+        "id": "kmtz3ewx",
+        "name": "PHO SO 1 LLC",
+        "display_name": "Pho So 1 LLC",
         "address": {
-          "line1": "2622 CALIFORNIA AVE SW",
+          "line1": "1207 S JACKSON ST, #107",
           "city": "Seattle",
-          "zip": "98116"
+          "zip": "98144"
         },
         "location": {
-          "lat": 47.580738,
-          "lng": -122.386481,
+          "lat": 47.599131,
+          "lng": -122.317051,
           "source": "census"
         },
         "jurisdiction": {
@@ -223,22 +240,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2011-08-18",
-        "last_inspection_date": "2026-01-09",
-        "distance_m": 61
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2013-07-23",
+        "last_inspection_date": "2026-09-17",
+        "distance_m": 14
       },
       {
-        "id": "kvz35ul6",
-        "name": "SAFEWAY  #2932",
-        "display_name": "Safeway #2932",
+        "id": "kxsywteu",
+        "name": "Bo Ne House",
+        "display_name": "Bo Ne House",
         "address": {
-          "line1": "2622 CALIFORNIA AVE SW",
+          "line1": "1226 S JACKSON ST",
           "city": "Seattle",
-          "zip": "98116"
+          "zip": "98144"
         },
         "location": {
-          "lat": 47.580738,
-          "lng": -122.386481,
+          "lat": 47.599247,
+          "lng": -122.316758,
           "source": "census"
         },
         "jurisdiction": {
@@ -255,54 +274,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2011-08-18",
-        "last_inspection_date": "2026-01-09",
-        "distance_m": 61
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2025-12-11",
+        "last_inspection_date": "2026-10-06",
+        "distance_m": 29
       },
       {
-        "id": "kdx66ybh",
-        "name": "BENBOW ROOM",
-        "display_name": "Benbow Room",
+        "id": "kvelzbnc",
+        "name": "LA ETERNA PRIMAVERA",
+        "display_name": "La Eterna Primavera",
         "address": {
-          "line1": "4210 SW ADMIRAL WAY, A",
+          "line1": "303 12TH AVE S",
           "city": "Seattle",
-          "zip": "98116"
+          "zip": "98144"
         },
         "location": {
-          "lat": 47.581243,
-          "lng": -122.385381,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Good",
-          "rank": 2
-        },
-        "first_inspection_date": "2023-06-21",
-        "last_inspection_date": "2026-11-18",
-        "distance_m": 104
-      },
-      {
-        "id": "kszvnttp",
-        "name": "ADMIRAL CHEVRON",
-        "display_name": "Admiral Chevron",
-        "address": {
-          "line1": "2347 CALIFORNIA AVE SW",
-          "city": "Seattle",
-          "zip": "98116"
-        },
-        "location": {
-          "lat": 47.582678,
-          "lng": -122.386578,
+          "lat": 47.599943,
+          "lng": -122.317282,
           "source": "census"
         },
         "jurisdiction": {
@@ -319,15 +308,51 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2006-01-31",
-        "last_inspection_date": "2026-05-26",
-        "distance_m": 159
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2025-09-19",
+        "last_inspection_date": "2026-09-30",
+        "distance_m": 78
+      },
+      {
+        "id": "kkgiuulk",
+        "name": "KIM NHUNG MARKETPLACE INC",
+        "display_name": "Kim Nhung Marketplace INC",
+        "address": {
+          "line1": "1221 S KING ST",
+          "city": "Seattle",
+          "zip": "98144"
+        },
+        "location": {
+          "lat": 47.598278,
+          "lng": -122.316776,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 3,
+        "counter": "Lam's Seafood - Deli",
+        "first_inspection_date": "2015-07-09",
+        "last_inspection_date": "2026-10-06",
+        "distance_m": 111
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

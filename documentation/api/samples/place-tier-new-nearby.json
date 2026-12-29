@@ -28,9 +28,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2011-08-31",
       "last_inspection_date": "2026-02-23",
-      "distance_m": 13
+      "distance_m": 13,
+      "counters": []
     },
     {
       "id": "kpgsla4c",
@@ -60,9 +63,12 @@
         "label": "Okay",
         "rank": 3
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2022-09-30",
       "last_inspection_date": "2026-09-08",
-      "distance_m": 17
+      "distance_m": 17,
+      "counters": []
     },
     {
       "id": "kdaga6kf",
@@ -92,9 +98,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2019-05-22",
       "last_inspection_date": "2026-01-27",
-      "distance_m": 29
+      "distance_m": 29,
+      "counters": []
     },
     {
       "id": "ktxr23r5",
@@ -124,9 +133,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2025-03-19",
       "last_inspection_date": "2026-06-03",
-      "distance_m": 51
+      "distance_m": 51,
+      "counters": []
     },
     {
       "id": "k76aczsw",
@@ -156,14 +168,17 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2017-05-12",
       "last_inspection_date": "2026-10-30",
-      "distance_m": 58
+      "distance_m": 58,
+      "counters": []
     }
   ],
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

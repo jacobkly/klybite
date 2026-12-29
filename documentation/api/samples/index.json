@@ -263,28 +263,28 @@
     },
     {
       "name": "place-tier-d",
-      "url": "/v1/places/k63od7q6",
+      "url": "/v1/places/k6vmhuwk",
       "status": 200,
       "about": "Place page: tier d",
       "file": "place-tier-d.json"
     },
     {
       "name": "place-tier-d-inspections",
-      "url": "/v1/places/k63od7q6/inspections",
+      "url": "/v1/places/k6vmhuwk/inspections",
       "status": 200,
       "about": "Its inspections",
       "file": "place-tier-d-inspections.json"
     },
     {
       "name": "place-tier-d-nearby",
-      "url": "/v1/places/k63od7q6/nearby",
+      "url": "/v1/places/k6vmhuwk/nearby",
       "status": 200,
       "about": "Places nearby",
       "file": "place-tier-d-nearby.json"
     },
     {
       "name": "place-tier-d-similar",
-      "url": "/v1/places/k63od7q6/similar",
+      "url": "/v1/places/k6vmhuwk/similar",
       "status": 200,
       "about": "Similar places",
       "file": "place-tier-d-similar.json"
@@ -402,85 +402,113 @@
       "file": "place-chain-location-similar.json"
     },
     {
+      "name": "place-store-counter",
+      "url": "/v1/places/kb2cagoj",
+      "status": 200,
+      "about": "Place page: store counter",
+      "file": "place-store-counter.json"
+    },
+    {
+      "name": "place-store-counter-inspections",
+      "url": "/v1/places/kb2cagoj/inspections",
+      "status": 200,
+      "about": "Its inspections",
+      "file": "place-store-counter-inspections.json"
+    },
+    {
+      "name": "place-store-counter-nearby",
+      "url": "/v1/places/kb2cagoj/nearby",
+      "status": 200,
+      "about": "Places nearby",
+      "file": "place-store-counter-nearby.json"
+    },
+    {
+      "name": "place-store-counter-similar",
+      "url": "/v1/places/kb2cagoj/similar",
+      "status": 200,
+      "about": "Similar places",
+      "file": "place-store-counter-similar.json"
+    },
+    {
       "name": "place-recent-closure",
-      "url": "/v1/places/kl6wogrg",
+      "url": "/v1/places/k53a464x",
       "status": 200,
       "about": "Place page: recent closure",
       "file": "place-recent-closure.json"
     },
     {
       "name": "place-recent-closure-inspections",
-      "url": "/v1/places/kl6wogrg/inspections",
+      "url": "/v1/places/k53a464x/inspections",
       "status": 200,
       "about": "Its inspections",
       "file": "place-recent-closure-inspections.json"
     },
     {
       "name": "place-recent-closure-nearby",
-      "url": "/v1/places/kl6wogrg/nearby",
+      "url": "/v1/places/k53a464x/nearby",
       "status": 200,
       "about": "Places nearby",
       "file": "place-recent-closure-nearby.json"
     },
     {
       "name": "place-recent-closure-similar",
-      "url": "/v1/places/kl6wogrg/similar",
+      "url": "/v1/places/k53a464x/similar",
       "status": 200,
       "about": "Similar places",
       "file": "place-recent-closure-similar.json"
     },
     {
       "name": "place-unlisted",
-      "url": "/v1/places/kzlclibk",
+      "url": "/v1/places/kqpe6z4a",
       "status": 200,
       "about": "Place page: unlisted",
       "file": "place-unlisted.json"
     },
     {
       "name": "place-unlisted-inspections",
-      "url": "/v1/places/kzlclibk/inspections",
+      "url": "/v1/places/kqpe6z4a/inspections",
       "status": 200,
       "about": "Its inspections",
       "file": "place-unlisted-inspections.json"
     },
     {
       "name": "place-unlisted-nearby",
-      "url": "/v1/places/kzlclibk/nearby",
+      "url": "/v1/places/kqpe6z4a/nearby",
       "status": 200,
       "about": "Places nearby",
       "file": "place-unlisted-nearby.json"
     },
     {
       "name": "place-unlisted-similar",
-      "url": "/v1/places/kzlclibk/similar",
+      "url": "/v1/places/kqpe6z4a/similar",
       "status": 200,
       "about": "Similar places",
       "file": "place-unlisted-similar.json"
     },
     {
       "name": "place-no-official-rating",
-      "url": "/v1/places/kd5wx6rz",
+      "url": "/v1/places/k7wzsphq",
       "status": 200,
       "about": "Place page: no official rating",
       "file": "place-no-official-rating.json"
     },
     {
       "name": "place-no-official-rating-inspections",
-      "url": "/v1/places/kd5wx6rz/inspections",
+      "url": "/v1/places/k7wzsphq/inspections",
       "status": 200,
       "about": "Its inspections",
       "file": "place-no-official-rating-inspections.json"
     },
     {
       "name": "place-no-official-rating-nearby",
-      "url": "/v1/places/kd5wx6rz/nearby",
+      "url": "/v1/places/k7wzsphq/nearby",
       "status": 200,
       "about": "Places nearby",
       "file": "place-no-official-rating-nearby.json"
     },
     {
       "name": "place-no-official-rating-similar",
-      "url": "/v1/places/kd5wx6rz/similar",
+      "url": "/v1/places/k7wzsphq/similar",
       "status": 200,
       "about": "Similar places",
       "file": "place-no-official-rating-similar.json"

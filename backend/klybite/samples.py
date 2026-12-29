@@ -27,7 +27,8 @@ from pathlib import Path
 import asyncpg
 import httpx
 
-from klybite import export
+from klybite import export, stores
+from klybite.ratings import kly_wa
 
 OUT = Path(__file__).resolve().parents[2] / "documentation" / "api"
 JURISDICTION = "us-wa-king"  # where the places come from
@@ -92,10 +93,12 @@ async def _places(conn: asyncpg.Connection, jid) -> dict[str, str]:
     """Places that together show every shape of a place page."""
     most = "(select count(*) from inspection i where i.establishment_id = e.id) desc"
     mapped = "e.geom is not null"
+    # Ratings by an older method stay in the table
+    current = f"k.is_current and k.method_version = '{kly_wa.VERSION}'"
     wanted = {
         f"tier-{t.lower()}": (
             f"{mapped} and exists (select 1 from klybite_rating k where "
-            f"k.establishment_id = e.id and k.is_current and k.tier = '{t}')",
+            f"k.establishment_id = e.id and {current} and k.tier = '{t}')",
             most,
         )
         for t in ("A", "B", "C", "D", "NEW")
@@ -109,6 +112,11 @@ async def _places(conn: asyncpg.Connection, jid) -> dict[str, str]:
         "food-truck": ("e.establishment_type = 'food_truck'", most),
         "chain-location": (
             f"{mapped} and exists (select 1 from chain_member m where m.establishment_id = e.id)",
+            most,
+        ),
+        "store-counter": (
+            f"{mapped} and e.native_attributes ? 'program_identifier' and exists (select 1 "
+            f"from establishment o where {stores.same('e', 'o')} and o.id <> e.id)",
             most,
         ),
         "recent-closure": (
@@ -138,7 +146,7 @@ async def _places(conn: asyncpg.Connection, jid) -> dict[str, str]:
         select e.public_id from establishment e join jurisdiction j on j.id = e.jurisdiction_id
         where j.slug = $1 and e.status = 'active' and {mapped} and exists (
           select 1 from klybite_rating k
-          where k.establishment_id = e.id and k.is_current and k.tier = any('{{A,B,C,D}}'))
+          where k.establishment_id = e.id and {current} and k.tier = any('{{A,B,C,D}}'))
         order by {most}, e.public_id limit 1
         """,
         NO_OFFICIAL_RATING,

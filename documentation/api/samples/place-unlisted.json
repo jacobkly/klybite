@@ -1,16 +1,16 @@
 {
   "data": {
-    "id": "kzlclibk",
-    "name": "7-ELEVEN 14436E",
-    "display_name": "7-Eleven 14436E",
+    "id": "kqpe6z4a",
+    "name": "SAIGON VIETNAM DELI",
+    "display_name": "Saigon Vietnam Deli",
     "address": {
-      "line1": "4312 SW ADMIRAL WAY SW",
+      "line1": "1200 S JACKSON ST, E",
       "city": "Seattle",
-      "zip": "98116"
+      "zip": "98144"
     },
     "location": {
-      "lat": 47.581253,
-      "lng": -122.386772,
+      "lat": 47.599245,
+      "lng": -122.317141,
       "source": "census"
     },
     "jurisdiction": {
@@ -27,9 +27,12 @@
       "label": "Okay",
       "rank": 3
     },
-    "first_inspection_date": "2006-01-11",
-    "last_inspection_date": "2026-10-22",
+    "permits": 1,
+    "counter": null,
+    "first_inspection_date": "2006-02-08",
+    "last_inspection_date": "2026-11-18",
     "distance_m": null,
+    "counters": [],
     "risk_level": "high",
     "seating": "0-12",
     "status": "unknown",
@@ -45,85 +48,78 @@
     },
     "klybite_rating": {
       "tier": "C",
-      "metric": 21.25,
+      "metric": 25.0,
       "metric_label": "avg red points",
-      "inspections_used": 4,
-      "confidence": "high",
+      "inspections_used": 3,
+      "confidence": "medium",
       "override_reason": null,
       "percentile": null,
       "percentile_scope": "rated places in the same jurisdiction, last 24 months",
-      "method_version": "kly-wa-v1",
-      "as_of": "2026-12-16"
+      "method_version": "kly-wa-v2",
+      "as_of": "2026-12-28"
     },
     "trend": {
-      "direction": "steady",
-      "compared_to": "2025-12-16",
+      "direction": "declining",
+      "compared_to": "2025-12-28",
       "history": [
         {
-          "as_of": "2024-03-20",
-          "tier": "C",
-          "metric": 26.67
+          "as_of": "2024-01-08",
+          "tier": "D",
+          "metric": 48.33
         },
         {
-          "as_of": "2024-09-09",
-          "tier": "C",
-          "metric": 20.0
+          "as_of": "2024-06-11",
+          "tier": "D",
+          "metric": 40.0
         },
         {
-          "as_of": "2025-04-23",
+          "as_of": "2024-10-15",
           "tier": "C",
-          "metric": 23.75
+          "metric": 30.0
         },
         {
-          "as_of": "2025-10-27",
-          "tier": "C",
-          "metric": 23.75
-        },
-        {
-          "as_of": "2026-02-12",
+          "as_of": "2025-03-06",
           "tier": "B",
-          "metric": 12.5
+          "metric": 13.75
         },
         {
-          "as_of": "2026-10-22",
-          "tier": "C",
-          "metric": 21.25
+          "as_of": "2026-04-02",
+          "tier": "A",
+          "metric": 1.25
         },
         {
-          "as_of": "2026-12-16",
+          "as_of": "2026-11-03",
           "tier": "C",
-          "metric": 21.25
+          "metric": 25.0
+        },
+        {
+          "as_of": "2026-12-28",
+          "tier": "C",
+          "metric": 25.0
         }
       ]
     },
     "counts": {
-      "inspections": 53,
+      "inspections": 79,
       "routine": 38,
       "closures": 0
     },
-    "chain": {
-      "id": "7-eleven",
-      "name": "7-Eleven",
-      "locations": 84,
-      "rated_locations": 79,
-      "rank": null,
-      "avg_metric": 8.3
-    },
+    "chain": null,
     "area": {
-      "zip": "98116",
+      "zip": "98144",
       "city": "Seattle"
     },
     "local_context": {
       "radius_m": 500,
-      "places": 55,
-      "rated": 51,
-      "avg_metric": 4.38,
+      "places": 68,
+      "rated": 53,
+      "avg_metric": 6.1,
       "tier_counts": {
-        "A": 36,
-        "B": 11,
-        "C": 3,
-        "D": 1,
-        "NEW": 4,
+        "A": 38,
+        "B": 7,
+        "C": 8,
+        "D": 0,
+        "NEW": 15,
         "UNRATED": 0
       },
       "enough_data": true
@@ -132,21 +128,21 @@
       "slug": "us-wa-king-socrata-r878",
       "attribution_text": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain.",
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
-      "last_success_at": "2026-12-16T22:19:54.054316Z",
-      "last_source_data_at": "2026-12-16T15:15:41Z",
+      "last_success_at": "2026-12-28T21:32:12.756788Z",
+      "last_source_data_at": "2026-12-28T15:17:32Z",
       "stale": false,
       "stale_reason": null
     },
     "links": {
-      "share": "https://klybite.com/r/kzlclibk",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.581253,-122.386772",
-      "apple_maps": "https://maps.apple.com/directions?destination=47.581253,-122.386772",
+      "share": "https://klybite.com/r/kqpe6z4a",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.599245,-122.317141",
+      "apple_maps": "https://maps.apple.com/directions?destination=47.599245,-122.317141",
       "official": "https://kingcounty.gov/en/dept/dph/health-safety/food-safety/search-restaurant-safety-ratings"
     }
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

@@ -1,0 +1,358 @@
+{
+  "data": {
+    "same_type_nearby": [
+      {
+        "id": "k7bre5h7",
+        "name": "MARLI HYANG",
+        "display_name": "Marli Hyang",
+        "address": {
+          "line1": "31217 PACIFIC HWY S, B102",
+          "city": "Federal Way",
+          "zip": "98003"
+        },
+        "location": {
+          "lat": 47.322185,
+          "lng": -122.313508,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 46
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2018-04-10",
+        "last_inspection_date": "2026-09-01",
+        "distance_m": 0,
+        "counters": []
+      },
+      {
+        "id": "kqhvowop",
+        "name": "KATSU - MI",
+        "display_name": "Katsu - Mi",
+        "address": {
+          "line1": "31217 PACIFIC HWY S, C-103",
+          "city": "Federal Way",
+          "zip": "98003"
+        },
+        "location": {
+          "lat": 47.322185,
+          "lng": -122.313508,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 46
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2023-11-22",
+        "last_inspection_date": "2026-07-28",
+        "distance_m": 0,
+        "counters": []
+      },
+      {
+        "id": "kxnooals",
+        "name": "SSA MANAGEMENT INC",
+        "display_name": "Ssa Management INC",
+        "address": {
+          "line1": "31204 PACIFIC HWY S",
+          "city": "Federal Way",
+          "zip": "98003"
+        },
+        "location": {
+          "lat": 47.322177,
+          "lng": -122.313202,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2021-11-16",
+        "last_inspection_date": "2026-04-27",
+        "distance_m": 23,
+        "counters": []
+      },
+      {
+        "id": "k3gl574d",
+        "name": "SEOUL TOFU HOUSE",
+        "display_name": "Seoul Tofu House",
+        "address": {
+          "line1": "31406 PACIFIC HWY S",
+          "city": "Federal Way",
+          "zip": "98003"
+        },
+        "location": {
+          "lat": 47.322104,
+          "lng": -122.313202,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2023-03-02",
+        "last_inspection_date": "2026-08-04",
+        "distance_m": 25,
+        "counters": []
+      },
+      {
+        "id": "kqd2a3cd",
+        "name": "MELODY BOBA HOUSE",
+        "display_name": "Melody Boba House",
+        "address": {
+          "line1": "31406 PACIFIC HWY S, A",
+          "city": "Federal Way",
+          "zip": "98003"
+        },
+        "location": {
+          "lat": 47.322104,
+          "lng": -122.313202,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2023-09-14",
+        "last_inspection_date": "2026-09-08",
+        "distance_m": 25,
+        "counters": []
+      }
+    ],
+    "better_nearby": [
+      {
+        "id": "kxnooals",
+        "name": "SSA MANAGEMENT INC",
+        "display_name": "Ssa Management INC",
+        "address": {
+          "line1": "31204 PACIFIC HWY S",
+          "city": "Federal Way",
+          "zip": "98003"
+        },
+        "location": {
+          "lat": 47.322177,
+          "lng": -122.313202,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2021-11-16",
+        "last_inspection_date": "2026-04-27",
+        "distance_m": 23
+      },
+      {
+        "id": "k3gl574d",
+        "name": "SEOUL TOFU HOUSE",
+        "display_name": "Seoul Tofu House",
+        "address": {
+          "line1": "31406 PACIFIC HWY S",
+          "city": "Federal Way",
+          "zip": "98003"
+        },
+        "location": {
+          "lat": 47.322104,
+          "lng": -122.313202,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2023-03-02",
+        "last_inspection_date": "2026-08-04",
+        "distance_m": 25
+      },
+      {
+        "id": "kqd2a3cd",
+        "name": "MELODY BOBA HOUSE",
+        "display_name": "Melody Boba House",
+        "address": {
+          "line1": "31406 PACIFIC HWY S, A",
+          "city": "Federal Way",
+          "zip": "98003"
+        },
+        "location": {
+          "lat": 47.322104,
+          "lng": -122.313202,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2023-09-14",
+        "last_inspection_date": "2026-09-08",
+        "distance_m": 25
+      },
+      {
+        "id": "k2edow4i",
+        "name": "POP'S PIZZA & PASTA",
+        "display_name": "Pop's Pizza & Pasta",
+        "address": {
+          "line1": "1620 S 312TH ST, D",
+          "city": "Federal Way",
+          "zip": "98003"
+        },
+        "location": {
+          "lat": 47.322436,
+          "lng": -122.31296,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2023-03-16",
+        "last_inspection_date": "2026-06-03",
+        "distance_m": 50
+      },
+      {
+        "id": "krg3jfcd",
+        "name": "MAKE IT HEALTHY",
+        "display_name": "Make It Healthy",
+        "address": {
+          "line1": "1620 S 312TH ST, STE C",
+          "city": "Federal Way",
+          "zip": "980034945"
+        },
+        "location": {
+          "lat": 47.322436,
+          "lng": -122.31296,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2025-03-10",
+        "last_inspection_date": "2026-06-10",
+        "distance_m": 50
+      }
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
+    "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
+  }
+}

@@ -29,9 +29,12 @@
           "label": "Good",
           "rank": 2
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2011-08-31",
         "last_inspection_date": "2026-02-23",
-        "distance_m": 13
+        "distance_m": 13,
+        "counters": []
       },
       {
         "id": "kpgsla4c",
@@ -61,9 +64,12 @@
           "label": "Okay",
           "rank": 3
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2022-09-30",
         "last_inspection_date": "2026-09-08",
-        "distance_m": 17
+        "distance_m": 17,
+        "counters": []
       },
       {
         "id": "kdaga6kf",
@@ -93,9 +99,12 @@
           "label": "Good",
           "rank": 2
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2019-05-22",
         "last_inspection_date": "2026-01-27",
-        "distance_m": 29
+        "distance_m": 29,
+        "counters": []
       },
       {
         "id": "ktxr23r5",
@@ -125,9 +134,12 @@
           "label": "Good",
           "rank": 2
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2025-03-19",
         "last_inspection_date": "2026-06-03",
-        "distance_m": 51
+        "distance_m": 51,
+        "counters": []
       },
       {
         "id": "k76aczsw",
@@ -157,9 +169,12 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2017-05-12",
         "last_inspection_date": "2026-10-30",
-        "distance_m": 58
+        "distance_m": 58,
+        "counters": []
       }
     ],
     "better_nearby": [
@@ -191,6 +206,8 @@
           "label": "Good",
           "rank": 2
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2019-05-22",
         "last_inspection_date": "2026-01-27",
         "distance_m": 29
@@ -223,9 +240,45 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2017-05-12",
         "last_inspection_date": "2026-10-30",
         "distance_m": 58
+      },
+      {
+        "id": "ku7aybqw",
+        "name": "STARBUCKS COFFEE #9541",
+        "display_name": "Starbucks Coffee #9541",
+        "address": {
+          "line1": "10234 SE 256TH ST",
+          "city": "Kent",
+          "zip": "98030"
+        },
+        "location": {
+          "lat": 47.372613,
+          "lng": -122.204218,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2006-01-27",
+        "last_inspection_date": "2026-12-18",
+        "distance_m": 66
       },
       {
         "id": "kvipad3t",
@@ -255,6 +308,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2025-01-30",
         "last_inspection_date": "2026-11-23",
         "distance_m": 181
@@ -287,47 +342,17 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2006-02-07",
         "last_inspection_date": "2026-11-20",
         "distance_m": 195
-      },
-      {
-        "id": "kfoggitu",
-        "name": "CURRY PIZZA HOUSE",
-        "display_name": "Curry Pizza House",
-        "address": {
-          "line1": "25666 104TH AVE SE",
-          "city": "Kent",
-          "zip": "98030"
-        },
-        "location": {
-          "lat": 47.37121,
-          "lng": -122.202302,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 46
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2024-04-22",
-        "last_inspection_date": "2026-09-15",
-        "distance_m": 211
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

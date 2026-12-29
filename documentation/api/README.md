@@ -15,6 +15,7 @@ The live API also serves these docs at `/docs` and `/openapi.json` when it's run
 - Every map layer: all pins, the hex grid, and city, ZIP and neighborhood outlines
 - A place page for each Klybite tier (A, B, C, D and New), plus its inspections, nearby and similar places
 - A place we couldn't map, a food truck, a chain location and a place with a recent closure
+- A counter inside a store with several permits. Lists show a store once, with its `counters` inside
 - A place with no official rating (Snohomish County doesn't publish one) and a place the county no longer lists
 - Search by name, search near a point, a search with no matches, and area search
 - Feeds, facets, chains, one chain in detail, area stats, violation codes and source status

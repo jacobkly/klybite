@@ -2,17 +2,17 @@
   "data": {
     "same_type_nearby": [
       {
-        "id": "k2tzom6q",
-        "name": "QFC #851",
-        "display_name": "QFC #851",
+        "id": "kaiczobi",
+        "name": "WINCO FOODS #136",
+        "display_name": "Winco Foods #136",
         "address": {
-          "line1": "22828 100TH AVE",
+          "line1": "21900 HIGHWAY 99",
           "city": "Edmonds",
-          "zip": "98020"
+          "zip": "98026"
         },
         "location": {
-          "lat": 47.792067,
-          "lng": -122.366872,
+          "lat": 47.800507,
+          "lng": -122.331245,
           "source": "census"
         },
         "jurisdiction": {
@@ -29,22 +29,122 @@
           "label": null,
           "rank": null
         },
+        "permits": 6,
+        "counter": "Deli - Orient Express",
         "first_inspection_date": null,
         "last_inspection_date": null,
-        "distance_m": 33
+        "distance_m": 0,
+        "counters": [
+          {
+            "id": "kxjt4baq",
+            "name": "Bakery",
+            "official_name": "Bakery",
+            "type": "bakery",
+            "seating": null,
+            "klybite": {
+              "tier": "C",
+              "percentile": 16
+            },
+            "native": {
+              "label": null,
+              "rank": null
+            },
+            "last_inspection_date": "2026-12-04"
+          },
+          {
+            "id": "khngkfb6",
+            "name": "Deli",
+            "official_name": "Deli",
+            "type": "restaurant",
+            "seating": "0-50",
+            "klybite": {
+              "tier": "B",
+              "percentile": 35
+            },
+            "native": {
+              "label": null,
+              "rank": null
+            },
+            "last_inspection_date": "2026-09-04"
+          },
+          {
+            "id": "kaiczobi",
+            "name": "Deli - Orient Express",
+            "official_name": "Deli - Orient Express",
+            "type": "restaurant",
+            "seating": null,
+            "klybite": {
+              "tier": "NEW",
+              "percentile": null
+            },
+            "native": {
+              "label": null,
+              "rank": null
+            },
+            "last_inspection_date": null
+          },
+          {
+            "id": "kwoxx5zm",
+            "name": "Grocery",
+            "official_name": "Grocery",
+            "type": "grocery",
+            "seating": null,
+            "klybite": {
+              "tier": "A",
+              "percentile": 44
+            },
+            "native": {
+              "label": null,
+              "rank": null
+            },
+            "last_inspection_date": "2026-12-04"
+          },
+          {
+            "id": "kqerdxhc",
+            "name": "Meat/Fish",
+            "official_name": "Meat/Fish",
+            "type": "market",
+            "seating": "0-50",
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": null,
+              "rank": null
+            },
+            "last_inspection_date": "2026-08-18"
+          },
+          {
+            "id": "kimvrl7n",
+            "name": "Spec Fish",
+            "official_name": "Spec Fish",
+            "type": "market",
+            "seating": "0-50",
+            "klybite": {
+              "tier": "A",
+              "percentile": 100
+            },
+            "native": {
+              "label": null,
+              "rank": null
+            },
+            "last_inspection_date": "2026-08-18"
+          }
+        ]
       },
       {
-        "id": "k453w4na",
-        "name": "YUMMI SUSHI @ QFC #851",
-        "display_name": "Yummi Sushi @ QFC #851",
+        "id": "ksdkxgan",
+        "name": "SNOWFOX @ WINCO #136",
+        "display_name": "Snowfox @ Winco #136",
         "address": {
-          "line1": "22828 100TH AVE",
+          "line1": "21900 HIGHWAY 99",
           "city": "Edmonds",
-          "zip": "98020"
+          "zip": "98026"
         },
         "location": {
-          "lat": 47.792067,
-          "lng": -122.366872,
+          "lat": 47.800507,
+          "lng": -122.331245,
           "source": "census"
         },
         "jurisdiction": {
@@ -61,22 +161,25 @@
           "label": null,
           "rank": null
         },
-        "first_inspection_date": "2024-02-27",
-        "last_inspection_date": "2026-10-08",
-        "distance_m": 33
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2026-04-30",
+        "last_inspection_date": "2026-10-27",
+        "distance_m": 0,
+        "counters": []
       },
       {
-        "id": "k66juumx",
-        "name": "QFC #851",
-        "display_name": "QFC #851",
+        "id": "kcnxgqjm",
+        "name": "DICK'S DRIVE-IN",
+        "display_name": "Dick's Drive-In",
         "address": {
-          "line1": "22828 100TH AVE",
+          "line1": "21910 STATE ROUTE 99",
           "city": "Edmonds",
-          "zip": "98020"
+          "zip": "98026"
         },
         "location": {
-          "lat": 47.792067,
-          "lng": -122.366872,
+          "lat": 47.800428,
+          "lng": -122.331299,
           "source": "census"
         },
         "jurisdiction": {
@@ -86,29 +189,67 @@
         },
         "type": "restaurant",
         "klybite": {
-          "tier": "C",
-          "percentile": 10
+          "tier": "A",
+          "percentile": 100
         },
         "native": {
           "label": null,
           "rank": null
         },
-        "first_inspection_date": "2025-02-14",
-        "last_inspection_date": "2026-08-05",
-        "distance_m": 33
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2024-02-21",
+        "last_inspection_date": "2026-04-30",
+        "distance_m": 10,
+        "counters": []
       },
       {
-        "id": "k5vjlwnc",
-        "name": "EDWAY TAPHOUSE",
-        "display_name": "Edway Taphouse",
+        "id": "kqmnfmxe",
+        "name": "DOMINO'S PIZZA #7030",
+        "display_name": "Domino's Pizza #7030",
         "address": {
-          "line1": "22811 100TH AVE",
+          "line1": "21920 STATE ROUTE 99",
           "city": "Edmonds",
-          "zip": "98020"
+          "zip": "98026"
         },
         "location": {
-          "lat": 47.791506,
-          "lng": -122.366698,
+          "lat": 47.800349,
+          "lng": -122.331354,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "NEW",
+          "percentile": null
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2026-09-03",
+        "last_inspection_date": "2026-09-03",
+        "distance_m": 19,
+        "counters": []
+      },
+      {
+        "id": "k45btt7q",
+        "name": "PANDA EXPRESS #2757",
+        "display_name": "Panda Express #2757",
+        "address": {
+          "line1": "21940 STATE ROUTE 99 #10",
+          "city": "Edmonds",
+          "zip": "98026"
+        },
+        "location": {
+          "lat": 47.80019,
+          "lng": -122.331462,
           "source": "census"
         },
         "jurisdiction": {
@@ -119,62 +260,33 @@
         "type": "restaurant",
         "klybite": {
           "tier": "B",
-          "percentile": 25
+          "percentile": 28
         },
         "native": {
           "label": null,
           "rank": null
         },
-        "first_inspection_date": "2024-07-09",
-        "last_inspection_date": "2026-10-02",
-        "distance_m": 96
-      },
-      {
-        "id": "kgxvtcdy",
-        "name": "CHOPSTICKS IN EDMONDS",
-        "display_name": "Chopsticks in Edmonds",
-        "address": {
-          "line1": "23025 100TH AVE",
-          "city": "Edmonds",
-          "zip": "98020"
-        },
-        "location": {
-          "lat": 47.78977,
-          "lng": -122.366661,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-snohomish",
-          "name": "Snohomish County, Washington",
-          "short_name": "Snohomish County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "C",
-          "percentile": 12
-        },
-        "native": {
-          "label": null,
-          "rank": null
-        },
-        "first_inspection_date": "2024-04-03",
-        "last_inspection_date": "2026-08-21",
-        "distance_m": 289
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2024-01-31",
+        "last_inspection_date": "2026-06-12",
+        "distance_m": 39,
+        "counters": []
       }
     ],
     "better_nearby": [
       {
-        "id": "k453w4na",
-        "name": "YUMMI SUSHI @ QFC #851",
-        "display_name": "Yummi Sushi @ QFC #851",
+        "id": "ksdkxgan",
+        "name": "SNOWFOX @ WINCO #136",
+        "display_name": "Snowfox @ Winco #136",
         "address": {
-          "line1": "22828 100TH AVE",
+          "line1": "21900 HIGHWAY 99",
           "city": "Edmonds",
-          "zip": "98020"
+          "zip": "98026"
         },
         "location": {
-          "lat": 47.792067,
-          "lng": -122.366872,
+          "lat": 47.800507,
+          "lng": -122.331245,
           "source": "census"
         },
         "jurisdiction": {
@@ -191,22 +303,126 @@
           "label": null,
           "rank": null
         },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2026-04-30",
+        "last_inspection_date": "2026-10-27",
+        "distance_m": 0
+      },
+      {
+        "id": "kcnxgqjm",
+        "name": "DICK'S DRIVE-IN",
+        "display_name": "Dick's Drive-In",
+        "address": {
+          "line1": "21910 STATE ROUTE 99",
+          "city": "Edmonds",
+          "zip": "98026"
+        },
+        "location": {
+          "lat": 47.800428,
+          "lng": -122.331299,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2024-02-21",
+        "last_inspection_date": "2026-04-30",
+        "distance_m": 10
+      },
+      {
+        "id": "khqjykpi",
+        "name": "SAPORITO BREW",
+        "display_name": "Saporito Brew",
+        "address": {
+          "line1": "21408 HIGHWAY 99",
+          "city": "Edmonds",
+          "zip": "98026"
+        },
+        "location": {
+          "lat": 47.804973,
+          "lng": -122.328094,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2025-10-24",
+        "last_inspection_date": "2026-11-25",
+        "distance_m": 550
+      },
+      {
+        "id": "kbaccge7",
+        "name": "BIGFOOT JAVA",
+        "display_name": "Bigfoot Java",
+        "address": {
+          "line1": "22511 HIGHWAY 99",
+          "city": "Edmonds",
+          "zip": "98026"
+        },
+        "location": {
+          "lat": 47.795756,
+          "lng": -122.334352,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-snohomish",
+          "name": "Snohomish County, Washington",
+          "short_name": "Snohomish County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 100
+        },
+        "native": {
+          "label": null,
+          "rank": null
+        },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2024-02-27",
-        "last_inspection_date": "2026-10-08",
-        "distance_m": 33
+        "last_inspection_date": "2026-03-12",
+        "distance_m": 577
       },
       {
-        "id": "k5vjlwnc",
-        "name": "EDWAY TAPHOUSE",
-        "display_name": "Edway Taphouse",
+        "id": "kugltk2f",
+        "name": "JACKSONS #608",
+        "display_name": "Jacksons #608",
         "address": {
-          "line1": "22811 100TH AVE",
-          "city": "Edmonds",
-          "zip": "98020"
+          "line1": "6602 220TH ST",
+          "city": "Mountlake Terrace",
+          "zip": "98043"
         },
         "location": {
-          "lat": 47.791506,
-          "lng": -122.366698,
+          "lat": 47.799442,
+          "lng": -122.322094,
           "source": "census"
         },
         "jurisdiction": {
@@ -216,118 +432,24 @@
         },
         "type": "restaurant",
         "klybite": {
-          "tier": "B",
-          "percentile": 25
+          "tier": "A",
+          "percentile": 100
         },
         "native": {
           "label": null,
           "rank": null
         },
-        "first_inspection_date": "2024-07-09",
-        "last_inspection_date": "2026-10-02",
-        "distance_m": 96
-      },
-      {
-        "id": "kb33auos",
-        "name": "CVS PHARMACY #11667",
-        "display_name": "CVS Pharmacy #11667",
-        "address": {
-          "line1": "23028 100TH AVE",
-          "city": "Edmonds",
-          "zip": "98020"
-        },
-        "location": {
-          "lat": 47.789744,
-          "lng": -122.366831,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-snohomish",
-          "name": "Snohomish County, Washington",
-          "short_name": "Snohomish County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "B",
-          "percentile": 25
-        },
-        "native": {
-          "label": null,
-          "rank": null
-        },
-        "first_inspection_date": "2025-08-18",
-        "last_inspection_date": "2026-10-05",
-        "distance_m": 291
-      },
-      {
-        "id": "kgxvtcdy",
-        "name": "CHOPSTICKS IN EDMONDS",
-        "display_name": "Chopsticks in Edmonds",
-        "address": {
-          "line1": "23025 100TH AVE",
-          "city": "Edmonds",
-          "zip": "98020"
-        },
-        "location": {
-          "lat": 47.78977,
-          "lng": -122.366661,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-snohomish",
-          "name": "Snohomish County, Washington",
-          "short_name": "Snohomish County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "C",
-          "percentile": 12
-        },
-        "native": {
-          "label": null,
-          "rank": null
-        },
-        "first_inspection_date": "2024-04-03",
-        "last_inspection_date": "2026-08-21",
-        "distance_m": 289
-      },
-      {
-        "id": "k66juumx",
-        "name": "QFC #851",
-        "display_name": "QFC #851",
-        "address": {
-          "line1": "22828 100TH AVE",
-          "city": "Edmonds",
-          "zip": "98020"
-        },
-        "location": {
-          "lat": 47.792067,
-          "lng": -122.366872,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-snohomish",
-          "name": "Snohomish County, Washington",
-          "short_name": "Snohomish County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "C",
-          "percentile": 10
-        },
-        "native": {
-          "label": null,
-          "rank": null
-        },
-        "first_inspection_date": "2025-02-14",
-        "last_inspection_date": "2026-08-05",
-        "distance_m": 33
+        "permits": 2,
+        "counter": "Deli",
+        "first_inspection_date": "2024-02-05",
+        "last_inspection_date": "2026-06-15",
+        "distance_m": 694
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com)."
   }
 }

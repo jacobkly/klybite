@@ -6,16 +6,16 @@
     "basis": "boundary",
     "has_boundary": true,
     "places": 314,
-    "rated": 270,
+    "rated": 271,
     "tier_counts": {
-      "A": 211,
-      "B": 37,
-      "C": 21,
+      "A": 212,
+      "B": 38,
+      "C": 20,
       "D": 1,
-      "NEW": 44
+      "NEW": 43
     },
-    "avg_metric": 4.46,
-    "jurisdiction_avg_metric": 4.81,
+    "avg_metric": 4.39,
+    "jurisdiction_avg_metric": 4.83,
     "jurisdictions": [
       {
         "slug": "us-wa-king",
@@ -23,7 +23,7 @@
         "short_name": "King County"
       }
     ],
-    "routine_inspections_24m": 811,
+    "routine_inspections_24m": 805,
     "closures_12m": 1,
     "top_rated": [
       {
@@ -54,6 +54,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2022-01-05",
         "last_inspection_date": "2026-10-21",
         "distance_m": null
@@ -86,6 +88,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2024-05-07",
         "last_inspection_date": "2026-07-02",
         "distance_m": null
@@ -118,6 +122,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2006-02-13",
         "last_inspection_date": "2026-12-01",
         "distance_m": null
@@ -150,6 +156,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 2,
+        "counter": "Banquet",
         "first_inspection_date": "2009-03-10",
         "last_inspection_date": "2026-08-17",
         "distance_m": null
@@ -182,6 +190,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2006-01-30",
         "last_inspection_date": "2026-09-29",
         "distance_m": null
@@ -193,41 +203,41 @@
         "category": "cleaning",
         "severity": "minor",
         "text": "Wiping cloths properly used, stored; sanitizer concentration",
-        "share_of_inspections": 0.145
+        "share_of_inspections": 0.147
       },
       {
         "code": "4100",
         "category": "cleaning",
         "severity": "minor",
         "text": "Warewashing facilities properly installed, maintained, used; sanitizer concentration; test strips available and used",
-        "share_of_inspections": 0.12
+        "share_of_inspections": 0.119
       },
       {
         "code": "2110",
         "category": "temperature",
         "severity": "critical",
         "text": "Proper cold holding temperatures; greater than 45 degrees Fahrenheit (F) (7 degrees Celsius (C))",
-        "share_of_inspections": 0.083
+        "share_of_inspections": 0.084
       },
       {
         "code": "4200",
         "category": "cleaning",
         "severity": "minor",
         "text": "Food-contact surfaces maintained, cleaned, sanitized",
-        "share_of_inspections": 0.073
+        "share_of_inspections": 0.071
       },
       {
         "code": "2120",
         "category": "temperature",
         "severity": "critical",
         "text": "Proper cold holding temperatures; between 42 to 45 degrees Fahrenheit (F) (6 to 7 degrees Celsius (C))",
-        "share_of_inspections": 0.064
+        "share_of_inspections": 0.062
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

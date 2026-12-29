@@ -29,9 +29,12 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2025-09-19",
         "last_inspection_date": "2026-09-30",
-        "distance_m": 48
+        "distance_m": 48,
+        "counters": []
       },
       {
         "id": "kruagbl5",
@@ -61,9 +64,12 @@
           "label": "Good",
           "rank": 2
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2009-06-02",
         "last_inspection_date": "2026-11-05",
-        "distance_m": 52
+        "distance_m": 52,
+        "counters": []
       },
       {
         "id": "ks442nuu",
@@ -93,9 +99,12 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2006-02-15",
         "last_inspection_date": "2026-11-05",
-        "distance_m": 52
+        "distance_m": 52,
+        "counters": []
       },
       {
         "id": "kwtajfjb",
@@ -125,22 +134,25 @@
           "label": "Good",
           "rank": 2
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2015-07-14",
         "last_inspection_date": "2025-09-10",
-        "distance_m": 52
+        "distance_m": 52,
+        "counters": []
       },
       {
-        "id": "kssk7mnj",
-        "name": "JUCIVANA COFFEE & SMOOTHIES",
-        "display_name": "Jucivana Coffee & Smoothies",
+        "id": "kk66uhjp",
+        "name": "UZBEK PLOV & KEBAB",
+        "display_name": "Uzbek Plov & Kebab",
         "address": {
-          "line1": "110 BOREN AVE S",
+          "line1": "212 12TH AVE S",
           "city": "Seattle",
           "zip": "98144"
         },
         "location": {
-          "lat": 47.600798,
-          "lng": -122.316804,
+          "lat": 47.600693,
+          "lng": -122.31694,
           "source": "census"
         },
         "jurisdiction": {
@@ -150,16 +162,19 @@
         },
         "type": "restaurant",
         "klybite": {
-          "tier": "A",
-          "percentile": 100
+          "tier": "NEW",
+          "percentile": null
         },
         "native": {
-          "label": "Excellent",
-          "rank": 1
+          "label": "Rating Not Available",
+          "rank": null
         },
-        "first_inspection_date": "2012-05-07",
-        "last_inspection_date": "2026-10-14",
-        "distance_m": 82
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2026-12-22",
+        "last_inspection_date": "2026-12-22",
+        "distance_m": 73,
+        "counters": []
       }
     ],
     "better_nearby": [
@@ -191,6 +206,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2025-09-19",
         "last_inspection_date": "2026-09-30",
         "distance_m": 48
@@ -223,6 +240,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2012-05-07",
         "last_inspection_date": "2026-10-14",
         "distance_m": 82
@@ -255,6 +274,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2023-12-14",
         "last_inspection_date": "2026-05-14",
         "distance_m": 83
@@ -287,6 +308,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2025-12-11",
         "last_inspection_date": "2026-10-06",
         "distance_m": 91
@@ -319,6 +342,8 @@
           "label": "Excellent",
           "rank": 1
         },
+        "permits": 1,
+        "counter": null,
         "first_inspection_date": "2019-06-07",
         "last_inspection_date": "2026-09-17",
         "distance_m": 108
@@ -326,8 +351,8 @@
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

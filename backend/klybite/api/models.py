@@ -64,12 +64,42 @@ class PlaceSummary(BaseModel):
     type: str | None
     klybite: KlybiteBrief
     native: NativeBrief
+    permits: int = Field(
+        description="How many permits this place's store has: same name, same address. Health "
+        "departments often give each counter in a store its own. 1 for most places."
+    )
+    counter: str | None = Field(
+        description="Which counter of the store this permit is for, like Deli. The store's own "
+        "name is left out. Null when the store has one permit or the counter has no name.",
+        examples=["Deli"],
+    )
     first_inspection_date: date | None = Field(
         description="On record since. The earliest inspection Klybite has, which can be "
         "later than the day the place opened."
     )
     last_inspection_date: date | None
     distance_m: int | None = None
+
+
+class Counter(BaseModel):
+    id: str = Field(description="The counter's own place ID. It has its own page.")
+    name: str | None = Field(description="Like Deli. Null when none was published.")
+    official_name: str | None = Field(description="The counter's name exactly as published.")
+    type: str | None
+    seating: str | None
+    klybite: KlybiteBrief
+    native: NativeBrief
+    last_inspection_date: date | None
+
+
+class StoreSummary(PlaceSummary):
+    """A place in a list that shows each store once."""
+
+    counters: list[Counter] = Field(
+        description="Every permit of the store, this one too, each with its own letter. Empty "
+        "when there's only one. A store has no letter of its own, because nobody inspected it "
+        "as a whole."
+    )
 
 
 class NativeRating(BaseModel):
@@ -155,7 +185,7 @@ class LocalContext(BaseModel):
     )
 
 
-class Place(PlaceSummary):
+class Place(StoreSummary):
     risk_level: Literal["high", "medium", "low", "unknown"]
     seating: str | None
     status: Literal["open", "closed", "unknown"] = Field(
@@ -254,12 +284,12 @@ class PlaceEnvelope(BaseModel):
 
 
 class SummaryEnvelope(BaseModel):
-    data: PlaceSummary
+    data: StoreSummary
     meta: Meta
 
 
 class SummaryListEnvelope(BaseModel):
-    data: list[PlaceSummary]
+    data: list[StoreSummary]
     meta: Meta
 
 
@@ -288,7 +318,7 @@ class Pins(BaseModel):
 
 
 class Similar(BaseModel):
-    same_type_nearby: list[PlaceSummary] = Field(
+    same_type_nearby: list[StoreSummary] = Field(
         description="Same type of place within 1.5 km, closest first."
     )
     better_nearby: list[PlaceSummary] = Field(
@@ -368,7 +398,7 @@ class FeedCounts(BaseModel):
 
 
 class Feeds(BaseModel):
-    recently_inspected: list[PlaceSummary]
+    recently_inspected: list[StoreSummary]
     recent_closures: list[ClosureSummary]
     biggest_improvements: list[ImprovedSummary]
     counts: FeedCounts
@@ -418,19 +448,27 @@ _MATCH = (
     "How locations were grouped. curated: a hand-made list of brand names. name: places "
     "that share a name at three or more addresses."
 )
+_LOCATIONS = (
+    "Open locations in this jurisdiction. Counters of one store, each with its own permit, "
+    "are one location."
+)
+_STANDS = (
+    "A location with several permits stands where its lowest letter puts it, then by average "
+    "red points."
+)
 
 
 class ChainBrief(BaseModel):
     id: str
     name: str
-    locations: int = Field(description="Open locations in this jurisdiction.")
-    rated_locations: int
+    locations: int = Field(description=_LOCATIONS)
+    rated_locations: int = Field(description="Locations with at least one rated permit.")
     rank: int | None = Field(
         description="Where this location stands among the chain's rated locations. 1 is "
-        "best. Null when it isn't rated."
+        "best. Null when it isn't rated. " + _STANDS
     )
     avg_metric: float | None = Field(
-        description="Average red points of rated locations. Null under 3 rated locations."
+        description="Average red points of rated permits. Null under 3 rated locations."
     )
 
 
@@ -439,11 +477,12 @@ class ChainSummary(BaseModel):
     name: str
     match: ChainMatch = Field(description=_MATCH)
     jurisdiction: JurisdictionRef
-    locations: int = Field(description="Open locations in this jurisdiction.")
-    rated_locations: int
-    tier_counts: dict[str, int]
+    locations: int = Field(description=_LOCATIONS)
+    rated_locations: int = Field(description="Locations with at least one rated permit.")
+    permits: int = Field(description="Permits at those locations. Each has its own letter.")
+    tier_counts: dict[str, int] = Field(description="Permits by letter. Adds up to `permits`.")
     avg_metric: float | None = Field(
-        description="Average red points of rated locations. Null under 3 rated locations."
+        description="Average red points of rated permits. Null under 3 rated locations."
     )
 
 
@@ -455,12 +494,12 @@ class Chain(ChainSummary):
     other_jurisdictions: list[JurisdictionRef] = Field(
         description="Other jurisdictions with a chain of the same id."
     )
-    best: list[PlaceSummary]
-    worst: list[PlaceSummary]
+    best: list[StoreSummary] = Field(description=_STANDS)
+    worst: list[StoreSummary]
 
 
-class ChainPlace(PlaceSummary):
-    metric: float | None = Field(description="Average red points behind the tier.")
+class ChainPlace(StoreSummary):
+    metric: float | None = Field(description="Average red points of its rated permits.")
     rank: int | None = Field(description="1 is the chain's best rated location.")
 
 

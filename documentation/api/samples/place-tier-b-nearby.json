@@ -28,41 +28,45 @@
         "label": "Not Rated",
         "rank": null
       },
+      "permits": 2,
+      "counter": null,
       "first_inspection_date": "2025-11-24",
       "last_inspection_date": "2026-04-01",
-      "distance_m": 13
-    },
-    {
-      "id": "kwt6i6vy",
-      "name": "LULU MART LLC",
-      "display_name": "Lulu Mart LLC",
-      "address": {
-        "line1": "516 7TH AVE S",
-        "city": "Seattle",
-        "zip": "98104"
-      },
-      "location": {
-        "lat": 47.597566,
-        "lng": -122.323673,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "market",
-      "klybite": {
-        "tier": "B",
-        "percentile": 24
-      },
-      "native": {
-        "label": "Good",
-        "rank": 2
-      },
-      "first_inspection_date": "2025-04-07",
-      "last_inspection_date": "2026-12-04",
-      "distance_m": 13
+      "distance_m": 13,
+      "counters": [
+        {
+          "id": "kwckktdv",
+          "name": null,
+          "official_name": null,
+          "type": "grocery",
+          "seating": null,
+          "klybite": {
+            "tier": "A",
+            "percentile": 100
+          },
+          "native": {
+            "label": "Not Rated",
+            "rank": null
+          },
+          "last_inspection_date": "2026-04-01"
+        },
+        {
+          "id": "kwt6i6vy",
+          "name": null,
+          "official_name": null,
+          "type": "market",
+          "seating": null,
+          "klybite": {
+            "tier": "B",
+            "percentile": 25
+          },
+          "native": {
+            "label": "Good",
+            "rank": 2
+          },
+          "last_inspection_date": "2026-12-04"
+        }
+      ]
     },
     {
       "id": "kiaw65r7",
@@ -92,9 +96,12 @@
         "label": "Rating Not Available",
         "rank": null
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2019-09-09",
       "last_inspection_date": "2026-10-02",
-      "distance_m": 13
+      "distance_m": 13,
+      "counters": []
     },
     {
       "id": "keahadhh",
@@ -124,9 +131,12 @@
         "label": "Okay",
         "rank": 3
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2015-10-01",
       "last_inspection_date": "2025-10-08",
-      "distance_m": 44
+      "distance_m": 44,
+      "counters": []
     },
     {
       "id": "kcv7hvsv",
@@ -156,14 +166,52 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2008-08-28",
       "last_inspection_date": "2026-09-21",
-      "distance_m": 46
+      "distance_m": 46,
+      "counters": []
+    },
+    {
+      "id": "ke726fc3",
+      "name": "HOMESTYLE DIM SUM",
+      "display_name": "Homestyle Dim Sum",
+      "address": {
+        "line1": "664 S WELLER ST",
+        "city": "Seattle",
+        "zip": "98104"
+      },
+      "location": {
+        "lat": 47.597567,
+        "lng": -122.324323,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-king",
+        "name": "King County, Washington",
+        "short_name": "King County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 19
+      },
+      "native": {
+        "label": "Good",
+        "rank": 2
+      },
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2024-06-17",
+      "last_inspection_date": "2026-09-22",
+      "distance_m": 50,
+      "counters": []
     }
   ],
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

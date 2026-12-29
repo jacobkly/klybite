@@ -28,9 +28,12 @@
         "label": "Okay",
         "rank": 3
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2011-08-10",
       "last_inspection_date": "2026-04-24",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "khvtm2ok",
@@ -56,9 +59,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2024-11-08",
       "last_inspection_date": "2026-09-16",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "k44r3gxh",
@@ -88,9 +94,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2024-02-12",
       "last_inspection_date": "2026-10-30",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kkd6ckkz",
@@ -120,9 +129,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2006-06-01",
       "last_inspection_date": "2026-11-02",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kpnqnjjo",
@@ -152,9 +164,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2006-01-30",
       "last_inspection_date": "2026-10-27",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kx7nfhss",
@@ -184,9 +199,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2025-10-06",
       "last_inspection_date": "2026-08-17",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "knjwdiap",
@@ -216,9 +234,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2022-10-26",
       "last_inspection_date": "2026-10-02",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kgwrviyq",
@@ -248,9 +269,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2026-09-18",
       "last_inspection_date": "2026-11-20",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "k6ompdp6",
@@ -280,9 +304,12 @@
         "label": "Okay",
         "rank": 3
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2018-01-03",
       "last_inspection_date": "2026-11-04",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kz2ce3zq",
@@ -305,16 +332,19 @@
       },
       "type": "restaurant",
       "klybite": {
-        "tier": "NEW",
-        "percentile": null
+        "tier": "C",
+        "percentile": 3
       },
       "native": {
         "label": "Okay",
         "rank": 3
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2018-11-19",
-      "last_inspection_date": "2025-12-10",
-      "distance_m": null
+      "last_inspection_date": "2026-12-22",
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kqgd2ijz",
@@ -344,9 +374,12 @@
         "label": "Okay",
         "rank": 3
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2016-05-18",
       "last_inspection_date": "2026-05-20",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kwd4dcgz",
@@ -376,9 +409,47 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2021-05-06",
       "last_inspection_date": "2026-09-10",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
+    },
+    {
+      "id": "kseamkv4",
+      "name": "PHO DAT",
+      "display_name": "Pho Dat",
+      "address": {
+        "line1": "3411 169TH PL STE E",
+        "city": "Arlington",
+        "zip": "98223"
+      },
+      "location": {
+        "lat": 48.150095,
+        "lng": -122.184162,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-snohomish",
+        "name": "Snohomish County, Washington",
+        "short_name": "Snohomish County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "NEW",
+        "percentile": null
+      },
+      "native": {
+        "label": null,
+        "rank": null
+      },
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2024-07-31",
+      "last_inspection_date": "2025-12-16",
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kfses6dy",
@@ -408,9 +479,47 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2010-07-21",
       "last_inspection_date": "2026-09-11",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
+    },
+    {
+      "id": "kiyq6edn",
+      "name": "PHO HUE",
+      "display_name": "Pho Hue",
+      "address": {
+        "line1": "14608 HIGHWAY 99 STE 310",
+        "city": "Lynnwood",
+        "zip": "98087"
+      },
+      "location": {
+        "lat": 47.866038,
+        "lng": -122.280323,
+        "source": "census"
+      },
+      "jurisdiction": {
+        "slug": "us-wa-snohomish",
+        "name": "Snohomish County, Washington",
+        "short_name": "Snohomish County"
+      },
+      "type": "restaurant",
+      "klybite": {
+        "tier": "B",
+        "percentile": 28
+      },
+      "native": {
+        "label": null,
+        "rank": null
+      },
+      "permits": 1,
+      "counter": null,
+      "first_inspection_date": "2024-01-09",
+      "last_inspection_date": "2026-12-21",
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kkqralfz",
@@ -440,9 +549,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2015-07-13",
       "last_inspection_date": "2026-11-09",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "ktk5ovot",
@@ -472,9 +584,12 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2021-07-26",
       "last_inspection_date": "2026-12-14",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "ksgk6o73",
@@ -504,9 +619,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2019-07-22",
       "last_inspection_date": "2026-09-02",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "ktgplmom",
@@ -536,9 +654,12 @@
         "label": "Excellent",
         "rank": 1
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2023-10-26",
       "last_inspection_date": "2026-10-14",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     },
     {
       "id": "kbjlaatr",
@@ -568,78 +689,17 @@
         "label": "Good",
         "rank": 2
       },
+      "permits": 1,
+      "counter": null,
       "first_inspection_date": "2016-11-21",
       "last_inspection_date": "2026-05-11",
-      "distance_m": null
-    },
-    {
-      "id": "kndbgibh",
-      "name": "PHO 7 INC",
-      "display_name": "Pho 7 INC",
-      "address": {
-        "line1": "32901 1ST AVE S, J",
-        "city": "Federal Way",
-        "zip": "98003"
-      },
-      "location": {
-        "lat": 47.308101,
-        "lng": -122.334721,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "restaurant",
-      "klybite": {
-        "tier": "A",
-        "percentile": 100
-      },
-      "native": {
-        "label": "Excellent",
-        "rank": 1
-      },
-      "first_inspection_date": "2021-05-27",
-      "last_inspection_date": "2026-09-28",
-      "distance_m": null
-    },
-    {
-      "id": "kd5rkd6m",
-      "name": "PHO AROMA",
-      "display_name": "Pho Aroma",
-      "address": {
-        "line1": "5605 DELRIDGE WAY SW",
-        "city": "Seattle",
-        "zip": "98106"
-      },
-      "location": {
-        "lat": 47.551836,
-        "lng": -122.363076,
-        "source": "census"
-      },
-      "jurisdiction": {
-        "slug": "us-wa-king",
-        "name": "King County, Washington",
-        "short_name": "King County"
-      },
-      "type": "restaurant",
-      "klybite": {
-        "tier": "A",
-        "percentile": 100
-      },
-      "native": {
-        "label": "Excellent",
-        "rank": 1
-      },
-      "first_inspection_date": "2010-09-21",
-      "last_inspection_date": "2026-09-29",
-      "distance_m": null
+      "distance_m": null,
+      "counters": []
     }
   ],
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain. / Snohomish County Health Department, food inspection results (snohomishonline.envisionconnect.com)."
   },
   "query": "pho"

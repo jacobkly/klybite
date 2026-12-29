@@ -2,17 +2,122 @@
   "data": {
     "same_type_nearby": [
       {
-        "id": "kthzsb7w",
-        "name": "CHIPOTLE MEXICAN GRILL #2228",
-        "display_name": "Chipotle Mexican Grill #2228",
+        "id": "kzlfavee",
+        "name": "EL CHUPACABRA",
+        "display_name": "El Chupacabra",
         "address": {
-          "line1": "212 WESTLAKE AVE N, 101",
+          "line1": "6711 GREENWOOD AVE N",
           "city": "Seattle",
-          "zip": "98109"
+          "zip": "98103"
         },
         "location": {
-          "lat": 47.61989,
-          "lng": -122.33839,
+          "lat": 47.678215,
+          "lng": -122.355406,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 6
+        },
+        "native": {
+          "label": "Good",
+          "rank": 2
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2006-02-28",
+        "last_inspection_date": "2026-11-18",
+        "distance_m": 15,
+        "counters": []
+      },
+      {
+        "id": "kett3cbs",
+        "name": "LIONESS",
+        "display_name": "Lioness",
+        "address": {
+          "line1": "6701 GREENWOOD AVE N",
+          "city": "Seattle",
+          "zip": "98103"
+        },
+        "location": {
+          "lat": 47.677838,
+          "lng": -122.355409,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 34
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2024-07-29",
+        "last_inspection_date": "2026-12-08",
+        "distance_m": 27,
+        "counters": []
+      },
+      {
+        "id": "kjdojy6b",
+        "name": "AUTUMN",
+        "display_name": "Autumn",
+        "address": {
+          "line1": "6726 GREENWOOD AVE N",
+          "city": "Seattle",
+          "zip": "98103"
+        },
+        "location": {
+          "lat": 47.678322,
+          "lng": -122.355235,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "A",
+          "percentile": 46
+        },
+        "native": {
+          "label": "Excellent",
+          "rank": 1
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2022-09-15",
+        "last_inspection_date": "2026-06-02",
+        "distance_m": 30,
+        "counters": []
+      },
+      {
+        "id": "k23f6tiv",
+        "name": "RIDGEWOOD BOTTLE & TAP",
+        "display_name": "Ridgewood Bottle & Tap",
+        "address": {
+          "line1": "312 N 67TH ST",
+          "city": "Seattle",
+          "zip": "98103"
+        },
+        "location": {
+          "lat": 47.677837,
+          "lng": -122.35581,
           "source": "census"
         },
         "jurisdiction": {
@@ -29,86 +134,25 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2014-07-25",
-        "last_inspection_date": "2026-06-08",
-        "distance_m": 2
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2020-08-06",
+        "last_inspection_date": "2026-11-17",
+        "distance_m": 41,
+        "counters": []
       },
       {
-        "id": "kicol27j",
-        "name": "AMAZON ROXANNE CAFE",
-        "display_name": "Amazon Roxanne Cafe",
+        "id": "k42evtsh",
+        "name": "RED MILL RESTAURANT",
+        "display_name": "Red Mill Restaurant",
         "address": {
-          "line1": "202 WESTLAKE AVE N",
+          "line1": "312 N 67TH ST",
           "city": "Seattle",
-          "zip": "98109"
+          "zip": "98103"
         },
         "location": {
-          "lat": 47.619782,
-          "lng": -122.338391,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 39
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2019-08-27",
-        "last_inspection_date": "2026-06-08",
-        "distance_m": 10
-      },
-      {
-        "id": "ktyesvnx",
-        "name": "citizenM HOTEL SEATTLE @ SOUTH LAKE UNION",
-        "display_name": "citizenM HOTEL SEATTLE @ SOUTH LAKE UNION",
-        "address": {
-          "line1": "201 WESTLAKE AVE N",
-          "city": "Seattle",
-          "zip": "98109"
-        },
-        "location": {
-          "lat": 47.619762,
-          "lng": -122.338562,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 39
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2021-11-17",
-        "last_inspection_date": "2026-06-10",
-        "distance_m": 17
-      },
-      {
-        "id": "k3j7a4j7",
-        "name": "HEYTEA SOUTH LAKE UNION",
-        "display_name": "Heytea South Lake Union",
-        "address": {
-          "line1": "910 John ST, 100",
-          "city": "Seattle",
-          "zip": "98109"
-        },
-        "location": {
-          "lat": 47.619766,
-          "lng": -122.339579,
+          "lat": 47.677837,
+          "lng": -122.35581,
           "source": "census"
         },
         "jurisdiction": {
@@ -125,56 +169,27 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2025-05-13",
-        "last_inspection_date": "2026-12-14",
-        "distance_m": 90
-      },
-      {
-        "id": "kozrufjj",
-        "name": "JACK'S BBQ",
-        "display_name": "Jack's BBQ",
-        "address": {
-          "line1": "228 9TH AVE N",
-          "city": "Seattle",
-          "zip": "98109"
-        },
-        "location": {
-          "lat": 47.620067,
-          "lng": -122.339692,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2019-09-21",
-        "last_inspection_date": "2026-06-04",
-        "distance_m": 100
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2006-01-25",
+        "last_inspection_date": "2026-11-17",
+        "distance_m": 41,
+        "counters": []
       }
     ],
     "better_nearby": [
       {
-        "id": "kthzsb7w",
-        "name": "CHIPOTLE MEXICAN GRILL #2228",
-        "display_name": "Chipotle Mexican Grill #2228",
+        "id": "k23f6tiv",
+        "name": "RIDGEWOOD BOTTLE & TAP",
+        "display_name": "Ridgewood Bottle & Tap",
         "address": {
-          "line1": "212 WESTLAKE AVE N, 101",
+          "line1": "312 N 67TH ST",
           "city": "Seattle",
-          "zip": "98109"
+          "zip": "98103"
         },
         "location": {
-          "lat": 47.61989,
-          "lng": -122.33839,
+          "lat": 47.677837,
+          "lng": -122.35581,
           "source": "census"
         },
         "jurisdiction": {
@@ -191,22 +206,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2014-07-25",
-        "last_inspection_date": "2026-06-08",
-        "distance_m": 2
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2020-08-06",
+        "last_inspection_date": "2026-11-17",
+        "distance_m": 41
       },
       {
-        "id": "k3j7a4j7",
-        "name": "HEYTEA SOUTH LAKE UNION",
-        "display_name": "Heytea South Lake Union",
+        "id": "k42evtsh",
+        "name": "RED MILL RESTAURANT",
+        "display_name": "Red Mill Restaurant",
         "address": {
-          "line1": "910 John ST, 100",
+          "line1": "312 N 67TH ST",
           "city": "Seattle",
-          "zip": "98109"
+          "zip": "98103"
         },
         "location": {
-          "lat": 47.619766,
-          "lng": -122.339579,
+          "lat": 47.677837,
+          "lng": -122.35581,
           "source": "census"
         },
         "jurisdiction": {
@@ -223,22 +240,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2025-05-13",
-        "last_inspection_date": "2026-12-14",
-        "distance_m": 90
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2006-01-25",
+        "last_inspection_date": "2026-11-17",
+        "distance_m": 41
       },
       {
-        "id": "kozrufjj",
-        "name": "JACK'S BBQ",
-        "display_name": "Jack's BBQ",
+        "id": "kloxheg3",
+        "name": "BEN'S BREAD CO",
+        "display_name": "Ben's Bread Co",
         "address": {
-          "line1": "228 9TH AVE N",
+          "line1": "216 N 70TH ST",
           "city": "Seattle",
-          "zip": "98109"
+          "zip": "98103"
         },
         "location": {
-          "lat": 47.620067,
-          "lng": -122.339692,
+          "lat": 47.679618,
+          "lng": -122.356176,
           "source": "census"
         },
         "jurisdiction": {
@@ -252,25 +271,27 @@
           "percentile": 100
         },
         "native": {
-          "label": "Excellent",
-          "rank": 1
+          "label": "Good",
+          "rank": 2
         },
-        "first_inspection_date": "2019-09-21",
-        "last_inspection_date": "2026-06-04",
-        "distance_m": 100
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2023-11-13",
+        "last_inspection_date": "2026-07-09",
+        "distance_m": 180
       },
       {
-        "id": "kypdvfye",
-        "name": "FAY'S DELI",
-        "display_name": "Fay's Deli",
+        "id": "kqohhfao",
+        "name": "ATULEA",
+        "display_name": "Atulea",
         "address": {
-          "line1": "307 WESTLAKE AVE N, B",
+          "line1": "7006 Greenwood AVE N, 101",
           "city": "Seattle",
-          "zip": "98109"
+          "zip": "98103"
         },
         "location": {
-          "lat": 47.620994,
-          "lng": -122.338551,
+          "lat": 47.679748,
+          "lng": -122.355236,
           "source": "census"
         },
         "jurisdiction": {
@@ -287,22 +308,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2023-01-30",
-        "last_inspection_date": "2026-03-26",
-        "distance_m": 126
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2024-08-05",
+        "last_inspection_date": "2026-03-24",
+        "distance_m": 186
       },
       {
-        "id": "kh2scdgk",
-        "name": "BARRY'S BOOTCAMP US",
-        "display_name": "Barry's Bootcamp Us",
+        "id": "k6i7a6ig",
+        "name": "HOLY MOUNTAIN BREWING CO",
+        "display_name": "Holy Mountain Brewing Co",
         "address": {
-          "line1": "112 WESTLAKE AVE N",
+          "line1": "7009 GREENWOOD AVE N",
           "city": "Seattle",
-          "zip": "98109"
+          "zip": "98103"
         },
         "location": {
-          "lat": 47.618718,
-          "lng": -122.3384,
+          "lat": 47.67976,
+          "lng": -122.355406,
           "source": "census"
         },
         "jurisdiction": {
@@ -319,15 +342,17 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2019-11-22",
-        "last_inspection_date": "2026-01-14",
-        "distance_m": 128
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2023-12-20",
+        "last_inspection_date": "2026-12-08",
+        "distance_m": 187
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

@@ -1,52 +1,52 @@
 {
   "data": {
     "tier": {
-      "A": 7803,
-      "NEW": 2045,
-      "B": 1768,
-      "C": 763,
-      "D": 156
+      "A": 7834,
+      "NEW": 1999,
+      "B": 1794,
+      "C": 755,
+      "D": 162
     },
     "native": {
-      "Excellent": 6939,
-      "Good": 2865,
-      "Not Rated": 1734,
-      "Okay": 899,
+      "Excellent": 6943,
+      "Good": 2866,
+      "Not Rated": 1741,
+      "Okay": 898,
       "Needs To Improve": 53,
-      "Rating Not Available": 45
+      "Rating Not Available": 43
     },
     "type": {
       "restaurant": 9148,
-      "grocery": 912,
-      "food_truck": 707,
+      "grocery": 919,
+      "food_truck": 709,
       "school_lunch": 467,
-      "market": 399,
+      "market": 398,
       "caterer": 344,
       "institution": 275,
       "bakery": 241,
-      "commissary": 30,
+      "commissary": 31,
       "other": 7,
       "lodging": 5
     },
     "inspected_within": {
-      "6m": 7798,
-      "12m": 11837
+      "6m": 7828,
+      "12m": 11945
     },
-    "recent_closure": 14,
+    "recent_closure": 13,
     "city_top": {
-      "Seattle": 5641,
-      "Bellevue": 867,
+      "Seattle": 5642,
+      "Bellevue": 871,
       "Kent": 630,
-      "Renton": 563,
-      "Redmond": 556,
+      "Renton": 570,
+      "Redmond": 555,
       "Federal Way": 475,
       "Kirkland": 460,
-      "Auburn": 397
+      "Auburn": 394
     }
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

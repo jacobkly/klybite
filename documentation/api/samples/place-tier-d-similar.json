@@ -2,81 +2,17 @@
   "data": {
     "same_type_nearby": [
       {
-        "id": "kwi3oq5d",
-        "name": "K STREET KBBQ",
-        "display_name": "K Street KBBQ",
+        "id": "kc2w6t34",
+        "name": "PURPLE DOT CAFE",
+        "display_name": "Purple Dot Cafe",
         "address": {
-          "line1": "7430 164TH AVE NE, B103",
-          "city": "Redmond",
-          "zip": "98052"
+          "line1": "515 MAYNARD AVE S",
+          "city": "Seattle",
+          "zip": "98104"
         },
         "location": {
-          "lat": 47.670996,
-          "lng": -122.121393,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 46
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2023-01-19",
-        "last_inspection_date": "2026-11-09",
-        "distance_m": 0
-      },
-      {
-        "id": "kzvd7igs",
-        "name": "FROGLEGS COOKING SCHOOL",
-        "display_name": "Froglegs Cooking School",
-        "address": {
-          "line1": "7430 164TH AVE NE, B240",
-          "city": "Redmond",
-          "zip": "98052"
-        },
-        "location": {
-          "lat": 47.670996,
-          "lng": -122.121393,
-          "source": "census"
-        },
-        "jurisdiction": {
-          "slug": "us-wa-king",
-          "name": "King County, Washington",
-          "short_name": "King County"
-        },
-        "type": "restaurant",
-        "klybite": {
-          "tier": "A",
-          "percentile": 100
-        },
-        "native": {
-          "label": "Excellent",
-          "rank": 1
-        },
-        "first_inspection_date": "2023-12-27",
-        "last_inspection_date": "2026-10-14",
-        "distance_m": 0
-      },
-      {
-        "id": "ku3aw7tx",
-        "name": "SEATTLE MARRIOTT REDMOND",
-        "display_name": "Seattle Marriott Redmond",
-        "address": {
-          "line1": "7401 164TH AVE NE",
-          "city": "Redmond",
-          "zip": "98052"
-        },
-        "location": {
-          "lat": 47.670787,
-          "lng": -122.121564,
+          "lat": 47.598189,
+          "lng": -122.325146,
           "source": "census"
         },
         "jurisdiction": {
@@ -93,22 +29,25 @@
           "label": "Okay",
           "rank": 3
         },
-        "first_inspection_date": "2018-04-27",
-        "last_inspection_date": "2026-06-30",
-        "distance_m": 27
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2018-06-25",
+        "last_inspection_date": "2026-10-08",
+        "distance_m": 13,
+        "counters": []
       },
       {
-        "id": "kgthwmop",
-        "name": "KITANDA ACAI & ESPRESSO",
-        "display_name": "Kitanda Acai & Espresso",
+        "id": "k5zncck4",
+        "name": "SHARETEA CHINATOWN",
+        "display_name": "Sharetea Chinatown",
         "address": {
-          "line1": "16349 NE 74TH ST",
-          "city": "Redmond",
-          "zip": "98052"
+          "line1": "651 S KING ST",
+          "city": "Seattle",
+          "zip": "98104"
         },
         "location": {
-          "lat": 47.670673,
-          "lng": -122.122148,
+          "lat": 47.598293,
+          "lng": -122.324975,
           "source": "census"
         },
         "jurisdiction": {
@@ -118,29 +57,32 @@
         },
         "type": "restaurant",
         "klybite": {
-          "tier": "A",
-          "percentile": 35
+          "tier": "D",
+          "percentile": 1
         },
         "native": {
-          "label": "Excellent",
-          "rank": 1
+          "label": "Okay",
+          "rank": 3
         },
-        "first_inspection_date": "2013-11-13",
-        "last_inspection_date": "2026-10-14",
-        "distance_m": 67
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2025-10-07",
+        "last_inspection_date": "2026-11-03",
+        "distance_m": 13,
+        "counters": []
       },
       {
-        "id": "kdnfik6c",
-        "name": "FLATSTICK PUB",
-        "display_name": "Flatstick Pub",
+        "id": "k7owodol",
+        "name": "ITGTTEA LLC",
+        "display_name": "Itgttea LLC",
         "address": {
-          "line1": "7530 164TH AVE NE, A108",
-          "city": "Redmond",
-          "zip": "98052"
+          "line1": "523 MAYNARD AVE S",
+          "city": "Seattle",
+          "zip": "98104"
         },
         "location": {
-          "lat": 47.671693,
-          "lng": -122.121389,
+          "lat": 47.59813,
+          "lng": -122.325146,
           "source": "census"
         },
         "jurisdiction": {
@@ -150,31 +92,104 @@
         },
         "type": "restaurant",
         "klybite": {
-          "tier": "B",
-          "percentile": 10
+          "tier": "C",
+          "percentile": 2
         },
         "native": {
-          "label": "Good",
-          "rank": 2
+          "label": "Okay",
+          "rank": 3
         },
-        "first_inspection_date": "2023-05-18",
-        "last_inspection_date": "2026-11-17",
-        "distance_m": 78
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2024-05-28",
+        "last_inspection_date": "2026-10-02",
+        "distance_m": 14,
+        "counters": []
+      },
+      {
+        "id": "ky75dxmt",
+        "name": "HONG KONG BISTRO",
+        "display_name": "Hong Kong Bistro",
+        "address": {
+          "line1": "507 MAYNARD AVE S, 511C",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.598249,
+          "lng": -122.325145,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "D",
+          "percentile": 1
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2015-10-01",
+        "last_inspection_date": "2026-12-08",
+        "distance_m": 15,
+        "counters": []
+      },
+      {
+        "id": "k2ywbzxq",
+        "name": "TAI TUNG RESTAURANT",
+        "display_name": "Tai Tung Restaurant",
+        "address": {
+          "line1": "655 S KING ST",
+          "city": "Seattle",
+          "zip": "98104"
+        },
+        "location": {
+          "lat": 47.598292,
+          "lng": -122.324814,
+          "source": "census"
+        },
+        "jurisdiction": {
+          "slug": "us-wa-king",
+          "name": "King County, Washington",
+          "short_name": "King County"
+        },
+        "type": "restaurant",
+        "klybite": {
+          "tier": "C",
+          "percentile": 4
+        },
+        "native": {
+          "label": "Okay",
+          "rank": 3
+        },
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2006-02-21",
+        "last_inspection_date": "2026-09-15",
+        "distance_m": 18,
+        "counters": []
       }
     ],
     "better_nearby": [
       {
-        "id": "kzvd7igs",
-        "name": "FROGLEGS COOKING SCHOOL",
-        "display_name": "Froglegs Cooking School",
+        "id": "k5pauzhp",
+        "name": "Miero LLC",
+        "display_name": "Miero LLC",
         "address": {
-          "line1": "7430 164TH AVE NE, B240",
-          "city": "Redmond",
-          "zip": "98052"
+          "line1": "665 S KING ST",
+          "city": "Seattle",
+          "zip": "98104"
         },
         "location": {
-          "lat": 47.670996,
-          "lng": -122.121393,
+          "lat": 47.598292,
+          "lng": -122.324321,
           "source": "census"
         },
         "jurisdiction": {
@@ -191,22 +206,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2023-12-27",
-        "last_inspection_date": "2026-10-14",
-        "distance_m": 0
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2025-09-16",
+        "last_inspection_date": "2026-09-08",
+        "distance_m": 51
       },
       {
-        "id": "k2yqxuyl",
-        "name": "PINKABELLA CUPCAKES - REDMOND",
-        "display_name": "Pinkabella Cupcakes - Redmond",
+        "id": "krc62bgj",
+        "name": "WORLD PIZZA LLC",
+        "display_name": "World Pizza LLC",
         "address": {
-          "line1": "7330 164th AVE NE",
-          "city": "Redmond",
-          "zip": "98052"
+          "line1": "672 S KING ST",
+          "city": "Seattle",
+          "zip": "98104"
         },
         "location": {
-          "lat": 47.670051,
-          "lng": -122.121397,
+          "lat": 47.598406,
+          "lng": -122.324187,
           "source": "census"
         },
         "jurisdiction": {
@@ -223,22 +240,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2009-11-09",
-        "last_inspection_date": "2026-02-23",
-        "distance_m": 105
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2011-08-17",
+        "last_inspection_date": "2026-09-01",
+        "distance_m": 64
       },
       {
-        "id": "k6xkotyy",
-        "name": "MIDNIGHT COOKIE CO",
-        "display_name": "Midnight Cookie Co",
+        "id": "kppy3jn2",
+        "name": "Le Grey Tea",
+        "display_name": "Le Grey Tea",
         "address": {
-          "line1": "7330 164TH AVE NE, E100",
-          "city": "Redmond",
-          "zip": "98052"
+          "line1": "619 S KING ST",
+          "city": "Seattle",
+          "zip": "98104"
         },
         "location": {
-          "lat": 47.670051,
-          "lng": -122.121397,
+          "lat": 47.598294,
+          "lng": -122.325855,
           "source": "census"
         },
         "jurisdiction": {
@@ -255,22 +274,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2023-07-07",
-        "last_inspection_date": "2026-01-13",
-        "distance_m": 105
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2026-06-10",
+        "last_inspection_date": "2026-10-07",
+        "distance_m": 67
       },
       {
-        "id": "kmw6ihdb",
-        "name": "FRENCH BAKERY, THE - REDMOND",
-        "display_name": "French Bakery, the - Redmond",
+        "id": "k72gwo5i",
+        "name": "KING'S BARBEQUE HOUSE",
+        "display_name": "King's Barbeque House",
         "address": {
-          "line1": "7330 164TH AVE NE, E110A",
-          "city": "Redmond",
-          "zip": "98052"
+          "line1": "518 6TH AVE S",
+          "city": "Seattle",
+          "zip": "98104"
         },
         "location": {
-          "lat": 47.670051,
-          "lng": -122.121397,
+          "lat": 47.598162,
+          "lng": -122.326282,
           "source": "census"
         },
         "jurisdiction": {
@@ -287,22 +308,24 @@
           "label": "Excellent",
           "rank": 1
         },
-        "first_inspection_date": "2026-02-23",
-        "last_inspection_date": "2026-11-25",
-        "distance_m": 105
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2026-02-04",
+        "last_inspection_date": "2026-09-15",
+        "distance_m": 98
       },
       {
-        "id": "klf3455s",
-        "name": "Dave's Hot Chicken",
-        "display_name": "Dave's Hot Chicken",
+        "id": "kiaw65r7",
+        "name": "OCEAN STAR RESTAURANT",
+        "display_name": "Ocean Star Restaurant",
         "address": {
-          "line1": "16502 Cleveland ST",
-          "city": "Redmond",
-          "zip": "98052"
+          "line1": "605 7TH AVE S",
+          "city": "Seattle",
+          "zip": "98104"
         },
         "location": {
-          "lat": 47.672473,
-          "lng": -122.120192,
+          "lat": 47.597422,
+          "lng": -122.323844,
           "source": "census"
         },
         "jurisdiction": {
@@ -316,18 +339,20 @@
           "percentile": 100
         },
         "native": {
-          "label": "Excellent",
-          "rank": 1
+          "label": "Rating Not Available",
+          "rank": null
         },
-        "first_inspection_date": "2025-11-21",
-        "last_inspection_date": "2026-05-07",
-        "distance_m": 187
+        "permits": 1,
+        "counter": null,
+        "first_inspection_date": "2019-09-09",
+        "last_inspection_date": "2026-10-02",
+        "distance_m": 119
       }
     ]
   },
   "meta": {
-    "generated_at": "2026-12-16T00:00:00Z",
-    "method_version": "kly-wa-v1",
+    "generated_at": "2026-12-29T00:00:00Z",
+    "method_version": "kly-wa-v2",
     "attribution": "Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }
