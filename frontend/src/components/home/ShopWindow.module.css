@@ -88,6 +88,10 @@
   background: var(--tier-c-soft);
 }
 
+.tone[data-tone="D"] {
+  background: var(--tier-d-soft);
+}
+
 .tone[data-tone="NEW"] {
   background: var(--tier-new-soft);
 }
@@ -95,6 +99,7 @@
 .shop[data-tone="A"] span[data-tone="A"],
 .shop[data-tone="B"] span[data-tone="B"],
 .shop[data-tone="C"] span[data-tone="C"],
+.shop[data-tone="D"] span[data-tone="D"],
 .shop[data-tone="NEW"] span[data-tone="NEW"] {
   opacity: 1;
 }
@@ -212,6 +217,7 @@
 
 .controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
@@ -220,7 +226,7 @@
 
 .picks {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding-left: 0.375rem;
 }
 
@@ -251,6 +257,11 @@
 .pick[data-tone="C"] {
   background: var(--tier-c);
   color: var(--on-tier-c);
+}
+
+.pick[data-tone="D"] {
+  background: var(--tier-d);
+  color: var(--on-tier-d);
 }
 
 .pick[aria-pressed="true"] {

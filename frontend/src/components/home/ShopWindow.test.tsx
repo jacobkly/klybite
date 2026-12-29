@@ -12,7 +12,7 @@ const place = (id: string, name: string, tier: Tier): FeedItem => ({
   display_name: name,
   klybite: { ...base.klybite, tier },
 });
-const places = [place("k1", "Corner Cafe", "A"), place("k2", "Noodle House", "B"), place("k3", "Fish Shack", "C")];
+const places = [place("k1", "Corner Cafe", "A"), place("k2", "Noodle House", "B"), place("k3", "Fish Shack", "C"), place("k4", "Taco Stand", "D")];
 const now = Date.UTC(2026, 11, 24);
 
 const caption = () => screen.getByRole("link", { name: /^See why/ });
@@ -39,6 +39,8 @@ describe("ShopWindow", () => {
     expect(caption()).toHaveAttribute("href", "/p/k2");
     wait(4500);
     expect(caption()).toHaveAttribute("href", "/p/k3");
+    wait(4500);
+    expect(caption()).toHaveTextContent("See why Taco Stand has a D");
     wait(4500);
     expect(caption()).toHaveAttribute("href", "/p/k1");
   });

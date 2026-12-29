@@ -21,7 +21,7 @@ export type HomeData = {
 };
 
 export async function loadHome(
-  api: Pick<Api, "jurisdictions" | "feeds" | "pins">,
+  api: Pick<Api, "jurisdictions" | "feeds" | "pins" | "placeSummary">,
   now: Date = new Date(),
   patience = PATIENCE,
 ): Promise<HomeData> {
@@ -30,9 +30,10 @@ export async function loadHome(
     within(patience, api.feeds(FEED_MAX).then((env) => env.data)),
     within(patience, api.pins().then(decodePins)),
   ]);
+  const signs = feeds ? pickSigns(feeds, now) : [];
   return {
     counties: counties ?? [],
-    signs: feeds ? pickSigns(feeds, now) : [],
+    signs: pins ? await fillSigns(api, signs, pins, now, patience) : signs,
     inspected: feeds ? justInspected(feeds, now) : [],
     closed: feeds ? feeds.recent_closures.filter((p) => hasHappened(p.closed_on, now)).slice(0, CLOSED_ROWS) : [],
     picture: pins ? picturePins(pins) : [],
@@ -56,28 +57,56 @@ const NAME_MAX = 28;
 /** Store numbers and company endings, which no shop paints over its door. */
 const PAPERWORK = /#|\d{3}|\b(llc|inc|corp|dba)\b/i;
 const HOUR = 36e5;
+const LETTERS = ["A", "B", "C", "D"] as const;
+/** How many places to look up for a letter the feeds don't have. */
+const TRIES = 8;
+
+const hourOf = (now: Date) => Math.floor(now.getTime() / HOUR);
+const fits = (p: FeedItem, now: Date) =>
+  p.permits < 2 &&
+  displayName(p).length <= NAME_MAX &&
+  hasHappened(p.last_inspection_date, now) &&
+  (!p.closed_on || hasHappened(p.closed_on, now));
+const isTidy = (p: FeedItem) => !PAPERWORK.test(displayName(p));
 
 /**
- * The places on the big sign: one A, one B and one C, and a different set each hour. A place with a
- * D or a closure never gets put up there. Those belong in the lists, with their dates. Neither does
- * a store, which has no letter of its own.
+ * The places on the big sign: one of each letter, and a different set each hour. A place closed
+ * lately has a D, so it can only be the D. A store has no letter of its own and is left out.
  */
 export function pickSigns(feeds: Feeds, now: Date): FeedItem[] {
   const closed = new Set(feeds.recent_closures.map((p) => p.id));
   const byId = new Map<string, FeedItem>(
-    [...feeds.recently_inspected, ...feeds.biggest_improvements].map((p) => [p.id, p]),
+    [...feeds.recently_inspected, ...feeds.biggest_improvements, ...feeds.recent_closures].map((p) => [p.id, p]),
   );
-  const fits = [...byId.values()].filter(
-    (p) =>
-      p.permits < 2 && !closed.has(p.id) && displayName(p).length <= NAME_MAX && hasHappened(p.last_inspection_date, now),
-  );
-  const hour = Math.floor(now.getTime() / HOUR);
-  return (["A", "B", "C"] as const).flatMap((tier) => {
-    const all = fits.filter((p) => p.klybite.tier === tier);
-    const tidy = all.filter((p) => !PAPERWORK.test(displayName(p)));
+  const usable = [...byId.values()].filter((p) => (p.klybite.tier === "D" || !closed.has(p.id)) && fits(p, now));
+  return LETTERS.flatMap((tier) => {
+    const all = usable.filter((p) => p.klybite.tier === tier);
+    const tidy = all.filter(isTidy);
     const pool = tidy.length > 0 ? tidy : all;
-    return pool.length > 0 ? [pool[hour % pool.length]!] : [];
+    return pool.length > 0 ? [pool[hourOf(now) % pool.length]!] : [];
   });
+}
+
+/** The newest inspections often hold no C or D. Then a place on the map with that letter goes up. */
+async function fillSigns(
+  api: Pick<Api, "placeSummary">,
+  signs: FeedItem[],
+  pins: readonly Pin[],
+  now: Date,
+  patience: number,
+): Promise<FeedItem[]> {
+  const all = await Promise.all(
+    LETTERS.map(async (tier) => {
+      const have = signs.find((p) => p.klybite.tier === tier);
+      if (have) return have;
+      const pool = pins.filter((p) => p.tier === tier && !p.recentlyClosed);
+      const start = hourOf(now) * TRIES;
+      const ids = Array.from({ length: Math.min(TRIES, pool.length) }, (_, i) => pool[(start + i) % pool.length]!.id);
+      const found = await Promise.all(ids.map((id) => within(patience, api.placeSummary(id).then((env) => env.data))));
+      return found.find((p) => p && p.klybite.tier === tier && fits(p, now) && isTidy(p)) ?? null;
+    }),
+  );
+  return all.filter((p) => p !== null);
 }
 
 function countTiers(pins: readonly Pin[]): Partial<Record<Tier, number>> {

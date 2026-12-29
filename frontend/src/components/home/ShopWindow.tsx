@@ -15,7 +15,7 @@ import type { ShopTone } from "../shop/tones";
 import styles from "./ShopWindow.module.css";
 
 const FLIP_EVERY = 4500;
-const TONES = ["A", "B", "C", "NEW"] as const;
+const TONES = ["A", "B", "C", "D", "NEW"] as const;
 
 /** Which place is on each side of the sign, and how many times it has turned. Even turns show the first side. */
 type Turning = { sides: [number, number]; turn: number };

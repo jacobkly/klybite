@@ -3,7 +3,7 @@ import jurisdictionsSample from "@samples/jurisdictions.json";
 import pinsSample from "@samples/pins.json";
 import type { Api } from "@/lib/api";
 import type { FeedItem } from "@/lib/lists";
-import type { Pin } from "@/lib/pins";
+import { decodePins, type Pin } from "@/lib/pins";
 import type { Feeds, Tier } from "@/lib/types";
 import { loadHome, picturePins, pickSigns } from "./home-data";
 
@@ -23,23 +23,29 @@ const place = (id: string, tier: Tier, over: Partial<FeedItem> = {}): FeedItem =
 const only = (recently_inspected: FeedItem[], recent_closures: FeedItem[] = []) =>
   ({ ...feeds, recently_inspected, recent_closures, biggest_improvements: [] }) as unknown as Feeds;
 
-type HomeApi = Pick<Api, "jurisdictions" | "feeds" | "pins">;
+type HomeApi = Pick<Api, "jurisdictions" | "feeds" | "pins" | "placeSummary">;
 const working = {
   jurisdictions: async () => jurisdictionsSample,
   feeds: async () => feedsSample,
   pins: async () => (pinsSample as { data?: unknown }).data ?? pinsSample,
+  placeSummary: async () => Promise.reject(new Error("not here")),
 } as unknown as HomeApi;
 const down = () => Promise.reject(new Error("down"));
 
 describe("pickSigns", () => {
-  it("shows one A, one B and one C, in that order", () => {
-    const picked = pickSigns(only([place("c", "C"), place("a", "A"), place("b", "B"), place("a2", "A")]), now);
-    expect(picked.map((p) => p.klybite.tier)).toEqual(["A", "B", "C"]);
+  it("shows one of each letter, in order", () => {
+    const some = [place("d", "D"), place("c", "C"), place("a", "A"), place("b", "B"), place("a2", "A")];
+    expect(pickSigns(only(some), now).map((p) => p.klybite.tier)).toEqual(["A", "B", "C", "D"]);
   });
 
-  it("never puts up a D, a place with no letter yet, or a closure", () => {
+  it("finds a D in the closures when the other lists hold none", () => {
+    const shut = place("shut", "D", { closed_on: "2026-12-19" });
+    expect(pickSigns(only([], [shut]), now).map((p) => p.id)).toEqual(["shut"]);
+  });
+
+  it("leaves out a place with no letter yet, and a closure whose letter hasn't caught up", () => {
     const shut = place("shut", "C", { closed_on: "2026-12-19" });
-    expect(pickSigns(only([place("d", "D"), place("n", "NEW"), shut], [shut]), now)).toEqual([]);
+    expect(pickSigns(only([place("n", "NEW"), shut], [shut]), now)).toEqual([]);
   });
 
   it("skips dates that haven't happened and names too long for the shop", () => {
@@ -103,6 +109,25 @@ describe("loadHome", () => {
     expect(home.counts).not.toBeNull();
   });
 
+  it("looks up a place on the map for a letter the feeds don't have", async () => {
+    const tiers = new Map(decodePins(await working.pins()).map((p) => [p.id, p.tier]));
+    const asked: string[] = [];
+    const home = await loadHome(
+      {
+        ...working,
+        feeds: async () => ({ data: only([place("a", "A"), place("b", "B"), place("d", "D")]) }),
+        placeSummary: async (id: string) => {
+          asked.push(id);
+          return { data: place(id, tiers.get(id)!) };
+        },
+      } as unknown as HomeApi,
+      now,
+    );
+    expect(home.signs.map((p) => p.klybite.tier)).toEqual(["A", "B", "C", "D"]);
+    expect(asked).toHaveLength(8);
+    expect(asked.every((id) => tiers.get(id) === "C")).toBe(true);
+  });
+
   it("drops inspections and closures dated in the future", async () => {
     const data = only(
       [place("later", "A", { last_inspection_date: "2026-12-25" }), place("today", "A", { last_inspection_date: "2026-12-24" })],
@@ -135,7 +160,7 @@ describe("loadHome", () => {
 
   it("gives up on an API that never answers", async () => {
     const never = () => new Promise<never>(() => undefined);
-    const home = await loadHome({ jurisdictions: never, feeds: never, pins: never }, now, 10);
+    const home = await loadHome({ jurisdictions: never, feeds: never, pins: never, placeSummary: never }, now, 10);
     expect(home).toEqual({ counties: [], signs: [], inspected: [], closed: [], picture: [], counts: null });
   });
 });

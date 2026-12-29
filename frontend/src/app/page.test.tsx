@@ -4,7 +4,12 @@ import pinsSample from "@samples/pins.json";
 import { render, screen, within } from "@testing-library/react";
 import HomePage from "./page";
 
-const api = vi.hoisted(() => ({ jurisdictions: vi.fn(), feeds: vi.fn(), pins: vi.fn() }));
+const api = vi.hoisted(() => ({
+  jurisdictions: vi.fn(),
+  feeds: vi.fn(),
+  pins: vi.fn(),
+  placeSummary: vi.fn(),
+}));
 vi.mock("@/lib/api-server", () => ({ api }));
 
 const links = (el: HTMLElement) =>
@@ -40,6 +45,8 @@ describe("home page", () => {
   beforeEach(async () => {
     api.jurisdictions.mockResolvedValue(jurisdictionsSample);
     api.feeds.mockResolvedValue(feedsSample);
+    // Only looked up for a letter the lists have no place for
+    api.placeSummary.mockRejectedValue(new Error("not in this test"));
     api.pins.mockResolvedValue((pinsSample as { data?: unknown }).data ?? pinsSample);
     render(await HomePage());
   });
