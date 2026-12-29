@@ -64,6 +64,6 @@ One record is skipped when it has no usable date (`undated` lists them), or when
 
 ## Not shown yet
 
-With about one inspection per place, nearly every place would say NEW. So the source isn't `active` and `run --all` leaves it out (`BY_NAME_ONLY` in `run.py`). Run it by name, against a database that isn't public: **the map, search and place pages don't check `active`, so places loaded into the public database would show.**
+With about one inspection per place, nearly every place would say NEW. So the source isn't `active` and `run --all` leaves it out (`BY_NAME_ONLY` in `run.py`). Run it by name. The API leaves out every place whose source isn't active, so nothing shows until a migration turns it on.
 
 On Dec 28, 2026 the page gave 347 places and 347 inspections. 3 had no usable date, 6 had points that don't add up or none, and 10 had points their items don't explain.

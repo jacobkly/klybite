@@ -70,7 +70,7 @@ A page that shows fewer than 10 inspections shows all of them, so one that's mis
 
 ## Not shown yet
 
-The source isn't `active` and `run --all` leaves it out (`BY_NAME_ONLY` in `run.py`). Run it by name, against a database that isn't public: **the map and search don't check `active`, so places loaded into the public database would show.**
+The source isn't `active` and `run --all` leaves it out (`BY_NAME_ONLY` in `run.py`). Run it by name. The API leaves out every place whose source isn't active, so nothing shows until a migration turns it on.
 
 On Dec 28, 2026 we tried 60 random places, not the whole county. 123 of 134 reports (92%) could be used. The other 11:
 
