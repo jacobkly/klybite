@@ -21,7 +21,7 @@ from fastapi import APIRouter, HTTPException, Path, Query, Response
 
 from klybite.api import models as m
 from klybite.api.derived import OPEN, RATED, _jurisdiction
-from klybite.api.v1 import CACHE, METHOD, Conn, _meta, _sources
+from klybite.api.v1 import CACHE, METHOD, SHOWN, Conn, _meta, _sources
 from klybite.ingest.boundaries import slug
 
 router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"model": m.Problem}})
@@ -49,10 +49,11 @@ def key_of(kind: str, key: str) -> str:
 
 async def find(conn: asyncpg.Connection, kind: str, key: str, jurisdiction: str | None = None):
     return await conn.fetchrow(
-        """
+        f"""
         select b.*, j.slug as jurisdiction from area_boundary b
         join jurisdiction j on j.id = b.jurisdiction_id
         where b.kind = $1 and b.key = $2 and ($3::text is null or j.slug = $3)
+          and {SHOWN.format("j.id")}
         order by j.slug limit 1
         """,
         kind,
@@ -97,19 +98,20 @@ async def search(
     # A city or ZIP code across a county line has an outline in both. They're the same one,
     # so it's listed once.
     rows = await conn.fetch(
-        """
+        f"""
         select b.kind, b.key, b.name, b.district, j.slug as jurisdiction,
           st_xmin(b.geom) as w, st_ymin(b.geom) as s, st_xmax(b.geom) as e,
           st_ymax(b.geom) as n, st_y(st_pointonsurface(b.geom)) as lat,
           st_x(st_pointonsurface(b.geom)) as lng
         from area_boundary b
         join jurisdiction j on j.id = b.jurisdiction_id
-        where ($2::text is null or j.slug = $2) and ($3::text is null or b.kind = $3)
+        where {SHOWN.format("j.id")}
+          and ($2::text is null or j.slug = $2) and ($3::text is null or b.kind = $3)
           and (lower(b.name) like '%' || $1 || '%' or b.key like $1 || '%')
           and ($2::text is not null or not exists (
             select 1 from area_boundary o join jurisdiction oj on oj.id = o.jurisdiction_id
             where o.kind = b.kind and o.source = b.source and o.source_id = b.source_id
-              and oj.slug < j.slug))
+              and oj.slug < j.slug and {SHOWN.format("oj.id")}))
         order by
           case when lower(b.name) = $1 or b.key = $1 then 0
                when lower(b.name) like $1 || '%' then 1

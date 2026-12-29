@@ -1,5 +1,6 @@
 """A Pierce County run against the database, and what the API says about it."""
 
+import json
 from datetime import timedelta
 
 import httpx
@@ -93,11 +94,45 @@ async def test_the_countys_own_rating_is_shown_and_never_worked_out(api, db, tmp
     assert found["native"] == {"None": 2, "Okay": 1}
 
 
-async def test_the_county_isnt_listed_yet(api, db, tmp_path):
+async def test_nothing_shows_the_county_until_its_source_is_active(api, db, tmp_path):
     await run(db, FakeSite(), tmp_path)
-    slugs = {j["slug"] for j in (await api.get("/v1/jurisdictions")).json()["data"]}
-    assert "us-wa-king" in slugs and "us-wa-pierce" not in slugs
-    assert (await api.get(f"/v1/places/{await pid(db, CAFE)}")).status_code == 404
+    await db.execute(
+        "update establishment set geom = st_setsrid(st_makepoint(-122.44, 47.25), 4326)::geography"
+        " where jurisdiction_id = (select id from jurisdiction where slug = 'us-wa-pierce')"
+    )
+    cafe = await pid(db, CAFE)
+    name, city = await db.fetchrow(
+        "select name, locality from establishment where public_id = $1", cafe
+    )
+
+    async def get(path, **params):
+        r = await api.get(f"/v1/{path}", params=params)
+        return r.status_code, r.json()
+
+    async def seen():
+        found = set()
+        for path, params in (
+            ("search", {"q": name}),
+            ("pins", {}),
+        ):
+            if cafe in json.dumps((await get(path, **params))[1]):
+                found.add(path)
+        parts = ("", "/summary", "/inspections", "/nearby", "/similar")
+        for path in (*(f"places/{cafe}{x}" for x in parts), "pins/us-wa-pierce"):
+            if (await get(path))[0] == 200:
+                found.add(path)
+        for path in ("feeds", "facets", "chains"):
+            if (await get(path, jurisdiction="us-wa-pierce"))[0] == 200:
+                found.add(path)
+        if (await get(f"areas/city/{city.lower().replace(' ', '-')}"))[0] == 200:
+            found.add("area")
+        if "us-wa-pierce" in json.dumps((await get("jurisdictions"))[1]):
+            found.add("jurisdictions")
+        return found
+
+    assert await seen() == set()
+    await db.execute("update source set active = true where slug = $1", SOURCE_SLUG)
+    assert len(await seen()) == 13
 
 
 async def test_a_refusal_pauses_the_source(db, tmp_path):

@@ -22,6 +22,7 @@ from klybite.api.v1 import (
     METHOD,
     OPEN,
     SEVERITY,
+    SHOWN,
     Conn,
     _city,
     _closures,
@@ -40,12 +41,15 @@ router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"mo
 
 SIMILAR_RADIUS_M = 1500
 RATED = ["A", "B", "C", "D"]
+ON_SITE = SHOWN.format("e.jurisdiction_id")
 TIER_RANK = "array_position(array['A','B','C','D'], {})"
 Limit = Annotated[int, Query(ge=1, le=20)]
 
 
 async def _jurisdiction(conn, slug: str):
-    j = await conn.fetchrow("select id, timezone from jurisdiction where slug = $1", slug)
+    j = await conn.fetchrow(
+        f"select id, timezone from jurisdiction where slug = $1 and {SHOWN.format('id')}", slug
+    )
     if j is None:
         raise HTTPException(404, f"No jurisdiction {slug}")
     return j
@@ -189,7 +193,7 @@ async def area(
     else:
         raise HTTPException(404, f"No {kind} {key}")
     where = cond.format(2)  # the area value is always $2, $1 is the method version
-    area_ids = f"select e.id from establishment e where {cond.format(1)}"
+    area_ids = f"select e.id from establishment e where {cond.format(1)} and {ON_SITE}"
     stats = await conn.fetchrow(
         f"""
         select count(*) filter (where {OPEN}) as places,
@@ -211,7 +215,7 @@ async def area(
         select j.id, j.slug, j.name, j.admin_area as short_name, j.timezone
         from jurisdiction j
         join establishment e on e.jurisdiction_id = j.id
-        where {cond.format(1)}
+        where {cond.format(1)} and {ON_SITE}
         group by j.id
         order by count(*) filter (where {OPEN}) desc, j.slug
         """,

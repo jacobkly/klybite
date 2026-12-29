@@ -16,7 +16,7 @@ from fastapi import APIRouter, HTTPException, Path, Query, Response
 
 from klybite import stores
 from klybite.api import models as m
-from klybite.api.derived import OPEN, RATED, TIER_RANK
+from klybite.api.derived import OPEN, RATED, TIER_RANK, _jurisdiction
 from klybite.api.v1 import (
     CACHE,
     METHOD,
@@ -108,6 +108,7 @@ async def chains(
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> dict:
     """Chains in a jurisdiction, most locations first. `q` filters by name."""
+    j = await _jurisdiction(conn, jurisdiction)
     needle = q.strip().lower() if q else None
     rows = await conn.fetch(
         _STATS
@@ -124,11 +125,8 @@ async def chains(
         limit,
         offset,
     )
-    jid = await conn.fetchval("select id from jurisdiction where slug = $1", jurisdiction)
-    if jid is None:
-        raise HTTPException(404, f"No jurisdiction {jurisdiction}")
     response.headers["Cache-Control"] = CACHE
-    return {"data": [_chain(r) for r in rows], "meta": _meta(await _sources(conn, jid))}
+    return {"data": [_chain(r) for r in rows], "meta": _meta(await _sources(conn, j["id"]))}
 
 
 # One row per store of chain $2: its lead permit (picked like stores.lead), its place in the

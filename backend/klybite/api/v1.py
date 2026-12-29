@@ -25,9 +25,12 @@ METHOD = kly_wa.VERSION
 SEVERITY = {"critical": "critical", "non_critical": "minor", "unknown": "unknown"}
 INSPECTION_TYPE = {"consultation": "educational"}
 STATUS = {"active": "open", "closed_permanently": "closed", "unknown": "unknown"}
+# A county is on the site once one of its sources is active. Until then its data can be
+# collected and checked, and nothing here shows it.
+SHOWN = "{} in (select jurisdiction_id from source where active)"
 # The places every list, map and count works with. A place the source stopped listing has
 # the status `unknown`. It keeps its own page and nothing else.
-OPEN = "e.status = 'active'"
+OPEN = f"e.status = 'active' and {SHOWN.format('e.jurisdiction_id')}"
 CACHE = "public, max-age=300, stale-while-revalidate=86400"
 _CODE_PREFIX = re.compile(r"^\d{2,4}\s*-\s*")
 _params: dict[str, kly_wa.Params] = {}
@@ -212,9 +215,10 @@ async def _params_for(conn: asyncpg.Connection, version: str) -> kly_wa.Params:
 async def _place_row(conn: asyncpg.Connection, pid: str) -> asyncpg.Record:
     row = await conn.fetchrow(
         _select()
-        + """
-        where e.public_id = $2
-           or e.id = (select establishment_id from establishment_alias where public_id = $2)
+        + f"""
+        where (e.public_id = $2
+           or e.id = (select establishment_id from establishment_alias where public_id = $2))
+          and {SHOWN.format("e.jurisdiction_id")}
         """,
         METHOD,
         pid,
@@ -328,7 +332,9 @@ async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
     `flags` is a bitmask: 1 = closed by the health department in the last 90 days,
     2 = permanently closed. `native_rank` is 0 when the official label has no rank.
     """
-    jid = await conn.fetchval("select id from jurisdiction where slug = $1", jurisdiction)
+    jid = await conn.fetchval(
+        f"select id from jurisdiction where slug = $1 and {SHOWN.format('id')}", jurisdiction
+    )
     if jid is None:
         raise HTTPException(404, f"No jurisdiction {jurisdiction}")
     return await _pins(conn, response, jid)
@@ -336,7 +342,7 @@ async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
 
 async def _pins(conn: asyncpg.Connection, response: Response, jid: UUID | None) -> dict:
     rows = await conn.fetch(
-        """
+        f"""
         select e.public_id, round(st_y(e.geom::geometry)::numeric, 5)::float8 as lat,
           round(st_x(e.geom::geometry)::numeric, 5)::float8 as lng,
           coalesce(k.tier, 'UNRATED') as tier, coalesce(n.value_rank, 0) as native_rank,
@@ -357,14 +363,16 @@ async def _pins(conn: asyncpg.Connection, response: Response, jid: UUID | None) 
         ) n on true
         where ($2::uuid is null or e.jurisdiction_id = $2)
           and e.geom is not null and e.status <> 'unknown'
+          and {SHOWN.format("e.jurisdiction_id")}
         order by e.public_id
         """,
         METHOD,
         jid,
     )
     king_gis = await conn.fetchval(
-        "select exists (select 1 from establishment "
-        "where ($1::uuid is null or jurisdiction_id = $1) and geocode_source = any($2::text[]))",
+        "select exists (select 1 from establishment e where ($1::uuid is null "
+        "or e.jurisdiction_id = $1) and e.geocode_source = any($2::text[]) "
+        f"and {SHOWN.format('e.jurisdiction_id')})",
         jid,
         list(RESALE_LIMITED),
     )
@@ -500,8 +508,6 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
 
     r = await _place_row(conn, pid)
     sources = await _sources(conn, r["jurisdiction_id"])
-    if not sources:  # its county isn't on the site
-        raise HTTPException(404, f"No place with id {pid}")
     history = [
         Insp(*x)
         for x in await conn.fetch(
@@ -570,7 +576,7 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
         "chain": await chains.brief(conn, r["id"]),
         "area": {"zip": r["postal_code"], "city": _city(r["locality"])},
         "local_context": await _local_context(conn, r),
-        "source": _source_info(sources[0]) if sources else None,
+        "source": _source_info(sources[0]),
         "links": {
             "share": f"https://klybite.com/r/{r['public_id']}",
             "google_maps": loc
