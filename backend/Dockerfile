@@ -36,6 +36,8 @@ COPY --chmod=755 backend/start.sh ./start.sh
 RUN useradd --system --uid 10001 --no-create-home app \
     && mkdir -p /data/raw /data/export && chown app /data/raw /data/export
 ENV KLYBITE_RAW_DIR=/data/raw
+# Show each county's result in the log right away, not when the whole job ends
+ENV PYTHONUNBUFFERED=1
 
 # Recorded on every ingest run. The published image sets it to its commit.
 ARG KLYBITE_CODE_VERSION=dev
