@@ -1,15 +1,26 @@
 <p align="center">
-  <a href="https://klybite.com"><img src="documentation/images/shopfront.svg" alt="Klybite, drawn as a shopfront with the ratings A, B, C and D hanging in the window" width="840"></a>
+  <img src="documentation/images/shopfront.svg" alt="Klybite, drawn as a shopfront with the ratings A, B, C and D hanging in the window" width="840">
 </p>
 
 <h2 align="center">Check a place before you eat</h2>
 
 <p align="center">
-  Restaurant health inspections, made easy to read. Free for everyone.<br>
-  <a href="https://klybite.com"><b>klybite.com</b></a>
+  Restaurant health inspections, made easy to read. Free for everyone.
 </p>
 
 Health departments publish every restaurant inspection, but the results are hard to find and hard to read, and every county grades differently. Klybite collects those public records and puts them on one simple map, starting with King County, Washington.
+
+> **Not online yet.** The site works and runs on your own computer. See [Try it](#try-it).
+
+<p align="center">
+  <img src="documentation/images/map.webp" alt="The map of Seattle on a computer. Rings show how many places are close together and their mix of ratings." width="840">
+</p>
+
+<p align="center">
+  <img src="documentation/images/phones.webp" alt="Three phone screens. The home page, a restaurant's rating next to the county's own result, and the map." width="840">
+</p>
+
+<p align="center"><sub>Pictures from December 2026. Ratings change with every new inspection.</sub></p>
 
 ## What the letters mean
 
