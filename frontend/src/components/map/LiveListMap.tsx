@@ -38,8 +38,6 @@ const NARROW = 440;
 /** Room at the bottom for the credit, which takes three lines on a narrow map and up to two on others. */
 const CREDIT_ROOM = { narrow: 84, wide: 68 };
 const FIT_MAX_ZOOM = 15;
-/** A small map has to zoom out further than the full one to fit the whole county. */
-const MIN_ZOOM = 6;
 /** Space between a clicked pin and the card that opened for it. */
 const CARD_GAP = 28;
 
@@ -75,7 +73,7 @@ export function LiveListMap({ label, load }: { label: string; load: () => Promis
       const bottom = narrow ? CREDIT_ROOM.narrow : CREDIT_ROOM.wide;
       const padding = { top: FIT_PADDING, right: FIT_PADDING, bottom, left: FIT_PADDING };
       const view = bounds ? { bounds, fitBoundsOptions: { padding, maxZoom: FIT_MAX_ZOOM } } : DEFAULT_VIEW;
-      const m = createMap(kit, container, { minZoom: MIN_ZOOM, ...view });
+      const m = createMap(kit, container, view);
       map = m;
       mapRef.current = m;
       m.once("style.load", () => {

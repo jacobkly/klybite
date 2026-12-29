@@ -29,7 +29,7 @@
 @media (min-width: 64rem) {
   .frame {
     --bar-inset: var(--space-4);
-    --panel-width: clamp(25rem, 32vw, 30rem);
+    --panel-width: clamp(22rem, 24vw, 26rem);
     --below-bar: var(--bar-top);
   }
 

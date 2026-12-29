@@ -360,6 +360,7 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-12-28 | The site doesn't link to the code or mention it. The About page has every rule behind a letter, so nobody needs the repo to check one | 9 |
 | 2026-12-28 | A store whose counters each have a health permit shows once in a list, with a ring of its letters instead of a letter of its own. It opens in place to show each counter by name. On the map its pins share one ring, and the card goes by the store's name | 9 |
 | 2026-12-28 | A counter's page has the counter's name under the store's, and a list of the other counters. Eight show, and the rest open below | 9 |
+| 2026-12-29 | The desktop's search column is narrower, 352 to 416 px, so the map gets more room. Every map zooms out far enough to show the whole state | 9 |
 
 ---
 

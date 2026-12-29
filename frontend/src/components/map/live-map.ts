@@ -50,12 +50,15 @@ export async function loadMapKit(): Promise<MapKit> {
   return { maplibre, style, font };
 }
 
+/** Far enough out to see all of Washington at once. */
+const MIN_ZOOM = 6;
+
 /** A flat, north-up map with the credit and zoom buttons. `view` says where it opens. */
 export function createMap({ maplibre, style }: MapKit, container: HTMLElement, view: Partial<MapOptions>): MapLibre {
   // scripts/copy-map-worker.mjs puts this file in public/ before dev and build.
   maplibre.setWorkerUrl(WORKER_URL);
   const m = new maplibre.Map({
-    minZoom: 8,
+    minZoom: MIN_ZOOM,
     ...view,
     container,
     style: quietStyle(style) as unknown as StyleSpecification,
