@@ -15,7 +15,7 @@ Find the official source and write down:
 - Its terms of use and `robots.txt`
 - Whether it has coordinates, points, violation detail and its own grade
 
-Use an official API if there is one. Respect rate limits. Government sources only, unless a maintainer approves otherwise. [Data sources](data-sources.md) lists what we know about the rest of Washington.
+Use an official API if there is one. Follow [how we pull from a source](data-sources.md#how-we-pull-from-a-source). Government sources only, unless a maintainer approves otherwise. [Data sources](data-sources.md) lists what we know about the rest of Washington.
 
 ## 2. Reuse first
 
@@ -87,4 +87,4 @@ Run `klybite-ingest geocode` if the source has no coordinates. Confirm coverage 
 
 ## 11. Enable and watch
 
-Turn the source on, run `klybite-ingest run <source-slug>`, and check `/v1/status`. Watch the first week of daily runs for failures, stale data and agreement drops.
+Run `klybite-ingest run <source-slug>` and check `/v1/status`. The daily job on the server is `klybite-ingest run --all`, so a source joins it as soon as its adapter is on `main`. If it isn't ready to go live, set `paused_reason` in its migration and use `klybite-ingest resume <source-slug>` later. Watch the first week of daily runs for failures, stale data and agreement drops.

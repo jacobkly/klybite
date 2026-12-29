@@ -4,6 +4,8 @@ Listing: search by ZIP code prefix, one digit longer whenever a search comes bac
 A full 5-digit ZIP code splits by name the same way. Then a pass over first letters
 with no ZIP code checks the result and picks up places with no ZIP code.
 
+The list is saved too, so a pull that fails after it doesn't search all over again.
+
 History: one request for a place's permits and one per permit. Each place is cached on
 disk as soon as it's fetched, so a first load that takes hours can stop and pick up
 where it left off. After that only places with a new inspection are fetched, plus a
@@ -30,6 +32,7 @@ LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 MARKS = "&'-.#/,(@!*+$\""
 REFRESH_SHARE = 12  # each pull refetches 1 in this many places, so all of them in a quarter
 REFRESH_AFTER = timedelta(days=28)
+LISTING_LASTS = timedelta(days=7)
 
 
 @dataclass
@@ -81,6 +84,16 @@ def list_places(client: EnvisionClient) -> Listing:
     return out
 
 
+def saved_listing(client: EnvisionClient, path: Path, today: date, *, fresh: bool) -> Listing:
+    """The list from an earlier try this week, or a new one."""
+    saved = None if fresh else _read(path)
+    if saved and today < date.fromisoformat(saved["listed"]) + LISTING_LASTS:
+        return Listing(places=saved["places"], gaps=set(saved["gaps"]))
+    out = list_places(client)
+    _write(path, {"listed": today.isoformat(), "places": out.places, "gaps": sorted(out.gaps)})
+    return out
+
+
 def _version(facility: dict) -> tuple:
     """Changes when a place gets a new inspection."""
     return facility.get("LastScore"), facility.get("attachmentId")
@@ -108,13 +121,13 @@ def _write(path: Path, record: dict) -> None:
 
 
 def _read(path: Path) -> dict | None:
-    """A saved place, or None if it isn't saved or the file is broken."""
+    """What's saved there, or None if nothing is or the file is broken."""
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         return None
     except ValueError:
-        log.warning("%s is broken, fetching that place again", path.name)
+        log.warning("%s is broken, fetching it again", path.name)
         return None
 
 

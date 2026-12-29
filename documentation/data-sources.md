@@ -107,6 +107,27 @@ The Washington State 4-digit report items (code set `us-wa-2024`) are copied exa
 - The **API** returns attribution for every source behind a response in `meta.sources`.
 - The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish.
 
+## How we pull from a source
+
+Every county gets the same rules. They matter most for the ones with no download, where we have to read the site a page at a time.
+
+1. **Take the easy way first.** Use an official download or API if there is one. If there isn't, ask the health department for a file when you can.
+2. **Read the terms and `robots.txt` before writing any code.** Copy what they say into this page, with the date. If they clearly rule out what we do, don't load the county. If it's unclear, a maintainer decides, and the decision goes on this page.
+3. **Say who we are.** Every request carries a user agent that names Klybite and links to the site. No proxies, no changing addresses, no pretending to be a browser, no getting around a login or a captcha.
+4. **Go slowly.** One request at a time. Wait 2 seconds between them on a site with no download, and longer if the site asks with a `Retry-After` header.
+5. **Pull once a week at most** from a site with no download. The daily job checks which counties are due and leaves the rest alone.
+6. **Don't ask twice.** Save everything as it arrives. After the first load, only fetch places with a new inspection and a small slice of the oldest ones.
+7. **Stop when we're turned away.** A 401, 403 or repeated 429 from a site like that pauses the county by itself. A person finds out why before resuming it.
+8. **Stop when we're asked.** If a health department asks us to stop, pause the county that day and write back.
+9. **Leave people out.** Inspectors' notes can name someone, so they're never published.
+
+```sh
+klybite-ingest pause us-wa-snohomish-envision "the county asked us to stop"
+klybite-ingest resume us-wa-snohomish-envision
+```
+
+A paused county stays on the site with what we already have. After a few days the site says its ratings may be behind.
+
 ## Next jurisdictions in Washington
 
 After King and Snohomish, the most efficient path is shared platforms:

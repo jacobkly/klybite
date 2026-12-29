@@ -11,7 +11,7 @@ from test_ingest_db import all_rows, fake_client, statuses
 
 from klybite import export
 from klybite.ingest.envision import SNOHOMISH
-from klybite.ingest.run import run_envision, run_king
+from klybite.ingest.run import paused, run_envision, run_king, set_pause
 
 pytestmark = pytest.mark.anyio
 PERMITS = 14
@@ -245,3 +245,45 @@ async def test_a_dead_portal_fails_the_run_and_changes_nothing(db, tmp_path):
     assert set((await statuses(db)).values()) == {"active"}
     assert await db.fetchval("select count(*) from source_run where status = 'failed'") == 1
     assert (await statuses(db))[SCHOOL] == "active"
+    assert await paused(db) == {}  # broken isn't the same as turned away
+
+
+@pytest.mark.parametrize("status", [403, 429])
+async def test_a_site_that_turns_us_away_is_paused_until_a_person_resumes_it(db, tmp_path, status):
+    portal = FakePortal(all_places())
+    await run(db, portal, tmp_path)
+    portal.client.client = httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(status))
+    )
+    with pytest.raises(httpx.HTTPStatusError):
+        await run(db, portal, tmp_path, force=True)
+    assert str(status) in (await paused(db))[SNOHOMISH.source_slug]
+    # What we already have stays up.
+    assert set((await statuses(db)).values()) == {"active"}
+
+    await set_pause(db, SNOHOMISH.source_slug, None)
+    assert await paused(db) == {}
+
+
+async def test_a_pull_that_failed_after_the_list_does_not_search_again(db, tmp_path):
+    portal = FakePortal(all_places())
+    handle = portal.handle
+
+    def no_history(request):
+        broken = request.url.path.endswith("/inspections")
+        return httpx.Response(404) if broken else handle(request)
+
+    portal.client.client = httpx.Client(transport=httpx.MockTransport(no_history))
+    with pytest.raises(httpx.HTTPStatusError):
+        await run(db, portal, tmp_path)
+    assert portal.count("searchFacilities") > 0
+
+    portal.calls.clear()
+    portal.client.client = httpx.Client(transport=httpx.MockTransport(handle))
+    out = await run(db, portal, tmp_path, today=TODAY + timedelta(days=1))
+    assert out["status"] == "success" and out["counts"]["rows"] == PERMITS
+    assert portal.count("searchFacilities") == out["counts"]["searches"] == 0
+
+    # A week later it looks for new places again.
+    await run(db, portal, tmp_path, today=TODAY + timedelta(days=8))
+    assert portal.count("searchFacilities") > 0

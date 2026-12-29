@@ -30,10 +30,14 @@ def run(monkeypatch):
     async def nothing(conn):
         return {}
 
+    async def on_hold(conn):
+        return {"held": "the county asked us to stop"}
+
     monkeypatch.setenv("DATABASE_URL", "postgresql://unused")
     monkeypatch.setattr(cli.asyncpg, "connect", connect)
-    monkeypatch.setattr(cli, "ADAPTERS", {s: adapter(s) for s in ("one", "two", "three")})
+    monkeypatch.setattr(cli, "ADAPTERS", {s: adapter(s) for s in ("one", "two", "held", "three")})
     monkeypatch.setattr(cli, "geocode", nothing)
+    monkeypatch.setattr(cli, "paused", on_hold)
     monkeypatch.setattr(cli.export, "build_all", nothing)
 
     def go(*args):
@@ -49,8 +53,13 @@ def test_runs_only_the_sources_it_was_given(run):
     assert run("one", "three") == (0, ["one", "three"])
 
 
-def test_all_runs_every_source(run):
+def test_all_runs_every_source_that_is_not_paused(run):
     assert run("--all") == (0, ["one", "two", "three"])
+
+
+def test_a_paused_source_is_skipped_even_by_name(run, capsys):
+    assert run("held", "--force") == (0, [])
+    assert "the county asked us to stop" in capsys.readouterr().out
 
 
 def test_a_wrong_name_stops_it_before_anything_is_pulled(run):

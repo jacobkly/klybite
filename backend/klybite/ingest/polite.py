@@ -1,5 +1,6 @@
 """A slow, polite HTTP client for public sources: one request at a time, a delay
-between requests, and retries with backoff on 429, 5xx and replies that aren't JSON."""
+between requests, and retries with backoff on 429, 5xx and replies that aren't JSON.
+It waits as long as the source asks it to."""
 
 from __future__ import annotations
 
@@ -10,6 +11,18 @@ import httpx
 
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 USER_AGENT = "klybite-ingest (+https://klybite.com)"
+REFUSED_STATUSES = {401, 403, 429}
+MAX_WAIT = 600.0  # seconds, the longest Retry-After we sit through
+
+
+def refused(e: Exception) -> bool:
+    """True when a source turned us away, not when it was just broken."""
+    return isinstance(e, httpx.HTTPStatusError) and e.response.status_code in REFUSED_STATUSES
+
+
+def _retry_after(r: httpx.Response) -> float:
+    value = r.headers.get("Retry-After", "")
+    return min(float(value), MAX_WAIT) if value.isdigit() else 0.0
 
 
 class PoliteClient:
@@ -36,6 +49,7 @@ class PoliteClient:
 
     def _json(self, method: str, url: str, **kw):
         for attempt in range(self.retries):
+            asked = 0.0
             wait = self._last + self.delay - time.monotonic()
             if wait > 0:
                 self.sleep(wait)
@@ -55,5 +69,6 @@ class PoliteClient:
                             raise
                 elif attempt == self.retries - 1:
                     r.raise_for_status()
-            self.sleep(2**attempt)
+                asked = _retry_after(r)
+            self.sleep(max(2.0**attempt, asked))
         raise AssertionError("unreachable")

@@ -3,6 +3,8 @@
 klybite-ingest run us-wa-king-socrata-r878 [another-source ...] [--force]
 klybite-ingest run us-wa-snohomish-envision
 klybite-ingest run --all
+klybite-ingest pause us-wa-snohomish-envision "the county asked us to stop"
+klybite-ingest resume us-wa-snohomish-envision
 klybite-ingest geocode
 klybite-ingest export [us-wa-king]
 klybite-ingest boundaries us-wa-king
@@ -11,7 +13,7 @@ klybite-ingest samples [--out DIR]
 klybite-ingest openapi [--out FILE]
 
 `run` also geocodes new or changed addresses after a successful pull, then rebuilds
-the bulk exports.
+the bulk exports. It skips a source that's paused.
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ import asyncpg
 from klybite import export, samples
 from klybite.ingest import boundaries, violation_codes
 from klybite.ingest.geocode import geocode
-from klybite.ingest.run import ADAPTERS
+from klybite.ingest.run import ADAPTERS, paused, set_pause
 
 
 async def _main(args: argparse.Namespace) -> int:
@@ -74,13 +76,24 @@ async def _main(args: argparse.Namespace) -> int:
         finally:
             await conn.close()
         return 0
+    if args.cmd in ("pause", "resume"):
+        try:
+            await set_pause(conn, args.source, args.reason if args.cmd == "pause" else None)
+            print(json.dumps({"paused": await paused(conn)}, indent=2))
+        finally:
+            await conn.close()
+        return 0
     failed = 0
     try:
         slugs = list(ADAPTERS) if args.all else args.sources
         if unknown := [s for s in slugs if s not in ADAPTERS]:
             print(f"no adapter for {', '.join(unknown)}. Known: {', '.join(sorted(ADAPTERS))}")
             return 2
+        waiting = await paused(conn)
         for slug in slugs:
+            if slug in waiting:
+                print(json.dumps({"source": slug, "status": "paused", "reason": waiting[slug]}))
+                continue
             try:
                 result = await ADAPTERS[slug](conn, force=args.force)
             except Exception as e:  # logged in source_run already
@@ -110,6 +123,10 @@ def main() -> None:
     run.add_argument("sources", nargs="*", metavar="source", help="one or more source slugs")
     run.add_argument("--all", action="store_true", help="every source with an adapter")
     run.add_argument("--force", action="store_true", help="pull even if the source is unchanged")
+    pse = sub.add_parser("pause", help="stop pulling a source, and keep showing what we have")
+    pse.add_argument("source")
+    pse.add_argument("reason")
+    sub.add_parser("resume", help="pull a paused source again").add_argument("source")
     sub.add_parser("geocode", help="fill in missing coordinates")
     bnd = sub.add_parser("boundaries", help="load county, city, ZIP and neighborhood outlines")
     bnd.add_argument("jurisdiction", choices=sorted(boundaries.JURISDICTIONS))

@@ -63,6 +63,18 @@ def test_retries_with_backoff_then_succeeds():
     assert slept == [1, 2]
 
 
+def test_waits_as_long_as_the_source_asks():
+    replies = [
+        httpx.Response(429, headers={"Retry-After": "90"}),
+        httpx.Response(503, headers={"Retry-After": "86400"}),
+        httpx.Response(200, json=[{"count": "7"}]),
+    ]
+    http = httpx.Client(transport=httpx.MockTransport(lambda r: replies.pop(0)))
+    c, slept = client(http)
+    c.count("abcd-1234")
+    assert slept == [90, 600]
+
+
 def test_gives_up_after_retries():
     _, http = portal(fail_first=99)
     c, _ = client(http, retries=3)

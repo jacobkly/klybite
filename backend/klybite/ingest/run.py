@@ -27,6 +27,7 @@ from klybite.ingest.envision.client import EnvisionClient
 from klybite.ingest.king import adapter as king_adapter
 from klybite.ingest.king import legacy
 from klybite.ingest.normalize import normalize
+from klybite.ingest.polite import refused
 from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
 from klybite.ratings.store import rate_jurisdiction
 
@@ -84,6 +85,21 @@ async def _last_success(conn: asyncpg.Connection, source_id: UUID) -> asyncpg.Re
         """,
         source_id,
     )
+
+
+async def paused(conn: asyncpg.Connection) -> dict[str, str]:
+    """Sources nothing is pulled from right now, with why."""
+    rows = await conn.fetch(
+        "select slug, paused_reason from source where paused_reason is not null"
+    )
+    return {r["slug"]: r["paused_reason"] for r in rows}
+
+
+async def set_pause(conn: asyncpg.Connection, slug: str, reason: str | None) -> None:
+    """Pause a source, or start it again with no reason."""
+    done = await conn.execute("update source set paused_reason = $2 where slug = $1", slug, reason)
+    if done == "UPDATE 0":
+        raise SystemExit(f"unknown source {slug}")
 
 
 async def _start_run(conn: asyncpg.Connection, source_id: UUID, last) -> UUID:
@@ -403,6 +419,8 @@ async def run_envision(
     The site has no file to download, so a pull walks the search. It runs once a week,
     and the days between only rebuild the ratings. Each place is saved as it's fetched,
     so a pull that stops partway picks up where it left off next time.
+
+    If the site turns us away, the source is paused until a person starts it again.
     """
     src = await _source(conn, portal.source_slug)
     client = client or EnvisionClient(portal)
@@ -425,9 +443,10 @@ async def run_envision(
             counts["skipped"] = f"pulled on {watermark}, next pull is a week later"
         else:
             # All the slow requests happen before the transaction opens.
-            listing = crawl.list_places(client)
+            saved = root / src["slug"]
+            listing = crawl.saved_listing(client, saved / "listing.json", as_of, fresh=force)
             places, fetched = crawl.fetch_places(
-                client, listing.places.values(), root / src["slug"] / "places", as_of
+                client, listing.places.values(), saved / "places", as_of
             )
             counts |= {
                 "facilities": len(places),
@@ -478,6 +497,8 @@ async def run_envision(
                 )
     except Exception as e:
         await _fail_run(conn, run_id, e, counts, quality)
+        if refused(e):
+            await set_pause(conn, src["slug"], f"The site turned us away on {as_of}: {e}")
         raise
     return await _finish_run(conn, run_id, status, watermark, counts, quality)
 
