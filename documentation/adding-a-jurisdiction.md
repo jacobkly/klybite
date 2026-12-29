@@ -4,7 +4,7 @@ A repeatable checklist for bringing a new county or city into Klybite. A model c
 
 Target: a jurisdiction on a platform we already support in under a day. A brand-new platform in a few days.
 
-King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`. For a source with no download, look at Snohomish County in `backend/klybite/ingest/envision/`.
+King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`. For a source with no download, look at Snohomish County in `backend/klybite/ingest/envision/`. When the details are only in PDF reports, look at Pierce County in `backend/klybite/ingest/accela/`.
 
 ## 1. Discover
 

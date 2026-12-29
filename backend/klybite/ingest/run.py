@@ -21,7 +21,10 @@ from zoneinfo import ZoneInfo
 import asyncpg
 
 from klybite import chains
-from klybite.ingest import envision, king, raw, thurston, violation_codes
+from klybite.ingest import accela, envision, king, raw, thurston, violation_codes
+from klybite.ingest.accela import adapter as accela_adapter
+from klybite.ingest.accela import crawl as accela_crawl
+from klybite.ingest.accela.client import AccelaClient
 from klybite.ingest.envision import adapter as envision_adapter
 from klybite.ingest.envision import crawl
 from klybite.ingest.envision.client import EnvisionClient
@@ -41,6 +44,7 @@ MIN_ROW_RATIO = 0.5  # a pull with under half the rows of the last good one fail
 # King County drops about 4 places a day, so a catch-up after months still passes.
 MAX_UNLISTED_RATIO = 0.1
 MIN_UNLISTED_ALARM = 50
+ACCELA_PULL_EVERY = timedelta(days=7)
 ENVISION_PULL_EVERY = timedelta(days=7)
 THURSTON_PULL_EVERY = timedelta(days=7)
 
@@ -191,7 +195,10 @@ async def _rate(conn, src, as_of: date, counts: dict, quality: dict) -> str:
     rating_counts, rating_quality = await rate_jurisdiction(
         conn,
         jurisdiction_id=src["jurisdiction_id"],
-        rating_system_id=src["native_rating_system_id"],
+        # King's placard is the only official rating we also work out, to check our copy.
+        rating_system_id=(
+            src["native_rating_system_id"] if src["slug"] == king.SOURCE_SLUG else None
+        ),
         as_of=as_of,
     )
     counts |= rating_counts
@@ -614,6 +621,98 @@ async def run_thurston(
     return await _finish_run(conn, run_id, status, watermark, counts, quality)
 
 
+async def run_accela(
+    conn: asyncpg.Connection,
+    *,
+    force: bool = False,
+    client: AccelaClient | None = None,
+    root: Path | None = None,
+    today: date | None = None,
+) -> dict:
+    """Pierce County's permit site. See accela/SCHEMA.md.
+
+    A pull reads a page for each place and a PDF for each routine inspection, 10 seconds
+    apart, so the first one takes about two days. It works like `run_envision`: each place is
+    saved as it's fetched, a pull that stops partway picks up where it left off, and nothing
+    reaches the database until the whole county is in.
+
+    If the site turns us away, the source is paused until a person starts it again.
+    """
+    src = await _source(conn, accela.SOURCE_SLUG)
+    client = client or AccelaClient()
+    root = root or raw.raw_dir()
+    as_of = today or local_today(src["timezone"])
+    last = await _last_success(conn, src["id"])
+    last_rows = json.loads(last["counts"])["rows"] if last else 0
+
+    run_id = await _start_run(conn, src["id"], last)
+    counts: dict = {}
+    quality: dict = {}
+    watermark = last["watermark_to"] if last else None  # the day of the last pull
+    try:
+        recent = (
+            not force
+            and last is not None
+            and as_of < date.fromisoformat(watermark) + ACCELA_PULL_EVERY
+        )
+        if recent:
+            counts["skipped"] = f"pulled on {watermark}, next pull is a week later"
+        else:
+            # All the slow requests happen before the transaction opens.
+            saved = root / src["slug"]
+            listing = accela_crawl.saved_listing(client, saved / "listing.json", as_of, fresh=force)
+            crawler = accela_crawl.Crawl(client, saved / "places", as_of)
+            places = crawler.places(accela_adapter.permits(listing))
+            counts |= crawler.counts
+
+        async with conn.transaction():
+            if not recent:
+                staged, found = accela_adapter.parse(listing, places)
+                quality |= found.as_dict()
+                counts["rows"] = counts["establishments"] = len(staged)
+                _check_drop(len(staged), last_rows)
+                raw_ids, counts["raw_new"] = await raw.store(
+                    conn,
+                    root=root,
+                    source_id=src["id"],
+                    source_slug=src["slug"],
+                    run_id=run_id,
+                    run_date=as_of.isoformat(),
+                    records=accela_adapter.raw_records(listing, places),
+                )
+                counts |= await normalize(
+                    conn,
+                    source_id=src["id"],
+                    jurisdiction_id=src["jurisdiction_id"],
+                    jurisdiction_slug=src["jurisdiction_slug"],
+                    rating_system_id=src["native_rating_system_id"],
+                    as_of=as_of,
+                    staged=staged,
+                    raw_ids=raw_ids,
+                )
+                if not force:
+                    _check_unlisted(counts)
+                watermark = as_of.isoformat()
+                newest = max(
+                    (i.inspection_date for e in staged for i in e.inspections), default=None
+                )
+                await _mark_success(conn, src["id"], _epoch(newest, as_of, src["timezone"]))
+
+            status = await _rate(conn, src, as_of, counts, quality)
+            counts |= await chains.assign(conn, src["jurisdiction_id"])
+            quality["violation_codes"] = await violation_codes.load(conn)
+            if recent:
+                await conn.execute(
+                    "update source set last_success_at = now() where id = $1", src["id"]
+                )
+    except Exception as e:
+        await _fail_run(conn, run_id, e, counts, quality)
+        if refused(e):
+            await set_pause(conn, src["slug"], f"The site turned us away on {as_of}: {e}")
+        raise
+    return await _finish_run(conn, run_id, status, watermark, counts, quality)
+
+
 def _epoch(day: date | None, today: date, tz: str) -> str | None:
     """The start of the newest inspection day, as the source's own "last updated"."""
     if day is None:
@@ -628,6 +727,7 @@ ADAPTERS = {
     legacy.SOURCE_SLUG: run_king_legacy,
     envision.SNOHOMISH.source_slug: partial(run_envision, portal=envision.SNOHOMISH),
     thurston.SOURCE_SLUG: run_thurston,
+    accela.SOURCE_SLUG: run_accela,
 }
 # Left out of `run --all`. We collect these but don't show them yet.
-BY_NAME_ONLY = {thurston.SOURCE_SLUG}
+BY_NAME_ONLY = {accela.SOURCE_SLUG, thurston.SOURCE_SLUG}

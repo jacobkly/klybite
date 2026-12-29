@@ -105,6 +105,31 @@ What to know:
 - Inspectors' notes can name people. We keep them in the raw store and don't publish them.
 - With no license stated, there's no bulk export for this county.
 
+### Pierce County, Washington
+
+Tacoma-Pierce County Health Department, [food facility search](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO).
+
+| | |
+| --- | --- |
+| Source slug | `us-wa-pierce-accela` |
+| Platform | Accela permit site, with a PDF report for each inspection |
+| Coverage | About 4,500 food permits, the 10 newest inspections of each |
+| Status | Not on Klybite yet. The reader is ready and tried on a small sample |
+| License | None stated. Attribute the Tacoma-Pierce County Health Department and link back |
+| Terms | None shown on the site, and it has no `robots.txt`. Checked December 2026 |
+| Adapter | `backend/klybite/ingest/accela/`, field notes in `SCHEMA.md` there |
+
+What to know:
+
+- We wait 10 seconds between requests. The first load takes about 40 hours and a weekly one about 4.
+- Points and violations are only in the PDF reports. We read the reports of routine inspections from the last 24 months.
+- **A report has to add up before we use it.** Its violations, its totals and the score on the website all have to agree. If they don't, or the report is a picture, the inspection shows without points and doesn't count toward a rating.
+- In a sample of 134 reports, 123 could be used (92%).
+- The county gives places a rating like "Great" or "Okay" and [publishes the cutoffs](https://tpchd.org/professionals/food-safety/inspections-and-ratings/faq/). We show its rating as published and never work one out.
+- The reports name people. We don't save the PDFs, only the lines with the points and violations.
+- A new inspection can take up to a month to show up.
+- With no license stated, there's no bulk export for this county.
+
 ## Coordinates
 
 | Provider | Used for | License |
@@ -126,12 +151,12 @@ An area is kept if at least 2% of it falls inside the county. Boundaries are loa
 
 ## Violation codes
 
-The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish and Thurston counties use the same state form with 2-digit item numbers, so their violations map to the same codes. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
+The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston and Pierce counties use the same state form, and we match their violations by the 2-digit item number and its points. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
 
 ## What we publish
 
 - The **API** returns attribution for every source behind a response in `meta.sources`.
-- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish or Thurston.
+- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston or Pierce.
 
 ## How we pull from a source
 
@@ -156,11 +181,10 @@ A paused county stays on the site with what we already have. After a few days th
 
 ## Next jurisdictions in Washington
 
-After King, Snohomish and Thurston, the most efficient path is shared platforms:
+After King, Snohomish, Thurston and Pierce, the most efficient path is shared platforms:
 
-1. **Clark, Benton-Franklin and Clallam.** One MyHealthDepartment adapter.
+1. **Clark, Benton-Franklin and Clallam.** One MyHealthDepartment adapter. On hold: Clark's site refused our requests in December 2026, and we don't work around that.
 2. **Kitsap.** An ArcGIS map with an official placard since July 2025.
-3. **Pierce.** Moved to [Accela](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO), checked December 2026. Each place has its official score and grade, but an inspection's points and violations are only in a PDF. Ask the health department for a data file before parsing those.
-4. **Spokane.** Large but PDF only.
+3. **Spokane.** Large but PDF only.
 
 See [adding a jurisdiction](adding-a-jurisdiction.md) for the steps.

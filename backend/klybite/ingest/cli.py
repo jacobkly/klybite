@@ -3,6 +3,7 @@
 klybite-ingest run us-wa-king-socrata-r878 [another-source ...] [--force]
 klybite-ingest run us-wa-snohomish-envision
 klybite-ingest run us-wa-thurston-lookup
+klybite-ingest run us-wa-pierce-accela
 klybite-ingest run --all
 klybite-ingest pause us-wa-snohomish-envision "the county asked us to stop"
 klybite-ingest resume us-wa-snohomish-envision
