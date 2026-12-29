@@ -159,6 +159,7 @@ Cloudflare [doesn't cache JSON by default](https://developers.cloudflare.com/cac
    ```
 
 2. Set it to eligible for cache, with an edge TTL that follows the origin's `Cache-Control` header.
+3. Set the browser TTL in the same rule to respect the origin. Otherwise Cloudflare's own default can tell browsers to keep a response for 4 hours, and people see old data, or an empty map if they visited before the first load.
 
 To check it, request `/v1/violation-codes` twice. The second response should say `cf-cache-status: HIT`. `DYNAMIC` means the rule isn't matching.
 
