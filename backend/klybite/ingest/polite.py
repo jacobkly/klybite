@@ -9,7 +9,7 @@ from collections.abc import Callable
 import httpx
 
 RETRY_STATUSES = {429, 500, 502, 503, 504}
-USER_AGENT = "klybite-ingest (+https://github.com/jacobkly/klybite)"
+USER_AGENT = "klybite-ingest (+https://klybite.com)"
 
 
 class PoliteClient:
