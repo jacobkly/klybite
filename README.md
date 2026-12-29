@@ -1,76 +1,66 @@
-# Klybite
+<p align="center">
+  <a href="https://klybite.com"><img src="documentation/images/shopfront.svg" alt="Klybite, drawn as a shopfront with the ratings A, B, C and D hanging in the window" width="840"></a>
+</p>
 
-Restaurant health inspections on a map, easy to read and free for everyone.
+<h2 align="center">Check a place before you eat</h2>
 
-Health departments already publish every inspection. It's just hard to find, hard to read, and every county grades differently. Klybite collects those public records, cleans them up, and shows them in one simple app.
+<p align="center">
+  Restaurant health inspections, made easy to read. Free for everyone.<br>
+  <a href="https://klybite.com"><b>klybite.com</b></a>
+</p>
 
-> Early days. We're starting with King County, Washington. Snohomish County is built but not live yet.
+Health departments publish every restaurant inspection, but the results are hard to find and hard to read, and every county grades differently. Klybite collects those public records and puts them on one simple map, starting with King County, Washington.
 
-## What you'll see
+## What the letters mean
 
-- **The official result.** Always shown exactly as the health department published it.
-- **A Klybite rating.** One open, standardized tier (A to D) so places in different counties can be compared.
-- **Plain-language violations.** What the inspector actually found, without the jargon.
-- **Context.** How a place compares to its neighborhood, its chain, and its own history.
+| | In short | Average red points |
+| :-: | --- | --- |
+| <img src="documentation/images/rating-a.svg" alt="A" width="36"> | Few problems lately | 0 to 5 |
+| <img src="documentation/images/rating-b.svg" alt="B" width="36"> | Some problems lately | Over 5, up to 15 |
+| <img src="documentation/images/rating-c.svg" alt="C" width="36"> | Many problems lately | Over 15, up to 35 |
+| <img src="documentation/images/rating-d.svg" alt="D" width="36"> | Serious problems lately | Over 35 |
 
-Every formula is public and every number links back to its source. See the [methodology](documentation/methodology.md).
+Red points are King County's count for the problems most likely to make someone sick. The health department's own result is always shown next to the letter, exactly as published. The full formula is in the [methodology](documentation/methodology.md).
 
-## How it's built
+## Find your way around
 
-| Part | Stack |
+| Folder | What's inside |
 | --- | --- |
-| Data pipeline | Python, runs daily on a self-hosted server |
-| Database | Postgres with PostGIS |
-| API | FastAPI in Docker |
-| Web app | Next.js and TypeScript, mobile first |
-| Map | MapLibre with OpenFreeMap tiles |
+| [`frontend/`](frontend) | The website. Next.js, TypeScript and MapLibre. |
+| [`backend/`](backend) | The API and the pipeline that collects the records. Python and FastAPI. |
+| [`supabase/`](supabase/migrations) | Database migrations. Postgres with PostGIS. |
+| [`design/`](design) | How Klybite looks and why. |
+| [`documentation/`](documentation) | How it all works, in plain words. |
 
+Good places to start reading:
+
+- [How the ratings work](documentation/methodology.md)
+- [Where the data comes from](documentation/data-sources.md)
+- [The API, with sample answers](documentation/api/README.md)
+- [Adding a county](documentation/adding-a-jurisdiction.md)
+
+## Try it
+
+Just the website, with sample data. You only need Node.
+
+```sh
+cd frontend
+npm install
+cp .env.example .env.local   # then set both API addresses in it to: samples
+npm run dev                  # http://localhost:3001
 ```
-backend/    API and ingestion pipeline
-supabase/   database migrations
-frontend/   web app
-documentation/   methodology, data sources and guides
-```
 
-## Run it locally
-
-You need Docker and Node.
+The API and database too. You need Docker and Node.
 
 ```sh
 cp .env.example .env
 docker compose up -d db
 npx supabase@3.2.0 db push --remote="postgresql://klybite:klybite@localhost:5433/klybite?sslmode=disable" --yes
-docker compose up --build
+docker compose up --build    # http://localhost:8000/docs
 ```
 
-The database listens on port 5433 so it won't clash with a local Postgres.
+## Data and license
 
-The API runs at http://localhost:8000. Docs are at http://localhost:8000/docs.
+Inspection records belong to the public and keep their health department's name on them. King County's come from [data.kingcounty.gov](https://data.kingcounty.gov). Klybite's own ratings are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with a link back, and the code is [Apache 2.0](LICENSE).
 
-For backend work without Docker, install [uv](https://docs.astral.sh/uv/) and run:
-
-```sh
-cd backend
-uv sync
-uv run pytest
-```
-
-Database tests run when `DATABASE_URL` points at a migrated database and skip otherwise.
-
-## Data
-
-Inspection data comes from public health departments and keeps their attribution. King County data is from [data.kingcounty.gov](https://data.kingcounty.gov) and is in the public domain. Snohomish County data is from the [health department's inspection site](https://snohomishonline.envisionconnect.com/#/pa1/search), which states no license, so there's no bulk download of it.
-
-The ratings and everything else Klybite works out are free to reuse under CC BY 4.0, with a link back. The [data sources](documentation/data-sources.md) page lists every source and its terms.
-
-To run your own copy, see [self-hosting](documentation/self-hosting.md). To add a county, see [adding a jurisdiction](documentation/adding-a-jurisdiction.md).
-
-Klybite is not affiliated with any health department. Always check the official record if something looks off.
-
-## Contributing
-
-Issues and ideas are welcome. The project is young, so open an issue before starting anything big.
-
-## License
-
-Code is [Apache 2.0](LICENSE).
+Klybite isn't affiliated with any health department. If something looks off, trust the official record.
