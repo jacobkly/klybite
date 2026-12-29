@@ -12,7 +12,7 @@ This page is for a server. To work on the code, see [run it locally](../README.m
 | --- | --- | --- |
 | `klybite-web` | The Next.js web app on port 3000 | 512 MB |
 | `klybite-api` | The read API on port 8000. Applies new migrations when it starts | 512 MB |
-| `klybite-db` | Postgres 17 with PostGIS. Only the API and the ingest job can reach it | 1 GB |
+| `klybite-db` | Postgres 17 with PostGIS. Only the API and the ingest job can reach it. See [the database](#the-database) | 1 GB |
 | `klybite-ingest` | One pipeline pass, then exits. Fetches, normalizes, geocodes, rates and rebuilds the exports | 2 GB |
 
 No service opens a port on the machine. A [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) reaches the web app and the API over a Docker network called `edge`.
@@ -37,7 +37,16 @@ docker network create edge
 
 2. **Put two files on the server.** Copy [`deploy/docker-compose.yml`](../deploy/docker-compose.yml) into a folder like `/srv/klybite`, and [`deploy/.env.example`](../deploy/.env.example) next to it as `.env`.
 
-3. **Pick a database password.** Run `openssl rand -hex 24` and put the result in `.env` as `POSTGRES_PASSWORD`. Postgres only reads it the first time it starts. `SOCRATA_APP_TOKEN` is optional and only raises a rate limit.
+3. **Pick three database passwords.** Run this in that folder. It fills in the three passwords in `.env` with random ones and makes the file readable only by you:
+
+   ```sh
+   for name in POSTGRES_PASSWORD KLYBITE_API_PASSWORD KLYBITE_INGEST_PASSWORD; do
+     sed -i "s/^$name=$/$name=$(openssl rand -hex 24)/" .env
+   done
+   chmod 600 .env
+   ```
+
+   `SOCRATA_APP_TOKEN` is optional and only raises a rate limit.
 
 4. **Start it.**
 
@@ -47,7 +56,7 @@ docker network create edge
    docker compose logs klybite-api
    ```
 
-   The log should list the migrations and end with `Uvicorn running`.
+   The log should list the migrations, then the two database logins, and end with `Uvicorn running`.
 
 5. **Load the data.** Do this before the site is public, or visitors find it empty.
 
@@ -80,6 +89,41 @@ docker network create edge
    - **Web Analytics.** Klybite doesn't track visitors, and the privacy page says so. The site's security headers block the script too.
 
 8. **Add the [cache rule](#caching).**
+
+## The database
+
+Postgres runs next to the API on the same machine. You don't install it or create any tables. The image makes an empty database on its first start, and the API fills in the tables from `supabase/migrations` before it takes a request. After that, every update that has a new migration applies it the same way.
+
+**Who can reach it.** Nobody outside the machine. It has no port, it isn't on the network the tunnel uses, and its own network has no way out to the internet.
+
+**Who can do what.** There are three logins, each with its own password in `.env`:
+
+| Login | Used by | Can do |
+| --- | --- | --- |
+| `klybite` | Start-up only, to apply migrations | Everything. It owns the database |
+| `klybite_api` | The API | Read what the site shows. It can't change inspection data or read the raw records |
+| `klybite_ingest` | The daily job | Read and write inspection data. It can't see accounts |
+
+The API drops the owner's password before it starts answering, so a bug in it can't be used to change or delete inspection data. The rights are in the `server_logins` migration, and a test fails if a new table is left out.
+
+**If a migration fails.** Postgres undoes all of that migration and the API doesn't start, so the site's data stops loading until it's fixed. The error is in `docker compose logs klybite-api`. Go back to the last good version as [described below](#going-back-to-an-older-version), then push a fix.
+
+**Looking inside.** From the folder with the compose file:
+
+```sh
+docker compose exec klybite-db psql -U klybite
+```
+
+**Changing a password.** For `KLYBITE_API_PASSWORD` or `KLYBITE_INGEST_PASSWORD`, edit `.env` and run `docker compose up -d`. Postgres only reads `POSTGRES_PASSWORD` the first time it starts, so for that one set it in Postgres first with `\password klybite` in the command above, then edit `.env` and run `docker compose up -d`.
+
+**Updating Postgres.** Watchtower leaves the database alone, so it never restarts by surprise. Every month or two, when no ingest is running:
+
+```sh
+docker compose pull klybite-db
+docker compose up -d
+```
+
+That gets security fixes within Postgres 17. Don't change the `17` in the image name. A new major version can't read the old files, so moving up means [starting over](#starting-over) with the new image.
 
 ## Daily ingest
 
@@ -122,7 +166,7 @@ To check it, request `/v1/violation-codes` twice. The second response should say
 
 Every build keeps its `sha-` tag. Set the image in `docker-compose.yml` to the one you want, for example `ghcr.io/jacobkly/klybite-web:sha-1a2b3c4`, and run `docker compose up -d`. Watchtower leaves it there until you change it back to `latest`.
 
-For the API, also set `KLYBITE_MIGRATE` to `"false"`. An older image doesn't know about newer migrations and won't start if it's asked to apply them. Migrations only add things, so an older API can usually run on a newer database.
+For the API, also set `KLYBITE_MIGRATE` to `"false"`. An older image doesn't know about newer migrations and won't start if it's asked to apply them. The API keeps its own login either way. Migrations only add things, so an older API can usually run on a newer database.
 
 ## Monitoring
 

@@ -13,10 +13,14 @@ x-logging: &logging
     max-size: "10m"
     max-file: "3"
 
-x-database-url: &database-url postgresql://klybite:${POSTGRES_PASSWORD:?set it in .env}@klybite-db:5432/klybite?sslmode=disable
+# None of our own images needs any special right on the machine.
+x-locked: &locked
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
 
 services:
   klybite-web:
+    <<: *locked
     image: ghcr.io/jacobkly/klybite-web:latest
     restart: unless-stopped
     mem_limit: 512m
@@ -32,16 +36,24 @@ services:
     networks: [edge]
 
   klybite-api:
+    <<: *locked
     image: ghcr.io/jacobkly/klybite-api:latest
     # No access log, so the server never writes down who asked for what.
     command: ["./start.sh", "--no-access-log"]
     restart: unless-stopped
     mem_limit: 512m
+    read_only: true
+    tmpfs: [/tmp]
     environment:
-      DATABASE_URL: *database-url
+      # Its own login, which can only read what the site shows.
+      DATABASE_URL: postgresql://klybite_api:${KLYBITE_API_PASSWORD:?set it in .env}@klybite-db:5432/klybite?sslmode=disable
       # Applies new migrations before the API starts. Watchtower swaps the image without asking,
-      # so nobody is there to do it by hand.
+      # so nobody is there to do it by hand. start.sh uses these three as the owner of the
+      # database, then drops them before the API takes a request.
       KLYBITE_MIGRATE: "true"
+      KLYBITE_OWNER_URL: postgresql://klybite:${POSTGRES_PASSWORD:?set it in .env}@klybite-db:5432/klybite?sslmode=disable
+      KLYBITE_API_PASSWORD: ${KLYBITE_API_PASSWORD:?set it in .env}
+      KLYBITE_INGEST_PASSWORD: ${KLYBITE_INGEST_PASSWORD:?set it in .env}
       KLYBITE_EXPORT_DIR: /data/export
     volumes:
       - export:/data/export:ro
@@ -54,23 +66,50 @@ services:
         condition: service_healthy
     networks: [edge, private]
 
-  # Only the API and the ingest job can reach it. No ports, not on the edge network, and
-  # Watchtower leaves it alone.
+  # Only the API and the ingest job can reach it. No ports, not on the edge network, no way out
+  # to the internet, and Watchtower leaves it alone.
   klybite-db:
     image: postgis/postgis:17-3.5
     restart: unless-stopped
     mem_limit: 1g
     shm_size: 256m
+    # Sized for the 1 GB above. The usual advice is a quarter of it for shared_buffers.
+    # The last two suit a database that fits in memory. Timed on King and Snohomish: the map
+    # grid went from 600 ms to 115 ms without JIT, and the feeds from 310 ms to 105 ms with the
+    # lower page cost.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - effective_cache_size=768MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - max_connections=40
+      - -c
+      - jit=off
+      - -c
+      - random_page_cost=1.1
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    # What the image needs to hand its data folder to the postgres user, then become it.
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     environment:
       POSTGRES_USER: klybite
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
       POSTGRES_DB: klybite
+      # Notices a bad disk instead of serving damaged data. Only read on the first start.
+      POSTGRES_INITDB_ARGS: --data-checksums
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U klybite"]
+      # Over the network, not the local socket. On the first start the socket answers while the
+      # database is still being set up.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "klybite", "-d", "klybite"]
       interval: 5s
       retries: 20
+      start_period: 60s
     stop_grace_period: 30s
     logging: *logging
     networks: [private]
@@ -79,12 +118,13 @@ services:
   #   docker compose run --rm -T klybite-ingest
   # It goes through every county and only pulls the ones that are due.
   klybite-ingest:
+    <<: *locked
     image: ghcr.io/jacobkly/klybite-api:latest
     profiles: [ingest]
     command: ["klybite-ingest", "run", "--all"]
     mem_limit: 2g
     environment:
-      DATABASE_URL: *database-url
+      DATABASE_URL: postgresql://klybite_ingest:${KLYBITE_INGEST_PASSWORD:?set it in .env}@klybite-db:5432/klybite?sslmode=disable
       SOCRATA_APP_TOKEN: ${SOCRATA_APP_TOKEN:-}
       KLYBITE_EXPORT_DIR: /data/export
     volumes:
@@ -94,7 +134,7 @@ services:
     depends_on:
       klybite-db:
         condition: service_healthy
-    networks: [private]
+    networks: [private, outbound]
 
 volumes:
   pgdata:
@@ -105,4 +145,8 @@ volumes:
 networks:
   edge:
     external: true
+  # The database's network. Nothing on it can reach the internet through it.
   private:
+    internal: true
+  # Lets the ingest job download from the counties.
+  outbound:
