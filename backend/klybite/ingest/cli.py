@@ -11,6 +11,7 @@ klybite-ingest boundaries us-wa-king
 klybite-ingest violation-codes
 klybite-ingest samples [--out DIR]
 klybite-ingest openapi [--out FILE]
+klybite-ingest logins
 
 `run` also geocodes new or changed addresses after a successful pull, then rebuilds
 the bulk exports. It skips a source that's paused.
@@ -28,7 +29,7 @@ from pathlib import Path
 
 import asyncpg
 
-from klybite import export, samples
+from klybite import export, logins, samples
 from klybite.ingest import boundaries, violation_codes
 from klybite.ingest.geocode import geocode
 from klybite.ingest.run import ADAPTERS, paused, set_pause
@@ -39,6 +40,14 @@ async def _main(args: argparse.Namespace) -> int:
         print(samples.write_openapi(*([args.out] if args.out else [])))
         return 0
     conn = await asyncpg.connect(os.environ["DATABASE_URL"])
+    if args.cmd == "logins":
+        try:
+            await logins.set_passwords(conn, logins.from_env(os.environ))
+            await logins.close_spare_databases(conn)
+            print(json.dumps({"logins": sorted(logins.ENV)}))
+        finally:
+            await conn.close()
+        return 0
     if args.cmd == "geocode":
         try:
             print(json.dumps({"geocode": await geocode(conn)}, indent=2))
@@ -137,6 +146,7 @@ def main() -> None:
     smp.add_argument("--out", type=Path, help="default documentation/api/samples")
     oas = sub.add_parser("openapi", help="save the OpenAPI description")
     oas.add_argument("--out", type=Path, help="default documentation/api/openapi.json")
+    sub.add_parser("logins", help="set the server's database passwords from the environment")
     args = p.parse_args()
     if args.cmd == "run" and not args.all and not args.sources:
         p.error("give a source slug or --all")

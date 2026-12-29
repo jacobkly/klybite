@@ -40,7 +40,7 @@ uv run ruff check . && uv run ruff format .
 
 CI applies the migrations to a fresh PostGIS, then runs ruff and pytest on every push and pull request. Keep it green.
 
-Migrations are append-only. Never edit one that has been applied anywhere. Write a new one. Every new table gets `created_at`, `updated_at`, an `updated_at` trigger and row level security.
+Migrations are append-only. Never edit one that has been applied anywhere. Write a new one. Every new table gets `created_at`, `updated_at`, an `updated_at` trigger and row level security. If the API or the ingest job uses it, it also needs a grant and a policy for `klybite_api` or `klybite_ingest`.
 
 ## Data rules
 

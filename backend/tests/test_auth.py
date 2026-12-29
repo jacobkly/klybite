@@ -2,6 +2,7 @@ import re
 
 import httpx
 import pytest
+from conftest import as_api
 
 from klybite import mail
 from klybite.api import auth
@@ -29,6 +30,11 @@ async def mailer():
 
 
 @pytest.fixture
+def db_role():
+    return None
+
+
+@pytest.fixture
 async def client_factory(db, mailer, monkeypatch):
     """Makes API clients with their own cookie jars, over the test transaction."""
     from klybite.api.db import get_conn
@@ -37,10 +43,7 @@ async def client_factory(db, mailer, monkeypatch):
     monkeypatch.delenv("KLYBITE_WEB_ORIGINS", raising=False)
     monkeypatch.setenv("KLYBITE_WEB_URL", WEB)
 
-    async def conn():
-        yield db
-
-    app.dependency_overrides[get_conn] = conn
+    app.dependency_overrides[get_conn] = as_api(db)
     app.dependency_overrides[auth.get_mailer] = lambda: mailer
     clients = []
 

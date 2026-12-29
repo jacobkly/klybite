@@ -25,7 +25,31 @@ def accounts_on(monkeypatch):
 
 
 @pytest.fixture
-async def db():
+def db_role() -> str | None:
+    """Tests use the database as the ingest job does on the server, so a missing grant fails
+    here first. A file that needs more overrides this with None, for the owner."""
+    return "klybite_ingest"
+
+
+async def become(conn, role: str | None) -> None:
+    await conn.execute(f"set local role {role}" if role else "reset role")
+
+
+def as_api(conn, back_to: str | None = None):
+    """A stand-in for `get_conn` that has only the API's rights during a request."""
+
+    async def get():
+        await become(conn, "klybite_api")
+        try:
+            yield conn
+        finally:
+            await become(conn, back_to)
+
+    return get
+
+
+@pytest.fixture
+async def db(db_role):
     """A connection to a migrated database, inside a transaction that is rolled back.
 
     Needs DATABASE_URL. Tests that use it are skipped without one, so unit tests
@@ -37,6 +61,7 @@ async def db():
     conn = await asyncpg.connect(url)
     tx = conn.transaction()
     await tx.start()
+    await become(conn, db_role)
     try:
         yield conn
     finally:
@@ -45,7 +70,7 @@ async def db():
 
 
 @pytest.fixture
-async def api(db, tmp_path):
+async def api(db, db_role, tmp_path):
     """An API client over a database loaded from the King fixtures."""
     from test_ingest_db import TODAY, all_rows, fake_client
 
@@ -55,10 +80,7 @@ async def api(db, tmp_path):
 
     await run_king(db, client=fake_client(all_rows()), root=tmp_path, today=TODAY)
 
-    async def conn():
-        yield db
-
-    app.dependency_overrides[get_conn] = conn
+    app.dependency_overrides[get_conn] = as_api(db, db_role)
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
         yield client

@@ -13,6 +13,12 @@ MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "supabase" / "migrations"
 
 pytestmark = pytest.mark.anyio
 
+
+@pytest.fixture
+def db_role():
+    return None
+
+
 # Tables in public that belong to an extension (PostGIS's spatial_ref_sys) are
 # not ours to lock down.
 OWN_TABLES = """
