@@ -56,3 +56,13 @@ select
 from jurisdiction j
 where j.slug = 'us-wa-thurston'
 on conflict (slug) do nothing;
+
+-- Joining two places moves their correction requests along. Ingest only gets the link to the
+-- place, not the messages or email addresses.
+grant select (establishment_id), update (establishment_id) on correction_request
+  to klybite_ingest;
+drop policy if exists ingest_link on correction_request;
+create policy ingest_link on correction_request for select to klybite_ingest using (true);
+drop policy if exists ingest_relink on correction_request;
+create policy ingest_relink on correction_request for update to klybite_ingest
+  using (true) with check (true);

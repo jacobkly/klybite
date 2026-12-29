@@ -74,6 +74,16 @@ async def test_ingest_only_writes_inspection_data(db):
         }
 
 
+async def test_ingest_cant_read_what_people_send_us(db):
+    """It moves a correction to another place when two are joined, and sees nothing else."""
+    rows = await db.fetch(
+        "select attname from pg_attribute where attrelid = 'correction_request'::regclass "
+        "and attnum > 0 and (has_column_privilege('klybite_ingest', attrelid, attnum, 'SELECT') "
+        "or has_column_privilege('klybite_ingest', attrelid, attnum, 'UPDATE'))"
+    )
+    assert [r["attname"] for r in rows] == ["establishment_id"]
+
+
 @pytest.mark.parametrize("role", ["klybite_api", "klybite_ingest"])
 async def test_neither_login_has_power_over_the_server(db, role):
     row = await db.fetchrow(
