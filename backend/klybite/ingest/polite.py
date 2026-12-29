@@ -41,13 +41,16 @@ class PoliteClient:
         self._last = 0.0
 
     def get_json(self, url: str, params: dict | None = None):
-        return self._json("GET", url, params=params)
+        return self._send("GET", url, httpx.Response.json, params=params)
+
+    def get_text(self, url: str) -> str:
+        return self._send("GET", url, lambda r: r.text)
 
     def post_json(self, url: str, body: dict, params: dict | None = None):
         """For sources that search with a POST. Safe to retry, since it only reads."""
-        return self._json("POST", url, json=body, params=params)
+        return self._send("POST", url, httpx.Response.json, json=body, params=params)
 
-    def _json(self, method: str, url: str, **kw):
+    def _send(self, method: str, url: str, read: Callable, **kw):
         for attempt in range(self.retries):
             asked = 0.0
             wait = self._last + self.delay - time.monotonic()
@@ -63,7 +66,7 @@ class PoliteClient:
                 if r.status_code not in RETRY_STATUSES:
                     r.raise_for_status()
                     try:
-                        return r.json()
+                        return read(r)
                     except ValueError:  # an empty or HTML page sent as a 200
                         if attempt == self.retries - 1:
                             raise

@@ -26,7 +26,7 @@ class StagedInspection:
     source_inspection_id: str
     inspection_date: date
     inspection_type: str  # routine | follow_up | complaint | pre_opening | consultation | other
-    native_inspection_type: str
+    native_inspection_type: str | None  # None when the source doesn't publish a type
     score: Decimal | None
     score_direction: str | None
     red_points: Decimal | None

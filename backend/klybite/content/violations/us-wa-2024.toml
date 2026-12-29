@@ -13,7 +13,7 @@
 
 code_set = "us-wa-2024"
 sources = ["us-wa-king-socrata-r878", "us-wa-king-socrata-vbyt"]
-item_sources = ["us-wa-snohomish-envision"]
+item_sources = ["us-wa-snohomish-envision", "us-wa-thurston-lookup"]
 
 [[code]]
 code = "0100"

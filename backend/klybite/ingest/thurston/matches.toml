@@ -1,0 +1,19 @@
+# Which look-alike places in Thurston County are one place. Answered by a person.
+#
+# The county types every name by hand, so one restaurant can turn up under two spellings.
+# Each pull prints `similar_names`, pairs of keys at the same address with nearly the same
+# name. They stay two places until the pair is here.
+#
+# One place. `keep` is the key whose public ID stays. The other one's ID keeps working and
+# leads to it.
+#
+#   [[same]]
+#   keep = "safura|4160|6th ave se||"
+#   also = ["safuras|4160|6th ave se||"]
+#
+# Two places. This only takes the pair off the list.
+#
+#   [[different]]
+#   keys = ["jamba juice|1350|marvin rd||", "jamba juice|1350|marvin rd||catering"]
+#
+# Never swap `keep` and `also` once a pull has run with them, since public IDs come from `keep`.
