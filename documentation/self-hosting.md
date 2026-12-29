@@ -127,13 +127,15 @@ That gets security fixes within Postgres 17. Don't change the `17` in the image 
 
 ## Daily ingest
 
-Run it once a day with cron (`crontab -e`):
+Run it with cron (`crontab -e`), at 4 and 8 in the morning Pacific time:
 
 ```cron
-30 4 * * * cd /srv/klybite && flock -n /tmp/klybite-ingest.lock docker compose run --rm -T klybite-ingest >> "$HOME/klybite-ingest.log" 2>&1
+0 4,8 * * * cd /srv/klybite && flock -n /tmp/klybite-ingest.lock docker compose run --rm -T klybite-ingest >> "$HOME/klybite-ingest.log" 2>&1
 ```
 
-One job covers every county. King County is checked daily and downloaded when it changes. A county with no download, like Snohomish, is pulled once a week, and the other days only rebuild its ratings. A normal day takes under a minute, and a day with a weekly pull about an hour. `flock` skips a run while the last one is still going. Runs are idempotent, so a missed one does no harm.
+King County publishes at about 7:15 a.m. Pacific, so the 8:00 run has that day's data on the site the same morning. The 4:00 run does the slow weekly pulls while it's quiet. Cron uses the server's own time zone, which `timedatectl` shows, so change the hours if it isn't Pacific.
+
+One job covers every county. King County is checked on every run and downloaded when it changes. A county with no download, like Snohomish, is pulled once a week, and the other runs only rebuild its ratings. A normal run takes a minute or two, and one with a weekly pull about an hour. `flock` skips a run while the last one is still going. Runs are idempotent, so a missed one does no harm.
 
 A county that turns us away pauses itself. [How we pull from a source](data-sources.md#how-we-pull-from-a-source) has the rules and the commands to pause and resume one. A county that isn't loaded doesn't show up on the site.
 
