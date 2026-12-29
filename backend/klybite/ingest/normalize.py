@@ -6,9 +6,10 @@ nothing. Establishments and inspections are never deleted. Violations of an
 inspection that's in this pull are replaced to match the source exactly, since a
 corrected violation shows up under a new key.
 
-Every pull is the source's full list, so a place that's missing from it isn't listed any
-more. Its status turns to `unknown`, since the source doesn't say if it closed, moved or
-changed its permit. It turns back to `active` if the source lists it again.
+Unless `source.full_list` is false, every pull is the source's full list, so a place that's
+missing from it isn't listed any more. Its status turns to `unknown`, since the source
+doesn't say if it closed, moved or changed its permit. It turns back to `active` if the
+source lists it again.
 
 With `link_only`, the source can only add inspections to places that are already
 linked to it. Unlinked businesses are skipped and place details are left alone,
@@ -209,7 +210,8 @@ async def normalize(
         await conn.execute(_SEEN_ONLY if link_only else _UPDATE_EST)
     )
 
-    if not link_only:
+    full_list = await conn.fetchval("select full_list from source where id = $1", source_id)
+    if full_list and not link_only:
         counts |= await _mark_listed(conn, source_id)
 
     rows = await conn.fetch(
