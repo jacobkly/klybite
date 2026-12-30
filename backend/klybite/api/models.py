@@ -314,7 +314,9 @@ class JurisdictionList(BaseModel):
 
 class Pins(BaseModel):
     fields: list[str]
-    rows: list[list] = Field(description="[id, lat, lng, tier, native_rank, flags, type]")
+    rows: list[list] = Field(
+        description="[id, lat, lng, tier, native_rank, flags, type, jurisdiction]"
+    )
     count: int
     generated_at: datetime
     method_version: str

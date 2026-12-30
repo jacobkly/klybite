@@ -4520,7 +4520,7 @@
             },
             "type": "array",
             "title": "Rows",
-            "description": "[id, lat, lng, tier, native_rank, flags, type]"
+            "description": "[id, lat, lng, tier, native_rank, flags, type, jurisdiction]"
           },
           "count": {
             "type": "integer",

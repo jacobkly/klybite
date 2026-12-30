@@ -1660,7 +1660,7 @@ export interface components {
             fields: string[];
             /**
              * Rows
-             * @description [id, lat, lng, tier, native_rank, flags, type]
+             * @description [id, lat, lng, tier, native_rank, flags, type, jurisdiction]
              */
             rows: unknown[][];
             /** Count */

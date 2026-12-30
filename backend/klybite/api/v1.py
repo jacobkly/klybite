@@ -351,7 +351,7 @@ async def _pins(conn: asyncpg.Connection, response: Response, jid: UUID | None) 
                and i.inspection_date >= (now() at time zone j.timezone)::date - 90)
            then 1 else 0 end)
           | (case when e.status = 'closed_permanently' then 2 else 0 end) as flags,
-          e.establishment_type
+          e.establishment_type, j.slug
         from establishment e
         join jurisdiction j on j.id = e.jurisdiction_id
         left join klybite_rating k
@@ -379,7 +379,7 @@ async def _pins(conn: asyncpg.Connection, response: Response, jid: UUID | None) 
     sources = _loaded(await _sources(conn, jid))
     response.headers["Cache-Control"] = CACHE
     return {
-        "fields": ["id", "lat", "lng", "tier", "native_rank", "flags", "type"],
+        "fields": ["id", "lat", "lng", "tier", "native_rank", "flags", "type", "jurisdiction"],
         "rows": [list(r.values()) for r in rows],
         "count": len(rows),
         "generated_at": datetime.now(UTC),

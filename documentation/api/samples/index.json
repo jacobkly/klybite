@@ -87,6 +87,20 @@
       "file": "chains.json"
     },
     {
+      "name": "boundary-us-wa-king",
+      "url": "/v1/boundaries?jurisdiction=us-wa-king&kind=county&detail=full",
+      "status": 200,
+      "about": "A county's own outline",
+      "file": "boundary-us-wa-king.json"
+    },
+    {
+      "name": "boundary-us-wa-snohomish",
+      "url": "/v1/boundaries?jurisdiction=us-wa-snohomish&kind=county&detail=full",
+      "status": 200,
+      "about": "A county's own outline",
+      "file": "boundary-us-wa-snohomish.json"
+    },
+    {
       "name": "chain",
       "url": "/v1/chains/safeway",
       "status": 200,

@@ -135,11 +135,13 @@ async def test_pins(api, db):
     r = await api.get("/v1/pins/us-wa-king")
     assert r.status_code == 200
     body = r.json()
-    assert body["fields"] == ["id", "lat", "lng", "tier", "native_rank", "flags", "type"]
+    assert body["fields"][:7] == ["id", "lat", "lng", "tier", "native_rank", "flags", "type"]
+    assert body["fields"][7:] == ["jurisdiction"]
     assert body["count"] == 1  # only places with coordinates
     row = body["rows"][0]
     assert row[:5] == [p, 47.61235, -122.31235, "D", 4]
     assert row[5] & 2 == 0  # not permanently closed
+    assert row[7] == "us-wa-king"
     assert "Public Health" in body["attribution"] and "Census" in body["attribution"]
     assert (await api.get("/v1/pins/us-xx-nowhere")).status_code == 404
 

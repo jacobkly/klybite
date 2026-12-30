@@ -199,6 +199,16 @@ async def _urls(conn: asyncpg.Connection, j: str) -> list[tuple[str, str, int, s
         ("violation-codes", "/v1/violation-codes", 200, "Violation codes and categories"),
         ("chains", f"/v1/chains?{q}", 200, "Chains, most locations first"),
     ]
+    outlines = await conn.fetch(
+        """
+        select distinct j.slug from area_boundary b join jurisdiction j on j.id = b.jurisdiction_id
+        where b.kind = 'county' and j.slug = any($1::text[]) order by j.slug
+        """,
+        [j, NO_OFFICIAL_RATING],
+    )
+    for (slug,) in outlines:
+        url = f"/v1/boundaries?jurisdiction={slug}&kind=county&detail=full"
+        urls.append((f"boundary-{slug}", url, 200, "A county's own outline"))
     chain = await conn.fetchval(
         """
         select c.slug from chain c

@@ -12,7 +12,7 @@ The live API serves these docs too, at [api.klybite.com/docs](https://api.klybit
 
 ## What the samples cover
 
-- Every map layer: all pins, the hex grid, and city, ZIP and neighborhood outlines
+- Every map layer: all pins, the hex grid, and county, city, ZIP and neighborhood outlines
 - A place page for each Klybite tier (A, B, C, D and New), plus its inspections, nearby and similar places
 - A place we couldn't map, a food truck, a chain location and a place with a recent closure
 - A counter inside a store with several permits. Lists show a store once, with its `counters` inside
