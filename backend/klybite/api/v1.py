@@ -164,6 +164,7 @@ async def _sources(conn: asyncpg.Connection, jurisdiction_id: UUID | None = None
         select s.slug, s.attribution_text, coalesce(s.terms_url, s.base_url) as url,
           s.attribution_url, s.last_success_at, s.last_source_data_at, s.jurisdiction_id,
           coalesce((s.capabilities ->> 'closures')::boolean, true) as closures,
+          coalesce((s.capabilities ->> 'short_history')::boolean, false) as short_history,
           case
             when s.last_success_at is null then 'never_ingested'
             when s.last_success_at < now() - interval '2 days' then 'ingest_behind'
@@ -183,6 +184,7 @@ def _source_info(s: dict) -> dict:
     keys = ("slug", "attribution_text", "url", "last_success_at", "last_source_data_at")
     return {
         **{k: s[k] for k in keys},
+        "short_history": s["short_history"],
         "stale": s["stale_reason"] is not None,
         "stale_reason": s["stale_reason"],
     }
@@ -332,7 +334,8 @@ async def pins(jurisdiction: str, conn: Conn, response: Response) -> dict:
     health department no longer lists.
 
     `flags` is a bitmask: 1 = closed by the health department in the last 90 days,
-    2 = permanently closed. `native_rank` is 0 when the official label has no rank.
+    2 = permanently closed. `native_rank` is 0 when the official label has no rank, and
+    `native_label` has the label then. It's null for the rest, to keep the rows small.
     """
     jid = await conn.fetchval(
         f"select id from jurisdiction where slug = $1 and {SHOWN.format('id')}", jurisdiction
@@ -353,13 +356,14 @@ async def _pins(conn: asyncpg.Connection, response: Response, jid: UUID | None) 
                and i.inspection_date >= (now() at time zone j.timezone)::date - 90)
            then 1 else 0 end)
           | (case when e.status = 'closed_permanently' then 2 else 0 end) as flags,
-          e.establishment_type, j.slug
+          e.establishment_type, j.slug,
+          case when n.value_rank is null then nullif(n.value, '') end as native_label
         from establishment e
         join jurisdiction j on j.id = e.jurisdiction_id
         left join klybite_rating k
           on k.establishment_id = e.id and k.is_current and k.method_version = $1
         left join lateral (
-          select value_rank from native_rating
+          select value, value_rank from native_rating
           where establishment_id = e.id and origin = 'published'
           order by as_of desc limit 1
         ) n on true
@@ -381,7 +385,17 @@ async def _pins(conn: asyncpg.Connection, response: Response, jid: UUID | None) 
     sources = _loaded(await _sources(conn, jid))
     response.headers["Cache-Control"] = CACHE
     return {
-        "fields": ["id", "lat", "lng", "tier", "native_rank", "flags", "type", "jurisdiction"],
+        "fields": [
+            "id",
+            "lat",
+            "lng",
+            "tier",
+            "native_rank",
+            "flags",
+            "type",
+            "jurisdiction",
+            "native_label",
+        ],
         "rows": [list(r.values()) for r in rows],
         "count": len(rows),
         "generated_at": datetime.now(UTC),

@@ -28,11 +28,11 @@ The tier is one letter, A to D, so places can be compared on one scale. Code: `b
 
 This rule needs the department to say an inspection failed. One without points that passed, or that has no published result, is only left out.
 
-Thurston County isn't on Klybite yet, but its rules are set. It doesn't publish a risk level, so its places will use the Unknown row. It doesn't publish a type of inspection either, so **we count every Thurston inspection as routine**. The county's page says it does routine inspections of all food places, and return visits only turn up in inspectors' notes. The type is our reading and not the county's label, and the API leaves the county's own label empty.
+Thurston County doesn't publish a risk level, so its places use the Unknown row. It doesn't publish a type of inspection either, so **we count every Thurston inspection as routine**. The county's page says it does routine inspections of all food places, and return visits only turn up in inspectors' notes. The type is our reading and not the county's label, and the API leaves the county's own label empty. The county only posts its latest inspections, so most of its places have one and no letter yet. The site says so on each of them.
 
-Pierce County isn't on Klybite yet either. It names a risk level for only a few kinds of permit, like "Mobile Food Unit - High Risk". Every other place will use the Unknown row.
+Pierce County isn't on Klybite yet, but its rules are set. It names a risk level for only a few kinds of permit, like "Mobile Food Unit - High Risk". Every other place will use the Unknown row.
 
-Kitsap County isn't on Klybite yet either. It doesn't publish a risk level, so its places will use the Unknown row. Its "probation" inspections are extra visits after a bad one, so we count them as follow-ups.
+Kitsap County doesn't publish a risk level, so its places use the Unknown row. Its "probation" inspections are extra visits after a bad one, so we count them as follow-ups.
 
 ### The metric
 

@@ -96,7 +96,7 @@
           "map"
         ],
         "summary": "Pins",
-        "description": "Every place with coordinates, as compact rows for the map. Leaves out places the\nhealth department no longer lists.\n\n`flags` is a bitmask: 1 = closed by the health department in the last 90 days,\n2 = permanently closed. `native_rank` is 0 when the official label has no rank.",
+        "description": "Every place with coordinates, as compact rows for the map. Leaves out places the\nhealth department no longer lists.\n\n`flags` is a bitmask: 1 = closed by the health department in the last 90 days,\n2 = permanently closed. `native_rank` is 0 when the official label has no rank, and\n`native_label` has the label then. It's null for the rest, to keep the rows small.",
         "operationId": "pins_v1_pins__jurisdiction__get",
         "parameters": [
           {
@@ -4522,7 +4522,7 @@
             },
             "type": "array",
             "title": "Rows",
-            "description": "[id, lat, lng, tier, native_rank, flags, type, jurisdiction]"
+            "description": "[id, lat, lng, tier, native_rank, flags, type, jurisdiction, native_label]"
           },
           "count": {
             "type": "integer",
@@ -5289,6 +5289,11 @@
             ],
             "title": "Last Source Data At"
           },
+          "short_history": {
+            "type": "boolean",
+            "title": "Short History",
+            "description": "True when the health department only posts its latest inspections. Places have fewer inspections than they've had, and ones not inspected lately are missing."
+          },
           "stale": {
             "type": "boolean",
             "title": "Stale"
@@ -5312,6 +5317,7 @@
           "url",
           "last_success_at",
           "last_source_data_at",
+          "short_history",
           "stale"
         ],
         "title": "SourceInfo"
@@ -5361,6 +5367,11 @@
             ],
             "title": "Last Source Data At"
           },
+          "short_history": {
+            "type": "boolean",
+            "title": "Short History",
+            "description": "True when the health department only posts its latest inspections. Places have fewer inspections than they've had, and ones not inspected lately are missing."
+          },
           "stale": {
             "type": "boolean",
             "title": "Stale"
@@ -5398,6 +5409,7 @@
           "url",
           "last_success_at",
           "last_source_data_at",
+          "short_history",
           "stale",
           "jurisdiction",
           "last_run"

@@ -155,6 +155,7 @@
       "url": "https://snohomishonline.envisionconnect.com",
       "last_success_at": "2026-12-29T00:47:01.990329Z",
       "last_source_data_at": "2026-12-24T08:00:00Z",
+      "short_history": false,
       "stale": false,
       "stale_reason": null
     },

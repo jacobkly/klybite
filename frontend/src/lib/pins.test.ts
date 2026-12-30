@@ -16,6 +16,7 @@ describe("decodePins", () => {
       lng: -122.38635,
       tier: "A",
       nativeRank: 1,
+      nativeLabel: null,
       type: "restaurant",
       county: "us-wa-king",
       recentlyClosed: false,
@@ -30,8 +31,8 @@ describe("decodePins", () => {
   it("follows the field order the API sends, not a fixed one", () => {
     const pins = decodePins({
       ...sample,
-      fields: ["type", "flags", "native_rank", "tier", "lng", "lat", "id"],
-      rows: [["bakery", 1, null, "NEW", -122.3, 47.6, "kabc"]],
+      fields: ["native_label", "type", "flags", "native_rank", "tier", "lng", "lat", "id"],
+      rows: [["BEST", "bakery", 1, 0, "NEW", -122.3, 47.6, "kabc"]],
       count: 1,
     });
     expect(pins).toEqual([
@@ -40,7 +41,8 @@ describe("decodePins", () => {
         lat: 47.6,
         lng: -122.3,
         tier: "NEW",
-        nativeRank: null,
+        nativeRank: 0,
+        nativeLabel: "BEST",
         type: "bakery",
         county: null,
         recentlyClosed: true,
@@ -74,6 +76,7 @@ describe("pinsFromPlaces", () => {
       lng: first.location!.lng,
       tier: first.klybite.tier,
       nativeRank: first.native.rank,
+      nativeLabel: null,
       type: first.type,
       county: "us-wa-king",
       recentlyClosed: false,

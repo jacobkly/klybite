@@ -40,7 +40,9 @@ describe("copy", () => {
     );
     expect(copy.whyLine({ ...r, tier: "D", overrideReason: "recent_closure" })).toMatch(/closed it in the last 90 days/);
     expect(copy.whyLine({ ...r, tier: "B", metric: null })).toMatch(/Over 5 and up to 15 is a B\.$/);
-    expect(copy.whyLine({ ...r, tier: "NEW" })).toMatch(/doesn't mean the place is new/);
+    expect(copy.whyLine({ ...r, tier: "NEW" })).toMatch(/hasn't done enough routine inspections/);
+    // The county may have done plenty. We only see the latest ones.
+    expect(copy.whyLine({ ...r, tier: "NEW", shortHistory: true })).toMatch(/only posts its latest inspections/);
     expect(copy.whyLine({ ...r, tier: "UNRATED" })).toMatch(/can't rate this place/);
     expect(copy.whyLine({ ...r, tier: "UNRATED", metric: null, overrideReason: "missing_points" })).toBe(
       `${KING} failed this place at a recent inspection, and we don't have the points from it. We don't give a letter without them.`,
@@ -237,6 +239,10 @@ describe("copy", () => {
       copy.newExplainer(KING),
       copy.unratedLine(KING),
       copy.unlistedTitle(KING),
+      copy.shortHistoryNew(KING),
+      copy.shortHistoryTitle(KING),
+      copy.shortHistorySource(KING),
+      copy.SHORT_HISTORY_DETAIL,
       copy.officialRecord(KING),
       copy.staleBanner([KING]),
       copy.coversLine([KING]) ?? "",

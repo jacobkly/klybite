@@ -70,10 +70,9 @@ describe("AboutView", () => {
 
   it("shows how strict each county is", () => {
     show();
-    const table = screen.getByRole("table", { name: "How each county inspects" });
-    const counties = within(table).getAllByRole("columnheader").map((c) => c.textContent);
+    const section = screen.getByRole("region", { name: "How each county inspects" });
     const fact = (county: string, label: string) =>
-      within(table).getByRole("rowheader", { name: label }).parentElement!.children[counties.indexOf(county)]!.textContent;
+      within(within(section).getByRole("heading", { name: label }).parentElement!).getByText(county).nextElementSibling!.textContent;
     expect(fact("King County", "Routine inspections")).toBe("31,180");
     expect(fact("King County", "Red points per inspection")).toBe("4.8");
     expect(fact("King County", "Inspections with no red points")).toBe("70%");
@@ -101,6 +100,13 @@ describe("AboutView", () => {
     show({ ...BOTH, counties: [{ ...king, sources: [source] }] });
     const sources = screen.getByRole("region", { name: "Where the data comes from" });
     expect(within(sources).getByText("Last checked").nextElementSibling?.textContent).toBe("Nov 25, 2026");
+  });
+
+  it("says when a county only posts its latest inspections", () => {
+    show();
+    expect(screen.queryByText(/only posts its recent inspections/)).not.toBeInTheDocument();
+    show({ ...BOTH, counties: [{ ...king, sources: [{ ...king.sources[0]!, short_history: true }] }] });
+    expect(screen.getByText(/King County only posts its recent inspections/)).toBeInTheDocument();
   });
 
   it("flags a source that is behind", () => {

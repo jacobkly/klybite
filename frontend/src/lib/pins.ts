@@ -8,6 +8,8 @@ export type Pin = {
   lng: number;
   tier: Tier;
   nativeRank: number | null;
+  /** The official label, when it has no rank to go by. */
+  nativeLabel?: string | null;
   type: string | null;
   /** The county that inspects it, like "us-wa-king". */
   county?: string | null;
@@ -30,6 +32,7 @@ export function decodePins(pins: Pins): Pin[] {
     flags: at("flags"),
     type: at("type"),
     county: at("jurisdiction"),
+    label: at("native_label"),
   };
   const out: Pin[] = [];
   for (const row of pins.rows) {
@@ -41,6 +44,7 @@ export function decodePins(pins: Pins): Pin[] {
       lng: Number(row[i.lng]),
       tier: (row[i.tier] ?? "UNRATED") as Tier,
       nativeRank: row[i.rank] == null ? null : Number(row[i.rank]),
+      nativeLabel: row[i.label] == null ? null : String(row[i.label]),
       type: row[i.type] == null ? null : String(row[i.type]),
       county: row[i.county] == null ? null : String(row[i.county]),
       recentlyClosed: (flags & RECENTLY_CLOSED) !== 0,
@@ -57,7 +61,7 @@ export function pinsFromPlaces(places: readonly ListPlace[]): Pin[] {
   const out = new Map<string, Pin>();
   for (const p of places.flatMap(permitsOf)) {
     if (!p.location) continue;
-    const { recentlyClosed, tier, nativeRank } = ratingFromSummary(p);
+    const { recentlyClosed, tier, nativeRank, nativeLabel: label } = ratingFromSummary(p);
     const seen = out.get(p.id);
     if (seen) {
       // The same place can be in two feeds, and only one of them knows it closed.
@@ -66,7 +70,8 @@ export function pinsFromPlaces(places: readonly ListPlace[]): Pin[] {
     }
     const { lat, lng } = p.location;
     const county = p.jurisdiction.slug;
-    out.set(p.id, { id: p.id, lat, lng, tier, nativeRank, type: p.type ?? null, county, recentlyClosed });
+    const nativeLabel = nativeRank ? null : label;
+    out.set(p.id, { id: p.id, lat, lng, tier, nativeRank, nativeLabel, type: p.type ?? null, county, recentlyClosed });
   }
   return [...out.values()];
 }

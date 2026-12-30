@@ -102,6 +102,7 @@
       "url": "https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa/about_data",
       "last_success_at": "2026-12-28T21:32:12.756788Z",
       "last_source_data_at": "2026-12-28T15:17:32Z",
+      "short_history": false,
       "stale": false,
       "stale_reason": null
     },

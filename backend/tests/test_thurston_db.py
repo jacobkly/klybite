@@ -1,4 +1,4 @@
-"""A Thurston County run against the database, and what stays hidden."""
+"""A Thurston County run against the database, and what the API says about it."""
 
 import gzip
 import json
@@ -206,17 +206,16 @@ async def test_a_rebuild_with_the_answers_keeps_the_old_id_working(db, tmp_path)
     assert alias == (await keys(db))[SAFURA]
 
 
-async def test_the_county_is_not_listed_yet(api, db, tmp_path):
-    assert SOURCE_SLUG in ADAPTERS and SOURCE_SLUG in BY_NAME_ONLY
-
-    async def listed():
-        return {j["slug"] for j in (await api.get("/v1/jurisdictions")).json()["data"]}
-
-    before = await listed()
-    assert before == {"us-wa-king", "us-wa-snohomish"}
+async def test_the_site_says_the_county_only_posts_its_latest_inspections(api, db, tmp_path):
+    assert SOURCE_SLUG in ADAPTERS and SOURCE_SLUG not in BY_NAME_ONLY
     await run(db, tmp_path / "t")
-    assert await listed() == before
-    assert "Thurston" not in json.dumps((await api.get("/v1/status")).json())
+    listed = (await api.get("/v1/jurisdictions")).json()["data"]
+    county = next(j for j in listed if j["slug"] == "us-wa-thurston")
+    assert county["places"] > 0 and county["rated_places"] == 0
+    assert [s["short_history"] for s in county["sources"]] == [True]
+    pid = next(iter((await keys(db)).values()))
+    place = (await api.get(f"/v1/places/{pid}")).json()["data"]
+    assert place["source"]["short_history"] is True and place["klybite"]["tier"] == "NEW"
     assert await db.fetchval("select count(*) from source where not full_list") == 1
     done = await export.build_all(db, tmp_path / "out")
     assert "us-wa-thurston" not in [x["jurisdiction"] for x in done]

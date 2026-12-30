@@ -1,14 +1,16 @@
-"""A Kitsap County run against the database, what the API says, and what stays hidden."""
+"""A Kitsap County run against the database, and what the API says."""
 
+import os
 from datetime import timedelta
 
+import asyncpg
 import httpx
 import pytest
 from test_ingest_db import statuses
 from test_kitsap import HOTEL, TODAY, WOK, FakeSite
 
 from klybite.ingest.kitsap import SOURCE_SLUG
-from klybite.ingest.run import ADAPTERS, BY_NAME_ONLY, paused, run_kitsap
+from klybite.ingest.run import ADAPTERS, BY_NAME_ONLY, only_run, paused, run_kitsap
 
 pytestmark = pytest.mark.anyio
 PLACES = 7  # 8 in the list, and one of them is the county's test row
@@ -83,20 +85,42 @@ async def test_a_site_that_turns_us_away_is_paused(db, tmp_path, status):
     assert str(status) in (await paused(db))[SOURCE_SLUG]
 
 
-async def test_the_api_says_which_way_the_score_goes_once_it_is_public(db, tmp_path, api):
+async def test_the_api_says_which_way_the_score_goes(db, tmp_path, api):
     await run(db, FakeSite(), tmp_path)
     pid = await db.fetchval(
         "select e.public_id from establishment e join establishment_source_link l "
         "on l.establishment_id = e.id where l.source_business_id = $1",
         WOK,
     )
-    url = f"/v1/places/{pid}/inspections"
-    assert (await api.get(url)).status_code == 404
-    await db.execute("update source set active = true where slug = $1", SOURCE_SLUG)
-    data = (await api.get(url)).json()["data"]
+    data = (await api.get(f"/v1/places/{pid}/inspections")).json()["data"]
     assert data[0]["score"] == 81.25 and data[0]["score_direction"] == "higher_better"
     assert data[0]["closed_business"] is True
 
 
-def test_it_only_runs_when_named():
-    assert SOURCE_SLUG in ADAPTERS and SOURCE_SLUG in BY_NAME_ONLY
+async def test_a_pin_names_the_official_label_when_it_has_no_rank(db, tmp_path, api):
+    await run(db, FakeSite(), tmp_path)
+    await db.execute("update establishment set geom = st_setsrid(st_makepoint(-122.6, 47.6), 4326)")
+    body = (await api.get("/v1/pins/us-wa-kitsap")).json()
+    rows = [dict(zip(body["fields"], r, strict=True)) for r in body["rows"]]
+    labels = {r["native_label"] for r in rows}
+    assert "OKAY" in labels
+    assert {r["native_rank"] for r in rows} == {0}
+
+
+async def test_the_daily_job_runs_it_and_the_site_lists_it(api):
+    assert SOURCE_SLUG in ADAPTERS and SOURCE_SLUG not in BY_NAME_ONLY
+    listed = (await api.get("/v1/jurisdictions")).json()["data"]
+    assert "us-wa-kitsap" in {j["slug"] for j in listed}
+
+
+async def test_only_one_run_can_pull_a_source(db):
+    other = await asyncpg.connect(os.environ["DATABASE_URL"])
+    try:
+        async with only_run(db, SOURCE_SLUG) as first, only_run(other, SOURCE_SLUG) as second:
+            assert (first, second) == (True, False)
+            async with only_run(other, "another-source") as free:
+                assert free
+        async with only_run(other, SOURCE_SLUG) as later:
+            assert later
+    finally:
+        await other.close()

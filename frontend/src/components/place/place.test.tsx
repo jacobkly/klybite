@@ -245,6 +245,21 @@ describe("PlaceView", () => {
     expect(screen.getByRole("link", { name: /Official record/ })).toBeInTheDocument();
   });
 
+  it("says when the county only posts its latest inspections", async () => {
+    const b = await bundle(IDS.new);
+    const { unmount } = render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.queryByText("King County only posts recent inspections.")).not.toBeInTheDocument();
+    expect(screen.getByText(/On King County's records since/)).toBeInTheDocument();
+    unmount();
+
+    b.place.source.short_history = true;
+    render(<PlaceView bundle={b} now={NOW} />);
+    expect(screen.getByRole("note")).toHaveTextContent("King County only posts recent inspections.");
+    expect(screen.getByText(/we need two routine ones for a letter/)).toBeInTheDocument();
+    // The first one we have isn't the first one they had
+    expect(screen.queryByText(/On King County's records since/)).not.toBeInTheDocument();
+  });
+
   it("shows a calm stale banner when the source is behind", async () => {
     const b = await bundle(IDS.a);
     b.place.source.stale = true;

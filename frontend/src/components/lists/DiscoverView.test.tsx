@@ -19,7 +19,7 @@ describe("DiscoverView", () => {
   it("leads with what the page is", () => {
     show();
     expect(screen.getByRole("heading", { level: 1, name: "Discover" })).toBeInTheDocument();
-    expect(screen.getByText("What changed lately at places in the Seattle area.")).toBeInTheDocument();
+    expect(screen.getByText("What changed lately at places in the Puget Sound area.")).toBeInTheDocument();
   });
 
   it("tells the county's numbers in words beside the pictures", () => {

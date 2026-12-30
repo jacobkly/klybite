@@ -5,7 +5,7 @@ import {
   loadAbout,
   loadCounties,
   loadedCounties,
-  officialLabels,
+  officialGroups,
   staleCounties,
 } from "./jurisdiction";
 import type { Jurisdiction, JurisdictionList } from "./types";
@@ -24,12 +24,27 @@ describe("jurisdiction", () => {
     expect(countyNames(loadedCounties(empty))).toEqual(["King County"]);
   });
 
-  it("lists the ranked official labels as published", () => {
-    const labels = { "1": "Excellent", "2": "Good", "3": "Okay", "4": "Needs To Improve" };
-    expect(officialLabels(counties)).toEqual(labels);
+  it("lists each county's official labels as published", () => {
+    const kings = {
+      county: "King County",
+      options: [
+        { key: "1", label: "Excellent" },
+        { key: "2", label: "Good" },
+        { key: "3", label: "Okay" },
+        { key: "4", label: "Needs To Improve" },
+      ],
+    };
     // Snohomish County doesn't publish a rating of its own.
-    expect(officialLabels([snohomish])).toEqual({});
-    expect(officialLabels([])).toEqual({});
+    expect(officialGroups(counties)).toEqual([kings]);
+    expect(officialGroups([])).toEqual([]);
+
+    const labels = [{ value: "NEEDS IMPROVEMENT", label: "Needs Improvement", rank: null }];
+    const system = { ...king.rating_system!, labels };
+    const kitsap: Jurisdiction = { ...king, slug: "us-wa-kitsap", short_name: "Kitsap County", rating_system: system };
+    expect(officialGroups([king, kitsap])).toEqual([
+      kings,
+      { county: "Kitsap County", options: [{ key: "us-wa-kitsap.needs-improvement", label: "Needs Improvement" }] },
+    ]);
   });
 
   it("dates a county by its newest source, and several by the one furthest behind", () => {

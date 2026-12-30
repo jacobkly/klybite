@@ -23,7 +23,17 @@ vi.mock("@/lib/api-client", () => ({
 vi.mock("./live-map", () => ({ loadMapKit: () => never() }));
 
 const results = searchSample.data as PlaceSummary[];
-const OFFICIAL = { "1": "Excellent", "2": "Good", "3": "Okay", "4": "Needs To Improve" };
+const OFFICIAL = [
+  {
+    county: "King County",
+    options: [
+      { key: "1", label: "Excellent" },
+      { key: "2", label: "Good" },
+      { key: "3", label: "Okay" },
+      { key: "4", label: "Needs To Improve" },
+    ],
+  },
+];
 const pho: MapSearch = { q: "pho", status: "ready", places: results, areas: [], error: null, fit: true };
 
 const screenIs = (...matching: string[]) =>
@@ -36,7 +46,7 @@ const screenIs = (...matching: string[]) =>
 /** The page as the server sends it, at the address it would have. */
 function view(address: string, over: Partial<Parameters<typeof MapView>[0]> = {}) {
   window.history.replaceState(null, "", address);
-  return render(<MapView initialId={null} officialLabels={OFFICIAL} {...over} />);
+  return render(<MapView initialId={null} official={OFFICIAL} {...over} />);
 }
 const viewPho = (over: Partial<Parameters<typeof MapView>[0]> = {}) =>
   view("/map?q=pho", { initialQuery: "pho", initialSearch: pho, ...over });

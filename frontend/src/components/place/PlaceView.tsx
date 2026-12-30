@@ -39,6 +39,7 @@ import { ShareButton } from "../actions/ShareButton";
 import actions from "../actions/actions.module.css";
 import { ExternalIcon, InfoIcon, PinIcon } from "../icons";
 import { ClosureBanner } from "../rating/Closure";
+import { ShortHistoryNote } from "../rating/ShortHistoryNote";
 import { Sign } from "../rating/Sign";
 import { TierBadge } from "../rating/TierBadge";
 import { UnlistedNote } from "../rating/UnlistedNote";
@@ -72,6 +73,7 @@ export function PlaceView({ bundle, now, condensed = false }: Props) {
       <div className={styles.top}>
         {rating.recentlyClosed && <ClosureBanner closedOn={closedOn} officialUrl={place.links.official ?? null} />}
         {rating.unlisted && <UnlistedNote county={rating.county} />}
+        {rating.shortHistory && !rating.unlisted && <ShortHistoryNote county={rating.county} />}
         {place.source.stale && (
           <p role="status" className={styles.stale}>
             <InfoIcon size={20} />

@@ -158,6 +158,10 @@ class SourceInfo(BaseModel):
     url: str | None
     last_success_at: datetime | None
     last_source_data_at: datetime | None
+    short_history: bool = Field(
+        description="True when the health department only posts its latest inspections. Places "
+        "have fewer inspections than they've had, and ones not inspected lately are missing."
+    )
     stale: bool
     stale_reason: str | None = None
 
@@ -318,7 +322,7 @@ class JurisdictionList(BaseModel):
 class Pins(BaseModel):
     fields: list[str]
     rows: list[list] = Field(
-        description="[id, lat, lng, tier, native_rank, flags, type, jurisdiction]"
+        description="[id, lat, lng, tier, native_rank, flags, type, jurisdiction, native_label]"
     )
     count: int
     generated_at: datetime

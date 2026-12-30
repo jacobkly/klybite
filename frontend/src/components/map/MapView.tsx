@@ -15,6 +15,7 @@ import {
   activeCount,
   applyFilters,
   countOptions,
+  countiesPicked,
   factsFromPin,
   factsFromSummary,
   filterEntries,
@@ -22,6 +23,7 @@ import {
   writeFilters,
 } from "@/lib/filters";
 import { type Bounds, boundsOf } from "@/lib/geo";
+import type { OfficialGroup } from "@/lib/jurisdiction";
 import { type MapData, type Mix, buildMapData } from "@/lib/map-data";
 import { type Pin, decodePins } from "@/lib/pins";
 import { placeLinkId } from "@/lib/place-link";
@@ -83,7 +85,7 @@ type Props = {
   initialFilters?: Filters;
   /** The home page's Filters button lands here with the sheet open. */
   openFilters?: boolean;
-  officialLabels?: Record<string, string>;
+  official?: readonly OfficialGroup[];
   /** The counties on the map, for their borders and the filter. */
   counties?: readonly County[];
   /** The search in `q`. */
@@ -109,7 +111,7 @@ export function MapView({
   initialId,
   initialFilters = NO_FILTERS,
   openFilters = false,
-  officialLabels = {},
+  official = [],
   counties = NO_COUNTIES,
   initialQuery = "",
   initialSearch = null,
@@ -136,7 +138,7 @@ export function MapView({
   const restored = useRef(false);
   const fitted = useRef<object | null>(null);
   /** The picked counties the map has moved to. A link to one place stays on that place. */
-  const fittedCounty = useRef(initialId ? initialFilters.county.join(" ") : "");
+  const fittedCounty = useRef(initialId ? countiesPicked(initialFilters).join(" ") : "");
   const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<Status>("loading");
   const [pins, setPins] = useState<Pin[] | null>(null);
@@ -523,15 +525,17 @@ export function MapView({
     return () => clearTimeout(timer);
   }, [search, status, fit, filters]);
 
-  // Picking a county brings all of it into view, or the search's results there. Once per pick.
+  // Picking a county, or a label only it uses, brings all of it into view, or the search's results
+  // there. Once per pick.
   useEffect(() => {
     const m = mapRef.current;
-    const picked = filters.county.join(" ");
+    const slugs = countiesPicked(filters);
+    const picked = slugs.join(" ");
     if (!picked) fittedCounty.current = "";
     if (status !== "ready" || !m || !borders || fittedCounty.current === picked) return;
     fittedCounty.current = picked;
-    fit(m, (results ? null : countyBounds(borders, filters.county)) ?? boundsOf(visible));
-  }, [filters.county, borders, results, visible, status, fit]);
+    fit(m, (results ? null : countyBounds(borders, slugs)) ?? boundsOf(visible));
+  }, [filters, borders, results, visible, status, fit]);
 
   const closeSearch = useCallback(() => {
     asked.current = "";
@@ -864,7 +868,7 @@ export function MapView({
           value={filters}
           items={facts}
           dims={results ? RESULT_DIMS : MAP_DIMS}
-          officialLabels={officialLabels}
+          official={official}
           countyNames={Object.fromEntries(counties.map((c) => [c.slug, c.name]))}
           onApply={(next) => {
             changeFilters(next);

@@ -9,14 +9,14 @@ import type { Tier } from "./types";
  * Where Klybite works, for copy that can't wait for data, like the home page. Copy about one place
  * names its own county, which comes with the place.
  */
-export const COVERAGE = "the Seattle area";
+export const COVERAGE = "the Puget Sound area";
 
 /**
  * Page titles and descriptions for search results, with the words people type. The place name comes
  * first on a place page, since that's what they look for.
  */
 export const SEO = {
-  home: `Restaurant inspections in ${COVERAGE}, Washington`,
+  home: "Restaurant inspections in Seattle and Puget Sound, Washington",
   description: `Look up health inspection results and ratings for restaurants in ${COVERAGE}, Washington. Free, and built from public county records.`,
   feed: (title: string) => `${title} in ${COVERAGE}`,
   place: (name: string, city: string | null | undefined) =>
@@ -123,6 +123,23 @@ export function newExplainer(county: string): string {
   return `This doesn't mean the place is new. ${county} hasn't done enough routine inspections here lately for us to rate it.`;
 }
 
+/** For a county that only posts its latest inspections. The place may have had plenty, we just can't see them. */
+export function shortHistoryNew(county: string): string {
+  return `This doesn't mean the place is new. ${county} only posts its latest inspections, and we need two routine ones for a letter.`;
+}
+
+export function shortHistoryTitle(county: string): string {
+  return `${county} only posts recent inspections.`;
+}
+
+export const SHORT_HISTORY_DETAIL =
+  "Older ones leave its site, so most places here show just one. We save each new inspection, and letters will come as they add up.";
+
+/** On the About page, under the source. */
+export function shortHistorySource(county: string): string {
+  return `${county} only posts its recent inspections. Places it hasn't inspected lately are missing, and most of the others have too few for a letter yet.`;
+}
+
 export function unratedLine(county: string): string {
   return `Klybite can't rate this place from the data ${county} publishes.`;
 }
@@ -158,8 +175,9 @@ export function whyLine(r: {
   metric: number | null;
   inspectionsUsed: number;
   overrideReason: string | null;
+  shortHistory?: boolean;
 }): string {
-  if (r.tier === "NEW") return newExplainer(r.county);
+  if (r.tier === "NEW") return r.shortHistory ? shortHistoryNew(r.county) : newExplainer(r.county);
   if (r.overrideReason === "missing_points") {
     return `${r.county} failed this place at a recent inspection, and we don't have the points from it. We don't give a letter without them.`;
   }
@@ -506,7 +524,6 @@ export const ABOUT = {
   strictness: {
     title: "How each county inspects",
     intro: "Across routine inspections in the last 2 years.",
-    factHead: "Measure",
     unknown: "Not known",
     inspections: "Routine inspections",
     violations: "Violations per inspection",
@@ -547,7 +564,7 @@ export function ownRating(county: string): string {
 }
 
 export function ownRatingIntro(county: string): string {
-  return `${county} posts its own rating at each place. Klybite shows it exactly as published. The two can differ because Klybite only looks at the last 2 years and uses one scale for every kind of kitchen.`;
+  return `${county} posts its own rating at each place. Klybite shows it exactly as published. The two can differ because each is worked out its own way. Klybite uses the last 2 years and one scale for every kind of kitchen.`;
 }
 
 export function howCountyRates(county: string): string {

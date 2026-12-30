@@ -1,4 +1,4 @@
-import { ABOUT, coversLine, howCountyRates, ownRating, ownRatingIntro, tierWords } from "@/lib/copy";
+import { ABOUT, coversLine, howCountyRates, ownRating, ownRatingIntro, shortHistorySource, tierWords } from "@/lib/copy";
 import { formatDayIn } from "@/lib/format";
 import { countyNames, type AboutBundle } from "@/lib/jurisdiction";
 import type { Jurisdiction } from "@/lib/types";
@@ -151,7 +151,7 @@ const STRICTNESS: [string, (s: Jurisdiction["strictness"]) => string | null][] =
   [ABOUT.strictness.zeroRed, (s) => (s.share_zero_red === null ? null : `${Math.round(s.share_zero_red * 100)}%`)],
 ];
 
-/** The counties side by side, so the difference is easy to see. */
+/** One measure at a time with every county under it, so it still fits a phone as counties are added. */
 function Strictness({ counties }: { counties: Jurisdiction[] }) {
   const rows = STRICTNESS.map(([label, value]) => ({ label, values: counties.map((j) => value(j.strictness)) })).filter(
     (row) => row.values.some((v) => v !== null),
@@ -159,38 +159,27 @@ function Strictness({ counties }: { counties: Jurisdiction[] }) {
   return (
     <Section title={ABOUT.strictness.title}>
       <p className={lists.muted}>{ABOUT.strictness.intro}</p>
-      <table className={styles.compare} aria-label={ABOUT.strictness.title}>
-        <thead>
-          <tr>
-            <th scope="col">
-              <span className="visually-hidden">{ABOUT.strictness.factHead}</span>
-            </th>
-            {counties.map((j) => (
-              <th key={j.slug} scope="col">
-                {j.short_name}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(({ label, values }) => (
-            <tr key={label}>
-              <th scope="row">{label}</th>
+      <div className={styles.compare}>
+        {rows.map(({ label, values }) => (
+          <div key={label}>
+            <h3 className={styles.partTitle}>{label}</h3>
+            <dl>
               {values.map((v, i) => (
-                <td key={counties[i]!.slug} className="num">
-                  {v ?? ABOUT.strictness.unknown}
-                </td>
+                <div key={counties[i]!.slug}>
+                  <dt>{counties[i]!.short_name}</dt>
+                  <dd className="num">{v ?? ABOUT.strictness.unknown}</dd>
+                </div>
               ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+            </dl>
+          </div>
+        ))}
+      </div>
     </Section>
   );
 }
 
 function Sources({ counties }: { counties: Jurisdiction[] }) {
-  const sources = counties.flatMap((j) => j.sources.map((s) => ({ ...s, timezone: j.timezone })));
+  const sources = counties.flatMap((j) => j.sources.map((s) => ({ ...s, timezone: j.timezone, county: j.short_name })));
   return (
     <Section title={ABOUT.sources.title}>
       <p>{ABOUT.sources.intro}</p>
@@ -222,6 +211,7 @@ function Sources({ counties }: { counties: Jurisdiction[] }) {
                   </div>
                 )}
               </dl>
+              {s.short_history && <p>{shortHistorySource(s.county)}</p>}
               {s.stale && <p className={styles.behind}>{ABOUT.sources.behind}</p>}
             </li>
           );

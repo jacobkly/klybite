@@ -60,6 +60,7 @@ describe("ratingFromPlace", () => {
       overrideReason: null,
       recentlyClosed: false,
       unlisted: false,
+      shortHistory: false,
       county: "King County",
       officialUrl: a.links.official,
     });

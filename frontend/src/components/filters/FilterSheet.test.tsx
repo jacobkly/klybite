@@ -3,7 +3,17 @@ import { type Facts, MAP_DIMS, NO_FILTERS, RESULT_DIMS } from "@/lib/filters";
 import { FilterSheet } from "./FilterSheet";
 
 const NOW = new Date("2026-11-25T12:00:00Z");
-const OFFICIAL = { "1": "Excellent", "2": "Good", "3": "Okay", "4": "Needs To Improve" };
+const OFFICIAL = [
+  {
+    county: "King County",
+    options: [
+      { key: "1", label: "Excellent" },
+      { key: "2", label: "Good" },
+      { key: "3", label: "Okay" },
+      { key: "4", label: "Needs To Improve" },
+    ],
+  },
+];
 
 const items: Facts[] = [
   { tier: "A", official: 1, type: "restaurant", closed: false, inspected: "2026-10-01" },
@@ -21,7 +31,7 @@ function setup(over: Partial<Parameters<typeof FilterSheet>[0]> = {}) {
       value={NO_FILTERS}
       items={items}
       dims={MAP_DIMS}
-      officialLabels={OFFICIAL}
+      official={OFFICIAL}
       onApply={onApply}
       onClose={onClose}
       now={NOW}
@@ -61,7 +71,7 @@ describe("FilterSheet", () => {
     const names = { "us-wa-king": "King County", "us-wa-snohomish": "Snohomish County" };
     const king = items.map((i) => ({ ...i, county: "us-wa-king" }));
     const { unmount } = render(
-      <FilterSheet value={NO_FILTERS} items={king} dims={MAP_DIMS} officialLabels={OFFICIAL} countyNames={names} onApply={vi.fn()} onClose={vi.fn()} />,
+      <FilterSheet value={NO_FILTERS} items={king} dims={MAP_DIMS} official={OFFICIAL} countyNames={names} onApply={vi.fn()} onClose={vi.fn()} />,
     );
     expect(screen.queryByRole("group", { name: "County" })).not.toBeInTheDocument();
     unmount();
@@ -76,6 +86,30 @@ describe("FilterSheet", () => {
   it("uses the official labels as published", () => {
     setup();
     expect(option(/Needs To Improve/)).toBeInTheDocument();
+  });
+
+  it("keeps each county's own labels apart", () => {
+    const kitsap = { key: "us-wa-kitsap.okay", label: "Okay" };
+    const { onApply } = setup({
+      items: [
+        ...items,
+        { tier: "B", official: 3, type: "restaurant", county: "us-wa-king" },
+        { tier: "B", official: 0, officialLabel: "OKAY", type: "restaurant", county: "us-wa-kitsap" },
+      ],
+      official: [...OFFICIAL, { county: "Kitsap County", options: [kitsap, { key: "us-wa-kitsap.best", label: "Best" }] }],
+    });
+    const king = screen.getByRole("group", { name: "King County" });
+    const other = screen.getByRole("group", { name: "Kitsap County" });
+    expect(within(king).getByRole("checkbox", { name: "Okay 1" })).toBeInTheDocument();
+    expect(within(other).getAllByRole("checkbox")).toHaveLength(1);
+    fireEvent.click(within(other).getByRole("checkbox", { name: "Okay 1" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show 1 place" }));
+    expect(onApply).toHaveBeenCalledWith({ ...NO_FILTERS, official: ["us-wa-kitsap.okay"] });
+  });
+
+  it("doesn't name the county when only one has a rating", () => {
+    setup();
+    expect(screen.queryByRole("group", { name: "King County" })).not.toBeInTheDocument();
   });
 
   it("updates the counts as you pick, without applying yet", () => {

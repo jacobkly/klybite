@@ -1,4 +1,5 @@
 // Facts about the counties Klybite covers that several screens need.
+import { NONE, officialKey } from "./filters";
 import type { Jurisdiction, JurisdictionList } from "./types";
 
 type JurisdictionsApi = { jurisdictions: () => Promise<JurisdictionList> };
@@ -33,16 +34,22 @@ export function countyNames(counties: readonly { short_name: string }[]): string
   return counties.map((c) => c.short_name);
 }
 
+/** One county's official labels for the filters, best first. */
+export type OfficialGroup = { county: string; options: { key: string; label: string }[] };
+
 /**
- * Official labels by rank ("1" to "Excellent"), exactly as the health department publishes them.
- * The map only carries ranks, so the first county to use a rank names it.
+ * The labels each county publishes, word for word. Counties without a rating are left out. A rank
+ * two counties share goes to the first one, since the map only carries the rank.
  */
-export function officialLabels(counties: readonly Jurisdiction[]): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const l of counties.flatMap((j) => j.rating_system?.labels ?? [])) {
-    if (l.rank) out[String(l.rank)] ??= l.label;
-  }
-  return out;
+export function officialGroups(counties: readonly Jurisdiction[]): OfficialGroup[] {
+  const seen = new Set<string>([NONE]);
+  const groups = counties.map((j) => {
+    const options = (j.rating_system?.labels ?? [])
+      .map((l) => ({ key: officialKey(l.rank, l.label, j.slug), label: l.label }))
+      .filter(({ key }) => !seen.has(key) && seen.add(key));
+    return { county: j.short_name, options };
+  });
+  return groups.filter((g) => g.options.length > 0);
 }
 
 /** When one county's newest source data is from. */

@@ -36,7 +36,8 @@ export function Sign({ rating, hung = false, reason = false, now }: Props) {
   const { tier, county, nativeLabel } = rating;
   const letter = isLetter(tier);
   const official = officialShort(nativeLabel, rating.nativeRank);
-  const since = tier === "NEW" ? onRecordSince(rating.firstInspection, county) : null;
+  // With a short history the first one we have isn't the first one they had
+  const since = tier === "NEW" && !rating.shortHistory ? onRecordSince(rating.firstInspection, county) : null;
 
   const sign = (
     <div className={styles.sign} data-tier={tier}>

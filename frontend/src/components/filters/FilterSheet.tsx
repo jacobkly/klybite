@@ -19,6 +19,7 @@ import {
   toggle,
 } from "@/lib/filters";
 import { typeLabel } from "@/lib/format";
+import type { OfficialGroup } from "@/lib/jurisdiction";
 import type { Tier } from "@/lib/types";
 import { CloseIcon } from "../icons";
 import { TierBadge } from "../rating/TierBadge";
@@ -31,8 +32,8 @@ type Props = {
   items: readonly PlaceFacts[];
   /** The filters this screen can use. */
   dims: readonly Dim[];
-  /** Official labels by rank, exactly as the health department publishes them. */
-  officialLabels: Record<string, string>;
+  /** The labels each county publishes, word for word. */
+  official: readonly OfficialGroup[];
   /** County names by slug. */
   countyNames?: Record<string, string>;
   onApply: (next: Filters) => void;
@@ -45,14 +46,27 @@ type Props = {
  * count on every option. Mount it to open it. Base UI keeps focus inside, locks the page behind,
  * closes on Escape or a tap outside, and hands focus back.
  */
-export function FilterSheet({ value, items, dims, officialLabels, countyNames = {}, onApply, onClose, now }: Props) {
+export function FilterSheet({ value, items, dims, official, countyNames = {}, onApply, onClose, now }: Props) {
   const [draft, setDraft] = useState(value);
   const present = useMemo(() => optionsIn(items), [items]);
   const counts = useMemo(() => countOptions(items, draft, now), [items, draft, now]);
   const has = (d: Dim) => dims.includes(d);
 
   const tierText = (t: Tier) => (isLetter(t) ? tierName(t) : t === "NEW" ? FILTERS.tierNew : FILTERS.tierUnrated);
-  const officialText = (v: string) => (v === NONE ? FILTERS.noOfficial : (officialLabels[v] ?? null));
+  const officialShown = official
+    .map((g) => ({ ...g, options: g.options.filter((o) => present.official.includes(o.key)) }))
+    .filter((g) => g.options.length > 0);
+  const officialChip = (key: string, label: string) => (
+    <Chip
+      key={key}
+      checked={draft.official.includes(key)}
+      count={counts.official[key] ?? 0}
+      onChange={() => setDraft((d) => toggle(d, "official", key))}
+    >
+      {label}
+    </Chip>
+  );
+  const noOfficial = present.official.includes(NONE) && officialChip(NONE, FILTERS.noOfficial);
 
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
@@ -87,20 +101,18 @@ export function FilterSheet({ value, items, dims, officialLabels, countyNames = 
 
               {has("official") && present.official.length > 0 && (
                 <Group legend={FILTERS.official}>
-                  {present.official.map((v) => {
-                    const text = officialText(v);
-                    if (!text) return null;
-                    return (
-                      <Chip
-                        key={v}
-                        checked={draft.official.includes(v)}
-                        count={counts.official[v] ?? 0}
-                        onChange={() => setDraft((d) => toggle(d, "official", v))}
-                      >
-                        {text}
-                      </Chip>
-                    );
-                  })}
+                  {/* Each county has its own words, so they're only grouped once there are two sets */}
+                  {officialShown.length > 1
+                    ? officialShown.map((g) => (
+                        <div key={g.county} role="group" aria-label={g.county} className={styles.sub}>
+                          <p aria-hidden="true" className={styles.subName}>
+                            {g.county}
+                          </p>
+                          {g.options.map((o) => officialChip(o.key, o.label))}
+                        </div>
+                      ))
+                    : officialShown.flatMap((g) => g.options.map((o) => officialChip(o.key, o.label)))}
+                  {noOfficial}
                 </Group>
               )}
 

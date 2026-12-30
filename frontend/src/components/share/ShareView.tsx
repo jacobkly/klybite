@@ -8,6 +8,7 @@ import { Directions } from "../actions/Directions";
 import actions from "../actions/actions.module.css";
 import { ChevronIcon, ExternalIcon } from "../icons";
 import { ClosureBanner } from "../rating/Closure";
+import { ShortHistoryNote } from "../rating/ShortHistoryNote";
 import { Sign } from "../rating/Sign";
 import { UnlistedNote } from "../rating/UnlistedNote";
 import styles from "./share.module.css";
@@ -26,6 +27,7 @@ export function ShareView({ place, attribution, now }: { place: Place; attributi
     <article className={styles.page}>
       {rating.recentlyClosed && <ClosureBanner closedOn={null} officialUrl={rating.officialUrl} />}
       {rating.unlisted && <UnlistedNote county={rating.county} />}
+      {rating.shortHistory && !rating.unlisted && <ShortHistoryNote county={rating.county} />}
 
       <header className={styles.header}>
         <h1 className={styles.name}>{card.name}</h1>

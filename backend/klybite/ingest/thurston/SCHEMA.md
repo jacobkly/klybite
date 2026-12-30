@@ -39,7 +39,7 @@ name     |house|street     |unit|counter
 
 The same key is the same place. The public ID comes from the key, so **how a key is built can't change once places are published**. The city isn't part of it, because it's often missing.
 
-Two spellings give two places. Each pull prints pairs that look alike in `similar_names`, and a person answers them in `matches.toml`. The next pull puts the places together, and the old public ID leads to the one that stays. Do it before the county goes public if you can.
+Two spellings give two places. Each pull prints pairs that look alike in `similar_names`, and a person answers them in `matches.toml`. The next pull puts the places together, and the old public ID leads to the one that stays. Do it soon, since people may have saved the old ID.
 
 ## Mapping
 
@@ -62,8 +62,8 @@ One record is skipped when it has no usable date (`undated` lists them), or when
 
 `source.full_list` is false, so a place that isn't on the page keeps its status. It only means it wasn't inspected lately.
 
-## Not shown yet
+## A short history
 
-With about one inspection per place, nearly every place would say NEW. So the source isn't `active` and `run --all` leaves it out (`BY_NAME_ONLY` in `run.py`). Run it by name. The API leaves out every place whose source isn't active, so nothing shows until a migration turns it on.
+With about one inspection per place, nearly every place says NEW. `capabilities.short_history` marks that, and the site then says the county only posts its latest inspections. Letters come as we save more of them. Take the mark off once most places have two.
 
 On Dec 28, 2026 the page gave 347 places and 347 inspections. 3 had no usable date, 6 had points that don't add up or none, and 10 had points their items don't explain.

@@ -182,52 +182,26 @@ section.shop > :first-child {
   font-size: var(--text-secondary);
 }
 
-/* The counties side by side */
+/* One measure at a time, every county under it */
 .compare {
-  width: 100%;
-  max-width: 46rem;
-  border-collapse: collapse;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-6) var(--space-10);
 }
 
-.compare th,
-.compare td {
-  padding: var(--space-3) 0;
-  text-align: right;
-  vertical-align: baseline;
+.compare dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
 }
 
-.compare th + th,
-.compare td {
-  width: 24%;
-  padding-left: var(--space-3);
-}
-
-.compare thead th {
-  font-weight: var(--weight-title);
-}
-
-.compare tbody th {
+.compare dt {
   color: var(--text-2);
-  font-weight: var(--weight-body);
-  text-align: left;
 }
 
-.compare td {
+.compare dd {
   font-weight: var(--weight-title);
-}
-
-/* As wide as its counties, so one county's numbers stay near their labels */
-@media (min-width: 48rem) {
-  .compare {
-    align-self: flex-start;
-    width: auto;
-  }
-
-  .compare th + th,
-  .compare td {
-    width: auto;
-    min-width: 11rem;
-  }
 }
 
 .sources {

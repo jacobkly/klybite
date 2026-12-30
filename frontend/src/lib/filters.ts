@@ -8,7 +8,10 @@ export type Within = "6m" | "12m";
 
 export type Filters = {
   tier: Tier[];
-  /** Official rank as text ("1" to "4"), or "none" for no official rating. */
+  /**
+   * Official rank as text ("1" to "4"), a county's own label for one without a rank
+   * ("us-wa-kitsap.best"), or "none" for no official rating.
+   */
   official: string[];
   type: string[];
   /** Counties by their slug, like "us-wa-king". */
@@ -57,12 +60,17 @@ export const TYPE_ORDER: readonly string[] = [
 const TYPE_SHAPE = /^[a-z][a-z_]{0,39}$/;
 const COUNTY_SHAPE = /^[a-z]{2}(-[a-z0-9]+)+$/;
 const RANK_SHAPE = /^[1-9][0-9]?$/;
+const LABEL_SHAPE = /^[a-z]{2}(-[a-z0-9]+)+\.[a-z0-9-]{1,40}$/;
+/** What King County publishes when it has no rating to give. */
+const NOT_RATED = ["not-rated", "rating-not-available"];
 const KEYS: readonly Dim[] = ["tier", "official", "type", "county", "closed", "within"];
 
 /** What a filter needs to know about one place. Leave a field out if the source doesn't have it. */
 export type Facts = {
   tier: Tier;
   official: number | null;
+  /** The official label. It only matters when it has no rank. */
+  officialLabel?: string | null;
   type: string | null;
   county?: string | null;
   closed?: boolean;
@@ -70,14 +78,15 @@ export type Facts = {
 };
 
 export function factsFromPin(pin: Pin): Facts {
-  const { tier, nativeRank: official, type, county, recentlyClosed: closed } = pin;
-  return { tier, official, type, county, closed };
+  const { tier, nativeRank: official, nativeLabel: officialLabel, type, county, recentlyClosed: closed } = pin;
+  return { tier, official, officialLabel, type, county, closed };
 }
 
 export function factsFromSummary(place: PlaceSummary): Facts {
   return {
     tier: (place.klybite.tier ?? "UNRATED") as Tier,
     official: place.native.rank ?? null,
+    officialLabel: place.native.label ?? null,
     type: place.type,
     county: place.jurisdiction.slug,
     inspected: place.last_inspection_date,
@@ -102,7 +111,7 @@ export function parseFilters(params: ParamSource, dims: readonly Dim[]): Filters
   const within = all(params, "within").find((v): v is Within => (WITHIN as string[]).includes(v));
   return {
     tier: has("tier") ? sortTiers(all(params, "tier").filter((v): v is Tier => (TIERS as string[]).includes(v))) : [],
-    official: has("official") ? sortOfficial(all(params, "official").filter((v) => v === NONE || RANK_SHAPE.test(v))) : [],
+    official: has("official") ? sortOfficial(all(params, "official").filter(isOfficialKey)) : [],
     type: has("type") ? sortTypes(all(params, "type").filter((v) => TYPE_SHAPE.test(v))) : [],
     county: has("county") ? uniq(all(params, "county").filter((v) => COUNTY_SHAPE.test(v))).sort() : [],
     closed: has("closed") && all(params, "closed").includes("1"),
@@ -197,7 +206,7 @@ type Test = (x: Facts) => boolean;
 function tests(f: Filters, now: Date): Partial<Record<Dim, Test>> {
   const t: Partial<Record<Dim, Test>> = {};
   if (f.tier.length) t.tier = (x) => f.tier.includes(x.tier);
-  if (f.official.length) t.official = (x) => f.official.includes(officialKey(x.official));
+  if (f.official.length) t.official = (x) => f.official.includes(officialKeyOf(x));
   if (f.type.length) t.type = (x) => x.type !== null && f.type.includes(x.type);
   if (f.county.length) t.county = (x) => Boolean(x.county && f.county.includes(x.county));
   if (f.closed) t.closed = (x) => x.closed === true;
@@ -208,9 +217,27 @@ function tests(f: Filters, now: Date): Partial<Record<Dim, Test>> {
   return t;
 }
 
-function officialKey(rank: number | null): string {
-  return rank ? String(rank) : NONE;
+function isOfficialKey(v: string): boolean {
+  return v === NONE || RANK_SHAPE.test(v) || LABEL_SHAPE.test(v);
 }
+
+/**
+ * The filter value for an official label. Ranked labels go by rank. One without a rank only means
+ * something in its own county, so the county is part of it.
+ */
+export function officialKey(rank: number | null | undefined, label?: string | null, county?: string | null): string {
+  if (rank) return String(rank);
+  const words = label?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return words && county && !NOT_RATED.includes(words) ? `${county}.${words}` : NONE;
+}
+
+/** The counties to bring into view: the picked ones, or the ones whose own labels are picked. */
+export function countiesPicked(f: Filters): string[] {
+  if (f.county.length) return f.county;
+  return f.official.every((v) => LABEL_SHAPE.test(v)) ? uniq(f.official.map((v) => v.split(".")[0])) : [];
+}
+
+const officialKeyOf = (x: Facts) => officialKey(x.official, x.officialLabel, x.county);
 
 export function matches(x: Facts, f: Filters, now: Date = new Date()): boolean {
   return Object.values(tests(f, now)).every((test) => test(x));
@@ -275,7 +302,7 @@ export function countOptions(items: readonly PlaceFacts[], f: Filters, now: Date
       const option = (d: Dim, value: string, add: () => void) => {
         if (miss === undefined || miss === d) once(`${d} ${value}`, add);
       };
-      const official = officialKey(x.official);
+      const official = officialKeyOf(x);
       const { type, county, inspected } = x;
       option("tier", x.tier, () => bump(counts.tier, x.tier));
       option("official", official, () => bump(counts.official, official));
@@ -308,7 +335,7 @@ export function optionsIn(items: readonly PlaceFacts[]): Present {
   let within = false;
   for (const x of items.flatMap(factsList)) {
     tier.add(x.tier);
-    official.add(officialKey(x.official));
+    official.add(officialKeyOf(x));
     if (x.type) type.add(x.type);
     if (x.county) county.add(x.county);
     if (x.closed) closed = true;
@@ -328,10 +355,10 @@ function sortTiers(values: Tier[]): Tier[] {
   return uniq(values).sort((a, b) => TIERS.indexOf(a) - TIERS.indexOf(b));
 }
 
-/** Ranks low to high, then "none". */
+/** Ranks low to high, then the counties' own labels A to Z, then "none". */
 function sortOfficial(values: string[]): string[] {
-  const rank = (v: string) => (v === NONE ? Infinity : Number(v));
-  return uniq(values).sort((a, b) => rank(a) - rank(b));
+  const at = (v: string) => (v === NONE ? 1000 : RANK_SHAPE.test(v) ? Number(v) : 100);
+  return uniq(values).sort((a, b) => at(a) - at(b) || a.localeCompare(b));
 }
 
 function sortTypes(values: string[]): string[] {

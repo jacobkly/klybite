@@ -59,7 +59,8 @@ export interface paths {
          *     health department no longer lists.
          *
          *     `flags` is a bitmask: 1 = closed by the health department in the last 90 days,
-         *     2 = permanently closed. `native_rank` is 0 when the official label has no rank.
+         *     2 = permanently closed. `native_rank` is 0 when the official label has no rank, and
+         *     `native_label` has the label then. It's null for the rest, to keep the rows small.
          */
         get: operations["pins_v1_pins__jurisdiction__get"];
         put?: never;
@@ -1663,7 +1664,7 @@ export interface components {
             fields: string[];
             /**
              * Rows
-             * @description [id, lat, lng, tier, native_rank, flags, type, jurisdiction]
+             * @description [id, lat, lng, tier, native_rank, flags, type, jurisdiction, native_label]
              */
             rows: unknown[][];
             /** Count */
@@ -1904,6 +1905,11 @@ export interface components {
             last_success_at: string | null;
             /** Last Source Data At */
             last_source_data_at: string | null;
+            /**
+             * Short History
+             * @description True when the health department only posts its latest inspections. Places have fewer inspections than they've had, and ones not inspected lately are missing.
+             */
+            short_history: boolean;
             /** Stale */
             stale: boolean;
             /** Stale Reason */
@@ -1921,6 +1927,11 @@ export interface components {
             last_success_at: string | null;
             /** Last Source Data At */
             last_source_data_at: string | null;
+            /**
+             * Short History
+             * @description True when the health department only posts its latest inspections. Places have fewer inspections than they've had, and ones not inspected lately are missing.
+             */
+            short_history: boolean;
             /** Stale */
             stale: boolean;
             /** Stale Reason */

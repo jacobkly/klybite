@@ -2,16 +2,19 @@ import pinsSample from "@samples/pins.json";
 import searchSample from "@samples/search.json";
 import {
   type Facts,
+  type Filters,
   MAP_DIMS,
   NO_FILTERS,
   RESULT_DIMS,
   activeCount,
   applyFilters,
+  countiesPicked,
   countOptions,
   factsFromPin,
   factsFromSummary,
   mapParams,
   matches,
+  officialKey,
   optionsIn,
   parseFilters,
   setWithin,
@@ -160,6 +163,32 @@ describe("matches", () => {
     expect(matches(fact({ tier: "A", type: "restaurant" }), f, NOW)).toBe(false);
   });
 
+  it("keeps a label without a rank to its own county", () => {
+    const best = fact({ official: 0, officialLabel: "NEEDS IMPROVEMENT", county: "us-wa-kitsap" });
+    const f = { ...NO_FILTERS, official: ["us-wa-kitsap.needs-improvement"] };
+    expect(matches(best, f, NOW)).toBe(true);
+    expect(matches({ ...best, county: "us-wa-pierce" }, f, NOW)).toBe(false);
+    expect(matches(best, { ...NO_FILTERS, official: ["none"] }, NOW)).toBe(false);
+    const from = parseFilters(new URLSearchParams("official=none&official=us-wa-kitsap.best&official=4&official=.x"), MAP_DIMS);
+    expect(from.official).toEqual(["4", "us-wa-kitsap.best", "none"]);
+  });
+
+  it("counts King County's not rated labels as no official rating", () => {
+    expect(officialKey(null, "Not Rated", "us-wa-king")).toBe("none");
+    expect(officialKey(null, "Rating Not Available", "us-wa-king")).toBe("none");
+    expect(officialKey(null, "NEEDS IMPROVEMENT", "us-wa-kitsap")).toBe("us-wa-kitsap.needs-improvement");
+  });
+
+  it("knows which counties a filter is about", () => {
+    const picked = (over: Partial<Filters>) => countiesPicked({ ...NO_FILTERS, ...over });
+    expect(picked({ county: ["us-wa-king"], official: ["us-wa-kitsap.best"] })).toEqual(["us-wa-king"]);
+    expect(picked({ official: ["us-wa-kitsap.best", "us-wa-kitsap.new"] })).toEqual(["us-wa-kitsap"]);
+    // Other counties can match these too
+    expect(picked({ official: ["1", "us-wa-kitsap.best"] })).toEqual([]);
+    expect(picked({ official: ["none"] })).toEqual([]);
+    expect(picked({})).toEqual([]);
+  });
+
   it("matches no official rating with none", () => {
     const f = { ...NO_FILTERS, official: ["none"] };
     expect(matches(fact({ official: null }), f, NOW)).toBe(true);
@@ -291,7 +320,7 @@ describe("with the sample data", () => {
 
   it("reads search results the same way", () => {
     const facts = factsFromSummary(results[1]);
-    expect(facts).toEqual({ tier: "B", official: 2, type: "restaurant", county: "us-wa-king", inspected: "2026-09-16" });
+    expect(facts).toEqual({ tier: "B", official: 2, officialLabel: "Good", type: "restaurant", county: "us-wa-king", inspected: "2026-09-16" });
     const c = countOptions(results.map(factsFromSummary), { ...NO_FILTERS, tier: ["B"] }, NOW);
     expect(c.total).toBe(results.filter((r) => r.klybite.tier === "B").length);
   });

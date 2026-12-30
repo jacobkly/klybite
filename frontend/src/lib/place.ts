@@ -18,6 +18,8 @@ export type RatingInput = {
   recentlyClosed: boolean;
   /** The health department took it out of its data. Lists never have these places. */
   unlisted: boolean;
+  /** The county only posts its latest inspections. Lists don't say. */
+  shortHistory: boolean;
   officialUrl: string | null;
 };
 
@@ -36,6 +38,7 @@ export function ratingFromPlace(place: Place): RatingInput {
     overrideReason: k?.override_reason ?? null,
     recentlyClosed: k?.override_reason === "recent_closure",
     unlisted: place.status === "unknown",
+    shortHistory: place.source.short_history,
     officialUrl: place.links.official ?? null,
   };
 }
@@ -57,6 +60,7 @@ export function ratingFromSummary(
     // Feeds carry the closure date. On the map the pin's closure flag says it instead.
     recentlyClosed: Boolean(row.closed_on) || Boolean(row.recently_closed),
     unlisted: false,
+    shortHistory: false,
     officialUrl: null,
   };
 }

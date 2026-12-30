@@ -88,7 +88,7 @@ Thurston County Public Health and Social Services, [Food Safety Look Up](https:/
 | Source slug | `us-wa-thurston-lookup` |
 | Platform | One page on the county's website |
 | Coverage | About the last month, sometimes more. Older inspections leave the page |
-| Status | Not on Klybite yet. The reader is ready, and we want more history before showing it |
+| Status | Live, pulled once a week |
 | License | None stated. Attribute Thurston County Public Health and Social Services and link back |
 | Terms | The county's [website disclaimer](https://www.thurstoncountywa.gov/website-use-disclaimer) gives no warranty and says nothing about reuse. `robots.txt` allows the page. Checked December 2026 |
 | Adapter | `backend/klybite/ingest/thurston/`, field notes in `SCHEMA.md` there |
@@ -96,6 +96,7 @@ Thurston County Public Health and Social Services, [Food Safety Look Up](https:/
 What to know:
 
 - It's one request a week for one page. We save the whole page each time.
+- **Most places have one inspection, so they have no letter yet.** A letter needs two. The site says so on every Thurston place, and letters come as inspections add up.
 - **It isn't a list of every restaurant.** We only have places inspected since we started. A place we don't have isn't closed or clean, we just haven't seen it.
 - The county gives places no ID. We match them by name, address and counter. Names that look alike at one address stay apart until a person checks them.
 - It publishes red, blue and total points. When they don't add up we leave them out and keep the violations.
@@ -139,7 +140,7 @@ Kitsap Public Health District, [food safety ratings](https://www.kitsappublichea
 | Source slug | `us-wa-kitsap-foodscores` |
 | Platform | A public map layer for the list of places, and one page of inspections for each |
 | Coverage | About 1,300 open places and the last 3 years of inspections |
-| Status | Not on Klybite yet. The reader is ready and tried on a small sample |
+| Status | Live, pulled once a week |
 | License | None stated. Attribute the Kitsap Public Health District and link back |
 | Terms | None found. The site we read has no `robots.txt`. Checked December 2026 |
 | Adapter | `backend/klybite/ingest/kitsap/`, field notes in `SCHEMA.md` there |
@@ -147,6 +148,7 @@ Kitsap Public Health District, [food safety ratings](https://www.kitsappublichea
 What to know:
 
 - We wait 2 seconds between requests. The first load takes about 45 minutes and a weekly one about 12.
+- In December 2026 we compared 22 places with the county's own pages, and every inspection, score and rating matched.
 - The county scores inspections out of 100, and higher is better. We show the score as published.
 - It describes violations in its own words, without points. The points come from the state inspection form, and we use them only when they add up to the published score. See [methodology](methodology.md#red-points-where-a-county-only-publishes-a-total).
 - It publishes closures, and a rating like "Best" or "Okay" for each place. We show its rating as published and never work one out.
@@ -171,7 +173,7 @@ Because King County GIS data can't be resold, those coordinates are left out of 
 | [Census TIGERweb](https://tigerweb.geo.census.gov/), 1:500,000 cartographic layers | County, cities, census designated places, ZIP code areas (ZCTAs) | Public domain |
 | [Seattle Neighborhood Map Atlas](https://data.seattle.gov/) | Seattle neighborhoods | Public domain (PDDL) |
 
-An area is kept if at least 2% of it falls inside the county. Boundaries are loaded on demand, one county at a time, with `klybite-ingest boundaries us-wa-king` or `us-wa-snohomish`, since they change once a year at most.
+An area is kept if at least 2% of it falls inside the county. Boundaries are loaded on demand, one county at a time, with `klybite-ingest boundaries us-wa-king` or another county's slug, since they change once a year at most.
 
 ## Violation codes
 

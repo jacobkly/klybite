@@ -138,12 +138,12 @@ async def test_pins(api, db):
     assert r.status_code == 200
     body = r.json()
     assert body["fields"][:7] == ["id", "lat", "lng", "tier", "native_rank", "flags", "type"]
-    assert body["fields"][7:] == ["jurisdiction"]
+    assert body["fields"][7:] == ["jurisdiction", "native_label"]
     assert body["count"] == 1  # only places with coordinates
     row = body["rows"][0]
     assert row[:5] == [p, 47.61235, -122.31235, "D", 4]
     assert row[5] & 2 == 0  # not permanently closed
-    assert row[7] == "us-wa-king"
+    assert row[7:] == ["us-wa-king", None]  # its label has a rank
     assert "Public Health" in body["attribution"] and "Census" in body["attribution"]
     assert (await api.get("/v1/pins/us-xx-nowhere")).status_code == 404
 
@@ -157,6 +157,7 @@ async def test_jurisdictions(api):
     assert [lb["rank"] for lb in j["rating_system"]["labels"]][:4] == [1, 2, 3, 4]
     assert j["strictness"]["window"] == "24 months"
     assert j["sources"][0]["last_success_at"] is not None
+    assert j["sources"][0]["short_history"] is False
 
 
 async def test_openapi_lists_routes(api):

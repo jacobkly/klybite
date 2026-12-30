@@ -839,5 +839,5 @@ ADAPTERS = {
     kitsap.SOURCE_SLUG: run_kitsap,
     accela.SOURCE_SLUG: run_accela,
 }
-# Left out of `run --all`. We collect these but don't show them yet.
-BY_NAME_ONLY = {accela.SOURCE_SLUG, kitsap.SOURCE_SLUG, thurston.SOURCE_SLUG}
+# Left out of `run --all`. Its first download takes days, and we don't show it until then.
+BY_NAME_ONLY = {accela.SOURCE_SLUG}

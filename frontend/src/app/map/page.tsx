@@ -5,7 +5,7 @@ import type { MapSearch } from "@/components/map/useMapSearch";
 import { api } from "@/lib/api-server";
 import { COVERAGE, MAP, SEARCH, attributionLine } from "@/lib/copy";
 import { mapParams } from "@/lib/filters";
-import { countyNames, lastUpdated, loadCounties, officialLabels, staleCounties } from "@/lib/jurisdiction";
+import { countyNames, lastUpdated, loadCounties, officialGroups, staleCounties } from "@/lib/jurisdiction";
 import { cleanQuery, findPlaces } from "@/lib/search";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -45,7 +45,7 @@ export default async function MapPage({ searchParams }: Props) {
         key={JSON.stringify(params)}
         {...initial}
         initialSearch={initialSearch}
-        officialLabels={officialLabels(counties)}
+        official={officialGroups(counties)}
         counties={counties.map((c) => ({ slug: c.slug, name: c.short_name }))}
         credit={attributionLine(lastUpdated(counties), countyNames(counties))}
       />
