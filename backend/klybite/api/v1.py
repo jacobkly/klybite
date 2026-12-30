@@ -31,7 +31,9 @@ SHOWN = "{} in (select jurisdiction_id from source where active)"
 # The places every list, map and count works with. A place the source stopped listing has
 # the status `unknown`. It keeps its own page and nothing else.
 OPEN = f"e.status = 'active' and {SHOWN.format('e.jurisdiction_id')}"
-CACHE = "public, max-age=300, stale-while-revalidate=86400"
+# A browser may show a copy this old while it gets a new one. Longer than an hour and someone who
+# comes back the next day sees yesterday's map.
+CACHE = "public, max-age=300, stale-while-revalidate=3600"
 _CODE_PREFIX = re.compile(r"^\d{2,4}\s*-\s*")
 _params: dict[str, kly_wa.Params] = {}
 

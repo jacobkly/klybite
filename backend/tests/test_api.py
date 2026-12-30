@@ -39,6 +39,8 @@ async def test_place_detail(api, db):
     assert body["meta"]["method_version"] == "kly-wa-v3"
     assert "King County" in body["meta"]["attribution"]
     assert "max-age" in r.headers["cache-control"]
+    # Any longer and someone who comes back the next day sees yesterday's map
+    assert "stale-while-revalidate=3600" in r.headers["cache-control"]
 
 
 async def test_summary_and_alias(api, db):

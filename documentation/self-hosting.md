@@ -145,7 +145,7 @@ The data changes about once a day, so most requests never need to reach Postgres
 
 - **In the API.** Public responses are kept in memory (up to 64 MB) and are fresh for 5 minutes. For an hour after that the old copy is served right away while one request refreshes it, so after an ingest a page can be out of date for its first visitor. Restarting the API clears it. The `X-Klybite-Cache` header says `hit`, `stale` or `miss`.
 - **In the web app.** Pages reuse the API's answers for 5 minutes.
-- **In browsers and at Cloudflare.** Responses send `Cache-Control: public, max-age=300, stale-while-revalidate=86400` and an `ETag`. When the data hasn't changed, a repeat request gets an empty `304`.
+- **In browsers and at Cloudflare.** Responses send `Cache-Control: public, max-age=300, stale-while-revalidate=3600` and an `ETag`. So a browser can show a copy up to about an hour old while it gets the new one. When the data hasn't changed, a repeat request gets an empty `304`.
 
 Account routes and `/v1/status` are never cached.
 
