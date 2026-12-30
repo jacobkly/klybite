@@ -57,7 +57,7 @@ export const PRIVACY: LegalDoc = {
     {
       title: "What's saved on your device",
       body: [
-        "Klybite sets no cookies. It saves two things in your browser, and neither is sent to us: your last few searches and the maps app you picked for directions. You can clear both on the About page.",
+        "Klybite sets no cookies. It saves up to three things in your browser, and none of them is sent to us: your last few searches, the maps app you picked for directions, and whether you turned county borders off. You can clear the first two on the About page. Turning the borders back on in the map key clears the third.",
         "We don't track you here or on other sites, so there's nothing to switch off when your browser sends a Do Not Track or Global Privacy Control signal.",
       ],
       links: [{ label: "Clear them on the About page", href: "/about#section-on-this-device" }],

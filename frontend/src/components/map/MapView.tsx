@@ -30,7 +30,8 @@ import { type MaybeStore, permitsOf } from "@/lib/stores";
 import type { BoundaryFeature } from "@/lib/types";
 import { DESKTOP, PHONE, ROOMY, WIDE, useMedia } from "@/lib/use-media";
 import { detentTop, pinOffset } from "@/lib/sheet";
-import { countyBounds } from "./county-lines";
+import { setBordersShown, useBordersShown } from "./borders-store";
+import { countyBounds, pickedCounties } from "./county-lines";
 import { DEFAULT_VIEW, LAYER, PLACE_ZOOM, inView } from "./layers";
 import {
   type Hover,
@@ -141,6 +142,7 @@ export function MapView({
   const [pins, setPins] = useState<Pin[] | null>(null);
   /** County borders, or null until we know which ones we have. */
   const [borders, setBorders] = useState<BoundaryFeature[] | null>(null);
+  const bordersShown = useBordersShown();
   const [filters, setFilters] = useState(initialFilters);
   const [sheet, setSheet] = useState(openFilters);
   /** The open place. Usually a pin, but a wide screen can open one the map can't show. */
@@ -355,8 +357,9 @@ export function MapView({
   }, [counties]);
 
   useEffect(() => {
-    if (status === "ready" && mapRef.current && borders) drawCounties(mapRef.current, borders, filters.county);
-  }, [borders, filters.county, status]);
+    if (status !== "ready" || !mapRef.current || !borders) return;
+    drawCounties(mapRef.current, bordersShown ? borders : pickedCounties(borders, filters.county), filters.county);
+  }, [borders, bordersShown, filters.county, status]);
 
   // Coming back from a place's page, the server only knows the search this page was opened with.
   // The address has the latest one, so pick up from there. This has to run before the next two.
@@ -825,9 +828,16 @@ export function MapView({
         </div>
       )}
 
-      {!desktop && onMap && !selected && !stack && <MapKey />}
+      {!desktop && onMap && !selected && !stack && (
+        <MapKey borders={bordersShown} onBorders={setBordersShown} />
+      )}
       {desktop && !covered && !stack && (!selected || splitOpen) && (
-        <MapKeyCard open={keyOpen ?? (roomy && !splitOpen)} onToggle={setKeyOpen} />
+        <MapKeyCard
+          open={keyOpen ?? (roomy && !splitOpen)}
+          onToggle={setKeyOpen}
+          borders={bordersShown}
+          onBorders={setBordersShown}
+        />
       )}
 
       {hover && hover.key !== selected?.id && <HoverCard hover={hover} />}

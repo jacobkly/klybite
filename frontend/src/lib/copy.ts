@@ -677,6 +677,7 @@ export const MAP = {
   keyTitle: "What the map shows",
   keyRing: "Several places close together. The ring shows their mix of ratings. A small ✕ on it means one of them was closed recently.",
   keyClosed: "The health department closed it in the last 90 days.",
+  borders: "Show county borders",
 } as const;
 
 /** On the card for a ring, under its letters. */

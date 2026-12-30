@@ -363,6 +363,7 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-12-29 | The desktop's search column is narrower, 352 to 416 px, so the map gets more room. Every map zooms out far enough to show the whole state | 9 |
 | 2026-12-29 | The map draws a line around every county we cover, with its name just inside. Picking a county in the filters moves the map there and shades everything else | 4 |
 | 2026-12-29 | Zoomed out, closures fold into the rings with a small ✕ on the ring, so they don't cover the numbers. From zoom 13 each one has its own "Closed" sign again | 4 |
+| 2026-12-29 | County borders can be turned off with a switch in the map key. They start on, and the device remembers "off". A county picked in the filters is still outlined and shaded around, since that's the filter's answer | 4 |
 
 ---
 

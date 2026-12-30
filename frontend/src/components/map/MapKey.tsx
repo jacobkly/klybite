@@ -9,10 +9,16 @@ import { TierBadge } from "../rating/TierBadge";
 import styles from "./MapSummary.module.css";
 import { RingSign } from "./RingSign";
 
+type Borders = { borders: boolean; onBorders: (on: boolean) => void };
+
 const TIERS: Tier[] = ["A", "B", "C", "D", "NEW"];
 
 /** What everything on the map means, on the map itself. A desktop has room to leave it open. */
-export function MapKeyCard({ open, onToggle }: { open: boolean; onToggle: (open: boolean) => void }) {
+export function MapKeyCard({
+  open,
+  onToggle,
+  ...borders
+}: { open: boolean; onToggle: (open: boolean) => void } & Borders) {
   const list = useId();
   return (
     <section className={styles.keyPanel} aria-label={MAP.key} data-open={open || undefined}>
@@ -29,6 +35,7 @@ export function MapKeyCard({ open, onToggle }: { open: boolean; onToggle: (open:
       {open && (
         <div id={list} className={styles.keyBody}>
           <KeyList />
+          <BordersSwitch {...borders} />
         </div>
       )}
     </section>
@@ -36,7 +43,7 @@ export function MapKeyCard({ open, onToggle }: { open: boolean; onToggle: (open:
 }
 
 /** The same on phones and tablets, behind a button that floats over the map. */
-export function MapKey() {
+export function MapKey(borders: Borders) {
   return (
     <Popover.Root>
       <Popover.Trigger className={styles.keyButton}>
@@ -57,10 +64,26 @@ export function MapKey() {
               <CloseIcon size={18} />
             </Popover.Close>
             <KeyList />
+            <BordersSwitch {...borders} />
           </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>
+  );
+}
+
+function BordersSwitch({ borders, onBorders }: Borders) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={borders}
+      className={styles.keySwitch}
+      onClick={() => onBorders(!borders)}
+    >
+      <span className={styles.keyTrack} aria-hidden="true" />
+      {MAP.borders}
+    </button>
   );
 }
 

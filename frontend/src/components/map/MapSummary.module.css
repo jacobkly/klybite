@@ -276,6 +276,59 @@
   line-height: 1.2;
 }
 
+/* Under the key, since it changes the map instead of explaining it */
+.keySwitch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: var(--space-2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-footnote);
+  font-weight: var(--weight-label);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Centered under the signs in the list */
+.keyTrack {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 1.625rem;
+  margin: 0 0.5rem;
+  border: 2px solid var(--text-3);
+  border-radius: var(--radius-pill);
+}
+
+.keyTrack::after {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--text-3);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.keySwitch[aria-checked="true"] .keyTrack {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.keySwitch[aria-checked="true"] .keyTrack::after {
+  background: var(--on-primary);
+  transform: translateX(1.125rem);
+}
+
 .ring circle {
   fill: none;
   stroke: var(--tier);

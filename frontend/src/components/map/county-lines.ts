@@ -42,12 +42,18 @@ function pieces(area: BoundaryFeature): Position[][] {
   return polygons.flatMap(([outer]) => (outer ? [outer] : []));
 }
 
+/** What to draw with the borders turned off: only the counties picked in the filters. */
+export function pickedCounties(areas: readonly BoundaryFeature[], picked: readonly string[]): BoundaryFeature[] {
+  return areas.filter((a) => picked.includes(a.properties.jurisdiction ?? ""));
+}
+
 export function countyLines(
   areas: readonly BoundaryFeature[],
   picked: readonly string[] = [],
 ): FeatureCollection<Feature["geometry"], CountyProps> {
-  const isOn = (a: BoundaryFeature) => picked.includes(a.properties.jurisdiction ?? "");
-  const cutOut = areas.filter(isOn).flatMap(pieces);
+  const on = new Set(pickedCounties(areas, picked));
+  const isOn = (a: BoundaryFeature) => on.has(a);
+  const cutOut = [...on].flatMap(pieces);
   const any = cutOut.length > 0;
 
   const features: Feature<Feature["geometry"], CountyProps>[] = [];

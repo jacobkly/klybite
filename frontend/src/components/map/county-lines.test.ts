@@ -4,7 +4,7 @@ import kingSample from "@samples/boundary-us-wa-king.json";
 import snohomishSample from "@samples/boundary-us-wa-snohomish.json";
 import { inArea } from "@/lib/geo";
 import type { BoundaryFeature } from "@/lib/types";
-import { countyBounds, countyLines, nameSpots } from "./county-lines";
+import { countyBounds, countyLines, nameSpots, pickedCounties } from "./county-lines";
 import { SOURCE, LAYER, countyLayers } from "./layers";
 
 const king = kingSample.features[0] as unknown as BoundaryFeature;
@@ -24,6 +24,13 @@ const TOWARD: Record<string, [number, number]> = {
   top: [0, -1],
   "top-left": [1, -1],
 };
+
+describe("pickedCounties", () => {
+  it("keeps the county in the filters when the borders are off, and nothing without one", () => {
+    expect(pickedCounties(both, [])).toEqual([]);
+    expect(pickedCounties(both, ["us-wa-king"])).toEqual([king]);
+  });
+});
 
 describe("countyLines", () => {
   it("draws nothing before the borders are here", () => {
