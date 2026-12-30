@@ -289,6 +289,7 @@
   background: var(--surface-sunken);
 }
 
+.views[data-current="map"],
 .views[data-current="split"] {
   display: inline-flex;
 }

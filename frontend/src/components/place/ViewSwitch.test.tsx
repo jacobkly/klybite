@@ -24,4 +24,14 @@ describe("ViewSwitch", () => {
     await userEvent.click(within(nav).getByRole("button", { name: "Map" }));
     expect(onMap).toHaveBeenCalledOnce();
   });
+
+  it("on the map alone, goes back to the split or on to the full page", async () => {
+    const onSplit = vi.fn();
+    render(<ViewSwitch id="kyzbevsj" current="map" onSplit={onSplit} />);
+    const nav = screen.getByRole("navigation", { name: "Place view" });
+    expect(within(nav).getByText("Map").closest("[aria-current]")).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "Full page" })).toHaveAttribute("data-full-page");
+    await userEvent.click(within(nav).getByRole("button", { name: "Split" }));
+    expect(onSplit).toHaveBeenCalledOnce();
+  });
 });

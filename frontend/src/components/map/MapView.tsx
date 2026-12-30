@@ -6,7 +6,18 @@ import { type MouseEvent, useCallback, useEffect, useLayoutEffect, useMemo, useR
 import { isBusy } from "@/lib/api";
 import { clientApi } from "@/lib/api-client";
 import { BUSY_RETRY_MS } from "@/lib/config";
-import { BUSY, CLEAR_FILTERS, FILTERS, MAP, NO_FILTER_RESULTS, SEARCH, SPLIT, activeFilters, attributionLine } from "@/lib/copy";
+import {
+  BUSY,
+  CLEAR_FILTERS,
+  FILTERS,
+  MAP,
+  NO_FILTER_RESULTS,
+  SEARCH,
+  SPLIT,
+  VIEWS,
+  activeFilters,
+  attributionLine,
+} from "@/lib/copy";
 import {
   type Filters,
   MAP_DIMS,
@@ -51,6 +62,7 @@ import {
 import { FilterSheet } from "../filters/FilterSheet";
 import { CloseIcon, FilterIcon, ListIcon, MapIcon, SearchIcon } from "../icons";
 import { useOnline } from "../OfflineBanner";
+import { ViewSwitch } from "../place/ViewSwitch";
 import { SearchStart } from "../search/SearchStart";
 import { rememberSearch } from "../search/recent-searches";
 import { useHere } from "../search/useHere";
@@ -182,6 +194,8 @@ export function MapView({
   const splitId = desktop && (split || !wide) ? selectedId : null;
   const splitOpen = wide && splitId !== null;
   const covered = splitId !== null && !wide;
+  /** The open place's card on a wide map, where the way back to the split shows too. */
+  const cardId = wide && !splitId && !stack ? (selected?.id ?? null) : null;
   const permitFacts = useCallback(
     (r: MaybeStore) => {
       const pin = byId.get(r.id);
@@ -601,11 +615,24 @@ export function MapView({
     void run(search.q, { lat, lng });
   }, [run, search]);
 
+  const switched = useRef(false);
   // Map only keeps the pin and its card. A place with no pin has nothing left to show.
   const showMapOnly = useCallback(() => {
     setSplit(false);
     if (!selected) setSelectedId(null);
+    switched.current = true;
   }, [selected]);
+  const showSplit = useCallback(() => {
+    setSplit(true);
+    switched.current = true;
+  }, []);
+
+  // The switch is drawn anew in the other view. Keep the keyboard on it.
+  useEffect(() => {
+    if (!switched.current) return;
+    switched.current = false;
+    frame.current?.querySelector<HTMLElement>(`[aria-label="${VIEWS.label}"] button`)?.focus({ preventScroll: true });
+  }, [split]);
 
   const changeFilters = useCallback((next: Filters) => {
     setFilters(next);
@@ -661,6 +688,7 @@ export function MapView({
       className={styles.frame}
       data-sheet={(phone && selected !== null) || undefined}
       data-split={splitOpen || undefined}
+      data-switch={cardId !== null || undefined}
       data-list={listOpen || undefined}
       // On a desktop, a link to a place opens it next to the map instead of leaving it.
       // This runs before the link's own click, so the link sees it handled.
@@ -845,6 +873,11 @@ export function MapView({
       )}
 
       {hover && hover.key !== selected?.id && <HoverCard hover={hover} />}
+      {cardId && (
+        <div className={styles.switch}>
+          <ViewSwitch id={cardId} current="map" onSplit={showSplit} />
+        </div>
+      )}
       {selected &&
         onMap &&
         !splitId &&

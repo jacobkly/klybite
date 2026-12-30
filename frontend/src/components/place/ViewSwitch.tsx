@@ -7,52 +7,48 @@ import styles from "./place.module.css";
 type Props = {
   id: string;
   /** Where the switch is showing. */
-  current: "split" | "page";
-  /** In the split, Map just closes the place, so it needs no trip to another page. */
+  current: "map" | "split" | "page";
+  /** On the map page, Map and Split just change the view, so they need no trip to another page. */
   onMap?: () => void;
+  onSplit?: () => void;
 };
 
 /**
  * Map only, split or the full place page (S5). Wide screens only: the full page hides it with CSS
- * below that, and the split never shows on smaller screens.
+ * below that, and the map only draws it when a split fits.
  */
-export function ViewSwitch({ id, current, onMap }: Props) {
-  const here = (label: string, icon: ReactNode) => (
-    <span className={styles.view} aria-current="page">
-      {icon}
-      {label}
-    </span>
-  );
+export function ViewSwitch({ id, current, onMap, onSplit }: Props) {
+  const view = (key: Props["current"], icon: ReactNode, href: string, onPick?: () => void) => {
+    const inside = (
+      <>
+        {icon}
+        {VIEWS[key]}
+      </>
+    );
+    if (key === current)
+      return (
+        <span className={styles.view} aria-current="page">
+          {inside}
+        </span>
+      );
+    if (onPick)
+      return (
+        <button type="button" className={styles.view} onClick={onPick}>
+          {inside}
+        </button>
+      );
+    return (
+      <Link href={href} className={styles.view} data-full-page={key === "page" || undefined}>
+        {inside}
+      </Link>
+    );
+  };
 
   return (
     <nav aria-label={VIEWS.label} className={styles.views} data-current={current}>
-      {onMap ? (
-        <button type="button" className={styles.view} onClick={onMap}>
-          <MapIcon size={16} />
-          {VIEWS.map}
-        </button>
-      ) : (
-        <Link href={`/map?p=${id}&view=map`} className={styles.view}>
-          <MapIcon size={16} />
-          {VIEWS.map}
-        </Link>
-      )}
-      {current === "split" ? (
-        here(VIEWS.split, <SplitIcon size={16} />)
-      ) : (
-        <Link href={`/map?p=${id}`} className={styles.view}>
-          <SplitIcon size={16} />
-          {VIEWS.split}
-        </Link>
-      )}
-      {current === "page" ? (
-        here(VIEWS.page, <PageIcon size={16} />)
-      ) : (
-        <Link href={`/p/${id}`} className={styles.view} data-full-page>
-          <PageIcon size={16} />
-          {VIEWS.page}
-        </Link>
-      )}
+      {view("map", <MapIcon size={16} />, `/map?p=${id}&view=map`, onMap)}
+      {view("split", <SplitIcon size={16} />, `/map?p=${id}`, onSplit)}
+      {view("page", <PageIcon size={16} />, `/p/${id}`)}
     </nav>
   );
 }

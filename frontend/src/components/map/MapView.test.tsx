@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import pinsSample from "@samples/pins.json";
 import emptySample from "@samples/search-no-results.json";
 import searchSample from "@samples/search.json";
 import { ApiError } from "@/lib/api";
@@ -11,16 +12,24 @@ import type { MapSearch } from "./useMapSearch";
 const search = vi.fn();
 const areas = vi.fn();
 const never = () => new Promise(() => {});
+const pins = vi.fn(never);
+const mapKit = vi.fn(never);
 vi.mock("@/lib/api-client", () => ({
   clientApi: {
     search: (p: unknown) => search(p),
     areas: (p: unknown) => areas(p),
-    pins: () => never(),
+    pins: () => pins(),
     place: () => never(),
+    placeSummary: () => never(),
   },
 }));
 // The real map needs WebGL. These tests are about search and what's around the map.
-vi.mock("./live-map", () => ({ loadMapKit: () => never() }));
+vi.mock("./live-map", () => ({
+  loadMapKit: () => mapKit(),
+  createMap: () => {
+    throw new Error("No WebGL");
+  },
+}));
 
 const results = searchSample.data as PlaceSummary[];
 const OFFICIAL = [
@@ -69,6 +78,8 @@ beforeEach(() => {
   window.localStorage.clear();
   search.mockReset().mockResolvedValue(emptySample);
   areas.mockReset().mockResolvedValue({ data: [] });
+  pins.mockReset().mockImplementation(never);
+  mapKit.mockReset().mockImplementation(never);
   screenIs(DESKTOP);
 });
 afterEach(() => {
@@ -228,6 +239,44 @@ describe("MapView history", () => {
     expect(await screen.findByRole("navigation", { name: "Explore" })).toBeInTheDocument();
     expect(box()).toHaveValue("");
     expect(window.location.search).toBe("");
+  });
+});
+
+describe("MapView with a place's card open", () => {
+  const id = pinsSample.rows[0]![0] as string;
+  const nav = () => screen.queryByRole("navigation", { name: "Place view" });
+  const address = () => new URLSearchParams(window.location.search);
+  beforeEach(() => {
+    pins.mockResolvedValue(pinsSample);
+    mapKit.mockResolvedValue({});
+  });
+
+  it("switches between the map and the split, both ways", async () => {
+    screenIs(DESKTOP, WIDE);
+    view(`/map?p=${id}&view=map`, { initialId: id, mapOnly: true });
+    await waitFor(() => expect(nav()).toBeInTheDocument());
+    expect(within(nav()!).getByText("Map")).toHaveAttribute("aria-current", "page");
+    fireEvent.click(within(nav()!).getByRole("button", { name: "Split" }));
+    expect(address().get("view")).toBeNull();
+    const toMap = within(nav()!).getByRole("button", { name: "Map" });
+    expect(toMap).toHaveFocus();
+    fireEvent.click(toMap);
+    expect(address().get("view")).toBe("map");
+    expect(address().get("p")).toBe(id);
+    expect(within(nav()!).getByRole("button", { name: "Split" })).toHaveFocus();
+  });
+
+  it("has no switch without a place", async () => {
+    screenIs(DESKTOP, WIDE);
+    view("/map");
+    await screen.findByRole("alert");
+    expect(nav()).not.toBeInTheDocument();
+  });
+
+  it("has no switch where a split doesn't fit", async () => {
+    view(`/map?p=${id}&view=map`, { initialId: id, mapOnly: true });
+    await screen.findByRole("alert");
+    expect(nav()).not.toBeInTheDocument();
   });
 });
 

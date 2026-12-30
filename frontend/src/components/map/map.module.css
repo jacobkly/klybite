@@ -361,6 +361,26 @@
   margin: var(--bar-inset) var(--bar-inset) 0 0;
 }
 
+/* With only a place's card open, Map, Split and Full page take the corner. Same spot as beside the
+   map, so they don't jump. The zoom buttons move under them. */
+.switch {
+  position: absolute;
+  z-index: var(--z-map-chrome);
+  top: var(--space-3);
+  right: var(--gutter);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+
+.switch > * {
+  display: flex;
+}
+
+.frame[data-switch] .map :global(.maplibregl-ctrl-top-right) {
+  top: calc(var(--space-3) + var(--tap) + var(--space-1) * 2);
+  right: calc(var(--gutter) - var(--bar-inset));
+}
+
 /* A narrow window has the search bar across the top */
 @media (max-width: 47.99rem) {
   .frame:not(.beside) .map :global(.maplibregl-ctrl-top-right) {
