@@ -149,7 +149,7 @@
           "places"
         ],
         "summary": "Search",
-        "description": "Search names and street addresses of the places the health department still lists.\nSorted by match, then distance when you send `lat` and `lng`. A store whose counters\neach have a permit shows once, with its counters inside.",
+        "description": "Search the places the health department still lists by name, street, or both, like\n`mcdonald's 320th`. A city or ZIP code narrows it down. Without a match for every word it\nlooks for typos, then for similar names. Sorted by match, then distance when you send\n`lat` and `lng`. A store whose counters each have a permit shows once, with its counters\ninside.",
         "operationId": "search_v1_search_get",
         "parameters": [
           {

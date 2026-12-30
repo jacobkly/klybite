@@ -108,6 +108,52 @@ async def test_search(api):
     assert (await api.get("/v1/search", params={"q": "zzzzqqq"})).json()["data"] == []
 
 
+async def found(api, q: str) -> list[str]:
+    r = await api.get("/v1/search", params={"q": q})
+    assert r.status_code == 200
+    return [p["address"]["line1"] for p in r.json()["data"]]
+
+
+async def test_search_by_name_and_street(api, db):
+    """The same name on two streets, and only one of them on 320th."""
+    rows = await db.fetch(
+        "select id from establishment where status = 'active' order by public_id limit 3"
+    )
+    places = [
+        ("MCDONALD'S #4119", "mcdonalds 4119", "2302 S 320TH ST", "FEDERAL WAY", "98003"),
+        ("MCDONALD'S", "mcdonalds", "1236 W MEEKER ST", "KENT", "98032"),
+        ("SOUTH 320TH TERIYAKI", "south 320th teriyaki", "9 A ST", "KENT", "98032"),
+    ]
+    for r, p in zip(rows, places, strict=True):
+        await db.execute(
+            "update establishment set name = $2, name_normalized = $3, address_line1 = $4, "
+            "locality = $5, postal_code = $6 where id = $1",
+            r["id"],
+            *p,
+        )
+    ours, other = ["2302 S 320TH ST"], ["1236 W MEEKER ST"]
+    for q in (
+        "mcdonald's 320th",
+        "McDonald\u2019s 320th",  # a phone's apostrophe
+        "320th mcdonalds",
+        "mcdonalds 320",
+        "McDonald's South 320th Street",
+        "mcdonalds on 320th",
+        "mcdonalds federal way",
+        "mcdonalds 98003",
+        "McDonald's, 2302 S 320th St, Federal Way, WA 98003",
+        "2302 south 320th street",
+        "mcdonlds 320th",
+    ):
+        assert await found(api, q) == ours, q
+    assert await found(api, "mcdonalds kent") == other
+    assert set(await found(api, "mcdonalds")) == {*ours, *other}
+    # No such place, so the ones with that name are the next best thing
+    assert set(await found(api, "mcdonalds 999th")) == {*ours, *other}
+    # A city alone is an area to browse, not a name
+    assert await found(api, "federal way") == []
+
+
 async def test_search_needs_both_coordinates(api):
     r = await api.get("/v1/search", params={"q": "burger", "lat": 47.6})
     assert r.status_code == 422

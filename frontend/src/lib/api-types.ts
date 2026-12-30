@@ -80,9 +80,11 @@ export interface paths {
         };
         /**
          * Search
-         * @description Search names and street addresses of the places the health department still lists.
-         *     Sorted by match, then distance when you send `lat` and `lng`. A store whose counters
-         *     each have a permit shows once, with its counters inside.
+         * @description Search the places the health department still lists by name, street, or both, like
+         *     `mcdonald's 320th`. A city or ZIP code narrows it down. Without a match for every word it
+         *     looks for typos, then for similar names. Sorted by match, then distance when you send
+         *     `lat` and `lng`. A store whose counters each have a permit shows once, with its counters
+         *     inside.
          */
         get: operations["search_v1_search_get"];
         put?: never;

@@ -14,9 +14,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
 from klybite import stores
 from klybite.api import models as m
+from klybite.api import words
 from klybite.api.db import get_conn
 from klybite.ingest.geocode import RESALE_LIMITED
-from klybite.ingest.text import display_name, normalize_name
+from klybite.ingest.text import display_name
 from klybite.ratings import INSP_COLUMNS, Insp, kly_wa, routine
 
 router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"model": m.Problem}})
@@ -407,6 +408,43 @@ async def _pins(conn: asyncpg.Connection, response: Response, jid: UUID | None) 
 # --- search --------------------------------------------------------------------------
 
 
+_STREET = "regexp_replace(lower(coalesce(e.address_line1, '')), '[^a-z0-9]+', ' ', 'g')"
+_NAME_STREET = f"(e.name_normalized || ' ' || {_STREET})"
+_ANYWHERE = f"({_NAME_STREET} || ' ' || lower(concat_ws(' ', e.locality, e.postal_code)))"
+
+
+def _matches(nq: str) -> list[tuple[str, list]]:
+    """Ways to match a search, from exact to loose, with what each one needs from $6 on. The
+    first that finds something is the answer, so a clear match doesn't come with fifty
+    others that only look like it. $2 is the whole search."""
+    split = words.words(nq)
+    typos = [w for w in split if words.spelled(w)]
+    ways = [
+        (  # As typed, or every word somewhere. A city or ZIP code alone isn't enough
+            f"""(e.name_normalized like '%' || $2 || '%' or {_STREET} like '%' || $2 || '%'
+              or ({_ANYWHERE} ~ all($6::text[]) and {_NAME_STREET} ~ any($6::text[])))""",
+            [[words.pattern(w) for w in split]],
+        )
+    ]
+    if typos and len(split) > 1:  # Every word, with typos in the name
+        ways.append(
+            (
+                f"""{_ANYWHERE} ~ all($6::text[]) and not exists (
+                  select 1 from unnest($7::text[], $8::text[]) t(word, pattern)
+                  where word_similarity(t.word, e.name_normalized) < 0.5
+                    and {_ANYWHERE} !~ t.pattern)
+                and exists (select 1 from unnest($7::text[]) t(word)
+                  where word_similarity(t.word, e.name_normalized) >= 0.5)""",
+                [
+                    [words.pattern(w) for w in split if w not in typos],
+                    typos,
+                    [words.pattern(w) for w in typos],
+                ],
+            )
+        )
+    return [*ways, ("e.name_normalized % $2", [])]
+
+
 @router.get("/search", response_model=m.SearchEnvelope, tags=["places"])
 async def search(
     conn: Conn,
@@ -416,14 +454,16 @@ async def search(
     lng: Annotated[float | None, Query(ge=-180, le=180)] = None,
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> dict:
-    """Search names and street addresses of the places the health department still lists.
-    Sorted by match, then distance when you send `lat` and `lng`. A store whose counters
-    each have a permit shows once, with its counters inside."""
+    """Search the places the health department still lists by name, street, or both, like
+    `mcdonald's 320th`. A city or ZIP code narrows it down. Without a match for every word it
+    looks for typos, then for similar names. Sorted by match, then distance when you send
+    `lat` and `lng`. A store whose counters each have a permit shows once, with its counters
+    inside."""
     if (lat is None) != (lng is None):
         raise HTTPException(422, "Send both lat and lng, or neither")
-    nq = normalize_name(q)
+    nq = words.clean(q)
     rows = []
-    if nq:
+    for where, args in _matches(nq) if nq else ():
         rows = await conn.fetch(
             _select(
                 """
@@ -433,10 +473,7 @@ async def search(
                 """
             )
             + f"""
-            where {OPEN} and {stores.lead()} and (e.name_normalized like '%' || $2 || '%'
-               or e.name_normalized % $2
-               or regexp_replace(lower(coalesce(e.address_line1, '')), '[^a-z0-9]+', ' ', 'g')
-                  like '%' || $2 || '%')
+            where {OPEN} and {stores.lead()} and {where}
             order by (e.name_normalized like $2 || '%') desc,
               round(similarity(e.name_normalized, $2)::numeric, 1) desc,
               distance_m nulls last, e.name_normalized, e.public_id
@@ -447,7 +484,10 @@ async def search(
             lat,
             lng,
             limit,
+            *args,
         )
+        if rows:
+            break
     response.headers["Cache-Control"] = CACHE
     return {
         "data": await store_summaries(conn, rows),
