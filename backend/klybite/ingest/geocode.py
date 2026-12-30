@@ -12,6 +12,10 @@ Every answer, matched or not, goes in `geocode_cache`, so a re-run only asks abo
 or changed places. Coordinates from the source itself or set by hand are never
 touched. Food trucks have no fixed location and are never mapped.
 
+Some sources leave out both the city and the ZIP. Census then searches the whole state
+and can pick a street of the same name far away, so its answer only counts when it lands
+inside the place's own county.
+
 King County GIS data may be copied and shared but not sold (see
 https://kingcounty.gov/en/dept/kcit/data-information-services/gis-center/about/terms-conditions-copyrights).
 `geocode_source` keeps the provider so exports can respect that. Census is also asked
@@ -64,6 +68,11 @@ class Address:
     def house_number(self) -> str | None:
         m = re.match(r"\s*(\d+)\b", self.line1 or "")
         return m.group(1) if m else None
+
+    @property
+    def vague(self) -> bool:
+        """No city and no ZIP, so the street could be anywhere in the state."""
+        return not (self.city or "").strip() and not (self.zip or "").strip()
 
 
 @dataclass(frozen=True)
@@ -336,6 +345,26 @@ async def _ask(
     return found, len(todo)
 
 
+async def _in_own_county(conn: asyncpg.Connection, found: dict[UUID, Hit]) -> set[UUID]:
+    """The places whose coordinates fall inside their own county. A county with no border
+    loaded has none, since there's nothing to check against."""
+    rows = await conn.fetch(
+        """
+        select t.id
+        from unnest($1::uuid[], $2::float8[], $3::float8[]) as t(id, la, lo)
+        join establishment e on e.id = t.id
+        where exists (
+          select 1 from area_boundary b
+          where b.jurisdiction_id = e.jurisdiction_id and b.kind = 'county'
+            and st_covers(b.geom, st_setsrid(st_makepoint(t.lo, t.la), 4326)))
+        """,
+        list(found),
+        [h.lat for h in found.values()],
+        [h.lng for h in found.values()],
+    )
+    return {r["id"] for r in rows}
+
+
 async def geocode(
     conn: asyncpg.Connection,
     jurisdiction_id: UUID | None = None,
@@ -366,12 +395,19 @@ async def geocode(
         for r in rows
     ]
 
+    vague = {p.id for p in places if p.address.vague}
     resolved: dict[UUID, tuple[str, Hit]] = {}
     asked: dict[str, int] = {}
     for prov in providers:
         found, asked[prov.name] = await _ask(
             conn, prov, [p for p in places if p.id not in resolved]
         )
+        # Census only has the address text to go on. The others look up a parcel number.
+        if prov.name == Census.name and (check := {i: h for i, h in found.items() if i in vague}):
+            wrong = check.keys() - await _in_own_county(conn, check)
+            found = {i: h for i, h in found.items() if i not in wrong}
+            if wrong:
+                log.info("%s: %d without a city or ZIP not trusted", prov.name, len(wrong))
         resolved.update({pid: (prov.name, h) for pid, h in found.items()})
 
     # The bulk export can't carry King County GIS coordinates, so also ask the open

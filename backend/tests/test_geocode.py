@@ -228,3 +228,61 @@ async def test_geocode_leaves_source_coordinates_alone(db, tmp_path):
     await geocode(db, providers=chain())
     lng = await db.fetchval("select st_x(geom::geometry) from establishment where id = $1", eid)
     assert lng == -122.1
+
+
+async def county_border(db, west: float, east: float) -> None:
+    await db.execute(
+        """
+        insert into area_boundary (jurisdiction_id, kind, key, name, source, source_url,
+          source_id, vintage, attribution_text, geom)
+        select id, 'county', 'king', 'King County', 'test', 'test', 'test', 'test', 'test',
+          st_multi(st_makeenvelope($1, 46.5, $2, 48.5, 4326))
+        from jurisdiction where slug = 'us-wa-king'
+        on conflict (jurisdiction_id, kind, key) do update set geom = excluded.geom
+        """,
+        west,
+        east,
+    )
+
+
+@pytest.mark.anyio
+async def test_geocode_needs_the_county_when_there_is_no_city_or_zip(db, tmp_path):
+    await run_king(db, client=fake_client(all_rows()), root=tmp_path, today=TODAY)
+    await db.execute("delete from area_boundary where kind = 'county'")
+    vague, city_only = await db.fetch(
+        "select id from establishment where establishment_type <> 'food_truck' "
+        "order by public_id limit 2"
+    )
+    await db.execute(
+        "update establishment set locality = null, postal_code = '' where id = $1", vague["id"]
+    )
+    await db.execute("update establishment set postal_code = null where id = $1", city_only["id"])
+
+    async def mapped() -> tuple[bool, bool]:
+        census = FakeCensus()  # puts everything around -122.0, 47.0
+        await geocode(db, providers=[census])
+        return tuple(
+            [
+                await db.fetchval("select geom is not null from establishment where id = $1", i)
+                for i in (vague["id"], city_only["id"])
+            ]
+        )
+
+    assert await mapped() == (False, True)  # no border to check against
+    await county_border(db, -122.5, -121.5)
+    assert await mapped() == (True, True)
+    await county_border(db, -120.0, -119.0)  # the answer is in some other county
+    assert await mapped() == (False, True)
+
+
+@pytest.mark.anyio
+async def test_geocode_falls_back_to_the_parcel_when_census_is_not_trusted(db, tmp_path):
+    await run_king(db, client=fake_client(all_rows()), root=tmp_path, today=TODAY)
+    await county_border(db, -120.0, -119.0)
+    eid = await db.fetchval(
+        "update establishment set locality = null, postal_code = null "
+        "where address_line1 = '2615 NE 65TH ST' returning id"
+    )
+    await geocode(db, providers=chain())
+    source = await db.fetchval("select geocode_source from establishment where id = $1", eid)
+    assert source == "kc_parcel"
