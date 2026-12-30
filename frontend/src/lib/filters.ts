@@ -11,6 +11,8 @@ export type Filters = {
   /** Official rank as text ("1" to "4"), or "none" for no official rating. */
   official: string[];
   type: string[];
+  /** Counties by their slug, like "us-wa-king". */
+  county: string[];
   /** Only places the health department closed recently. */
   closed: boolean;
   /** Only places inspected in the last 6 or 12 months. */
@@ -20,14 +22,15 @@ export type Filters = {
 export type Dim = keyof Filters;
 
 /** Pins have no inspection date. */
-export const MAP_DIMS: readonly Dim[] = ["tier", "official", "type", "closed"];
+export const MAP_DIMS: readonly Dim[] = ["tier", "official", "type", "county", "closed"];
 /** Search results on the map have both: the closure flag from the pin and the date from the result. */
-export const RESULT_DIMS: readonly Dim[] = ["tier", "official", "type", "closed", "within"];
+export const RESULT_DIMS: readonly Dim[] = ["tier", "official", "type", "county", "closed", "within"];
 
 export const NO_FILTERS: Filters = Object.freeze({
   tier: [],
   official: [],
   type: [],
+  county: [],
   closed: false,
   within: null,
 }) as Filters;
@@ -52,20 +55,23 @@ export const TYPE_ORDER: readonly string[] = [
 ];
 
 const TYPE_SHAPE = /^[a-z][a-z_]{0,39}$/;
+const COUNTY_SHAPE = /^[a-z]{2}(-[a-z0-9]+)+$/;
 const RANK_SHAPE = /^[1-9][0-9]?$/;
-const KEYS: readonly Dim[] = ["tier", "official", "type", "closed", "within"];
+const KEYS: readonly Dim[] = ["tier", "official", "type", "county", "closed", "within"];
 
 /** What a filter needs to know about one place. Leave a field out if the source doesn't have it. */
 export type Facts = {
   tier: Tier;
   official: number | null;
   type: string | null;
+  county?: string | null;
   closed?: boolean;
   inspected?: string | null;
 };
 
 export function factsFromPin(pin: Pin): Facts {
-  return { tier: pin.tier, official: pin.nativeRank, type: pin.type, closed: pin.recentlyClosed };
+  const { tier, nativeRank: official, type, county, recentlyClosed: closed } = pin;
+  return { tier, official, type, county, closed };
 }
 
 export function factsFromSummary(place: PlaceSummary): Facts {
@@ -73,6 +79,7 @@ export function factsFromSummary(place: PlaceSummary): Facts {
     tier: (place.klybite.tier ?? "UNRATED") as Tier,
     official: place.native.rank ?? null,
     type: place.type,
+    county: place.jurisdiction.slug,
     inspected: place.last_inspection_date,
   };
 }
@@ -97,6 +104,7 @@ export function parseFilters(params: ParamSource, dims: readonly Dim[]): Filters
     tier: has("tier") ? sortTiers(all(params, "tier").filter((v): v is Tier => (TIERS as string[]).includes(v))) : [],
     official: has("official") ? sortOfficial(all(params, "official").filter((v) => v === NONE || RANK_SHAPE.test(v))) : [],
     type: has("type") ? sortTypes(all(params, "type").filter((v) => TYPE_SHAPE.test(v))) : [],
+    county: has("county") ? uniq(all(params, "county").filter((v) => COUNTY_SHAPE.test(v))).sort() : [],
     closed: has("closed") && all(params, "closed").includes("1"),
     within: has("within") ? (within ?? null) : null,
   };
@@ -143,23 +151,30 @@ export function filterEntries(f: Filters): [string, string][] {
   for (const v of f.tier) out.push(["tier", v]);
   for (const v of f.official) out.push(["official", v]);
   for (const v of f.type) out.push(["type", v]);
+  for (const v of f.county) out.push(["county", v]);
   if (f.closed) out.push(["closed", "1"]);
   if (f.within) out.push(["within", f.within]);
   return out;
 }
 
 export function activeCount(f: Filters): number {
-  return f.tier.length + f.official.length + f.type.length + (f.closed ? 1 : 0) + (f.within ? 1 : 0);
+  return filterEntries(f).length;
 }
 
-type ListDim = "tier" | "official" | "type";
+type ListDim = "tier" | "official" | "type" | "county";
+
+const SORT: Record<ListDim, (values: string[]) => string[]> = {
+  tier: (v) => sortTiers(v as Tier[]),
+  official: sortOfficial,
+  type: sortTypes,
+  county: (v) => [...v].sort(),
+};
 
 /** Turns one option on or off. The list stays in display order. */
 export function toggle<K extends ListDim>(f: Filters, dim: K, value: Filters[K][number]): Filters {
   const list = f[dim] as string[];
   const next = list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
-  const sorted = dim === "tier" ? sortTiers(next as Tier[]) : dim === "official" ? sortOfficial(next) : sortTypes(next);
-  return { ...f, [dim]: sorted };
+  return { ...f, [dim]: SORT[dim](next) };
 }
 
 export function setWithin(f: Filters, within: Within | null): Filters {
@@ -184,6 +199,7 @@ function tests(f: Filters, now: Date): Partial<Record<Dim, Test>> {
   if (f.tier.length) t.tier = (x) => f.tier.includes(x.tier);
   if (f.official.length) t.official = (x) => f.official.includes(officialKey(x.official));
   if (f.type.length) t.type = (x) => x.type !== null && f.type.includes(x.type);
+  if (f.county.length) t.county = (x) => Boolean(x.county && f.county.includes(x.county));
   if (f.closed) t.closed = (x) => x.closed === true;
   if (f.within) {
     const since = monthsBack(now, f.within === "6m" ? 6 : 12);
@@ -222,6 +238,7 @@ export type Counts = {
   tier: Partial<Record<Tier, number>>;
   official: Record<string, number>;
   type: Record<string, number>;
+  county: Record<string, number>;
   closed: number;
   within: Partial<Record<Within, number>>;
 };
@@ -238,7 +255,7 @@ function bump(rec: Record<string, number>, key: string) {
 export function countOptions(items: readonly PlaceFacts[], f: Filters, now: Date = new Date()): Counts {
   const t = tests(f, now);
   const active = Object.entries(t) as [Dim, Test][];
-  const counts: Counts = { total: 0, tier: {}, official: {}, type: {}, closed: 0, within: {} };
+  const counts: Counts = { total: 0, tier: {}, official: {}, type: {}, county: {}, closed: 0, within: {} };
   const six = monthsBack(now, 6);
   const twelve = monthsBack(now, 12);
 
@@ -259,10 +276,11 @@ export function countOptions(items: readonly PlaceFacts[], f: Filters, now: Date
         if (miss === undefined || miss === d) once(`${d} ${value}`, add);
       };
       const official = officialKey(x.official);
-      const { type, inspected } = x;
+      const { type, county, inspected } = x;
       option("tier", x.tier, () => bump(counts.tier, x.tier));
       option("official", official, () => bump(counts.official, official));
       if (type) option("type", type, () => bump(counts.type, type));
+      if (county) option("county", county, () => bump(counts.county, county));
       if (x.closed) option("closed", "", () => (counts.closed += 1));
       if (inspected && inspected >= six) option("within", "6m", () => bump(counts.within, "6m"));
       if (inspected && inspected >= twelve) option("within", "12m", () => bump(counts.within, "12m"));
@@ -271,19 +289,28 @@ export function countOptions(items: readonly PlaceFacts[], f: Filters, now: Date
   return counts;
 }
 
-export type Present = { tier: Tier[]; official: string[]; type: string[]; closed: boolean; within: boolean };
+export type Present = {
+  tier: Tier[];
+  official: string[];
+  type: string[];
+  county: string[];
+  closed: boolean;
+  within: boolean;
+};
 
 /** Which options exist at all in this data, in display order. Options with none are left out. */
 export function optionsIn(items: readonly PlaceFacts[]): Present {
   const tier = new Set<Tier>();
   const official = new Set<string>();
   const type = new Set<string>();
+  const county = new Set<string>();
   let closed = false;
   let within = false;
   for (const x of items.flatMap(factsList)) {
     tier.add(x.tier);
     official.add(officialKey(x.official));
     if (x.type) type.add(x.type);
+    if (x.county) county.add(x.county);
     if (x.closed) closed = true;
     if (x.inspected) within = true;
   }
@@ -291,6 +318,7 @@ export function optionsIn(items: readonly PlaceFacts[]): Present {
     tier: sortTiers([...tier]),
     official: sortOfficial([...official]),
     type: sortTypes([...type]),
+    county: [...county].sort(),
     closed,
     within,
   };

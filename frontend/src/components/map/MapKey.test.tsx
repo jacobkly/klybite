@@ -10,6 +10,7 @@ describe("MapKey", () => {
     const card = await screen.findByRole("dialog", { name: "What the map shows" });
     for (const t of "ABCD") expect(within(card).getByRole("img", { name: `Klybite ${t}` })).toBeInTheDocument();
     expect(card).toHaveTextContent("Several places close together");
+    expect(card).toHaveTextContent("A small ✕ on it means one of them was closed recently");
     expect(card).toHaveTextContent("The health department closed it");
 
     await userEvent.keyboard("{Escape}");

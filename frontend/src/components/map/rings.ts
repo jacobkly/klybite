@@ -4,14 +4,19 @@ import { MIX_KEYS, type Mix } from "@/lib/map-data";
 
 const PREFIX = "kly-ring";
 
+/** Ends the name of a ring with a recent closure in it. */
+export const CLOSED_MARK = "|x";
+
 /** The image name holds the counts, so the map can ask for exactly the ring it needs. */
-export function ringName(mix: Mix): string {
-  return [PREFIX, ...MIX_KEYS.map((k) => mix[k])].join("|");
+export function ringName(mix: Mix, closed = false): string {
+  return [PREFIX, ...MIX_KEYS.map((k) => mix[k])].join("|") + (closed ? CLOSED_MARK : "");
 }
+
+export const isMarked = (name: string) => name.endsWith(CLOSED_MARK);
 
 /** Reads the counts back out of a ring's image name. Null for any other image. */
 export function ringMix(name: string): Mix | null {
-  const [prefix, ...counts] = name.split("|");
+  const [prefix, ...counts] = (isMarked(name) ? name.slice(0, -CLOSED_MARK.length) : name).split("|");
   if (prefix !== PREFIX || counts.length !== MIX_KEYS.length) return null;
   const numbers = counts.map(Number);
   if (!numbers.every((n) => Number.isInteger(n) && n >= 0)) return null;

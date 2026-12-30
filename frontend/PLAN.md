@@ -29,7 +29,7 @@ The brief left four things to "decide by seeing the directions". Without mockups
 | Tier colors, muted vs monochrome | Sign colors: green A, lime B, orange C, red D. NEW and UNRATED gray with a dash. `tokens.test.ts` checks the contrast | `src/styles/tokens.css` |
 | Klybite shape | Rounded square, so it never reads as an official round placard | `TierBadge`, map pin images |
 | Ratings-differ copy | The short line, plus the facts we have (routine inspections used, average red points) | `src/lib/copy.ts` |
-| Cluster "has a C or D" hint | Each cluster is a ring in the tier colors, sized by the real mix inside. Recent closures are never clustered and always draw on top | `src/components/map/layers.ts` |
+| Cluster "has a C or D" hint | Each cluster is a ring in the tier colors, sized by the real mix inside. Zoomed out, a small ✕ on the ring says a recent closure is in it. From zoom 13 each closure has its own "Closed" sign on top | `src/components/map/layers.ts` |
 
 ## Build order
 
@@ -57,7 +57,7 @@ Each task is a vertical slice with tests and its own commit.
 | Screen | Route | Endpoints |
 | --- | --- | --- |
 | S1 Home | `/` at every width | `/feeds`, `/jurisdictions`, `/pins` |
-| S1 Map and S3 Search | `/map`, with `?q=` plus the filter params for a search. `view=list` opens the list on a phone, `view=map` the map. `/search` redirects here | `/pins`, `/jurisdictions`, `/search` (50 results, no paging), `/areas?q=` |
+| S1 Map and S3 Search | `/map`, with `?q=` plus the filter params for a search. `view=list` opens the list on a phone, `view=map` the map. `/search` redirects here | `/pins`, `/jurisdictions`, `/boundaries` for the county lines, `/search` (50 results, no paging), `/areas?q=` |
 | S2 Pin preview | inside `/map`. The phone sheet's full stop is `/p/{id}` | `/places/{id}/summary` (desktop card), `/places/{id}` (phone sheet) |
 | S4 Filters | a sheet on `/map`. `filters=open` opens it on load | none, see below |
 | S5 Place | `/p/{id}` | `/places/{id}`, `/inspections`, `/nearby`, `/areas/zip/{zip}` |
@@ -77,6 +77,7 @@ Kept in the address of `/map`, so a filtered link can be shared or reloaded. Val
 - `tier`: `A`, `B`, `C`, `D`, `NEW`, `UNRATED`
 - `official`: the official rank (`1` to `4` in King County) or `none`, which is every place in Snohomish County
 - `type`: the API's place type, like `restaurant` or `grocery`
+- `county`: the county's slug, like `us-wa-king`. The map moves to it and shades everything else
 - `closed=1`: recent closures only. Map only, since search results don't carry a closure flag
 - `within=6m` or `12m`: last inspected. Only counts during a search, since pins don't carry a date
 

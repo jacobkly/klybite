@@ -46,9 +46,14 @@ describe("buildMapData", () => {
     expect(order.u).toBeLessThan(order.a!);
   });
 
-  it("keeps recent closures out of the clustered pins", () => {
+  it("counts recent closures with the other places, and lists them again for their own signs", () => {
     const data = buildMapData([pin("open", { lat: 1 }), pin("shut", { lat: 2, tier: "D", recentlyClosed: true })]);
-    expect(data.places.features.map((f) => f.properties.pid)).toEqual(["open"]);
+    const [open, shut] = data.places.features;
+    expect(open?.properties).toMatchObject({ pid: "open", closed: 0 });
+    expect(shut?.properties).toMatchObject({ pid: "shut", closed: 1 });
+    // Over every letter
+    const d = buildMapData([pin("d", { tier: "D" })]).places.features[0]!;
+    expect(shut!.properties.order).toBeGreaterThan(d.properties.order);
     expect(data.closures.features).toHaveLength(1);
     expect(data.closures.features[0]?.properties).toMatchObject({ pid: "shut", tier: "D", closed: true });
   });
@@ -69,13 +74,14 @@ describe("buildMapData", () => {
     expect(data.stacks.get(stackKey(47.59521, -122.33163))?.map((p) => p.id)).toEqual(["s1", "s2", "s3"]);
   });
 
-  it("leaves a closed place on top of its stack instead of inside it", () => {
+  it("keeps a closed place in its stack, and on top of it", () => {
     const data = buildMapData([
       pin("s1"),
       pin("s2"),
       pin("shut", { recentlyClosed: true }),
     ]);
-    expect(data.stacks.get(stackKey(47.6, -122.3))?.map((p) => p.id)).toEqual(["s1", "s2"]);
+    expect(data.stacks.get(stackKey(47.6, -122.3))?.map((p) => p.id)).toEqual(["s1", "s2", "shut"]);
+    expect(data.places.features[0]?.properties).toMatchObject({ n: 3, closed: 1 });
     expect(data.closures.features.map((f) => f.properties.pid)).toEqual(["shut"]);
   });
 
@@ -90,7 +96,7 @@ describe("buildMapData", () => {
     const data = buildMapData(pins);
     const singles = data.places.features.filter((f) => !f.properties.stack).length;
     const stacked = [...data.stacks.values()].reduce((sum, s) => sum + s.length, 0);
-    expect(singles + stacked + data.closures.features.length).toBe(pins.length);
+    expect(singles + stacked).toBe(pins.length);
     // Lumen Field and the food courts make some big stacks.
     const biggest = Math.max(...[...data.stacks.values()].map((s) => s.length));
     expect(biggest).toBeGreaterThan(20);

@@ -57,6 +57,22 @@ describe("FilterSheet", () => {
     expect(screen.queryByRole("checkbox", { name: /Food truck/ })).not.toBeInTheDocument();
   });
 
+  it("offers counties once there are two to pick between", () => {
+    const names = { "us-wa-king": "King County", "us-wa-snohomish": "Snohomish County" };
+    const king = items.map((i) => ({ ...i, county: "us-wa-king" }));
+    const { unmount } = render(
+      <FilterSheet value={NO_FILTERS} items={king} dims={MAP_DIMS} officialLabels={OFFICIAL} countyNames={names} onApply={vi.fn()} onClose={vi.fn()} />,
+    );
+    expect(screen.queryByRole("group", { name: "County" })).not.toBeInTheDocument();
+    unmount();
+
+    const { onApply } = setup({ items: [...king, { ...items[0]!, county: "us-wa-snohomish" }], countyNames: names });
+    expect(option(/King County/)).toHaveAccessibleName("King County 5");
+    fireEvent.click(option(/Snohomish County/));
+    fireEvent.click(screen.getByRole("button", { name: "Show 1 place" }));
+    expect(onApply).toHaveBeenCalledWith({ ...NO_FILTERS, county: ["us-wa-snohomish"] });
+  });
+
   it("uses the official labels as published", () => {
     setup();
     expect(option(/Needs To Improve/)).toBeInTheDocument();

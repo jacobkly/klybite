@@ -17,6 +17,7 @@ describe("decodePins", () => {
       tier: "A",
       nativeRank: 1,
       type: "restaurant",
+      county: "us-wa-king",
       recentlyClosed: false,
     });
   });
@@ -41,6 +42,7 @@ describe("decodePins", () => {
         tier: "NEW",
         nativeRank: null,
         type: "bakery",
+        county: null,
         recentlyClosed: true,
       },
     ]);
@@ -73,6 +75,7 @@ describe("pinsFromPlaces", () => {
       tier: first.klybite.tier,
       nativeRank: first.native.rank,
       type: first.type,
+      county: "us-wa-king",
       recentlyClosed: false,
     });
   });

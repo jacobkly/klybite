@@ -33,6 +33,8 @@ type Props = {
   dims: readonly Dim[];
   /** Official labels by rank, exactly as the health department publishes them. */
   officialLabels: Record<string, string>;
+  /** County names by slug. */
+  countyNames?: Record<string, string>;
   onApply: (next: Filters) => void;
   onClose: () => void;
   now?: Date;
@@ -43,7 +45,7 @@ type Props = {
  * count on every option. Mount it to open it. Base UI keeps focus inside, locks the page behind,
  * closes on Escape or a tap outside, and hands focus back.
  */
-export function FilterSheet({ value, items, dims, officialLabels, onApply, onClose, now }: Props) {
+export function FilterSheet({ value, items, dims, officialLabels, countyNames = {}, onApply, onClose, now }: Props) {
   const [draft, setDraft] = useState(value);
   const present = useMemo(() => optionsIn(items), [items]);
   const counts = useMemo(() => countOptions(items, draft, now), [items, draft, now]);
@@ -114,6 +116,26 @@ export function FilterSheet({ value, items, dims, officialLabels, onApply, onClo
                       {typeLabel(t)}
                     </Chip>
                   ))}
+                </Group>
+              )}
+
+              {/* With one county there's nothing to pick between */}
+              {has("county") && (present.county.length > 1 || draft.county.length > 0) && (
+                <Group legend={FILTERS.county}>
+                  {present.county.map((slug) => {
+                    const name = countyNames[slug];
+                    if (!name) return null;
+                    return (
+                      <Chip
+                        key={slug}
+                        checked={draft.county.includes(slug)}
+                        count={counts.county[slug] ?? 0}
+                        onChange={() => setDraft((d) => toggle(d, "county", slug))}
+                      >
+                        {name}
+                      </Chip>
+                    );
+                  })}
                 </Group>
               )}
 

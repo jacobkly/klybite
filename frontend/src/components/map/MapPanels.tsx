@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { type CSSProperties, useState } from "react";
-import { MAP, lastInspectedLine, officialShort, resultCount, stackTitle } from "@/lib/copy";
+import { MAP, closedRecently, lastInspectedLine, officialShort, resultCount, stackTitle } from "@/lib/copy";
 import { displayName, formatAddress, typeLabel } from "@/lib/format";
 import { MIX_KEYS, type Mix } from "@/lib/map-data";
 import { ratingFromSummary } from "@/lib/place";
@@ -64,7 +64,7 @@ export function PinPreview({ pin, onClose, now }: { pin: Pin; onClose: () => voi
 }
 
 /** A quick look when the pointer rests on a pin or a ring. For a mouse only, a click says the same. */
-export function HoverCard({ hover: { pin, mix, x, y, lift, below } }: { hover: Hover }) {
+export function HoverCard({ hover: { pin, mix, closed, x, y, lift, below } }: { hover: Hover }) {
   return (
     <div
       className={styles.hover}
@@ -72,12 +72,12 @@ export function HoverCard({ hover: { pin, mix, x, y, lift, below } }: { hover: H
       style={{ left: x, top: y, "--lift": `${lift}px` } as CSSProperties}
       aria-hidden="true"
     >
-      {pin ? <PinGlance pin={pin} /> : mix && <RingGlance mix={mix} />}
+      {pin ? <PinGlance pin={pin} /> : mix && <RingGlance mix={mix} closed={closed} />}
     </div>
   );
 }
 
-function RingGlance({ mix }: { mix: Mix }) {
+function RingGlance({ mix, closed = 0 }: { mix: Mix; closed?: number }) {
   return (
     <span className={styles.hoverBody}>
       <span className={styles.hoverName}>{resultCount(mixTotal(mix))}</span>
@@ -89,6 +89,7 @@ function RingGlance({ mix }: { mix: Mix }) {
           </span>
         ))}
       </span>
+      {closed > 0 && <span className={styles.hoverMeta}>{closedRecently(closed)}</span>}
     </span>
   );
 }

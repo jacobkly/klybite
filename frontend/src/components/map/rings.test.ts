@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Mix } from "@/lib/map-data";
-import { ringArcs, ringMix, ringName, ringSize, shortCount } from "./rings";
+import { isMarked, ringArcs, ringMix, ringName, ringSize, shortCount } from "./rings";
 
 const mix = (over: Partial<Mix>): Mix => ({ A: 0, B: 0, C: 0, D: 0, NEW: 0, ...over });
 
@@ -9,10 +9,18 @@ describe("ring names", () => {
     const m = mix({ A: 12, C: 3, NEW: 4 });
     expect(ringName(m)).toBe("kly-ring|12|0|3|0|4");
     expect(ringMix(ringName(m))).toEqual(m);
+    expect(isMarked(ringName(m))).toBe(false);
+  });
+
+  it("say when a place inside was closed recently", () => {
+    const m = mix({ A: 12, D: 1 });
+    expect(ringName(m, true)).toBe("kly-ring|12|0|0|1|0|x");
+    expect(ringMix(ringName(m, true))).toEqual(m);
+    expect(isMarked(ringName(m, true))).toBe(true);
   });
 
   it("aren't mistaken for other images", () => {
-    for (const name of ["kly-pin-A", "kly-ring|1|2", "kly-ring|a|0|0|0|0", ""]) expect(ringMix(name)).toBeNull();
+    for (const name of ["kly-pin-A", "kly-ring|1|2", "kly-ring|a|0|0|0|0", "kly-ring|1|2|x", ""]) expect(ringMix(name)).toBeNull();
   });
 });
 

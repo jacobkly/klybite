@@ -26,6 +26,8 @@ export type PlaceProps = Mix & {
   tier?: Tier;
   /** How many places this feature stands for. Clusters add these up. */
   n: number;
+  /** How many of them were closed recently. */
+  closed: number;
   /** Draw order. Higher draws on top, so B, C and D sit above A. */
   order: number;
 };
@@ -33,7 +35,9 @@ export type PlaceProps = Mix & {
 export type ClosureProps = { pid: string; tier: Tier; closed: true };
 
 export type MapData = {
+  /** Every place, closed ones too, so a ring's number is never short. */
   places: Collection<PlaceProps>;
+  /** The closed ones again, for the signs that sit on top up close. */
   closures: Collection<ClosureProps>;
   /** Every place at a stacked spot, in snapshot order (public ID). */
   stacks: Map<string, Pin[]>;
@@ -41,6 +45,8 @@ export type MapData = {
 };
 
 const ORDER: Record<string, number> = { UNRATED: 0, NEW: 1, A: 2, B: 3, C: 4, D: 5 };
+/** Over every letter. */
+const ON_TOP = 6;
 
 /** Pins this close together can never split apart on the map, so they share one key. */
 export function stackKey(lat: number, lng: number): string {
@@ -64,7 +70,6 @@ export function buildMapData(pins: readonly Pin[]): MapData {
         geometry: point(p.lat, p.lng),
         properties: { pid: p.id, tier: p.tier, closed: true },
       });
-      continue;
     }
     const key = stackKey(p.lat, p.lng);
     const group = groups.get(key);
@@ -76,18 +81,19 @@ export function buildMapData(pins: readonly Pin[]): MapData {
   const stacks = new Map<string, Pin[]>();
   for (const [key, group] of groups) {
     const first = group[0]!;
+    const closed = group.filter((p) => p.recentlyClosed).length;
     if (group.length === 1) {
       places.push({
         type: "Feature",
         geometry: point(first.lat, first.lng),
-        properties: { pid: first.id, tier: first.tier, ...mixOf(group), n: 1, order: ORDER[first.tier] ?? 0 },
+        properties: { pid: first.id, tier: first.tier, ...mixOf(group), n: 1, closed, order: closed ? ON_TOP : (ORDER[first.tier] ?? 0) },
       });
     } else {
       stacks.set(key, group);
       places.push({
         type: "Feature",
         geometry: point(first.lat, first.lng),
-        properties: { stack: key, ...mixOf(group), n: group.length, order: ORDER.D! + 1 },
+        properties: { stack: key, ...mixOf(group), n: group.length, closed, order: ON_TOP },
       });
     }
   }

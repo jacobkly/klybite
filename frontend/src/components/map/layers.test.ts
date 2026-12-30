@@ -3,8 +3,8 @@ import { buildMapData, mixOf } from "@/lib/map-data";
 import {
   CLOSED_DOT_IMAGE,
   CLOSED_IMAGE,
+  CLOSED_OWN_ZOOM,
   CLOSED_SELECTED_IMAGE,
-  CLOSED_WORD_ZOOM,
   FEW_PLACES,
   LAYER,
   SOURCE,
@@ -19,7 +19,21 @@ import {
   selectedFeature,
   sources,
 } from "./layers";
-import { ringMix, ringName } from "./rings";
+import { ringName } from "./rings";
+
+/** Works out the few kinds of map expression the ring's image uses. */
+function read(e: unknown, zoom: number, props: Record<string, number>): unknown {
+  if (!Array.isArray(e)) return e;
+  const [op, ...args] = e;
+  const at = (i: number) => read(args[i], zoom, props);
+  if (op === "step") return zoom < args[2] ? at(1) : at(3);
+  if (op === "concat") return args.map((_, i) => at(i)).join("");
+  if (op === "case") return at(0) ? at(1) : at(2);
+  if (op === ">") return Number(at(0)) > Number(at(1));
+  if (op === "get") return props[args[0]];
+  if (op === "to-string") return String(at(0));
+  throw new Error(`Unknown expression ${op}`);
+}
 
 describe("pin layers", () => {
   const layers = pinLayers();
@@ -30,22 +44,22 @@ describe("pin layers", () => {
     expect(Object.keys(sources(buildMapData([]), ""))).toContain(SOURCE.lifted);
   });
 
-  it("shows every kind of pin at every zoom, so nothing relies on a colored dot", () => {
+  it("shows every kind of pin at every zoom, and a closure's own sign only up close", () => {
     for (const l of layers) {
-      expect(l.minzoom).toBeUndefined();
+      expect(l.minzoom).toBe(l.id === LAYER.closures ? CLOSED_OWN_ZOOM : undefined);
       expect(l.maxzoom).toBeUndefined();
     }
   });
 
   it("names a ring's image the way the ring drawer reads it", () => {
     const rings = layers.find((l) => l.id === LAYER.rings);
-    const image = rings?.type === "symbol" ? (rings.layout?.["icon-image"] as unknown[]) : [];
-    const counts: Record<string, number> = { A: 9, B: 3, C: 0, D: 1, NEW: 2 };
-    const name = image
-      .slice(1)
-      .map((part) => (Array.isArray(part) ? String(counts[part[1][1]]) : part))
-      .join("");
-    expect(ringMix(name)).toEqual(counts);
+    const image = rings?.type === "symbol" ? rings.layout?.["icon-image"] : null;
+    const mix = { A: 9, B: 3, C: 0, D: 1, NEW: 2 };
+    const name = (zoom: number, closed: number) => read(image, zoom, { ...mix, closed });
+    expect(name(CLOSED_OWN_ZOOM - 1, 0)).toBe(ringName(mix));
+    expect(name(CLOSED_OWN_ZOOM - 1, 2)).toBe(ringName(mix, true));
+    // Up close the closure has its own sign, so the ring doesn't repeat it
+    expect(name(CLOSED_OWN_ZOOM, 2)).toBe(ringName(mix));
   });
 });
 
@@ -61,13 +75,13 @@ describe("pin sources", () => {
     expect(clustering(FEW_PLACES + 1).cluster).toBe(true);
   });
 
-  it("groups places but never closures", () => {
+  it("groups places but never the closures' own signs", () => {
     expect(s[SOURCE.places]?.cluster).toBe(true);
     expect(s[SOURCE.closures]?.cluster).toBeFalsy();
   });
 
   it("adds up each letter for the rings", () => {
-    expect(Object.keys(s[SOURCE.places]?.clusterProperties ?? {})).toEqual(["n", "A", "B", "C", "D", "NEW"]);
+    expect(Object.keys(s[SOURCE.places]?.clusterProperties ?? {})).toEqual(["n", "closed", "A", "B", "C", "D", "NEW"]);
   });
 
   it("credits the data source on the map", () => {
@@ -141,7 +155,7 @@ describe("which pin a tap means", () => {
     order,
     dx,
     dy: 0,
-    ...drawnSize(layer, { tier, n, zoom: 12 }),
+    ...drawnSize(layer, { tier, n }),
   });
 
   it("picks the pin drawn on top, whatever order the map lists them in", () => {
@@ -162,10 +176,8 @@ describe("which pin a tap means", () => {
     expect(pickTarget([at("d", "D", 5, 1), ring, closed])?.id).toBe("x");
   });
 
-  it("knows a closure is wider once it's written out", () => {
-    expect(drawnSize(LAYER.closures, { zoom: CLOSED_WORD_ZOOM - 1 }).width).toBeLessThan(
-      drawnSize(LAYER.closures, { zoom: CLOSED_WORD_ZOOM }).width,
-    );
+  it("knows a closure's own sign is wider than the dot it is further out", () => {
+    expect(drawnSize(LAYER.badges, { closed: 1 }).width).toBeLessThan(drawnSize(LAYER.closures, {}).width);
   });
 
   it("takes the nearest when the tap lands beside them all", () => {

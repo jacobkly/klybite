@@ -32,7 +32,7 @@ function fact(over: Partial<Facts>): Facts {
 describe("parseFilters", () => {
   it("reads repeated params from a URL", () => {
     const f = parseFilters(new URLSearchParams("tier=A&tier=B&type=bakery&official=1&official=none&closed=1"), MAP_DIMS);
-    expect(f).toEqual({ tier: ["A", "B"], official: ["1", "none"], type: ["bakery"], closed: true, within: null });
+    expect(f).toEqual({ tier: ["A", "B"], official: ["1", "none"], type: ["bakery"], county: [], closed: true, within: null });
   });
 
   it("reads Next's searchParams objects too", () => {
@@ -48,6 +48,11 @@ describe("parseFilters", () => {
 
   it("keeps place types it hasn't seen, as long as they look like one", () => {
     expect(parseFilters(new URLSearchParams("type=night_market"), MAP_DIMS).type).toEqual(["night_market"]);
+  });
+
+  it("reads counties, and only values that look like one", () => {
+    const f = parseFilters(new URLSearchParams("county=us-wa-snohomish&county=King&county=us-wa-king"), MAP_DIMS);
+    expect(f.county).toEqual(["us-wa-king", "us-wa-snohomish"]);
   });
 
   it("leaves out what a screen can't filter on", () => {
@@ -115,7 +120,7 @@ describe("writeFilters", () => {
   });
 
   it("round-trips through parse", () => {
-    const f = { tier: ["NEW" as const], official: ["none"], type: ["grocery", "market"], closed: false, within: "12m" as const };
+    const f = { tier: ["NEW" as const], official: ["none"], type: ["grocery", "market"], county: ["us-wa-king"], closed: false, within: "12m" as const };
     expect(parseFilters(writeFilters(new URLSearchParams(), f), RESULT_DIMS)).toEqual(f);
   });
 });
@@ -260,6 +265,19 @@ describe("with the sample data", () => {
     expect(Object.values(c.tier).reduce((a, b) => a + b, 0)).toBe(pins.length);
   });
 
+  it("filters and counts by county", () => {
+    const facts = pins.map(factsFromPin);
+    expect(optionsIn(facts).county).toEqual(["us-wa-king", "us-wa-snohomish"]);
+    const f = { ...NO_FILTERS, county: ["us-wa-snohomish"] };
+    const shown = applyFilters(pins, factsFromPin, f);
+    expect(shown.length).toBeGreaterThan(0);
+    expect(shown.every((p) => p.county === "us-wa-snohomish")).toBe(true);
+    const c = countOptions(facts, f, NOW);
+    expect(c.total).toBe(shown.length);
+    // The other county's count stays, so you can see what adding it would show
+    expect(c.county["us-wa-king"]).toBe(pins.length - shown.length);
+  });
+
   it("finds no food trucks on the map, since they have no pins", () => {
     expect(optionsIn(pins.map(factsFromPin)).type).not.toContain("food_truck");
   });
@@ -273,7 +291,7 @@ describe("with the sample data", () => {
 
   it("reads search results the same way", () => {
     const facts = factsFromSummary(results[1]);
-    expect(facts).toEqual({ tier: "B", official: 2, type: "restaurant", inspected: "2026-09-16" });
+    expect(facts).toEqual({ tier: "B", official: 2, type: "restaurant", county: "us-wa-king", inspected: "2026-09-16" });
     const c = countOptions(results.map(factsFromSummary), { ...NO_FILTERS, tier: ["B"] }, NOW);
     expect(c.total).toBe(results.filter((r) => r.klybite.tier === "B").length);
   });

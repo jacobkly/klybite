@@ -3,7 +3,7 @@
 import type { Mix } from "@/lib/map-data";
 import { CLOSED_TAG } from "@/lib/copy";
 import { type PinColors, type PinImage, pinImages } from "./layers";
-import { mixTotal, ringArcs, ringMix, ringSize, shortCount } from "./rings";
+import { isMarked, mixTotal, ringArcs, ringMix, ringSize, shortCount } from "./rings";
 
 /** Room around each pin for its shadow. */
 const PAD = 9;
@@ -16,6 +16,8 @@ const CORNER = 0.29;
 const NUDGE = 0.065;
 /** White between two letters of a ring, in px. */
 const RING_GAP = 2.4;
+/** The mark on a ring with a recent closure in it, in px. */
+const MARK_SIZE = 18;
 
 export type PinLook = { colors: PinColors; font: string; ratio: number };
 type Draw = (ctx: CanvasRenderingContext2D) => void;
@@ -30,6 +32,19 @@ function picture(width: number, height: number, ratio: number, draw: Draw): Imag
   ctx.translate(PAD, PAD);
   draw(ctx);
   return ctx.getImageData(0, 0, canvas.width, canvas.height);
+}
+
+/** The white ✕ of a closure, from its middle. */
+function cross(ctx: CanvasRenderingContext2D, colors: PinColors, x: number, y: number, arm: number) {
+  ctx.strokeStyle = colors.onClosure;
+  ctx.lineWidth = arm * 0.7;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(x - arm, y - arm);
+  ctx.lineTo(x + arm, y + arm);
+  ctx.moveTo(x + arm, y - arm);
+  ctx.lineTo(x - arm, y + arm);
+  ctx.stroke();
 }
 
 /** The white paper under every pin, with one soft shadow. `shape` draws its outline. */
@@ -79,21 +94,12 @@ function drawPin(img: PinImage, { colors: c, font, ratio }: PinLook): ImageData 
       ctx.fillStyle = c.onClosure;
       words(ctx, CLOSED_TAG, w / 2, h / 2, img.selected ? 18 : 13, font);
     } else {
-      const arm = 3.4;
-      ctx.strokeStyle = c.onClosure;
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(w / 2 - arm, h / 2 - arm);
-      ctx.lineTo(w / 2 + arm, h / 2 + arm);
-      ctx.moveTo(w / 2 + arm, h / 2 - arm);
-      ctx.lineTo(w / 2 - arm, h / 2 + arm);
-      ctx.stroke();
+      cross(ctx, c, w / 2, h / 2, 3.4);
     }
   });
 }
 
-function drawRing(mix: Mix, { colors: c, font, ratio }: PinLook): ImageData {
+function drawRing(mix: Mix, marked: boolean, { colors: c, font, ratio }: PinLook): ImageData {
   const total = mixTotal(mix);
   const size = ringSize(total);
   const mid = size / 2;
@@ -114,6 +120,17 @@ function drawRing(mix: Mix, { colors: c, font, ratio }: PinLook): ImageData {
     }
     ctx.fillStyle = c.ink;
     words(ctx, shortCount(total), mid, mid, size >= 68 ? 18 : size >= 58 ? 16 : 14, font);
+    if (!marked) return;
+    // On the ring's own edge at the top right, clear of the number
+    const x = mid + (mid - 5) * Math.SQRT1_2;
+    const y = mid - (mid - 5) * Math.SQRT1_2;
+    for (const [r, color] of [[MARK_SIZE / 2, c.paper], [MARK_SIZE / 2 - 1.75, c.closure]] as const) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    cross(ctx, c, x, y, 2.6);
   });
 }
 
@@ -137,7 +154,7 @@ export function addPinImages(map: ImageTarget, look: PinLook) {
 /** Draws a ring the first time the map asks for it. There are too many mixes to draw them all up front. */
 export function addRingImage(map: ImageTarget, name: string, look: PinLook) {
   const mix = ringMix(name);
-  if (mix && !map.hasImage(name)) map.addImage(name, drawRing(mix, look), { pixelRatio: look.ratio });
+  if (mix && !map.hasImage(name)) map.addImage(name, drawRing(mix, isMarked(name), look), { pixelRatio: look.ratio });
 }
 
 /** Reads the tier colors from tokens.css, so the map follows the theme. */

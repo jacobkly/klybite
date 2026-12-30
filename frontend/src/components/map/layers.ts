@@ -1,8 +1,9 @@
 // Pin layers for the map. Pure data, so the drawing rules from the brief are tested without a map.
 //
 // One place is always its letter. Places too close to tell apart become a ring that shows their mix.
-// Draw order, bottom to top: letters, rings, recent closures, then the selected pin. Closures never
-// go into a ring and always sit on top.
+// Draw order, bottom to top: county borders, letters, rings, recent closures, then the selected pin.
+// Up close a recent closure always has its own sign on top. Far out it would cover the rings, so
+// there a ring with a closure in it carries a small mark instead.
 import type {
   ExpressionSpecification,
   GeoJSONSourceSpecification,
@@ -11,11 +12,12 @@ import type {
 import type { FeatureCollection, Point } from "geojson";
 import { MIX_KEYS, type MapData, mixOf } from "@/lib/map-data";
 import type { Pin } from "@/lib/pins";
-import { ringName, ringSize } from "./rings";
+import { CLOSED_MARK, ringName, ringSize } from "./rings";
 
 export const SOURCE = {
   /** An area's outline, on its own page. */
   area: "kly-area",
+  counties: "kly-counties",
   places: "kly-places",
   closures: "kly-closures",
   /** The pin of the search result under the mouse or keyboard (desktop). */
@@ -26,6 +28,9 @@ export const SOURCE = {
 export const LAYER = {
   areaFill: "kly-area-fill",
   areaLine: "kly-area-line",
+  countyShade: "kly-county-shade",
+  countyLine: "kly-county-line",
+  countyNames: "kly-county-names",
   rings: "kly-rings",
   badges: "kly-badges",
   closures: "kly-closures",
@@ -42,8 +47,8 @@ export const CLUSTER_MAX_ZOOM = 14;
 export const CLUSTER_RADIUS = 64;
 /** A list this short, like one page of search results, shows every place on its own. */
 export const FEW_PLACES = 50;
-/** From here in there's room to write out "Closed". Further out a closure is a black dot. */
-export const CLOSED_WORD_ZOOM = 13;
+/** From here in there's room for every closure's own "Closed" sign. Further out it's a mark on its ring. */
+export const CLOSED_OWN_ZOOM = 13;
 
 /** How the places group on the map. */
 export function clustering(places: number) {
@@ -148,7 +153,7 @@ export function sources(data: MapData, attribution: string, places = Infinity): 
       data: data.places as FeatureCollection,
       ...clustering(places),
       // A stack counts as every place in it, so a ring shows real numbers.
-      clusterProperties: Object.fromEntries(["n", ...MIX_KEYS].map((k) => [k, ["+", ["get", k]]])),
+      clusterProperties: Object.fromEntries(["n", "closed", ...MIX_KEYS].map((k) => [k, ["+", ["get", k]]])),
       attribution,
     },
     [SOURCE.closures]: { type: "geojson", data: data.closures as FeatureCollection },
@@ -161,13 +166,23 @@ export function sources(data: MapData, attribution: string, places = Infinity): 
 
 const isGroup = ["any", ["has", "point_count"], ["has", "stack"]] as ExpressionSpecification;
 const isPlace = ["all", ["!", ["has", "point_count"]], ["has", "pid"]] as ExpressionSpecification;
-/** The same name ringName makes, so the ring gets drawn when the map first asks for it. */
+const isClosed = [">", ["get", "closed"], 0];
+/** The same names ringName makes, so the ring gets drawn when the map first asks for it. */
+const ringParts = ["kly-ring", ...MIX_KEYS.flatMap((k) => ["|", ["to-string", ["get", k]]])];
 const ringImage = [
-  "concat",
-  "kly-ring",
-  ...MIX_KEYS.flatMap((k) => ["|", ["to-string", ["get", k]]]),
+  "step",
+  ["zoom"],
+  ["concat", ...ringParts, ["case", isClosed, CLOSED_MARK, ""]],
+  CLOSED_OWN_ZOOM,
+  ["concat", ...ringParts],
 ] as unknown as ExpressionSpecification;
-/** Every pin is drawn, even where they overlap. */
+const badgeImage = [
+  "case",
+  isClosed,
+  CLOSED_DOT_IMAGE,
+  ["concat", "kly-pin-", ["get", "tier"]],
+] as unknown as ExpressionSpecification;
+/** Every pin is drawn, even where they overlap. Labels keep their place, or the neighborhoods would lose their names. */
 const ALWAYS = { "icon-allow-overlap": true, "icon-ignore-placement": true } as const;
 
 export function pinLayers(): LayerSpecification[] {
@@ -177,7 +192,7 @@ export function pinLayers(): LayerSpecification[] {
       type: "symbol",
       source: SOURCE.places,
       filter: isPlace,
-      layout: { ...ALWAYS, "icon-image": ["concat", "kly-pin-", ["get", "tier"]], "symbol-sort-key": ["get", "order"] },
+      layout: { ...ALWAYS, "icon-image": badgeImage, "symbol-sort-key": ["get", "order"] },
     },
     {
       id: LAYER.rings,
@@ -190,7 +205,8 @@ export function pinLayers(): LayerSpecification[] {
       id: LAYER.closures,
       type: "symbol",
       source: SOURCE.closures,
-      layout: { ...ALWAYS, "icon-image": ["step", ["zoom"], CLOSED_DOT_IMAGE, CLOSED_WORD_ZOOM, CLOSED_IMAGE] },
+      minzoom: CLOSED_OWN_ZOOM,
+      layout: { ...ALWAYS, "icon-image": CLOSED_IMAGE },
     },
     // Drawn with the selected image, so it lifts at once (the brief: no animation needed)
     {
@@ -226,9 +242,13 @@ const level = (t: TapTarget) =>
   t.layer === LAYER.closures ? 1000 : t.layer === LAYER.rings ? 100 : (t.order ?? 0);
 
 /** How big a pin is drawn, so a tap can tell on it from beside it. */
-export function drawnSize(layer: string, { tier = "NEW", n = 0, zoom }: { tier?: string; n?: number; zoom: number }) {
-  if (layer === LAYER.closures) return zoom < CLOSED_WORD_ZOOM ? square(CLOSED_DOT) : CLOSED_WORD;
+export function drawnSize(
+  layer: string,
+  { tier = "NEW", n = 0, closed = 0 }: { tier?: string; n?: number; closed?: number },
+) {
+  if (layer === LAYER.closures) return CLOSED_WORD;
   if (layer === LAYER.rings) return square(ringSize(n));
+  if (closed) return square(CLOSED_DOT);
   return square(isLetter(tier) ? LETTER_SIZE : NONE_SIZE);
 }
 
@@ -264,6 +284,55 @@ export function outlineLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification
       source: SOURCE.area,
       layout: { "line-join": "round" },
       paint: { "line-color": c.ink, "line-opacity": 0.55, "line-width": 1.5 },
+    },
+  ];
+}
+
+/** Gray like an area's outline, and a step quieter, since every map has them. They sit under every pin. */
+export function countyLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[] {
+  const kind = (k: string) => ["==", ["get", "kind"], k] as ExpressionSpecification;
+  /** One value for a picked county, one for the others beside it, and one when none is picked. */
+  const byState = (on: number, off: number, none: number) =>
+    ["case", ["get", "on"], on, ["get", "off"], off, none] as unknown as ExpressionSpecification;
+  return [
+    {
+      id: LAYER.countyShade,
+      type: "fill",
+      source: SOURCE.counties,
+      filter: kind("shade"),
+      paint: { "fill-color": c.ink, "fill-opacity": 0.14, "fill-antialias": false },
+    },
+    {
+      id: LAYER.countyLine,
+      type: "line",
+      source: SOURCE.counties,
+      filter: kind("line"),
+      // The picked county's line goes over its neighbor's where they meet
+      layout: { "line-join": "round", "line-sort-key": byState(1, 0, 0) },
+      paint: { "line-color": c.ink, "line-opacity": byState(0.85, 0.3, 0.5), "line-width": byState(2.5, 1.25, 1.5) },
+    },
+    {
+      id: LAYER.countyNames,
+      type: "symbol",
+      source: SOURCE.counties,
+      filter: kind("name"),
+      minzoom: 8,
+      layout: {
+        "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": 12,
+        "text-anchor": ["get", "anchor"] as unknown as "center",
+        "text-offset": [0, 0],
+        "text-max-width": 20,
+        "text-padding": 100,
+        "symbol-sort-key": ["get", "turn"],
+      },
+      paint: {
+        "text-color": c.ink,
+        "text-opacity": byState(0.9, 0.45, 0.7),
+        "text-halo-color": c.paper,
+        "text-halo-width": 1.5,
+      },
     },
   ];
 }

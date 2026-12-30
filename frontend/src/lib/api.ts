@@ -140,8 +140,9 @@ export function createApi(transport: Transport) {
     area: (kind: AreaKind, key: string) => get<AreaEnvelope>(`/areas/${kind}/${seg(key)}`),
     areaBoundary: (kind: AreaKind, key: string) =>
       get<BoundaryFeature>(`/areas/${kind}/${seg(key)}/boundary`),
-    boundaries: (jurisdiction: string, kind: AreaKind) =>
-      get<BoundaryCollection>("/boundaries", { jurisdiction, kind }),
+    /** `full` outlines line up exactly where two areas meet. The usual ones are lighter. */
+    boundaries: (jurisdiction: string, kind: AreaKind, detail?: "low" | "full") =>
+      get<BoundaryCollection>("/boundaries", { jurisdiction, kind, detail }),
 
     chains: (jurisdiction: string, p: { q?: string; limit?: number; offset?: number } = {}) =>
       get<ChainListEnvelope>("/chains", { jurisdiction, ...p }),

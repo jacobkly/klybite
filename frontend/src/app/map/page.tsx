@@ -46,6 +46,7 @@ export default async function MapPage({ searchParams }: Props) {
         {...initial}
         initialSearch={initialSearch}
         officialLabels={officialLabels(counties)}
+        counties={counties.map((c) => ({ slug: c.slug, name: c.short_name }))}
         credit={attributionLine(lastUpdated(counties), countyNames(counties))}
       />
     </MapShell>

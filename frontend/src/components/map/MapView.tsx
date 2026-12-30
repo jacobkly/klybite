@@ -27,13 +27,17 @@ import { type Pin, decodePins } from "@/lib/pins";
 import { placeLinkId } from "@/lib/place-link";
 import { MAX_QUERY, cleanQuery } from "@/lib/search";
 import { type MaybeStore, permitsOf } from "@/lib/stores";
+import type { BoundaryFeature } from "@/lib/types";
 import { DESKTOP, PHONE, ROOMY, WIDE, useMedia } from "@/lib/use-media";
 import { detentTop, pinOffset } from "@/lib/sheet";
+import { countyBounds } from "./county-lines";
 import { DEFAULT_VIEW, LAYER, PLACE_ZOOM, inView } from "./layers";
 import {
   type Hover,
+  addCounties,
   addPinLayers,
   createMap,
+  drawCounties,
   drawPins,
   featureAt,
   hoverAt,
@@ -69,6 +73,8 @@ const TYPEAHEAD_MS = 250;
 const MIN_TYPEAHEAD = 2;
 /** The map moves for a new set of results, so while someone types it waits a bit longer. */
 const FIT_MS = 600;
+type County = { slug: string; name: string };
+const NO_COUNTIES: readonly County[] = [];
 const NO_MIX: Mix = { A: 0, B: 0, C: 0, D: 0, NEW: 0 };
 
 type Props = {
@@ -77,6 +83,8 @@ type Props = {
   /** The home page's Filters button lands here with the sheet open. */
   openFilters?: boolean;
   officialLabels?: Record<string, string>;
+  /** The counties on the map, for their borders and the filter. */
+  counties?: readonly County[];
   /** The search in `q`. */
   initialQuery?: string;
   /** What the server found for it. Without this the search runs on the device. */
@@ -101,6 +109,7 @@ export function MapView({
   initialFilters = NO_FILTERS,
   openFilters = false,
   officialLabels = {},
+  counties = NO_COUNTIES,
   initialQuery = "",
   initialSearch = null,
   credit = attributionLine(null, []),
@@ -125,9 +134,13 @@ export function MapView({
   /** The address has been read once, for coming back from a place's page. */
   const restored = useRef(false);
   const fitted = useRef<object | null>(null);
+  /** The picked counties the map has moved to. A link to one place stays on that place. */
+  const fittedCounty = useRef(initialId ? initialFilters.county.join(" ") : "");
   const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<Status>("loading");
   const [pins, setPins] = useState<Pin[] | null>(null);
+  /** County borders, or null until we know which ones we have. */
+  const [borders, setBorders] = useState<BoundaryFeature[] | null>(null);
   const [filters, setFilters] = useState(initialFilters);
   const [sheet, setSheet] = useState(openFilters);
   /** The open place. Usually a pin, but a wide screen can open one the map can't show. */
@@ -230,6 +243,7 @@ export function MapView({
       // Pins go on as soon as the style is ready, not after every basemap tile has loaded.
       // Empty to start. The filter effect fills them as soon as the map is ready.
       m.once("style.load", () => {
+        addCounties(m);
         addPinLayers(m, kit.font);
         setStatus("ready");
       });
@@ -328,6 +342,21 @@ export function MapView({
     dataRef.current = data;
     drawPins(m, data);
   }, [visible, status]);
+
+  // The borders are extra, so the map works the same without any that fail.
+  useEffect(() => {
+    let cancelled = false;
+    void Promise.allSettled(counties.map((c) => clientApi.boundaries(c.slug, "county", "full"))).then((all) => {
+      if (!cancelled) setBorders(all.flatMap((r) => (r.status === "fulfilled" ? r.value.features : [])));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [counties]);
+
+  useEffect(() => {
+    if (status === "ready" && mapRef.current && borders) drawCounties(mapRef.current, borders, filters.county);
+  }, [borders, filters.county, status]);
 
   // Coming back from a place's page, the server only knows the search this page was opened with.
   // The address has the latest one, so pick up from there. This has to run before the next two.
@@ -459,6 +488,21 @@ export function MapView({
     }
   }, [lifted, byId, status]);
 
+  /** Moves the map to show all of `bounds`, clear of whatever covers it. */
+  const fit = useCallback(
+    (m: MapLibre, bounds: Bounds | null) => {
+      if (!bounds) return;
+      m.fitBounds(bounds, {
+        padding: desktop
+          ? { top: 64, bottom: 48, left: rightEdge(m, side.current) + 48, right: 64 }
+          : { top: 110, bottom: 150, left: 40, right: 40 },
+        maxZoom: RESULTS_MAX_ZOOM,
+        duration: 600,
+      });
+    },
+    [desktop],
+  );
+
   // A new search brings its results into view, clear of whatever covers the map. Once per search.
   useEffect(() => {
     const m = mapRef.current;
@@ -467,20 +511,24 @@ export function MapView({
     const timer = setTimeout(
       () => {
         fitted.current = search;
-        const bounds = boundsOf(search.places.flatMap((r) => (r.location ? [r.location] : [])));
-        if (!bounds) return;
-        m.fitBounds(bounds, {
-          padding: desktop
-            ? { top: 64, bottom: 48, left: rightEdge(m, side.current) + 48, right: 64 }
-            : { top: 110, bottom: 150, left: 40, right: 40 },
-          maxZoom: RESULTS_MAX_ZOOM,
-          duration: 600,
-        });
+        const { county } = filters;
+        const there = search.places.filter((r) => county.length === 0 || county.includes(r.jurisdiction.slug));
+        fit(m, boundsOf(there.flatMap((r) => (r.location ? [r.location] : []))));
       },
       typed.current ? FIT_MS : 0,
     );
     return () => clearTimeout(timer);
-  }, [search, status, desktop]);
+  }, [search, status, fit, filters]);
+
+  // Picking a county brings all of it into view, or the search's results there. Once per pick.
+  useEffect(() => {
+    const m = mapRef.current;
+    const picked = filters.county.join(" ");
+    if (!picked) fittedCounty.current = "";
+    if (status !== "ready" || !m || !borders || fittedCounty.current === picked) return;
+    fittedCounty.current = picked;
+    fit(m, (results ? null : countyBounds(borders, filters.county)) ?? boundsOf(visible));
+  }, [filters.county, borders, results, visible, status, fit]);
 
   const closeSearch = useCallback(() => {
     asked.current = "";
@@ -807,6 +855,7 @@ export function MapView({
           items={facts}
           dims={results ? RESULT_DIMS : MAP_DIMS}
           officialLabels={officialLabels}
+          countyNames={Object.fromEntries(counties.map((c) => [c.slug, c.name]))}
           onApply={(next) => {
             changeFilters(next);
             setSheet(false);

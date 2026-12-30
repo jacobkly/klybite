@@ -668,9 +668,14 @@ export const MAP = {
   pickLetter: "Pick a letter to see only those places.",
   key: "Map key",
   keyTitle: "What the map shows",
-  keyRing: "Several places close together. The ring shows their mix of ratings.",
+  keyRing: "Several places close together. The ring shows their mix of ratings. A small ✕ on it means one of them was closed recently.",
   keyClosed: "The health department closed it in the last 90 days.",
 } as const;
+
+/** On the card for a ring, under its letters. */
+export function closedRecently(n: number): string {
+  return `${n.toLocaleString("en-US")} closed recently`;
+}
 
 /** The heading of the desktop map's panel. */
 export function placesInView(n: number): string {
@@ -772,6 +777,7 @@ export const FILTERS = {
   tier: "Klybite rating",
   official: "Official rating",
   type: "Type of place",
+  county: "County",
   closed: "Closures",
   closedOption: "Closed recently",
   within: "Last inspected",

@@ -9,6 +9,8 @@ export type Pin = {
   tier: Tier;
   nativeRank: number | null;
   type: string | null;
+  /** The county that inspects it, like "us-wa-king". */
+  county?: string | null;
   /** Closed by the health department in the last 90 days. */
   recentlyClosed: boolean;
 };
@@ -27,6 +29,7 @@ export function decodePins(pins: Pins): Pin[] {
     rank: at("native_rank"),
     flags: at("flags"),
     type: at("type"),
+    county: at("jurisdiction"),
   };
   const out: Pin[] = [];
   for (const row of pins.rows) {
@@ -39,6 +42,7 @@ export function decodePins(pins: Pins): Pin[] {
       tier: (row[i.tier] ?? "UNRATED") as Tier,
       nativeRank: row[i.rank] == null ? null : Number(row[i.rank]),
       type: row[i.type] == null ? null : String(row[i.type]),
+      county: row[i.county] == null ? null : String(row[i.county]),
       recentlyClosed: (flags & RECENTLY_CLOSED) !== 0,
     });
   }
@@ -61,7 +65,8 @@ export function pinsFromPlaces(places: readonly ListPlace[]): Pin[] {
       continue;
     }
     const { lat, lng } = p.location;
-    out.set(p.id, { id: p.id, lat, lng, tier, nativeRank, type: p.type ?? null, recentlyClosed });
+    const county = p.jurisdiction.slug;
+    out.set(p.id, { id: p.id, lat, lng, tier, nativeRank, type: p.type ?? null, county, recentlyClosed });
   }
   return [...out.values()];
 }
