@@ -17,7 +17,8 @@ klybite-ingest openapi [--out FILE]
 klybite-ingest logins
 
 `run` also loads the border of any county that has none, geocodes new or changed
-addresses, then rebuilds the bulk exports. It skips a source that's paused or that another run is pulling.
+addresses, then rebuilds the bulk exports. It skips a source that's paused or that another
+run is pulling.
 `--all` leaves out the sources in `run.BY_NAME_ONLY`.
 """
 
