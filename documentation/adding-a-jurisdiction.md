@@ -84,7 +84,7 @@ uv run pytest
 
 ## 10. Check coordinates
 
-Run `klybite-ingest geocode` if the source has no coordinates. Confirm coverage is high, then spot-check 20 pins on a map against the street address. Load area boundaries with `klybite-ingest boundaries <jurisdiction>` if the boundary loader knows the county.
+Run `klybite-ingest geocode` if the source has no coordinates. Confirm coverage is high, then spot-check 20 pins on a map against the street address. Every county needs its border on the map: add its state and county FIPS codes to `JURISDICTIONS` in `backend/klybite/ingest/boundaries.py`. The next run loads it.
 
 ## 11. Enable and watch
 

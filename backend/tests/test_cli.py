@@ -60,6 +60,7 @@ def run(monkeypatch, conn):
     monkeypatch.setattr(cli.asyncpg, "connect", connect)
     monkeypatch.setattr(cli, "ADAPTERS", {s: adapter(s) for s in ("one", "two", "held", "three")})
     monkeypatch.setattr(cli, "geocode", nothing)
+    monkeypatch.setattr(cli.boundaries, "load_missing", nothing)
     monkeypatch.setattr(cli, "paused", on_hold)
     monkeypatch.setattr(cli.export, "build_all", nothing)
 
@@ -95,6 +96,24 @@ def test_a_source_another_run_is_pulling_is_skipped(run, conn, capsys):
     conn.taken = {"two"}
     assert run("--all") == (0, ["one", "three"])
     assert '"source": "two", "status": "already running"' in capsys.readouterr().out
+
+
+def test_a_run_loads_missing_borders_before_geocoding(run, monkeypatch, capsys):
+    steps = []
+
+    async def borders(conn):
+        steps.append("borders")
+        return {"us-wa-new": {"county": 1}, "us-wa-other": "failed: site down"}
+
+    async def geocode(conn):
+        steps.append("geocode")
+        return {}
+
+    monkeypatch.setattr(cli.boundaries, "load_missing", borders)
+    monkeypatch.setattr(cli, "geocode", geocode)
+    assert run("one") == (1, ["one"])  # the failed border shows, and the rest still ran
+    assert steps == ["borders", "geocode"]
+    assert "us-wa-new" in capsys.readouterr().out
 
 
 def test_a_wrong_name_stops_it_before_anything_is_pulled(run):

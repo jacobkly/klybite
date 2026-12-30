@@ -147,6 +147,32 @@ async def test_store_keeps_overlapping_areas_and_is_idempotent(loaded, db):
     assert [r["key"] for r in cdps] == ["fairwood"]
 
 
+@pytest.mark.anyio
+async def test_every_county_we_collect_has_a_border_to_load(db):
+    """A new county needs a line in `boundaries.JURISDICTIONS`."""
+    slugs = await db.fetch(
+        "select distinct j.slug from jurisdiction j join source s on s.jurisdiction_id = j.id"
+    )
+    assert {r["slug"] for r in slugs} <= boundaries.JURISDICTIONS.keys()
+
+
+@pytest.mark.anyio
+async def test_load_missing_only_fetches_counties_without_a_border(loaded, db, monkeypatch):
+    asked = []
+
+    async def load(conn, slug, client):
+        asked.append(slug)
+        if slug == "us-wa-kitsap":
+            raise httpx.HTTPError("site down")
+        return {"areas": {"county": 1}}
+
+    monkeypatch.setattr(boundaries, "load", load)
+    done = await boundaries.load_missing(db)
+    assert "us-wa-king" not in asked and "us-wa-thurston" in asked
+    assert done["us-wa-kitsap"] == "failed: site down"  # and the ones after it still load
+    assert done["us-wa-thurston"] == {"county": 1}
+
+
 async def pin(db, business_id, lat, lng):
     await db.execute(
         "update establishment set geom = st_setsrid(st_makepoint($3, $2), 4326)::geography "

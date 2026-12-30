@@ -316,3 +316,25 @@ async def store(conn: asyncpg.Connection, jurisdiction: str, features: list[Feat
 
 async def load(conn: asyncpg.Connection, jurisdiction: str, client: ArcGis | None = None) -> dict:
     return await store(conn, jurisdiction, fetch(jurisdiction, client))
+
+
+async def load_missing(conn: asyncpg.Connection, client: ArcGis | None = None) -> dict:
+    """Outlines for every county we have a source for and no border yet. Part of each run,
+    so a new county gets its border without anyone remembering to load it."""
+    rows = await conn.fetch(
+        """
+        select j.slug from jurisdiction j
+        where exists (select 1 from source s where s.jurisdiction_id = j.id)
+          and not exists (
+            select 1 from area_boundary b where b.jurisdiction_id = j.id and b.kind = 'county')
+        order by j.slug
+        """
+    )
+    done = {}
+    for slug in (r["slug"] for r in rows):
+        try:
+            done[slug] = (await load(conn, slug, client))["areas"]
+        except Exception as e:  # one county's outline shouldn't hold back the others
+            log.warning("no border for %s: %s", slug, e)
+            done[slug] = f"failed: {e}"
+    return done

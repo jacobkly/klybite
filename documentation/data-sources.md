@@ -173,7 +173,7 @@ Because King County GIS data can't be resold, those coordinates are left out of 
 | [Census TIGERweb](https://tigerweb.geo.census.gov/), 1:500,000 cartographic layers | County, cities, census designated places, ZIP code areas (ZCTAs) | Public domain |
 | [Seattle Neighborhood Map Atlas](https://data.seattle.gov/) | Seattle neighborhoods | Public domain (PDDL) |
 
-An area is kept if at least 2% of it falls inside the county. Boundaries are loaded on demand, one county at a time, with `klybite-ingest boundaries us-wa-king` or another county's slug, since they change once a year at most.
+An area is kept if at least 2% of it falls inside the county. A run loads the boundaries of any county that has none yet. They change once a year at most, so after that they're refreshed by hand with `klybite-ingest boundaries us-wa-king` or another county's slug.
 
 ## Violation codes
 

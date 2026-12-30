@@ -59,6 +59,7 @@ These are the core promises of the project. Don't break them.
 
 - **Free to run.** The project runs on free tiers and a self-hosted server. Don't add a paid service, and flag it early if a free tier limit is close.
 - **Portable Postgres.** Plain SQL, asyncpg, no vendor-only database features. The database must be rebuildable from a fresh ingest.
+- **Every county gets a border.** When you add a county, always add it to `JURISDICTIONS` in `backend/klybite/ingest/boundaries.py`. The next run loads its border. Check that it shows on the map before calling the county done.
 - **Idempotent ingest.** Running the pipeline twice on the same input changes nothing.
 - **No secrets in the repo.** Use environment variables locally and CI secrets in Actions. `.env.example` lists what's needed.
 - **No ads, tracking or analytics** without maintainer approval.

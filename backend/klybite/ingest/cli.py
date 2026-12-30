@@ -16,8 +16,8 @@ klybite-ingest samples [--out DIR]
 klybite-ingest openapi [--out FILE]
 klybite-ingest logins
 
-`run` also geocodes new or changed addresses after a successful pull, then rebuilds
-the bulk exports. It skips a source that's paused or that another run is pulling.
+`run` also loads the border of any county that has none, geocodes new or changed
+addresses, then rebuilds the bulk exports. It skips a source that's paused or that another run is pulling.
 `--all` leaves out the sources in `run.BY_NAME_ONLY`.
 """
 
@@ -118,6 +118,10 @@ async def _main(args: argparse.Namespace) -> int:
                 failed += 1
                 continue
             print(json.dumps({"source": slug, **result}, indent=2, default=str))
+        borders = await boundaries.load_missing(conn)  # before geocoding, which checks them
+        if borders:
+            print(json.dumps({"boundaries": borders}, indent=2))
+        failed += sum(isinstance(b, str) for b in borders.values())
         try:
             print(json.dumps({"geocode": await geocode(conn)}, indent=2))
         except Exception as e:  # coordinates can wait for the next run
