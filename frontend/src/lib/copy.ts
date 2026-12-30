@@ -160,6 +160,9 @@ export function whyLine(r: {
   overrideReason: string | null;
 }): string {
   if (r.tier === "NEW") return newExplainer(r.county);
+  if (r.overrideReason === "missing_points") {
+    return `${r.county} failed this place at a recent inspection, and we don't have the points from it. We don't give a letter without them.`;
+  }
   if (!isLetter(r.tier)) return unratedLine(r.county);
   if (r.overrideReason === "recent_closure") {
     return "The health department closed it in the last 90 days. That makes it a D, whatever its other inspections say.";
@@ -475,6 +478,10 @@ export const ABOUT = {
       {
         title: "Too few to say",
         body: "With fewer than 2 routine inspections in the last 2 years, a place gets no letter yet. That doesn't mean the place is new.",
+      },
+      {
+        title: "Failed, but no points",
+        body: "Sometimes a place fails a recent inspection and we can't get the points from it. It gets no letter, because an average without that visit would look too good.",
       },
     ],
     method: "Rating method",

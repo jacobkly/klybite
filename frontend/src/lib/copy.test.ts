@@ -42,6 +42,9 @@ describe("copy", () => {
     expect(copy.whyLine({ ...r, tier: "B", metric: null })).toMatch(/Over 5 and up to 15 is a B\.$/);
     expect(copy.whyLine({ ...r, tier: "NEW" })).toMatch(/doesn't mean the place is new/);
     expect(copy.whyLine({ ...r, tier: "UNRATED" })).toMatch(/can't rate this place/);
+    expect(copy.whyLine({ ...r, tier: "UNRATED", metric: null, overrideReason: "missing_points" })).toBe(
+      `${KING} failed this place at a recent inspection, and we don't have the points from it. We don't give a letter without them.`,
+    );
   });
 
   it("names the trend with a word, never just a color", () => {

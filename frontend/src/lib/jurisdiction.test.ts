@@ -53,7 +53,7 @@ describe("jurisdiction", () => {
   it("loads the About page data with the method version", async () => {
     const about = await loadAbout({ jurisdictions: async () => list });
     expect(about.counties).toEqual(counties);
-    expect(about.methodVersion).toBe("kly-wa-v2");
+    expect(about.methodVersion).toBe("kly-wa-v3");
     expect(await loadAbout(down)).toEqual({ counties: [], methodVersion: null });
   });
 });

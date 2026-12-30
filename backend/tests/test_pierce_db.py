@@ -6,7 +6,7 @@ from datetime import timedelta
 import httpx
 import pytest
 from conftest import pid
-from test_pierce import CAFE, DINER, TODAY, TRUCK, FakeSite
+from test_pierce import CAFE, DINER, TODAY, TRUCK, FakeSite, row
 
 from klybite.ingest.accela import SOURCE_SLUG
 from klybite.ingest.run import paused, run_accela
@@ -92,6 +92,27 @@ async def test_the_countys_own_rating_is_shown_and_never_worked_out(api, db, tmp
     assert (await shown(CAFE))["native_rating"] is None
     found = (await api.get("/v1/facets?jurisdiction=us-wa-pierce")).json()["data"]
     assert found["native"] == {"None": 2, "Okay": 1}
+
+
+async def test_a_failed_visit_without_a_report_holds_the_letter_back(api, db, tmp_path):
+    async def cafe():
+        got = (await api.get(f"/v1/places/{await pid(db, CAFE)}")).json()["data"]
+        k = got["klybite_rating"]
+        last = got["trend"]["history"][-1]["tier"]
+        return got["klybite"]["tier"], k["metric"], k["override_reason"], last
+
+    await db.execute("update source set active = true where slug = $1", SOURCE_SLUG)
+    site = FakeSite()
+    rows = site.pages[CAFE]["rows"]
+    rows[0] = row("13", result="A Reinspection is Required")
+    report = site.reports.pop("13")
+    await run(db, site, tmp_path / "without")
+    assert await cafe() == ("UNRATED", None, "missing_points", "UNRATED")
+
+    # The letter comes as soon as the points do
+    site.reports["13"] = report
+    await run(db, site, tmp_path / "with", force=True)
+    assert await cafe() == ("A", 5.0, None, "A")
 
 
 async def test_nothing_shows_the_county_until_its_source_is_active(api, db, tmp_path):

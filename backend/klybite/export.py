@@ -296,7 +296,8 @@ are blank. {stats["with_coordinates"]} places have coordinates here.
 
 ## Klybite tier
 
-`klybite_tier` runs from A (best) to D. NEW means not enough inspections yet. The
+`klybite_tier` runs from A (best) to D. NEW means not enough inspections yet.
+UNRATED means the place failed a recent inspection and we don't have its points. The
 formula is open and documented in the Klybite methodology. Method version
 {kly_wa.VERSION}.
 """

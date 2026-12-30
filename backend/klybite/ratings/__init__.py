@@ -17,6 +17,13 @@ class Insp:
     score: Decimal | None
     red_points: Decimal | None
     closed: bool
+    failed: bool = False  # the health department's own result was a fail
+
+
+# What to select from `inspection i` for an Insp, in the order of its fields
+INSP_COLUMNS = """i.id, i.inspection_date, i.inspection_type, i.score, i.red_points,
+  coalesce(i.closed_business, false),
+  coalesce(i.result_normalized in ('fail', 'closed'), false)"""
 
 
 def routine(history: list[Insp]) -> list[Insp]:

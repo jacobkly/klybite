@@ -4808,8 +4808,8 @@
     }
   ],
   "meta": {
-    "generated_at": "2026-12-29T00:00:00Z",
-    "method_version": "kly-wa-v2",
+    "generated_at": "2026-12-30T00:00:00Z",
+    "method_version": "kly-wa-v3",
     "attribution": "U.S. Census Bureau, TIGERweb / Public Health - Seattle & King County, Food Establishment Inspection Data (data.kingcounty.gov). Public domain. / Public Health - Seattle & King County, Food Establishment Inspections, 2006 to 2025 (data.kingcounty.gov). Public domain."
   }
 }

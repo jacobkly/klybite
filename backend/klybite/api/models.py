@@ -122,7 +122,10 @@ class KlybiteRating(BaseModel):
     metric_label: str
     inspections_used: int
     confidence: Literal["high", "medium", "low"]
-    override_reason: Literal["recent_closure", "repeat_followups"] | None
+    override_reason: Literal["recent_closure", "repeat_followups", "missing_points"] | None = Field(
+        description="Why the tier isn't just the average. `missing_points` means the place "
+        "failed a recent inspection and we don't have its points, so the tier is UNRATED."
+    )
     percentile: int | None
     percentile_scope: str
     method_version: str

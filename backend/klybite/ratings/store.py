@@ -13,7 +13,7 @@ from uuid import UUID
 
 import asyncpg
 
-from klybite.ratings import Insp, king_placard, kly_wa
+from klybite.ratings import INSP_COLUMNS, Insp, king_placard, kly_wa
 
 AGREEMENT_GATE = 0.90  # below this the run is marked partial (T17)
 
@@ -29,25 +29,15 @@ async def load_histories(
     risk = {r["id"]: r["risk_level"] for r in places}
     listed = {r["id"] for r in places if r["status"] == "active"}
     histories: dict[UUID, list[Insp]] = defaultdict(list)
-    for r in await conn.fetch(
-        """
-        select i.establishment_id, i.id, i.inspection_date, i.inspection_type, i.score,
-          i.red_points, coalesce(i.closed_business, false) as closed
+    for eid, *insp in await conn.fetch(
+        f"""
+        select i.establishment_id, {INSP_COLUMNS}
         from inspection i join establishment e on e.id = i.establishment_id
         where e.jurisdiction_id = $1
         """,
         jurisdiction_id,
     ):
-        histories[r["establishment_id"]].append(
-            Insp(
-                r["id"],
-                r["inspection_date"],
-                r["inspection_type"],
-                r["score"],
-                r["red_points"],
-                r["closed"],
-            )
-        )
+        histories[eid].append(Insp(*insp))
     return risk, listed, histories
 
 
@@ -184,9 +174,12 @@ async def rate_jurisdiction(
     tiers = {
         eid: kly_wa.rate(histories.get(eid, []), lvl, as_of, params) for eid, lvl in risk.items()
     }
-    # Places the source no longer lists keep their tier but aren't compared with the rest
+    # Places the source no longer lists keep their tier but aren't compared with the rest.
+    # Neither is one with no average, closed at an inspection we have no points for.
     rated = {
-        eid: t.metric for eid, t in tiers.items() if eid in listed and t.tier in kly_wa.TIER_ORDER
+        eid: t.metric
+        for eid, t in tiers.items()
+        if eid in listed and t.tier in kly_wa.TIER_ORDER and t.metric is not None
     }
     pct = kly_wa.percentiles(rated) if rated else {}
     results = {

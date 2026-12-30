@@ -8,7 +8,7 @@ import { AboutView } from "./AboutView";
 
 const list = jurisdictionsSample as unknown as JurisdictionList;
 const [king, snohomish] = loadedCounties(list) as [Jurisdiction, Jurisdiction];
-const BOTH: AboutBundle = { counties: [king, snohomish], methodVersion: "kly-wa-v2" };
+const BOTH: AboutBundle = { counties: [king, snohomish], methodVersion: "kly-wa-v3" };
 const DOWN: AboutBundle = { counties: [], methodVersion: null };
 
 const show = (bundle: AboutBundle = BOTH) => render(<AboutView bundle={bundle} />);
@@ -42,7 +42,7 @@ describe("AboutView", () => {
     expect(within(how).getByText(/can't rate above a C/)).toBeInTheDocument();
     expect(within(how).getByText(/fewer than 2 routine inspections/)).toBeInTheDocument();
     expect(within(how).getByText(/closed in the last 90 days gets a D/)).toBeInTheDocument();
-    expect(within(how).getByText("kly-wa-v2")).toBeInTheDocument();
+    expect(within(how).getByText("kly-wa-v3")).toBeInTheDocument();
   });
 
   it("says what a letter can't tell you", () => {

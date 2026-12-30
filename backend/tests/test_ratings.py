@@ -160,6 +160,62 @@ def test_same_day_with_unknown_red_points_uses_the_known_one():
     assert t.used[0] == known.id and t.metric == Decimal("5.00")
 
 
+def failed(d: str, closed=False) -> Insp:
+    """A failed routine inspection whose points we don't have."""
+    return Insp(uuid4(), date.fromisoformat(d), "routine", None, None, closed, failed=True)
+
+
+def test_a_failed_one_without_points_holds_the_letter_back():
+    known = [ins("2026-01-01"), ins("2025-06-01")]
+    t = kly_wa.rate([failed("2026-06-01"), *known], "medium", AS_OF, params())
+    assert (t.tier, t.metric, t.override_reason) == ("UNRATED", None, "missing_points")
+    assert t.used == [known[0].id]
+    # A score without red points is just as unknown
+    scored = replace(failed("2026-06-01"), score=Decimal(45))
+    assert kly_wa.rate([scored, *known], "medium", AS_OF, params()).tier == "UNRATED"
+
+
+def test_it_only_holds_while_it_would_count():
+    old = failed("2025-06-01")
+    newer = [ins("2026-01-01"), ins("2026-06-01")]
+    assert kly_wa.rate([old, *newer], "medium", AS_OF, params()).tier == "A"  # newest 2
+    assert kly_wa.rate([old, *newer], "high", AS_OF, params()).tier == "UNRATED"  # newest 4
+    assert kly_wa.rate([failed("2024-11-18"), *newer], "high", AS_OF, params()).tier == "A"
+
+
+def test_a_failed_one_without_points_counts_as_an_inspection():
+    # Two inspections, so "not enough" would be wrong. One is still too few.
+    history = [failed("2026-06-01"), ins("2026-01-01")]
+    assert kly_wa.rate(history, "medium", AS_OF, params()).tier == "UNRATED"
+    t = kly_wa.rate(history[:1], "medium", AS_OF, params())
+    assert (t.tier, t.override_reason) == ("NEW", None)
+
+
+def test_a_failed_one_without_points_on_the_same_day_holds_too():
+    # The worse one counts that day, and we can't tell which one that is
+    history = [failed("2026-06-01"), ins("2026-06-01", 10), ins("2026-01-01")]
+    assert kly_wa.rate(history, "medium", AS_OF, params()).tier == "UNRATED"
+
+
+def test_only_failed_routine_inspections_hold_it_back():
+    known = [ins("2026-01-01"), ins("2025-06-01")]
+    for other in (
+        replace(failed("2026-06-01"), failed=False),
+        replace(failed("2026-06-01"), type="follow_up"),
+        ins("2026-06-01", 30),
+    ):
+        assert kly_wa.rate([other, *known], "medium", AS_OF, params()).tier in ("A", "B")
+
+
+def test_a_recent_closure_is_a_d_even_without_points():
+    history = [failed("2026-10-01", closed=True), ins("2026-01-01"), ins("2025-06-01")]
+    t = kly_wa.rate(history, "medium", AS_OF, params())
+    assert (t.tier, t.metric, t.override_reason) == ("D", None, "recent_closure")
+    # 90 days later the closure no longer decides it, and the points are still missing
+    later = kly_wa.rate(history, "medium", date(2027, 1, 15), params())
+    assert (later.tier, later.override_reason) == ("UNRATED", "missing_points")
+
+
 def test_recent_closure_forces_d():
     history = [ins("2026-01-01"), ins("2026-02-01"), ins("2026-10-01", closed=True)]
     t = kly_wa.rate(history, "low", AS_OF, params())
@@ -216,6 +272,12 @@ def test_trend_declining_and_steady():
     assert _trend(worse)[2] == "declining"
     same = [ins("2025-01-01", 5), ins("2025-06-01"), ins("2026-03-01", 5), ins("2026-09-01")]
     assert _trend(same)[2] == "steady"
+
+
+def test_no_trend_while_the_letter_is_held_back():
+    history = [ins("2024-12-01"), ins("2025-06-01"), ins("2026-03-01"), failed("2026-09-01")]
+    _, past, direction = _trend(history)
+    assert past.tier == "A" and direction == "not_enough_data"
 
 
 def test_trend_needs_a_rating_a_year_ago():

@@ -1510,8 +1510,11 @@ export interface components {
              * @enum {string}
              */
             confidence: "high" | "medium" | "low";
-            /** Override Reason */
-            override_reason: ("recent_closure" | "repeat_followups") | null;
+            /**
+             * Override Reason
+             * @description Why the tier isn't just the average. `missing_points` means the place failed a recent inspection and we don't have its points, so the tier is UNRATED.
+             */
+            override_reason: ("recent_closure" | "repeat_followups" | "missing_points") | null;
             /** Percentile */
             percentile: number | null;
             /** Percentile Scope */

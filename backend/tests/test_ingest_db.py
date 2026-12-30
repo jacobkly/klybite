@@ -4,11 +4,12 @@ Uses a fake Socrata portal built from the recorded fixtures, so it runs offline.
 """
 
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import httpx
 import pytest
+from conftest import become
 
 from klybite.ingest import king, raw
 from klybite.ingest.run import RunFailed, run_king
@@ -17,6 +18,7 @@ from klybite.ingest.socrata import SocrataClient
 pytestmark = pytest.mark.anyio
 
 FIXTURES = Path(__file__).parent / "fixtures" / "king"
+MIGRATIONS = Path(__file__).parents[2] / "supabase" / "migrations"
 CASES = [
     "normal",
     "zero_violation",
@@ -130,6 +132,36 @@ async def test_full_run_then_rerun_changes_nothing(db, tmp_path):
     ):  # fmt: skip
         assert c3[k] == 0, k
     assert await db.fetchval("select max(updated_at) from establishment") == stamp
+
+
+async def test_ratings_carry_over_to_v3(db, tmp_path):
+    """The API reads only the newest method, so the migration can't leave the site empty."""
+    ratings = (
+        "select establishment_id, as_of, tier, metric, percentile, inspections_used, "
+        "confidence, override_reason from klybite_rating where method_version = 'kly-wa-v3' "
+        "order by establishment_id"
+    )
+    await run_king(db, client=fake_client(all_rows()), root=tmp_path, today=TODAY)
+    await become(db, None)
+    worked_out = await db.fetch(ratings)
+
+    # As a server has it before the update
+    for table in ("klybite_rating", "klybite_trend"):
+        await db.execute(f"update {table} set method_version = 'kly-wa-v2'")
+    # Two failed inspections without points: a recent one, and one too old to matter
+    failed = (
+        "update inspection set result_normalized = 'fail', red_points = null, "
+        "inspection_date = $2 where id = (select id from inspection "
+        "where establishment_id = $1 and inspection_type = 'routine' limit 1)"
+    )
+    held, old = worked_out[0]["establishment_id"], worked_out[1]["establishment_id"]
+    assert await db.execute(failed, held, TODAY - timedelta(days=30)) == "UPDATE 1"
+    assert await db.execute(failed, old, date(2007, 1, 23)) == "UPDATE 1"
+    for _ in range(2):  # safe to run more than once
+        await db.execute((MIGRATIONS / "20261230010000_kly_wa_v3.sql").read_text("utf-8"))
+    assert await db.fetch(ratings) == worked_out[1:]
+    trends = await db.fetch("select method_version, count(*) from klybite_trend group by 1")
+    assert dict(trends) == {"kly-wa-v2": 6, "kly-wa-v3": 5}
 
 
 async def test_derived_values_after_a_run(db, tmp_path):

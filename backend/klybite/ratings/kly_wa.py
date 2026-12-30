@@ -1,4 +1,4 @@
-"""Klybite tier, method kly-wa-v2. The parameters live in the rating_method row,
+"""Klybite tier, method kly-wa-v3. The parameters live in the rating_method row,
 the rule lives here and in the methodology doc.
 
 - Take scored routine inspections from the last 24 months, newest first. One whose red
@@ -6,6 +6,8 @@ the rule lives here and in the methodology doc.
 - One day counts once. With two or more on the same day, the one with the most red
   points counts and the others don't.
 - Fewer than 2 gives NEW.
+- If a failed one without red points would be among those used, there's no letter
+  (UNRATED, missing_points) until we have its points or newer ones push it out.
 - Use the newest N (by risk: high 4, medium 2, low 2, unknown 3). The metric is
   their average red (critical) points.
 - A up to 5, B up to 15, C up to 35, D above.
@@ -26,7 +28,7 @@ from uuid import UUID
 
 from klybite.ratings import Insp, routine
 
-VERSION = "kly-wa-v2"
+VERSION = "kly-wa-v3"
 TIER_ORDER = ["A", "B", "C", "D"]
 TREND_MONTHS = 12
 TREND_POINTS = 5  # change in avg red points that counts as improving or declining
@@ -79,6 +81,17 @@ def worst_per_day(newest_first: list[Insp]) -> list[Insp]:
     return list(days.values())
 
 
+def missing_points(history: list[Insp]) -> set[date]:
+    """Days of failed or closing routine inspections whose red points we don't know."""
+    return {
+        i.date
+        for i in history
+        if i.type == "routine"
+        and (i.failed or i.closed)
+        and (i.score is None or i.red_points is None)
+    }
+
+
 def rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
     history = [i for i in history if i.date <= as_of]
     start = months_ago(as_of, p.window_months)
@@ -86,8 +99,19 @@ def rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
         [i for i in routine(history) if i.date >= start and i.red_points is not None]
     )
     n = p.inspections_by_risk.get(risk_level, p.inspections_by_risk["unknown"])
-    if len(recent) < p.min_routine_inspections:
+    missing = {d for d in missing_points(history) if d >= start}
+    days = sorted({i.date for i in recent} | missing, reverse=True)
+    if len(days) < p.min_routine_inspections:
         return Tier("NEW", None, [i.id for i in recent], "low", None)
+
+    closed_since = as_of - timedelta(days=p.closure_days)
+    closed = any(i.closed and i.date >= closed_since for i in history)
+    if missing & set(days[:n]):
+        # An average without the failed one would look better than the place did
+        used = [i.id for i in recent if i.date in days[:n] and i.date not in missing]
+        if closed:
+            return Tier(p.closure_tier, None, used, "low", "recent_closure")
+        return Tier("UNRATED", None, used, "low", "missing_points")
 
     used = recent[:n]
     metric = sum((i.red_points for i in used), Decimal(0)) / len(used)
@@ -95,8 +119,7 @@ def rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
     tier = next((t for t in TIER_ORDER[:-1] if metric <= Decimal(str(p.tier_max_metric[t]))), "D")
 
     override = None
-    closed_since = as_of - timedelta(days=p.closure_days)
-    if any(i.closed and i.date >= closed_since for i in history):
+    if closed:
         tier, override = p.closure_tier, "recent_closure"
     else:
         followups = [i.date for i in history if i.type == "follow_up"]

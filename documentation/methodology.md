@@ -6,7 +6,7 @@ How Klybite turns public inspection records into the ratings and numbers you see
 
 Klybite never changes a health department's result. Every inspection keeps its official score, result and grade exactly as published, and every page shows them next to anything Klybite works out. When we reproduce an official grade from the raw inspections, it's only a check on our data. It never replaces the published grade.
 
-## Klybite tier (method `kly-wa-v2`)
+## Klybite tier (method `kly-wa-v3`)
 
 The tier is one letter, A to D, so places can be compared on one scale. Code: `backend/klybite/ratings/kly_wa.py`. The parameters are also stored in the `rating_method` row, so every stored rating points at the exact method that made it.
 
@@ -23,6 +23,10 @@ The tier is one letter, A to D, so places can be compared on one scale. Code: `b
 | Medium | Risk II (assembly) | Medium risk | 2 |
 | Low | Risk I (grab and go) | Low risk | 2 |
 | Unknown | none published | none published | 3 |
+
+**A failed inspection without points holds the letter back.** Sometimes the health department failed or closed a place at a routine inspection and we don't have its points. If that inspection is recent enough to be one of the newest few, an average without it would look better than the place did. So the place gets no letter (`UNRATED`, with `missing_points` as the reason). It still counts as one of the 2 inspections a place needs, and the official result still shows. The letter comes back once we have the points, or once enough newer inspections push that one out.
+
+This rule needs the department to say an inspection failed. One without points that passed, or that has no published result, is only left out.
 
 Thurston County isn't on Klybite yet, but its rules are set. It doesn't publish a risk level, so its places will use the Unknown row. It doesn't publish a type of inspection either, so **we count every Thurston inspection as routine**. The county's page says it does routine inspections of all food places, and return visits only turn up in inspectors' notes. The type is our reading and not the county's label, and the API leaves the county's own label empty.
 
@@ -47,15 +51,15 @@ Washington counties use the same state inspection form, and the form sets the se
 
 - If they add up exactly, we use them.
 - Two items, hot holding and cold holding, carry more or fewer points depending on how far off the temperature was. The score tells us which.
-- If nothing adds up, the red points stay empty and that inspection doesn't count toward the tier. It still shows on the place page with its official score.
+- If nothing adds up, the red points stay empty and that inspection doesn't go into the average. It still shows on the place page with its official score.
 
-Pierce County prints the points in a PDF report. We only use a report when its violations, its totals and the county's website agree. If they don't, the inspection shows without points and doesn't count toward the tier.
+Pierce County prints the points in a PDF report. We only use a report when its violations, its totals and the county's website agree. If they don't, the inspection shows without points and doesn't go into the average. If the county failed the place that day, there's no letter either.
 
 Kitsap County publishes a score out of 100 and describes each violation in its own short wording. We match each wording to its item on the state form, where four points take one off the score. The points count only when they add up to the published score. We show the score as published.
 
 ### Overrides
 
-- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`). Snohomish and Thurston counties don't publish closures, so this can't apply there.
+- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`), even when we don't have the points from that inspection. Snohomish and Thurston counties don't publish closures, so this can't apply there.
 - **Repeat follow-ups.** If a counted inspection was followed by **2 or more follow-up inspections within 90 days**, the tier is capped at **C** (`repeat_followups`). Needing several return visits to fix a problem is a signal on its own. Thurston County doesn't list follow-ups, so this can't apply there either.
 
 The override that applied is stored with the rating and returned by the API.
@@ -75,7 +79,7 @@ We rate the place again as of 12 months ago and compare the two averages.
 
 ### Percentile
 
-Among all rated places in the same jurisdiction, the percentile is the share whose average is the same or worse than this place's, from 0 to 100. Higher is better. 100 means nobody did better. NEW places get no percentile.
+Among all rated places in the same jurisdiction, the percentile is the share whose average is the same or worse than this place's, from 0 to 100. Higher is better. 100 means nobody did better. Places without a letter get no percentile, and neither does a D from a closure we have no points for.
 
 Only places the health department still lists are compared. One it has dropped keeps its tier and gets no percentile.
 
@@ -141,13 +145,14 @@ Food trucks have no fixed location and are never put on the map. Every answer is
 
 ## Hide, don't guess
 
-If something is missing we show nothing rather than filling it in. A place with no usable inspections is NEW. An area with too few rated places shows no average. A violation code we don't know yet still shows its official text, just without a category.
+If something is missing we show nothing rather than filling it in. A place with no usable inspections is NEW. A place that failed an inspection we have no points for gets no letter. An area with too few rated places shows no average. A violation code we don't know yet still shows its official text, just without a category.
 
 ## Changing the method
 
-Any change to the rules or cutoffs is a new method version (for example `kly-wa-v3`). Old ratings keep the version that made them, and this page gets a changelog entry.
+Any change to the rules or cutoffs is a new method version (for example `kly-wa-v4`). Old ratings keep the version that made them, and this page gets a changelog entry.
 
 ### Changelog
 
+- `kly-wa-v3` (December 2026): no letter while a recent failed inspection has no points. Before, that inspection was left out and the place was rated on its other ones. No letter in King or Snohomish County changed.
 - `kly-wa-v2` (December 2026): when a place has two or more routine inspections on the same day, only the worst one counts. Before, all of them counted, and which came first was up to chance.
 - `kly-wa-v1` (November 2026): first version.

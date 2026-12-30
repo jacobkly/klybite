@@ -4141,14 +4141,16 @@
                 "type": "string",
                 "enum": [
                   "recent_closure",
-                  "repeat_followups"
+                  "repeat_followups",
+                  "missing_points"
                 ]
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Override Reason"
+            "title": "Override Reason",
+            "description": "Why the tier isn't just the average. `missing_points` means the place failed a recent inspection and we don't have its points, so the tier is UNRATED."
           },
           "percentile": {
             "anyOf": [

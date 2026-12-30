@@ -17,7 +17,7 @@ from klybite.api import models as m
 from klybite.api.db import get_conn
 from klybite.ingest.geocode import RESALE_LIMITED
 from klybite.ingest.text import display_name, normalize_name
-from klybite.ratings import Insp, kly_wa, routine
+from klybite.ratings import INSP_COLUMNS, Insp, kly_wa, routine
 
 router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"model": m.Problem}})
 Conn = Annotated[asyncpg.Connection, Depends(get_conn)]
@@ -511,8 +511,7 @@ async def place(pid: str, conn: Conn, response: Response) -> dict:
     history = [
         Insp(*x)
         for x in await conn.fetch(
-            "select id, inspection_date, inspection_type, score, red_points, "
-            "coalesce(closed_business, false) from inspection where establishment_id = $1",
+            f"select {INSP_COLUMNS} from inspection i where i.establishment_id = $1",
             r["id"],
         )
     ]
@@ -596,7 +595,8 @@ def _trend(history: list[Insp], risk: str, as_of: date, p: kly_wa.Params) -> dic
     current = kly_wa.rate(history, risk, as_of, p)
     then, _, direction = kly_wa.trend(history, risk, current, as_of, p)
     start = kly_wa.months_ago(as_of, 36)
-    days = sorted({i.date for i in routine(history) if start <= i.date < as_of} | {as_of})
+    changed = {i.date for i in routine(history)} | kly_wa.missing_points(history)
+    days = sorted({d for d in changed if start <= d < as_of} | {as_of})
     points = []
     for d in days:
         t = kly_wa.rate(history, risk, d, p)
