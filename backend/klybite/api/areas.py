@@ -69,11 +69,11 @@ def _attribution(boundary_attr: list[str], sources: list[dict]) -> dict:
     return meta
 
 
-def _geo(body: dict) -> Response:
+def _geo(body: dict, cache: str = CACHE) -> Response:
     return Response(
         json.dumps(body, default=str, separators=(",", ":")),
         media_type=GEOJSON,
-        headers={"Cache-Control": CACHE},
+        headers={"Cache-Control": cache},
     )
 
 
@@ -258,7 +258,10 @@ async def boundaries(
             "meta": _attribution(
                 [r["attribution_text"] for r in rows], await _sources(conn, j["id"])
             ),
-        }
+        },
+        # A new county has no outlines until its next run. A kept empty answer would go on
+        # hiding the border after it's loaded.
+        CACHE if rows else "no-store",
     )
 
 

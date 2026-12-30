@@ -250,6 +250,21 @@ async def test_boundaries_collection(mapped, db):
 
 
 @pytest.mark.anyio
+async def test_a_new_border_shows_right_after_it_loads(mapped, db):
+    """An empty answer must not be kept, or the border stays hidden once it's there."""
+    border = {"jurisdiction": "us-wa-king", "kind": "county"}
+    await db.execute("update area_boundary set kind = 'city' where kind = 'county'")
+    before = await mapped.get("/v1/boundaries", params=border)
+    assert before.json()["features"] == []
+    assert before.headers["cache-control"] == "no-store"
+
+    await db.execute("update area_boundary set kind = 'county' where key = 'king'")
+    after = await mapped.get("/v1/boundaries", params=border)
+    assert [f["id"] for f in after.json()["features"]] == ["county:king"]
+    assert after.headers["cache-control"].startswith("public")
+
+
+@pytest.mark.anyio
 async def test_area_stats_use_the_outline(mapped):
     a = (await mapped.get("/v1/areas/neighborhood/ballard")).json()["data"]
     assert (a["kind"], a["key"], a["name"], a["basis"]) == (
