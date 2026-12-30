@@ -8,12 +8,35 @@ from klybite.ingest import cli
 
 
 class FakeConn:
+    def __init__(self):
+        self.taken = set()  # sources another run is pulling
+        self.held = []
+
+    async def fetchval(self, sql, slug):
+        assert "pg_try_advisory_lock" in sql
+        if slug in self.taken:
+            return False
+        self.held.append(slug)
+        return True
+
+    async def execute(self, sql, slug):
+        assert "pg_advisory_unlock" in sql
+        self.held.remove(slug)
+
+    def is_closed(self):
+        return False
+
     async def close(self):
-        pass
+        assert self.held == []
 
 
 @pytest.fixture
-def run(monkeypatch):
+def conn():
+    return FakeConn()
+
+
+@pytest.fixture
+def run(monkeypatch, conn):
     """Runs the command with fake sources. Returns the exit code and what was pulled."""
     pulled = []
 
@@ -25,7 +48,7 @@ def run(monkeypatch):
         return pull
 
     async def connect(url):
-        return FakeConn()
+        return conn
 
     async def nothing(conn):
         return {}
@@ -66,6 +89,12 @@ def test_all_leaves_out_a_source_we_dont_show_yet(run, monkeypatch):
 def test_a_paused_source_is_skipped_even_by_name(run, capsys):
     assert run("held", "--force") == (0, [])
     assert "the county asked us to stop" in capsys.readouterr().out
+
+
+def test_a_source_another_run_is_pulling_is_skipped(run, conn, capsys):
+    conn.taken = {"two"}
+    assert run("--all") == (0, ["one", "three"])
+    assert '"source": "two", "status": "already running"' in capsys.readouterr().out
 
 
 def test_a_wrong_name_stops_it_before_anything_is_pulled(run):

@@ -17,8 +17,8 @@ klybite-ingest openapi [--out FILE]
 klybite-ingest logins
 
 `run` also geocodes new or changed addresses after a successful pull, then rebuilds
-the bulk exports. It skips a source that's paused. `--all` leaves out the sources in
-`run.BY_NAME_ONLY`.
+the bulk exports. It skips a source that's paused or that another run is pulling.
+`--all` leaves out the sources in `run.BY_NAME_ONLY`.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ import asyncpg
 from klybite import export, logins, samples
 from klybite.ingest import boundaries, violation_codes
 from klybite.ingest.geocode import geocode
-from klybite.ingest.run import ADAPTERS, BY_NAME_ONLY, paused, set_pause
+from klybite.ingest.run import ADAPTERS, BY_NAME_ONLY, only_run, paused, set_pause
 
 
 async def _main(args: argparse.Namespace) -> int:
@@ -108,7 +108,11 @@ async def _main(args: argparse.Namespace) -> int:
                 print(json.dumps({"source": slug, "status": "paused", "reason": waiting[slug]}))
                 continue
             try:
-                result = await ADAPTERS[slug](conn, force=args.force)
+                async with only_run(conn, slug) as ours:
+                    if not ours:
+                        print(json.dumps({"source": slug, "status": "already running"}))
+                        continue
+                    result = await ADAPTERS[slug](conn, force=args.force)
             except Exception as e:  # logged in source_run already
                 print(json.dumps({"source": slug, "status": "failed", "error": str(e)}))
                 failed += 1

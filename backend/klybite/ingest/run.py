@@ -12,6 +12,8 @@ import logging
 import os
 import subprocess
 from collections import Counter
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import date, datetime, time, timedelta
 from functools import partial
 from pathlib import Path
@@ -113,6 +115,19 @@ async def set_pause(conn: asyncpg.Connection, slug: str, reason: str | None) -> 
     done = await conn.execute("update source set paused_reason = $2 where slug = $1", slug, reason)
     if done == "UPDATE 0":
         raise SystemExit(f"unknown source {slug}")
+
+
+@asynccontextmanager
+async def only_run(conn: asyncpg.Connection, slug: str) -> AsyncIterator[bool]:
+    """Holds a source while it's pulled, so two scheduled jobs never ask a site for the same
+    pages at once. False when another run has it. Postgres lets go if this one dies."""
+    key = "(hashtext('ingest'), hashtext($1))"
+    ours = await conn.fetchval(f"select pg_try_advisory_lock{key}", slug)
+    try:
+        yield ours
+    finally:
+        if ours and not conn.is_closed():
+            await conn.execute(f"select pg_advisory_unlock{key}", slug)
 
 
 async def _start_run(conn: asyncpg.Connection, source_id: UUID, last) -> UUID:
