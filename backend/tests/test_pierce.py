@@ -527,6 +527,46 @@ def test_a_report_we_already_read_isnt_fetched_again(tmp_path):
     assert "13" not in site.calls and "12" in site.calls
 
 
+@pytest.mark.parametrize(
+    "answer, why",
+    [
+        (b"<script>alert('No documents were found for inspection 12 !');</script>",
+         "the county has no report"),
+        (b"<html>An error has occurred. ... exceeds the value set on the maxJsonLength property.",
+         "too big for the county's own site"),
+        (b"<html>Home</html>", "not a PDF"),
+    ],
+)  # fmt: skip
+def test_why_there_is_no_report(tmp_path, answer, why):
+    site = FakeSite()
+    site.reports["12"] = answer
+    _, places, _ = pull(site, tmp_path)
+    assert places[CAFE]["reports"]["12"] == {"error": why}
+
+
+@pytest.mark.parametrize("words", ["Scheduled", "Rescheduled"])
+def test_a_visit_that_hasnt_happened_isnt_an_inspection(tmp_path, words):
+    site = FakeSite()
+    site.pages[CAFE]["rows"].insert(0, row("14", "03/04/2027", result=words))
+    site.pages[CAFE] |= {"score": "0", "grade": ""}  # the site clears both
+    places, quality = staged(site, tmp_path)
+    assert "14" not in site.calls
+    assert [i.source_inspection_id[-2:] for i in places[CAFE].inspections] == ["11", "12", "13"]
+    assert places[CAFE].inspections[-1].red_points == 10  # that 0 isn't this one's score
+    assert quality["reports_unread"] == {} and quality["unknown_values"] == {}
+
+
+def test_a_visit_counts_once_it_has_happened(tmp_path):
+    site = FakeSite()
+    site.pages[CAFE]["rows"][0]["result"] = "Scheduled"
+    assert len(staged(site, tmp_path)[0][CAFE].inspections) == 2
+    site.pages[CAFE]["rows"][0]["result"] = MEETS
+    for _ in range(2):  # each pull opens one of the three pages again
+        listing, places, _ = pull(site, tmp_path, TODAY + timedelta(days=30))
+    found = {e.source_business_id: e for e in adapter.parse(listing, places)[0]}
+    assert found[CAFE].inspections[-1].red_points == 10
+
+
 def test_one_broken_page_doesnt_stop_the_pull(tmp_path):
     site = FakeSite()
     site.fail = {CAFE: 500}

@@ -17,7 +17,7 @@ from pathlib import Path
 import httpx
 
 from klybite.ingest import pdf
-from klybite.ingest.accela import inspection_type, page, report
+from klybite.ingest.accela import happened, inspection_type, page, report
 from klybite.ingest.accela.client import AccelaClient
 from klybite.ingest.envision.crawl import _read, _write
 from klybite.ingest.polite import refused
@@ -74,6 +74,8 @@ class Crawl:
         self.counts["reports_fetched"] += 1
         if data is None:
             return {"error": "the site failed"}
+        if not data.startswith(b"%PDF"):
+            return {"error": page.why_no_report(data)}
         try:
             if lines := pdf.lines(data):
                 return report.keep(data, lines)
@@ -94,7 +96,7 @@ class Crawl:
         for row in found["inspections"]:
             kept = old["reports"].get(row["id"])
             wanted = inspection_type(row["type"]) == "routine" and row["date"] >= since
-            if wanted and (kept is None or "error" in kept):
+            if wanted and happened(row) and (kept is None or "error" in kept):
                 kept = self._report(permit, row["id"])
             if kept:
                 reports[row["id"]] = kept

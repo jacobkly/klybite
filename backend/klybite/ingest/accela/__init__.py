@@ -41,9 +41,10 @@ RESULTS = {
     "fse is closed until approved to reopen": "closed",
     "not applicable": "not_applicable",
     "completed": "not_applicable",
-    "rescheduled": "not_applicable",
     "compliance order issued": "unknown",
 }
+# The page lists booked visits too, with a date that can be months away.
+NO_VISIT = ("scheduled", "rescheduled")
 
 
 def clean(s: str | None) -> str:
@@ -54,6 +55,11 @@ def clean(s: str | None) -> str:
 def inspection_type(published: str) -> str | None:
     """None for a type we haven't seen."""
     return INSPECTION_TYPES.get(clean(published).lower())
+
+
+def happened(row: dict) -> bool:
+    """False for a visit that's only booked, or was moved to another day."""
+    return clean(row["result"]).lower() not in NO_VISIT
 
 
 def result(published: str) -> str | None:

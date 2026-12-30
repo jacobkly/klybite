@@ -23,6 +23,15 @@ class NotAPlacePage(ValueError):
     pass
 
 
+def why_no_report(answer: bytes) -> str:
+    """What the site says when it sends a web page instead of a PDF."""
+    if b"No documents were found" in answer:
+        return "the county has no report"
+    if b"maxJsonLength" in answer:
+        return "too big for the county's own site"
+    return "not a PDF"
+
+
 def listing(text: str) -> list[dict]:
     """The rows of the site's CSV download. The address keeps its spaces, they split it."""
     rows = csv.reader(io.StringIO(text))

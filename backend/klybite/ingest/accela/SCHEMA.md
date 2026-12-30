@@ -45,6 +45,15 @@ A report only counts when all of this is true:
 
 When a check fails, the inspection keeps its date, type and result, its points stay empty, and it doesn't count toward a rating. `reports_unread` in the run counts each reason.
 
+**Some inspections have no report we could read.** `reports_unread` gives the site's own reason:
+
+- `the county has no report`: the site says "No documents were found"
+- `too big for the county's own site`: the site shows an error about `maxJsonLength` instead of the PDF, to everyone
+
+Both are asked for again when the place's page is due, in case the county adds or replaces the file. Sometimes the file is another document, like a food storage plan. That counts as `not the usual form`.
+
+**Booked visits aren't inspections.** The page lists them with a date in the future and the result "Scheduled" or "Rescheduled". They stay in the raw store and we don't show them. While one is the first row, the page's score is 0 and its grade is empty, so that 0 isn't compared with an older report.
+
 ## Mapping
 
 | Field | From |
@@ -91,3 +100,5 @@ On Dec 28, 2026 we tried 60 random places, not the whole county. 123 of 134 repo
 - 1 is another place's report
 
 Every violation we read matched a state code.
+
+On Dec 29, 2026, 613 places into the first pull, 859 of 949 could be used. We opened some of the rest: booked visits, no report, a report too big for the site, and another document. In the 20 where the page shows another score, the report adds up and the county's two numbers just differ, so we use neither.

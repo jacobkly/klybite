@@ -15,7 +15,7 @@ from datetime import date
 from decimal import Decimal
 from difflib import get_close_matches
 
-from klybite.ingest.accela import CODE_SET, clean, inspection_type, report, result
+from klybite.ingest.accela import CODE_SET, clean, happened, inspection_type, report, result
 from klybite.ingest.envision.adapter import Item, items
 from klybite.ingest.staged import StagedEstablishment, StagedInspection, StagedViolation
 
@@ -213,7 +213,7 @@ def parse(
         city, zip_code = clean(row["City"]), _ZIP.match(clean(row["Zip"]))
 
         rows = about["inspections"]
-        # The page's score is the red points of the newest inspection that has any.
+        # The page's score is the red points of the first row. That's 0 for a booked visit.
         alone = rows and sum(r["date"] == rows[0]["date"] for r in rows) == 1
         out.append(
             StagedEstablishment(
@@ -242,6 +242,7 @@ def parse(
                                 quality,
                             )
                             for n, r in enumerate(rows)
+                            if happened(r)
                         ),
                         key=lambda i: (i.inspection_date, i.source_inspection_id),
                     )
