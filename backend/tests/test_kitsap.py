@@ -9,7 +9,7 @@ import httpx
 import pytest
 
 from klybite.ingest.kitsap import HISTORY_URL, adapter, crawl
-from klybite.ingest.kitsap.page import PageChanged, rows
+from klybite.ingest.kitsap.page import PageChanged, Unavailable, rows
 from klybite.ingest.polite import PoliteClient
 
 FIXTURES = Path(__file__).parent / "fixtures" / "kitsap"
@@ -71,6 +71,17 @@ def test_a_page_with_no_inspections_is_empty_and_a_strange_one_fails():
         rows("<html><body>Down for maintenance</body></html>")
     with pytest.raises(PageChanged):
         rows(html(WOK).replace(">Score<", ">Grade<"))
+
+
+UPGRADING = (
+    '<div class="alert alert-danger" role="alert"><strong>We are currently upgrading the system. '
+    "Please try again tomorrow.</strong></div>"
+)
+
+
+def test_the_sites_own_try_later_notice_is_not_a_new_layout():
+    with pytest.raises(Unavailable):
+        rows(UPGRADING)
 
 
 def test_the_headings_the_county_renamed_read_the_same():
@@ -203,7 +214,39 @@ def test_a_stopped_pull_picks_up_where_it_left_off(tmp_path):
     done = len(site.calls) - 2  # the list, and the page that broke
     site.pages.clear()
     places, fetched = fetch(site, tmp_path)
-    assert done > 0 and fetched == len(places) - done
+    assert done > 0 and fetched["places_fetched"] == len(places) - done
+
+
+def test_a_page_the_site_cant_show_is_left_for_next_time(tmp_path):
+    site = FakeSite()
+    site.pages[WOK] = UPGRADING
+    places, counts = fetch(site, tmp_path)
+    assert counts == {"places_fetched": 7, "places_failed": 1}
+    assert WOK not in {p["place"]["EstID"].strip() for p in places}
+    site.pages.clear()
+    places, counts = fetch(site, tmp_path)
+    assert counts == {"places_fetched": 1, "places_failed": 0} and len(places) == 8
+
+
+def test_a_page_that_breaks_later_keeps_the_copy_we_saved(tmp_path):
+    site = FakeSite()
+    fetch(site, tmp_path)
+    site.places[WOK]["LastScore"] = 100
+    site.pages[WOK] = UPGRADING
+    places, counts = fetch(site, tmp_path, TODAY + timedelta(days=1))
+    [wok] = [p for p in places if p["place"]["EstID"].strip() == WOK]
+    assert wok["inspections"] == rows(html(WOK)) and counts["places_failed"] == 1
+    site.pages.clear()
+    _, counts = fetch(site, tmp_path, TODAY + timedelta(days=2))
+    assert counts == {"places_fetched": 1, "places_failed": 0}
+
+
+def test_a_site_that_is_down_stops_the_pull(tmp_path):
+    site = FakeSite()
+    site.pages = dict.fromkeys(site.places, UPGRADING)
+    with pytest.raises(Unavailable):
+        fetch(site, tmp_path)
+    assert len(site.calls) == 1 + crawl.MAX_IN_A_ROW
 
 
 def test_later_pulls_fetch_changes_and_a_quarter_of_the_rest(tmp_path):
@@ -211,11 +254,11 @@ def test_later_pulls_fetch_changes_and_a_quarter_of_the_rest(tmp_path):
     fetch(site, tmp_path)
     site.places[WOK]["LastScore"] = 100
     site.places[HOTEL]["EstName"] = "NEW NAME"
-    places, fetched = fetch(site, tmp_path, TODAY + timedelta(days=1))
-    assert fetched == 1 and site.calls[-1] == WOK
+    places, counts = fetch(site, tmp_path, TODAY + timedelta(days=1))
+    assert counts["places_fetched"] == 1 and site.calls[-1] == WOK
     assert "NEW NAME" in {p["place"]["EstName"] for p in places}
-    _, fetched = fetch(site, tmp_path, TODAY + timedelta(days=7))
-    assert fetched == 2  # a quarter of 8
+    _, counts = fetch(site, tmp_path, TODAY + timedelta(days=7))
+    assert counts["places_fetched"] == 2  # a quarter of 8
 
 
 @pytest.mark.parametrize("extra", [{"exceededTransferLimit": True}, {"features": None}])

@@ -20,6 +20,8 @@ Food safety scores and inspections from the Kitsap Public Health District. Check
 
 **The history page** is a table with one row per inspection. A page with no table, other columns or a row of another shape fails the pull, so a new layout can't load as "no inspections".
 
+Now and then the site shows "We are currently upgrading the system. Please try again tomorrow." for one place while the others work (`KC2432` on Dec 29, 2026). Then we use the copy we saved before, or leave the place out until the next pull. `places_failed` counts them. Five in a row stop the pull.
+
 A first load is about 1,322 pages, 45 minutes. Each place is saved as it arrives, so a stopped run picks up where it left off. Later pulls fetch the places whose score or rating changed, plus a quarter of the rest. A new inspection that leaves the score the same doesn't show in the list, so it can take about a month to show up.
 
 ## Fields

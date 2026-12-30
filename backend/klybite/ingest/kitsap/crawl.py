@@ -14,7 +14,7 @@ from pathlib import Path
 
 from klybite.ingest.envision.crawl import _read, _write
 from klybite.ingest.kitsap import HISTORY_URL, LISTING_URL
-from klybite.ingest.kitsap.page import PageChanged, rows
+from klybite.ingest.kitsap.page import PageChanged, Unavailable, rows
 from klybite.ingest.polite import PoliteClient
 
 log = logging.getLogger(__name__)
@@ -22,6 +22,7 @@ log = logging.getLogger(__name__)
 DELAY = 2.0  # seconds between requests
 REFRESH_SHARE = 4  # each pull refetches 1 in this many places
 REFRESH_AFTER = timedelta(days=7)
+MAX_IN_A_ROW = 5  # this many broken pages in a row is the site, not one bad page
 QUERY = {
     "where": "1=1",
     "outFields": "*",
@@ -48,8 +49,12 @@ def _version(place: dict) -> tuple:
 
 def fetch_places(
     client: PoliteClient, listing: dict[str, dict], cache: Path, today: date
-) -> tuple[list[dict], int]:
-    """Every listed place with its inspections, and how many pages were fetched."""
+) -> tuple[list[dict], dict[str, int]]:
+    """Every listed place with its inspections, and how many pages were fetched and failed.
+
+    When the site can't show a page we use the copy we saved before. A place we never got is
+    left out, and the next pull tries it again.
+    """
     have = {}
     for pid, place in listing.items():
         record = _read(cache / f"{pid}.json")
@@ -64,6 +69,7 @@ def fetch_places(
         del have[pid]
 
     out, fetched, todo = [], 0, len(listing) - len(have)
+    failed = in_a_row = 0
     for pid, place in sorted(listing.items()):
         record = have.get(pid)
         if record is None:
@@ -71,11 +77,21 @@ def fetch_places(
                 found = rows(client.get_text(HISTORY_URL + pid))
             except PageChanged as e:
                 raise PageChanged(f"{pid}: {e}") from e
-            record = {"fetched": today.isoformat(), "place": place, "inspections": found}
-            _write(cache / f"{pid}.json", record)
-            fetched += 1
-            if fetched % 100 == 0:
-                log.info("%d of %d places fetched", fetched, todo)
+            except Unavailable as e:
+                log.warning("%s: %s", pid, e)
+                failed, in_a_row = failed + 1, in_a_row + 1
+                if in_a_row == MAX_IN_A_ROW:
+                    raise
+                record = _read(cache / f"{pid}.json")
+                if record is None:
+                    continue
+            else:
+                in_a_row = 0
+                record = {"fetched": today.isoformat(), "place": place, "inspections": found}
+                _write(cache / f"{pid}.json", record)
+                fetched += 1
+                if fetched % 100 == 0:
+                    log.info("%d of %d places fetched", fetched, todo)
         # The name and address can change without a new inspection, so the list wins.
         out.append(record | {"place": place})
-    return out, fetched
+    return out, {"places_fetched": fetched, "places_failed": failed}

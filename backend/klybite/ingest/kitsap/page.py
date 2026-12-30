@@ -18,10 +18,15 @@ COLUMNS = [
     {"view report", "report"},  # renamed on Dec 29, 2026
 ]
 NOTHING_YET = "there are no inspection scores available"
+TRY_LATER = "We are currently upgrading the system"  # the site's words when a page breaks
 
 
 class PageChanged(Exception):
     """The page isn't laid out the way we know."""
+
+
+class Unavailable(Exception):
+    """The site says it can't show this page right now."""
 
 
 def _clean(s: str) -> str:
@@ -78,6 +83,8 @@ def rows(html: str) -> list[dict]:
     if not reader.found:
         if NOTHING_YET in html:
             return []
+        if TRY_LATER in html:
+            raise Unavailable("the site says to try again later")
         raise PageChanged("no inspection table and no message that there are none")
     cells = [[_clean("".join(t for _, t in c)) for c in row] for row in reader.rows]
     if not cells or not _known(cells[0]):

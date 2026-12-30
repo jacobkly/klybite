@@ -558,10 +558,10 @@ async def run_kitsap(
             # All the slow requests happen before the transaction opens.
             listing = kitsap_crawl.list_places(client)
             _check_drop(len(listing), last_rows)
-            places, fetched = kitsap_crawl.fetch_places(
+            places, fetches = kitsap_crawl.fetch_places(
                 client, listing, root / src["slug"] / "places", as_of
             )
-            counts |= {"places": len(places), "places_fetched": fetched}
+            counts |= {"places": len(places)} | fetches
 
         async with conn.transaction():
             if not recent:
