@@ -51,6 +51,7 @@ from klybite.ingest.normalize import normalize
 from klybite.ingest.polite import PoliteClient, refused
 from klybite.ingest.small import SmallSource
 from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
+from klybite.ingest.spokane import adapter as spokane_adapter
 from klybite.ingest.thurston import adapter as thurston_adapter
 from klybite.ingest.thurston import matches as thurston_matches
 from klybite.ingest.whitman import adapter as whitman_adapter
@@ -1136,6 +1137,7 @@ ADAPTERS = {
     mason.SOURCE_SLUG: run_mason,
     yakima.SOURCE_SLUG: run_yakima,
     whitman_adapter.SOURCE.slug: partial(run_small, source=whitman_adapter.SOURCE),
+    spokane_adapter.SOURCE.slug: partial(run_small, source=spokane_adapter.SOURCE),
     accela.SOURCE_SLUG: run_accela,
 }
 # Left out of `run --all`. Its first download takes days, and we don't show it until then.

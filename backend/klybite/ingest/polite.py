@@ -46,6 +46,9 @@ class PoliteClient:
     def get_text(self, url: str) -> str:
         return self._send("GET", url, lambda r: r.text)
 
+    def get_bytes(self, url: str) -> bytes:
+        return self._send("GET", url, lambda r: r.content)
+
     def post_json(self, url: str, body: dict, params: dict | None = None):
         """For sources that search with a POST. Safe to retry, since it only reads."""
         return self._send("POST", url, httpx.Response.json, json=body, params=params)

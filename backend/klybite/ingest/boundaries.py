@@ -122,6 +122,7 @@ JURISDICTIONS: dict[str, tuple[str, str, tuple[Layer, ...]]] = {
     "us-wa-mason": ("53", "045", ()),
     "us-wa-pierce": ("53", "053", ()),
     "us-wa-snohomish": ("53", "061", ()),
+    "us-wa-spokane": ("53", "063", ()),
     "us-wa-thurston": ("53", "067", ()),
     "us-wa-whitman": ("53", "075", ()),
     "us-wa-yakima": ("53", "077", ()),

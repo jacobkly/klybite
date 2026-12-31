@@ -25,6 +25,7 @@ def test_content_files_are_valid():
         "us-wa-mason-inspect2go",
         "us-wa-pierce-accela",
         "us-wa-snohomish-envision",
+        "us-wa-spokane-report",
         "us-wa-thurston-lookup",
         "us-wa-whitman-page",
         "us-wa-yakima-powerbi",

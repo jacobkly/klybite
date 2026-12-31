@@ -12,7 +12,8 @@ import csv
 import io
 import os
 import subprocess
-from dataclasses import dataclass
+from bisect import bisect_left
+from dataclasses import dataclass, field
 
 import pdfplumber
 import pypdfium2
@@ -38,16 +39,28 @@ class Line:
     top: float
     bold: bool | None  # most of the line is. None when it was read from a picture
     text: str
+    starts: tuple[float, ...] = field(default=(), repr=False, compare=False)  # x of each letter
+
+    def cut(self, x: float) -> tuple[str, str]:
+        """The text left and right of a column that starts at x. For a table with no lines
+        around its cells, where nothing in the text says where one ends."""
+        left = bisect_left(self.starts, x)  # letters only, since a PDF doesn't draw its spaces
+        for i, c in enumerate(self.text):
+            if not c.isspace():
+                if not left:
+                    return self.text[:i].rstrip(), self.text[i:]
+                left -= 1
+        return self.text, ""
 
 
-def lines(data: bytes) -> list[Line]:
+def lines(data: bytes, pages: int = MAX_PAGES) -> list[Line]:
     """Every line of text, in reading order. The files come from outside, so a huge or broken
-    one is refused instead of tying up the pull."""
+    one is refused instead of tying up the pull. `pages` is the most it may have."""
     if not data.startswith(b"%PDF"):
         raise Unreadable("not a PDF")
     if len(data) > MAX_BYTES:
         raise Unreadable("too big")
-    return _pages(data, MAX_PAGES, _text)
+    return _pages(data, pages, _text)
 
 
 def tables(data: bytes, page: int) -> list[list[list[str]]]:
@@ -144,4 +157,5 @@ def _line(page: int, row: dict) -> Line:
         top=round(row["top"], 1),
         bold=sum(fonts) * 2 > len(fonts),
         text=row["text"].strip(),
+        starts=tuple(c["x0"] for c in row["chars"] if c["text"].strip()),
     )
