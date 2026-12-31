@@ -4,7 +4,7 @@ A repeatable checklist for bringing a new county or city into Klybite. A model c
 
 Target: a jurisdiction on a platform we already support in under a day. A brand-new platform in a few days.
 
-King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`. For a source with no download, look at Snohomish County in `backend/klybite/ingest/envision/`. When the details are only in PDF reports, look at Pierce County in `backend/klybite/ingest/accela/`. For a list on one page, look at Whitman County in `backend/klybite/ingest/whitman/`.
+King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`. For a source with no download, look at Snohomish County in `backend/klybite/ingest/envision/`. When the details are only in PDF reports, look at Pierce County in `backend/klybite/ingest/accela/`. For a list on one page, look at Whitman County in `backend/klybite/ingest/whitman/`. For a list in one PDF, look at Spokane County in `backend/klybite/ingest/spokane/`.
 
 ## 1. Discover
 
@@ -28,7 +28,8 @@ Everything here is in `backend/klybite/ingest/`:
 | A Socrata dataset | `socrata.py` has paging, retries and the app token. Write a mapper for the columns |
 | An EnvisionConnect site | `envision/`. Add a `Portal` in `__init__.py` with its address, search id and code set. Check its permit types against `SCHEMA.md` there |
 | An Accela site | `accela/`. It only knows Pierce County so far |
-| A whole list in a few requests, on a page or in a file | `small.py`. Write a `fetch` and a `parse`, and `run_small` does the schedule, the raw copy, the checks, the ratings and the pause. `whitman/` is the example |
+| A whole list in a few requests, on a page or in a file | `small.py`. Write a `fetch` and a `parse`, and `run_small` does the schedule, the raw copy, the checks, the ratings and the pause. `whitman/` is the example for a page and `spokane/` for a PDF |
+| Places with no ID | `places.py` makes a steady key out of the name and address |
 | Reports in PDF | `pdf.py` reads the text, tables and typed scans. Never use it on handwriting |
 | Any other site | `polite.py` for every request. It names Klybite, waits between requests and listens to the site |
 
@@ -94,7 +95,7 @@ uv run pytest
 
 ## 10. Check coordinates
 
-Run `klybite-ingest geocode` if the source has no coordinates. Confirm coverage is high, then spot-check 20 pins on a map against the street address. Every county needs its border on the map: add its state and county FIPS codes to `JURISDICTIONS` in `backend/klybite/ingest/boundaries.py`. The next run loads it. Until the county goes live, the map draws that border in dashed red, with its name and "In progress" inside it.
+Run `klybite-ingest geocode` if the source has no coordinates. If the source prints no city or ZIP, load the border first, since the lookup needs the county and its cities. Confirm coverage is high, then spot-check 20 pins on a map against the street address. Every county needs its border on the map: add its state and county FIPS codes to `JURISDICTIONS` in `backend/klybite/ingest/boundaries.py`. The next run loads it. Until the county goes live, the map draws that border in dashed red, with its name and "In progress" inside it.
 
 ## 11. Enable and watch
 

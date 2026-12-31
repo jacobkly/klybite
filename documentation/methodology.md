@@ -36,7 +36,7 @@ Kitsap County doesn't publish a risk level, so its places use the Unknown row. I
 
 Mason County isn't on Klybite yet, but its rules are set. It publishes a risk level of High, Moderate or Low, and Moderate uses the Medium row.
 
-Yakima and Whitman counties aren't on Klybite yet either. They publish no risk level, so their places use the Unknown row.
+Yakima, Whitman and Spokane counties aren't on Klybite yet either. They publish no risk level, so their places use the Unknown row.
 
 ### The metric
 
@@ -69,7 +69,7 @@ Whitman County publishes red, blue and total points. We use them as published. A
 
 ### Red points where a county publishes none
 
-Some counties list the violations but no points and no score. The state form sets what every item costs, so we add the red points up ourselves. Two items, hot holding and cold holding, are worth more or fewer points depending on how far off the temperature was, and without a score nothing tells us which.
+Spokane County lists the violations but no points and no score. The state form sets what every item costs, so we add the red points up ourselves. Two items, hot holding and cold holding, are worth more or fewer points depending on how far off the temperature was, and without a score nothing tells us which.
 
 So we work out the lowest and the highest red points an inspection can have, and rate the place both ways:
 
@@ -80,7 +80,7 @@ These points are ours and not the county's. The API leaves the county's own scor
 
 ### Overrides
 
-- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`), even when we don't have the points from that inspection. Snohomish, Thurston, Mason and Yakima counties don't publish closures, so this can't apply there. Whitman County only mentions one in its notes, and we read it when it's in the county's usual sentence.
+- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`), even when we don't have the points from that inspection. Snohomish, Thurston, Mason, Yakima and Spokane counties don't publish closures, so this can't apply there. Whitman County only mentions one in its notes, and we read it when it's in the county's usual sentence.
 - **Repeat follow-ups.** If a counted inspection was followed by **2 or more follow-up inspections within 90 days**, the tier is capped at **C** (`repeat_followups`). Needing several return visits to fix a problem is a signal on its own. Thurston County doesn't list follow-ups, so this can't apply there either.
 
 The override that applied is stored with the rating and returned by the API.
