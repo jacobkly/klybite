@@ -695,7 +695,13 @@ export const MAP = {
   keyRing: "Several places close together. The ring shows their mix of ratings. A small ✕ on it means one of them was closed recently.",
   keyClosed: "The health department closed it in the last 90 days.",
   borders: "Show county borders",
+  keyInProgress: "A county we're working on. Its places aren't on the map yet.",
 } as const;
+
+/** Inside a county we're working on, on two lines. */
+export function countyInProgress(county: string): string {
+  return `${county}\nIn progress`;
+}
 
 /** On the card for a ring, under its letters. */
 export function closedRecently(n: number): string {

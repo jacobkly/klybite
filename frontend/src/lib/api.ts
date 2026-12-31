@@ -12,6 +12,7 @@ import type {
   FacetsEnvelope,
   FeedsEnvelope,
   GridCollection,
+  InProgressCollection,
   InspectionPage,
   JurisdictionList,
   PlaceEnvelope,
@@ -143,6 +144,8 @@ export function createApi(transport: Transport) {
     /** `full` outlines line up exactly where two areas meet. The usual ones are lighter. */
     boundaries: (jurisdiction: string, kind: AreaKind, detail?: "low" | "full") =>
       get<BoundaryCollection>("/boundaries", { jurisdiction, kind, detail }),
+    /** The borders of the counties we're working on, which aren't on the map yet. */
+    countiesInProgress: () => get<InProgressCollection>("/boundaries/in-progress"),
 
     chains: (jurisdiction: string, p: { q?: string; limit?: number; offset?: number } = {}) =>
       get<ChainListEnvelope>("/chains", { jurisdiction, ...p }),

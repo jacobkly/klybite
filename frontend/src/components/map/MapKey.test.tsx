@@ -39,6 +39,16 @@ describe("MapKeyCard", () => {
     expect(onToggle).toHaveBeenLastCalledWith(true);
   });
 
+  it("explains a county in progress only while its border is showing", () => {
+    const text = "A county we're working on. Its places aren't on the map yet.";
+    const { rerender } = render(<MapKeyCard open onToggle={() => {}} {...BORDERS} inProgress />);
+    expect(screen.getByText(text)).toBeInTheDocument();
+    rerender(<MapKeyCard open onToggle={() => {}} {...BORDERS} borders={false} inProgress />);
+    expect(screen.queryByText(text)).not.toBeInTheDocument();
+    rerender(<MapKeyCard open onToggle={() => {}} {...BORDERS} />);
+    expect(screen.queryByText(text)).not.toBeInTheDocument();
+  });
+
   it("turns the county borders on and off", async () => {
     const onBorders = vi.fn();
     const { rerender } = render(<MapKeyCard open onToggle={() => {}} borders onBorders={onBorders} />);

@@ -377,6 +377,34 @@ describe("MapView picking a place", () => {
   });
 });
 
+describe("MapView counties in progress", () => {
+  const pierce = { properties: { jurisdiction: "us-wa-pierce", name: "Pierce County" } };
+  const king = { properties: { jurisdiction: "us-wa-king", name: "King County" } };
+  beforeEach(() => {
+    pins.mockResolvedValue(pinsSample);
+    mapKit.mockResolvedValue({});
+    createMap.mockImplementation(() => fakeMap(10));
+    // An older answer can still have a county that's live by now
+    countiesInProgress.mockResolvedValue({ features: [pierce, king] });
+  });
+  const counties = [{ slug: "us-wa-king", name: "King County" }] as Parameters<typeof MapView>[0]["counties"];
+  const drawn = () => drawCounties.mock.lastCall?.[3];
+
+  it("draws only the ones that aren't live, and hides them with the borders", async () => {
+    screenIs(DESKTOP, WIDE, ROOMY);
+    view("/map", { counties });
+    await waitFor(() => expect(drawn()).toEqual([pierce]));
+    fireEvent.click(screen.getByRole("switch", { name: "Show county borders" }));
+    await waitFor(() => expect(drawn()).toEqual([]));
+  });
+
+  it("works the same when that answer fails", async () => {
+    countiesInProgress.mockRejectedValue(new Error("nope"));
+    view("/map", { counties });
+    await waitFor(() => expect(drawn()).toEqual([]));
+  });
+});
+
 describe("MapView map key", () => {
   const key = () => screen.getByRole("button", { name: "Map key" });
 

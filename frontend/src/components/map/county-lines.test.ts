@@ -3,13 +3,15 @@ import { describe, expect, it } from "vitest";
 import kingSample from "@samples/boundary-us-wa-king.json";
 import snohomishSample from "@samples/boundary-us-wa-snohomish.json";
 import { inArea } from "@/lib/geo";
-import type { BoundaryFeature } from "@/lib/types";
-import { countyBounds, countyLines, nameSpots, pickedCounties } from "./county-lines";
+import type { BoundaryFeature, InProgressFeature } from "@/lib/types";
+import { countyBounds, countyLines, nameSpots, noteSpots, pickedCounties } from "./county-lines";
 import { SOURCE, LAYER, countyLayers } from "./layers";
 
 const king = kingSample.features[0] as unknown as BoundaryFeature;
 const snohomish = snohomishSample.features[0] as unknown as BoundaryFeature;
 const both = [king, snohomish];
+/** As the API sends a county in progress: an outline without a box or counts. */
+const coming = { ...snohomish, bbox: undefined } as unknown as InProgressFeature;
 const of = (kind: string, picked: string[] = []) =>
   countyLines(both, picked).features.filter((f) => f.properties.kind === kind);
 
@@ -59,6 +61,34 @@ describe("countyLines", () => {
     expect(countyLines(both, ["us-wa-pierce"])).toEqual(countyLines(both));
   });
 
+  it("draws a county we're working on in its own way, and says so in words", () => {
+    const { features } = countyLines([king], [], [coming]);
+    expect(features.filter((f) => f.properties.kind === "progress").map((f) => f.properties)).toEqual([
+      { kind: "progress", name: "Snohomish County\nIn progress", on: false, off: false },
+    ]);
+    expect(features.filter((f) => f.properties.kind === "line")).toHaveLength(1);
+    const notes = features.filter((f) => f.properties.kind === "note");
+    expect(new Set(notes.map((f) => f.properties.name))).toEqual(new Set(["Snohomish County\nIn progress"]));
+    expect(features.some((f) => f.properties.kind === "name" && f.properties.name !== "King County")).toBe(false);
+  });
+
+  it("puts the notes inside the county, with more of them closer up", () => {
+    const spots = noteSpots(coming);
+    for (const { at } of spots) expect(inArea(snohomish.geometry, { lng: at[0]!, lat: at[1]! })).toBe(true);
+    const at = (zoom: number) => spots.filter((s) => s.from <= zoom).length;
+    expect(at(8)).toBeGreaterThan(0);
+    expect(at(10)).toBeGreaterThan(at(8));
+    expect(at(11)).toBeGreaterThan(at(10));
+    expect(at(12)).toBe(spots.length);
+  });
+
+  it("never cuts a county we're working on out of the shade", () => {
+    const { features } = countyLines([king], ["us-wa-king"], [coming]);
+    const shade = features.find((f) => f.properties.kind === "shade")!;
+    expect((shade.geometry as Polygon).coordinates).toHaveLength(3);
+    expect(features.find((f) => f.properties.kind === "progress")!.properties.off).toBe(true);
+  });
+
   it("puts each name inside its own county", () => {
     for (const area of both) {
       const names = of("name").filter((f) => f.properties.name === area.properties.name);
@@ -97,7 +127,7 @@ describe("countyBounds", () => {
 describe("county layers", () => {
   it("all read the one county source", () => {
     const layers = countyLayers();
-    expect(layers.map((l) => l.id)).toEqual([LAYER.countyShade, LAYER.countyLine, LAYER.countyNames]);
+    expect(layers.map((l) => l.id)).toEqual([LAYER.countyShade, LAYER.countyLine, LAYER.countyProgress, LAYER.countyNames, LAYER.countyNotes]);
     for (const l of layers) expect("source" in l && l.source).toBe(SOURCE.counties);
   });
 });

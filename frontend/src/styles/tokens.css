@@ -44,6 +44,8 @@
   --closure: #14171b;
   --closure-soft: #e6e9eb;
   --on-closure: #ffffff;
+  /* The border of a county we're working on. Darker than a D, always dashed and with its words */
+  --in-progress: #a81a30;
 
   /* Violation severity, a nod to King County's red and blue points */
   --critical: #a81a30;

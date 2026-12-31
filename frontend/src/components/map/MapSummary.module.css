@@ -276,6 +276,11 @@
   line-height: 1.2;
 }
 
+.keyInProgress {
+  width: 2.5rem;
+  border-top: 2px dashed var(--in-progress);
+}
+
 /* Under the key, since it changes the map instead of explaining it */
 .keySwitch {
   display: flex;

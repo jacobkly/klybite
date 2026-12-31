@@ -13,7 +13,7 @@ import { MAP } from "@/lib/copy";
 import { MIX_KEYS, type MapData, type Mix, type PlaceProps, buildMapData } from "@/lib/map-data";
 import { BASEMAP_URL, type Style, quietStyle } from "@/lib/map-style";
 import type { Pin } from "@/lib/pins";
-import type { BoundaryFeature } from "@/lib/types";
+import type { BoundaryFeature, InProgressFeature } from "@/lib/types";
 import { countyLines } from "./county-lines";
 import {
   DEFAULT_COLORS,
@@ -99,8 +99,13 @@ export function addCounties(m: MapLibre) {
   for (const layer of countyLayers()) m.addLayer(layer);
 }
 
-export function drawCounties(m: MapLibre, areas: readonly BoundaryFeature[], picked: readonly string[]) {
-  m.getSource<GeoJSONSource>(SOURCE.counties)?.setData(countyLines(areas, picked));
+export function drawCounties(
+  m: MapLibre,
+  areas: readonly BoundaryFeature[],
+  picked: readonly string[],
+  inProgress: readonly InProgressFeature[],
+) {
+  m.getSource<GeoJSONSource>(SOURCE.counties)?.setData(countyLines(areas, picked, inProgress));
 }
 
 export function drawPins(m: MapLibre, data: MapData) {

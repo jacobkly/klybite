@@ -175,6 +175,7 @@ function readPinColors(fallback: PinColors): PinColors {
     onNEW: v("--on-tier-new", fallback.onNEW),
     closure: v("--closure", fallback.closure),
     onClosure: v("--on-closure", fallback.onClosure),
+    inProgress: v("--in-progress", fallback.inProgress),
   };
 }
 

@@ -30,7 +30,9 @@ export const LAYER = {
   areaLine: "kly-area-line",
   countyShade: "kly-county-shade",
   countyLine: "kly-county-line",
+  countyProgress: "kly-county-progress",
   countyNames: "kly-county-names",
+  countyNotes: "kly-county-notes",
   rings: "kly-rings",
   badges: "kly-badges",
   closures: "kly-closures",
@@ -73,6 +75,8 @@ export type PinColors = {
   onNEW: string;
   closure: string;
   onClosure: string;
+  /** The border of a county we're working on. */
+  inProgress: string;
   /** White, around every pin and inside every ring. */
   paper: string;
   ink: string;
@@ -92,6 +96,7 @@ export const DEFAULT_COLORS: PinColors = {
   onNEW: "#14171b",
   closure: "#14171b",
   onClosure: "#ffffff",
+  inProgress: "#a81a30",
   paper: "#ffffff",
   ink: "#14171b",
 };
@@ -288,7 +293,10 @@ export function outlineLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification
   ];
 }
 
-/** Gray like an area's outline, and a step quieter, since every map has them. They sit under every pin. */
+/**
+ * Gray like an area's outline, and a step quieter, since every map has them. They sit under every
+ * pin. A county we're working on is dashed and red instead, over the gray line it shares.
+ */
 export function countyLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[] {
   const kind = (k: string) => ["==", ["get", "kind"], k] as ExpressionSpecification;
   /** One value for a picked county, one for the others beside it, and one when none is picked. */
@@ -312,6 +320,19 @@ export function countyLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[
       paint: { "line-color": c.ink, "line-opacity": byState(0.85, 0.3, 0.5), "line-width": byState(2.5, 1.25, 1.5) },
     },
     {
+      id: LAYER.countyProgress,
+      type: "line",
+      source: SOURCE.counties,
+      filter: kind("progress"),
+      layout: { "line-join": "round" },
+      paint: {
+        "line-color": c.inProgress,
+        "line-opacity": byState(0.85, 0.4, 0.85),
+        "line-width": 2,
+        "line-dasharray": [3, 2],
+      },
+    },
+    {
       id: LAYER.countyNames,
       type: "symbol",
       source: SOURCE.counties,
@@ -332,6 +353,28 @@ export function countyLayers(c: PinColors = DEFAULT_COLORS): LayerSpecification[
         "text-opacity": byState(0.9, 0.45, 0.7),
         "text-halo-color": c.paper,
         "text-halo-width": 1.5,
+      },
+    },
+    {
+      id: LAYER.countyNotes,
+      type: "symbol",
+      source: SOURCE.counties,
+      filter: ["all", kind("note"), [">=", ["zoom"], ["get", "from"]]],
+      minzoom: 7,
+      layout: {
+        "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": 13,
+        "text-line-height": 1.3,
+        "text-max-width": 20,
+        "text-padding": 12,
+        "symbol-sort-key": ["get", "from"],
+      },
+      paint: {
+        "text-color": c.inProgress,
+        "text-opacity": byState(1, 0.5, 1),
+        "text-halo-color": c.paper,
+        "text-halo-width": 2,
       },
     },
   ];

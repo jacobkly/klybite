@@ -9,7 +9,12 @@ import { TierBadge } from "../rating/TierBadge";
 import styles from "./MapSummary.module.css";
 import { RingSign } from "./RingSign";
 
-type Borders = { borders: boolean; onBorders: (on: boolean) => void };
+type Borders = {
+  borders: boolean;
+  onBorders: (on: boolean) => void;
+  /** The map shows the border of a county we're working on. */
+  inProgress?: boolean;
+};
 
 const TIERS: Tier[] = ["A", "B", "C", "D", "NEW"];
 
@@ -34,7 +39,7 @@ export function MapKeyCard({
       </button>
       {open && (
         <div id={list} className={styles.keyBody}>
-          <KeyList />
+          <KeyList inProgress={borders.borders && borders.inProgress} />
           <BordersSwitch {...borders} />
         </div>
       )}
@@ -63,7 +68,7 @@ export function MapKey(borders: Borders) {
             <Popover.Close className={styles.keyClose} aria-label={MAP.close}>
               <CloseIcon size={18} />
             </Popover.Close>
-            <KeyList />
+            <KeyList inProgress={borders.borders && borders.inProgress} />
             <BordersSwitch {...borders} />
           </Popover.Popup>
         </Popover.Positioner>
@@ -87,7 +92,7 @@ function BordersSwitch({ borders, onBorders }: Borders) {
   );
 }
 
-function KeyList() {
+function KeyList({ inProgress }: Pick<Borders, "inProgress">) {
   return (
     <ul className={styles.keyList}>
       {TIERS.map((t) => (
@@ -110,6 +115,14 @@ function KeyList() {
         </span>
         {MAP.keyClosed}
       </li>
+      {inProgress && (
+        <li>
+          <span className={styles.keySign}>
+            <span className={styles.keyInProgress} />
+          </span>
+          {MAP.keyInProgress}
+        </li>
+      )}
     </ul>
   );
 }

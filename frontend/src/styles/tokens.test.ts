@@ -34,6 +34,7 @@ const TEXT_PAIRS: [text: string, background: string][] = [
     ["accent", bg],
     ["critical", bg],
     ["minor", bg],
+    ["in-progress", bg],
   ]),
   ...TIER_KEYS.flatMap((t): [string, string][] => [
     [`on-tier-${t}`, `tier-${t}`],
@@ -64,5 +65,6 @@ describe("tokens", () => {
     }
     expect(DEFAULT_COLORS.closure).toBe(token("closure"));
     expect(DEFAULT_COLORS.onClosure).toBe(token("on-closure"));
+    expect(DEFAULT_COLORS.inProgress).toBe(token("in-progress"));
   });
 });

@@ -32,6 +32,9 @@ export type Status = Schemas["Status"];
 export type ViolationCatalog = Schemas["ViolationCatalog"];
 export type BoundaryFeature = Schemas["BoundaryFeature"];
 export type BoundaryCollection = Schemas["BoundaryCollection"];
+/** A county we're working on. Only its outline, since its places aren't checked yet. */
+export type InProgressFeature = Schemas["InProgressFeature"];
+export type InProgressCollection = Schemas["InProgressCollection"];
 export type GridCollection = Schemas["GridCollection"];
 
 export type PlaceEnvelope = Schemas["PlaceEnvelope"];

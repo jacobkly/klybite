@@ -40,7 +40,7 @@ import { type Pin, decodePins } from "@/lib/pins";
 import { placeLinkId } from "@/lib/place-link";
 import { MAX_QUERY, cleanQuery } from "@/lib/search";
 import { type MaybeStore, permitsOf } from "@/lib/stores";
-import type { BoundaryFeature } from "@/lib/types";
+import type { BoundaryFeature, InProgressFeature } from "@/lib/types";
 import { DESKTOP, PHONE, ROOMY, WIDE, useMedia } from "@/lib/use-media";
 import { detentTop, pinOffset } from "@/lib/sheet";
 import { setBordersShown, useBordersShown } from "./borders-store";
@@ -159,6 +159,8 @@ export function MapView({
   const [pins, setPins] = useState<Pin[] | null>(null);
   /** County borders, or null until we know which ones we have. */
   const [borders, setBorders] = useState<BoundaryFeature[] | null>(null);
+  /** Counties we're working on. Only their borders, since their places aren't on the map yet. */
+  const [inProgress, setInProgress] = useState<InProgressFeature[]>([]);
   const bordersShown = useBordersShown();
   const [filters, setFilters] = useState(initialFilters);
   const [sheet, setSheet] = useState(openFilters);
@@ -370,6 +372,14 @@ export function MapView({
     void Promise.allSettled(counties.map((c) => clientApi.boundaries(c.slug, "county", "full"))).then((all) => {
       if (!cancelled) setBorders(all.flatMap((r) => (r.status === "fulfilled" ? r.value.features : [])));
     });
+    clientApi.countiesInProgress().then(
+      ({ features }) => {
+        // An older copy can still list a county that's on the map by now
+        const live = new Set(counties.map((c) => c.slug));
+        if (!cancelled) setInProgress(features.filter((f) => !live.has(f.properties.jurisdiction)));
+      },
+      () => {},
+    );
     return () => {
       cancelled = true;
     };
@@ -377,8 +387,13 @@ export function MapView({
 
   useEffect(() => {
     if (status !== "ready" || !mapRef.current || !borders) return;
-    drawCounties(mapRef.current, bordersShown ? borders : pickedCounties(borders, filters.county), filters.county);
-  }, [borders, bordersShown, filters.county, status]);
+    drawCounties(
+      mapRef.current,
+      bordersShown ? borders : pickedCounties(borders, filters.county),
+      filters.county,
+      bordersShown ? inProgress : [],
+    );
+  }, [borders, inProgress, bordersShown, filters.county, status]);
 
   // Coming back from a place's page, the server only knows the search this page was opened with.
   // The address has the latest one, so pick up from there. This has to run before the next two.
@@ -875,7 +890,7 @@ export function MapView({
       )}
 
       {!desktop && onMap && !selected && !stack && (
-        <MapKey borders={bordersShown} onBorders={setBordersShown} />
+        <MapKey borders={bordersShown} onBorders={setBordersShown} inProgress={inProgress.length > 0} />
       )}
       {desktop && !covered && !stack && (!selected || splitOpen) && (
         <MapKeyCard
@@ -883,6 +898,7 @@ export function MapView({
           onToggle={setKeyOpen}
           borders={bordersShown}
           onBorders={setBordersShown}
+          inProgress={inProgress.length > 0}
         />
       )}
 

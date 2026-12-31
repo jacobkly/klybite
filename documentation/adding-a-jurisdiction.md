@@ -84,7 +84,7 @@ uv run pytest
 
 ## 10. Check coordinates
 
-Run `klybite-ingest geocode` if the source has no coordinates. Confirm coverage is high, then spot-check 20 pins on a map against the street address. Every county needs its border on the map: add its state and county FIPS codes to `JURISDICTIONS` in `backend/klybite/ingest/boundaries.py`. The next run loads it.
+Run `klybite-ingest geocode` if the source has no coordinates. Confirm coverage is high, then spot-check 20 pins on a map against the street address. Every county needs its border on the map: add its state and county FIPS codes to `JURISDICTIONS` in `backend/klybite/ingest/boundaries.py`. The next run loads it. Until the county goes live, the map draws that border in dashed red, with its name and "In progress" inside it.
 
 ## 11. Enable and watch
 
