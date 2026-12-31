@@ -7,17 +7,18 @@ import type { Tier } from "./types";
 
 /**
  * Where Klybite works, for copy that can't wait for data, like the home page. Copy about one place
- * names its own county, which comes with the place.
+ * names its own county, which comes with the place. Say "starting with" or "in Washington counties",
+ * never all of Washington, since some counties aren't on the map yet.
  */
-export const COVERAGE = "the Puget Sound area";
+export const COVERAGE = "Washington counties";
 
 /**
  * Page titles and descriptions for search results, with the words people type. The place name comes
  * first on a place page, since that's what they look for.
  */
 export const SEO = {
-  home: "Restaurant inspections in Seattle and Puget Sound, Washington",
-  description: `Look up health inspection results and ratings for restaurants in ${COVERAGE}, Washington. Free, and built from public county records.`,
+  home: "Restaurant inspections for Seattle and Washington counties",
+  description: `Look up health inspection results and ratings for restaurants, starting with ${COVERAGE}. Free, and built from public county records.`,
   feed: (title: string) => `${title} in ${COVERAGE}`,
   place: (name: string, city: string | null | undefined) =>
     `${name} health inspections${city ? `, ${city}` : ""}`,
@@ -450,7 +451,7 @@ export const PAGER = { label: "Pages", prev: "Previous", next: "Next", first: "G
 // About (S10). The method lines follow documentation/methodology.md. Change both together.
 export const ABOUT = {
   title: "About Klybite",
-  lead: `A free, open food safety rating for places in ${COVERAGE}, built from the health departments' own inspection records.`,
+  lead: `A free, open food safety rating for restaurants, built from the health departments' own inspection records. We're starting with ${COVERAGE}.`,
   notOfficial:
     "Klybite isn't a health department. When a county gives a place its own rating, we show it next to ours. Every place links to the official record.",
   letters: {
@@ -756,7 +757,7 @@ export const SIGN = { title: "Klybite rating" } as const;
 
 export const HOME = {
   title: "Check a place before you eat",
-  lede: `Restaurant health inspections from ${COVERAGE} in Washington, made easy to read.`,
+  lede: `Restaurant health inspections made easy to read, starting with ${COVERAGE}.`,
   searchLabel: "Search for a place",
   searchPlaceholder: "Name, street or ZIP",
   search: "Search",

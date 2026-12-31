@@ -5,14 +5,14 @@
 <h2 align="center">Check a place before you eat</h2>
 
 <p align="center">
-  Restaurant health inspections, made easy to read. Free for everyone.
+  Restaurant health inspections on a map, easy to read and free for everyone. Starting with Washington counties.
 </p>
 
 <p align="center">
   <b><a href="https://klybite.com">klybite.com</a></b>
 </p>
 
-Health departments publish every restaurant inspection, but the results are hard to find and hard to read, and every county grades differently. Klybite collects those public records and puts them on one simple map, starting with King County and Snohomish County, Washington.
+Health departments publish every restaurant inspection, but the results are hard to find and hard to read, and every county grades differently. Klybite collects those public records and puts them on one simple map, starting with Washington counties.
 
 Look up a place on [the map](https://klybite.com/map), or see [recent closures and biggest improvements](https://klybite.com/discover).
 
@@ -35,7 +35,7 @@ Look up a place on [the map](https://klybite.com/map), or see [recent closures a
 | <img src="documentation/images/rating-c.svg" alt="C" width="36"> | Many problems lately | Over 15, up to 35 |
 | <img src="documentation/images/rating-d.svg" alt="D" width="36"> | Serious problems lately | Over 35 |
 
-Red points are King County's count for the problems most likely to make someone sick. The health department's own result is always shown next to the letter, exactly as published. The full formula is in the [methodology](documentation/methodology.md).
+Red points are for the problems most likely to make someone sick. Washington counties all use the same state inspection form, so they mean the same thing in each one. The health department's own result is always shown next to the letter, exactly as published. The full formula is in the [methodology](documentation/methodology.md).
 
 ## Find your way around
 
@@ -76,6 +76,6 @@ docker compose up --build    # http://localhost:8000/docs
 
 ## Data and license
 
-Inspection records belong to the public and keep their health department's name on them. King County's come from [data.kingcounty.gov](https://data.kingcounty.gov) and Snohomish County's from its [inspection site](https://snohomishonline.envisionconnect.com/#/pa1/search). Klybite's own ratings are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with a link back to [klybite.com](https://klybite.com), and the code is [Apache 2.0](LICENSE).
+Inspection records belong to the public and keep their health department's name on them. Each county's source is listed in [where the data comes from](documentation/data-sources.md). Klybite's own ratings are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with a link back to [klybite.com](https://klybite.com), and the code is [Apache 2.0](LICENSE).
 
 Klybite isn't affiliated with any health department. If something looks off, trust the official record.

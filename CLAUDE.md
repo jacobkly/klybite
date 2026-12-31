@@ -6,7 +6,7 @@ Guide for AI coding agents (Claude Code and others) working in this repo. Humans
 
 A free, open and transparent health inspection rating for every restaurant in America. Klybite collects public inspection records, standardizes them, and shows them on a map that's easy to read. The raw records are free. The value Klybite adds is collecting, cleaning, standardizing, keeping it fresh, and explaining it well.
 
-We start with King County, Washington and add jurisdictions one at a time.
+We start with Washington counties and add them one at a time. King County was the first.
 
 ## Layout
 
