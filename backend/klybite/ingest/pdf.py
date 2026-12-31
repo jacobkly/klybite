@@ -50,6 +50,17 @@ def lines(data: bytes) -> list[Line]:
     return _pages(data, MAX_PAGES, _text)
 
 
+def tables(data: bytes, page: int) -> list[list[list[str]]]:
+    """The tables on one page, as rows of cells. For forms with a box around each answer,
+    where the lines run two columns together."""
+    try:
+        with pdfplumber.open(io.BytesIO(data)) as doc:
+            found = doc.pages[page - 1].extract_tables() if page <= len(doc.pages) else []
+    except (PDFException, PdfminerException, pypdfium2.PdfiumError) as e:
+        raise Unreadable("broken PDF") from e
+    return [[[c or "" for c in row] for row in t] for t in found]
+
+
 def ocr(data: bytes) -> list[Line]:
     """The same lines, read off a picture of each page. Needs the tesseract program."""
     return _pages(data, OCR_PAGES, _picture)

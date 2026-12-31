@@ -119,6 +119,7 @@ SEATTLE_NEIGHBORHOODS = Layer(
 JURISDICTIONS: dict[str, tuple[str, str, tuple[Layer, ...]]] = {
     "us-wa-king": ("53", "033", (SEATTLE_NEIGHBORHOODS,)),
     "us-wa-kitsap": ("53", "035", ()),
+    "us-wa-mason": ("53", "045", ()),
     "us-wa-pierce": ("53", "053", ()),
     "us-wa-snohomish": ("53", "061", ()),
     "us-wa-thurston": ("53", "067", ()),

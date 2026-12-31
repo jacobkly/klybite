@@ -33,8 +33,10 @@ SURFACES = "4200 Food-contact surfaces maintained, cleaned, sanitized"
 # --- made-up reports ------------------------------------------------------------------
 
 
-def draw(*pages) -> bytes:
-    """A small PDF. Each page is a list of (x, y from the top, bold, text)."""
+def draw(*pages, boxes=()) -> bytes:
+    """A small PDF. Each page is a list of (x, y from the top, bold, text). `boxes` are the
+    (x, y from the top, width, height) of the cells of a form on every page."""
+    lines = "".join(f"{x} {792 - y - h} {w} {h} re S\n" for x, y, w, h in boxes)
     objects = [
         "<< /Type /Catalog /Pages 2 0 R >>",
         f"<< /Type /Pages /Count {len(pages)} /Kids "
@@ -43,7 +45,7 @@ def draw(*pages) -> bytes:
         "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
     ]
     for i, texts in enumerate(pages):
-        stream = "\n".join(
+        stream = lines + "\n".join(
             f"BT /F{2 if bold else 1} 8 Tf {x} {792 - y} Td "
             f"({text.replace('(', '\\(').replace(')', '\\)')}) Tj ET"
             for x, y, bold, text in texts

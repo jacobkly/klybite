@@ -22,6 +22,7 @@ def test_content_files_are_valid():
     )
     assert wa.item_sources == (
         "us-wa-kitsap-foodscores",
+        "us-wa-mason-inspect2go",
         "us-wa-pierce-accela",
         "us-wa-snohomish-envision",
         "us-wa-thurston-lookup",
