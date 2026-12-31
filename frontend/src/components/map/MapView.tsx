@@ -149,6 +149,9 @@ export function MapView({
   /** The address has been read once, for coming back from a place's page. */
   const restored = useRef(false);
   const fitted = useRef<object | null>(null);
+  /** The open place the map has zoomed in on. */
+  const zoomedTo = useRef<string | null>(null);
+  const searchRef = useRef(initialSearch);
   /** The picked counties the map has moved to. A link to one place stays on that place. */
   const fittedCounty = useRef(initialId ? countiesPicked(initialFilters).join(" ") : "");
   const [attempt, setAttempt] = useState(0);
@@ -462,34 +465,43 @@ export function MapView({
     };
   }, [covered]);
 
-  // A place opened next to the map comes into view when it's hidden. Otherwise the map stays put.
   useEffect(() => {
-    const m = mapRef.current;
-    const pin = splitId ? byId.get(splitId) : undefined;
-    if (status !== "ready" || !m || !pin) return;
-    const frame = m.getContainer();
-    const left = rightEdge(m, placePanel.current && covered ? placePanel.current : side.current);
-    const size = { width: frame.clientWidth, height: frame.clientHeight };
-    if (inView(m.project([pin.lng, pin.lat]), size, left)) return;
-    m.easeTo({ center: [pin.lng, pin.lat], offset: [left / 2, 0], duration: 400 });
-  }, [splitId, covered, byId, status]);
+    searchRef.current = search;
+  }, [search]);
 
-  // On a phone the sheet covers the bottom 70%, so bring the pin into the map left above it.
+  // Picking a place zooms in on it. After that the map stays put, unless something hides the place,
+  // so switching views or zooming back out doesn't bring it back.
   useEffect(() => {
     const m = mapRef.current;
-    if (status !== "ready" || !phone || !selected || !m) return;
+    if (status !== "ready" || !m) return;
+    const pin = shownId ? byId.get(shownId) : undefined;
+    if (!pin) {
+      zoomedTo.current = null;
+      return;
+    }
+    const picked = zoomedTo.current !== pin.id;
+    zoomedTo.current = pin.id;
+    // The place matters more than all the results now, even when those haven't been fitted yet
+    if (picked) fitted.current = searchRef.current;
+    const closer = picked && m.getZoom() < PLACE_ZOOM;
+    const to = { center: [pin.lng, pin.lat] as [number, number], ...(closer && { zoom: PLACE_ZOOM }) };
+    const duration = closer ? 700 : 350;
     const frame = m.getContainer();
-    const height = frame.clientHeight;
-    // The credit sits under the search bar while the sheet is open, so it's the lowest thing on top.
-    // It can still be empty on a shared link, so leave room for its two lines.
-    const credit = frame.querySelector(".maplibregl-ctrl-bottom-right");
-    const covered = credit ? credit.getBoundingClientRect().top - frame.getBoundingClientRect().top + CREDIT_HEIGHT : 0;
-    m.easeTo({
-      center: [selected.lng, selected.lat],
-      offset: [0, pinOffset(height, detentTop("half", height), covered)],
-      duration: 350,
-    });
-  }, [selected, status, phone]);
+    const { clientWidth: width, clientHeight: height } = frame;
+
+    // On a phone the sheet covers the bottom 70%, so the pin goes into the map left above it.
+    if (phone) {
+      // The credit sits under the search bar while the sheet is open, so it's the lowest thing on top.
+      // It can still be empty on a shared link, so leave room for its two lines.
+      const credit = frame.querySelector(".maplibregl-ctrl-bottom-right");
+      const top = credit ? credit.getBoundingClientRect().top - frame.getBoundingClientRect().top + CREDIT_HEIGHT : 0;
+      m.easeTo({ ...to, offset: [0, pinOffset(height, detentTop("half", height), top)], duration });
+      return;
+    }
+    const left = desktop ? rightEdge(m, covered ? placePanel.current : side.current) : 0;
+    if (!closer && inView(m.project([pin.lng, pin.lat]), { width, height }, left)) return;
+    m.easeTo({ ...to, offset: [left / 2, 0], duration });
+  }, [shownId, splitOpen, covered, desktop, phone, byId, status]);
 
   // A new search starts at the top of its list.
   useEffect(() => {
@@ -529,6 +541,8 @@ export function MapView({
     if (fitted.current === search) return;
     const timer = setTimeout(
       () => {
+        // Someone picked a place while this waited, and the map is on its way there
+        if (fitted.current === search) return;
         fitted.current = search;
         const { county } = filters;
         const there = search.places.filter((r) => county.length === 0 || county.includes(r.jurisdiction.slug));

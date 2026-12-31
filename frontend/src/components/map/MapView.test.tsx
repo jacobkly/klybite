@@ -14,6 +14,10 @@ const areas = vi.fn();
 const never = () => new Promise(() => {});
 const pins = vi.fn(never);
 const mapKit = vi.fn(never);
+const boundaries = vi.fn();
+const countiesInProgress = vi.fn();
+const createMap = vi.fn();
+const drawCounties = vi.fn();
 vi.mock("@/lib/api-client", () => ({
   clientApi: {
     search: (p: unknown) => search(p),
@@ -21,15 +25,45 @@ vi.mock("@/lib/api-client", () => ({
     pins: () => pins(),
     place: () => never(),
     placeSummary: () => never(),
+    boundaries: (slug: string) => boundaries(slug),
+    countiesInProgress: () => countiesInProgress(),
   },
 }));
 // The real map needs WebGL. These tests are about search and what's around the map.
 vi.mock("./live-map", () => ({
   loadMapKit: () => mapKit(),
-  createMap: () => {
-    throw new Error("No WebGL");
-  },
+  createMap: () => createMap(),
+  addCounties: () => {},
+  addPinLayers: () => {},
+  drawPins: () => {},
+  raisePin: () => {},
+  drawCounties: (...args: unknown[]) => drawCounties(...args),
 }));
+
+/** Just enough of a map to see where it's told to go. */
+function fakeMap(zoom: number) {
+  const container = document.createElement("div");
+  return {
+    zoom,
+    getZoom() {
+      return this.zoom;
+    },
+    easeTo: vi.fn(function (this: { zoom: number }, to: { zoom?: number }) {
+      if (to.zoom) this.zoom = to.zoom;
+    }),
+    fitBounds: vi.fn(),
+    project: () => ({ x: 0, y: 0 }),
+    unproject: () => ({ lng: -122, lat: 47 }),
+    once: (_: string, ready: () => void) => ready(),
+    on: () => {},
+    off: () => {},
+    resize: () => {},
+    panBy: () => {},
+    remove: () => {},
+    getCanvas: () => document.createElement("canvas"),
+    getContainer: () => container,
+  };
+}
 
 const results = searchSample.data as PlaceSummary[];
 const OFFICIAL = [
@@ -80,6 +114,12 @@ beforeEach(() => {
   areas.mockReset().mockResolvedValue({ data: [] });
   pins.mockReset().mockImplementation(never);
   mapKit.mockReset().mockImplementation(never);
+  boundaries.mockReset().mockResolvedValue({ features: [] });
+  countiesInProgress.mockReset().mockResolvedValue({ features: [] });
+  drawCounties.mockReset();
+  createMap.mockReset().mockImplementation(() => {
+    throw new Error("No WebGL");
+  });
   screenIs(DESKTOP);
 });
 afterEach(() => {
@@ -277,6 +317,63 @@ describe("MapView with a place's card open", () => {
     view(`/map?p=${id}&view=map`, { initialId: id, mapOnly: true });
     await screen.findByRole("alert");
     expect(nav()).not.toBeInTheDocument();
+  });
+});
+
+describe("MapView picking a place", () => {
+  // Results that are on the map too
+  const onMap = results.map((r, i) => ({ ...r, id: pinsSample.rows[i]![0] as string }));
+  const found = { ...pho, places: onMap };
+  const pinAt = (i: number) => [pinsSample.rows[i]![2], pinsSample.rows[i]![1]];
+  let map: ReturnType<typeof fakeMap>;
+  beforeEach(() => {
+    map = fakeMap(10);
+    pins.mockResolvedValue(pinsSample);
+    mapKit.mockResolvedValue({});
+    createMap.mockImplementation(() => map);
+  });
+  const row = (i: number) => rows().find((r) => r.getAttribute("href") === `/p/${onMap[i]!.id}`)!;
+
+  it("zooms in on it", async () => {
+    screenIs(DESKTOP, WIDE);
+    viewPho({ initialSearch: found });
+    await waitFor(() => expect(map.fitBounds).toHaveBeenCalledOnce());
+    expect(map.easeTo).not.toHaveBeenCalled();
+    fireEvent.click(row(0));
+    await waitFor(() => expect(map.easeTo).toHaveBeenCalledOnce());
+    expect(map.easeTo.mock.lastCall![0]).toMatchObject({ center: pinAt(0), zoom: 16 });
+  });
+
+  it("doesn't zoom back in when the view switches", async () => {
+    screenIs(DESKTOP, WIDE);
+    viewPho({ initialSearch: found });
+    await waitFor(() => expect(map.fitBounds).toHaveBeenCalledOnce());
+    fireEvent.click(row(0));
+    await waitFor(() => expect(map.easeTo).toHaveBeenCalled());
+    map.easeTo.mockClear();
+    map.zoom = 11;
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Place view" })).getByRole("button", { name: "Map" }));
+    for (const [to] of map.easeTo.mock.calls) expect(to).not.toHaveProperty("zoom");
+    expect(map.zoom).toBe(11);
+  });
+
+  it("never zooms out", async () => {
+    screenIs(DESKTOP, WIDE);
+    map.zoom = 18;
+    viewPho({ initialSearch: found });
+    await waitFor(() => expect(map.fitBounds).toHaveBeenCalledOnce());
+    fireEvent.click(row(0));
+    for (const [to] of map.easeTo.mock.calls) expect(to).not.toHaveProperty("zoom");
+    expect(map.zoom).toBe(18);
+  });
+
+  it("stays on the place in a link that has a search too", async () => {
+    screenIs(DESKTOP, WIDE);
+    map.zoom = 16;
+    view(`/map?q=pho&p=${onMap[0]!.id}`, { initialId: onMap[0]!.id, initialQuery: "pho", initialSearch: found });
+    await waitFor(() => expect(createMap).toHaveBeenCalled());
+    await act(() => new Promise((r) => setTimeout(r, 20)));
+    expect(map.fitBounds).not.toHaveBeenCalled();
   });
 });
 

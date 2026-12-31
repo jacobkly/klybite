@@ -365,6 +365,7 @@ Confirmed by Jacob in round 8. He hands these to the root agent.
 | 2026-12-29 | Zoomed out, closures fold into the rings with a small ✕ on the ring, so they don't cover the numbers. From zoom 13 each one has its own "Closed" sign again | 4 |
 | 2026-12-29 | County borders can be turned off with a switch in the map key. They start on, and the device remembers "off". A county picked in the filters is still outlined and shaded around, since that's the filter's answer | 4 |
 | 2026-12-30 | Map, Split and Full page stay at the top right of a wide map while a place's card is open, in the same spot as in the split. The zoom buttons move under them | 6, S5 |
+| 2026-12-31 | Picking a place zooms the map in on it, to street level. It never zooms out, and changing the view keeps the map where it is | 4, S5 |
 
 ---
 
