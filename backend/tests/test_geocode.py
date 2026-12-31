@@ -275,6 +275,68 @@ async def test_geocode_needs_the_county_when_there_is_no_city_or_zip(db, tmp_pat
     assert await mapped() == (False, True)
 
 
+class CensusByCity(Census):
+    """Knows an address only by its city. `spots` is {city: (lng, lat)}, and no city is a tie."""
+
+    def __init__(self, spots):
+        self.asked = 0
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            out = []
+            for ln in request.content.decode().splitlines():
+                if ln.count(",") != 4:
+                    continue
+                self.asked += 1
+                rid, _, city, *_ = ln.split(",")
+                at = spots.get(city)
+                out.append(
+                    f'"{rid}","x","Match","Exact","x","{at[0]},{at[1]}","1","L"'
+                    if at
+                    else f'"{rid}","x","{"No_Match" if city else "Tie"}"'
+                )
+            return httpx.Response(200, text="\n".join(out))
+
+        super().__init__(client=httpx.Client(transport=httpx.MockTransport(handler)))
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("spots", "lng"),
+    [
+        ({"Northtown": (-122.1, 47.1)}, -122.1),
+        ({"Northtown": (-122.1, 47.1), "Southtown": (-122.1005, 47.1)}, -122.1),  # one spot
+        ({"Northtown": (-122.1, 47.1), "Southtown": (-122.3, 47.0)}, None),  # two towns have it
+        ({"Northtown": (-122.1, 47.1), "Southtown": (-119.0, 47.0)}, -122.1),  # not this county
+        ({}, None),
+    ],
+)
+async def test_geocode_asks_city_by_city_when_the_address_has_none(db, tmp_path, spots, lng):
+    await run_king(db, client=fake_client(all_rows()), root=tmp_path, today=TODAY)
+    await db.execute("delete from area_boundary")
+    await county_border(db, -122.5, -121.5)
+    await db.execute(
+        """
+        insert into area_boundary (jurisdiction_id, kind, key, name, source, source_url,
+          source_id, vintage, attribution_text, geom)
+        select jurisdiction_id, k, n, n, source, source_url, source_id, vintage,
+          attribution_text, geom
+        from area_boundary, (values ('city', 'Northtown'), ('cdp', 'Southtown')) t(k, n)
+        """
+    )
+    eid = await db.fetchval(
+        "update establishment set locality = null, postal_code = null "
+        "where address_line1 = '2615 NE 65TH ST' returning id"
+    )
+    at = "select st_x(geom::geometry) from establishment where id = $1"
+    await geocode(db, providers=[CensusByCity(spots)])
+    first = await db.fetchval(at, eid)
+    assert first == (pytest.approx(lng, abs=0.001) if lng else None)
+    again = CensusByCity(spots)
+    out = await geocode(db, providers=[again])
+    assert (again.asked, out["updated"]) == (0, 0)  # every answer is cached
+    assert await db.fetchval(at, eid) == first
+
+
 @pytest.mark.anyio
 async def test_geocode_falls_back_to_the_parcel_when_census_is_not_trusted(db, tmp_path):
     await run_king(db, client=fake_client(all_rows()), root=tmp_path, today=TODAY)

@@ -14,7 +14,8 @@ touched. Food trucks have no fixed location and are never mapped.
 
 Some sources leave out both the city and the ZIP. Census then searches the whole state
 and can pick a street of the same name far away, so its answer only counts when it lands
-inside the place's own county.
+inside the place's own county. When that gives nothing, Census is asked again with each city
+in the county, and the answer counts if every match is the same spot.
 
 King County GIS data may be copied and shared but not sold (see
 https://kingcounty.gov/en/dept/kcit/data-information-services/gis-center/about/terms-conditions-copyrights).
@@ -31,8 +32,9 @@ import io
 import logging
 import re
 import time
+from collections import defaultdict
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from uuid import UUID
 
 import asyncpg
@@ -45,6 +47,7 @@ NOT_MAPPED = ("food_truck",)
 NO_MATCH_RETRY_DAYS = 90  # ask again about places nobody could find
 KEEP = ("source", "manual")  # geocode_source values this module never overwrites
 RESALE_LIMITED = ("kc_address_point", "kc_parcel")  # fine to show, not to resell
+SAME_SPOT = 0.002  # degrees, about a block. Matches closer than this are one place
 OPEN_PROVIDER = "census"  # public domain, so the bulk export uses it instead
 
 
@@ -365,6 +368,48 @@ async def _in_own_county(conn: asyncpg.Connection, found: dict[UUID, Hit]) -> se
     return {r["id"] for r in rows}
 
 
+async def _by_city(
+    conn: asyncpg.Connection, prov: Provider, places: list[Place]
+) -> tuple[dict[UUID, Hit], int]:
+    """For places with no city or ZIP: ask with each city in their county. A place counts as
+    found when all the matches in the county are the same spot. Two spots mean two towns have
+    that address, and we can't tell which one it is."""
+    rows = await conn.fetch(
+        """
+        select e.id, b.name from establishment e
+        join area_boundary b on b.jurisdiction_id = e.jurisdiction_id and b.kind in ('city', 'cdp')
+        where e.id = any($1::uuid[])
+        order by b.name, e.id
+        """,
+        [p.id for p in places],
+    )
+    by_id = {p.id: p for p in places}
+    in_city: dict[str, list[Place]] = defaultdict(list)
+    for r in rows:
+        p = by_id[r["id"]]
+        in_city[r["name"]].append(replace(p, address=replace(p.address, city=r["name"])))
+
+    asked = 0
+    hits: dict[UUID, list[Hit]] = defaultdict(list)
+    for there in in_city.values():
+        found, n = await _ask(conn, prov, there)
+        asked += n
+        for pid in await _in_own_county(conn, found):
+            hits[pid].append(found[pid])
+
+    def one_spot(hs: list[Hit]) -> bool:
+        lats, lngs = [h.lat for h in hs], [h.lng for h in hs]
+        return max(lats) - min(lats) < SAME_SPOT and max(lngs) - min(lngs) < SAME_SPOT
+
+    # An exact match first, so the pin doesn't depend on the order of the cities
+    best = {
+        pid: min(hs, key=lambda h: (h.quality != "exact", h.lat, h.lng))
+        for pid, hs in hits.items()
+        if one_spot(hs)
+    }
+    return best, asked
+
+
 async def geocode(
     conn: asyncpg.Connection,
     jurisdiction_id: UUID | None = None,
@@ -403,11 +448,15 @@ async def geocode(
             conn, prov, [p for p in places if p.id not in resolved]
         )
         # Census only has the address text to go on. The others look up a parcel number.
-        if prov.name == Census.name and (check := {i: h for i, h in found.items() if i in vague}):
+        if prov.name == Census.name and vague:
+            check = {i: h for i, h in found.items() if i in vague}
             wrong = check.keys() - await _in_own_county(conn, check)
             found = {i: h for i, h in found.items() if i not in wrong}
             if wrong:
                 log.info("%s: %d without a city or ZIP not trusted", prov.name, len(wrong))
+            left = [p for p in places if p.id in vague - found.keys() - resolved.keys()]
+            more, asked[f"{prov.name}_by_city"] = await _by_city(conn, prov, left)
+            found |= more
         resolved.update({pid: (prov.name, h) for pid, h in found.items()})
 
     # The bulk export can't carry King County GIS coordinates, so also ask the open

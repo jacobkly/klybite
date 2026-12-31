@@ -162,7 +162,7 @@ If the source has coordinates we use them. Otherwise we geocode the address with
 
 Outside King County only the Census is used, so pins there can sit a little way along the street, and more places have no pin.
 
-Some counties leave the city and ZIP code off an address. The Census then searches the whole state and can pick a street with the same name far away. We only use its answer for those addresses if it lands inside the right county. Otherwise the place has no pin.
+Some counties leave the city and ZIP code off an address. The Census then searches the whole state and can pick a street with the same name far away. We only use its answer for those addresses if it lands inside the right county. If it doesn't, we ask again with each city in the county, and use the answer when every match is the same spot. If two towns have that address, the place has no pin.
 
 Food trucks have no fixed location and are never put on the map. Every answer is cached, so a re-run only asks about new or changed addresses.
 
