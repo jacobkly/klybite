@@ -179,6 +179,30 @@ What to know:
 - We leave out the street of food trucks, since it's often somebody's home.
 - With no license stated, there's no bulk export for this county.
 
+### Yakima County, Washington
+
+Yakima Health District, [food inspections](https://www.yakimacounty.us/333/Food-Inspections).
+
+| | |
+| --- | --- |
+| Source slug | `us-wa-yakima-powerbi` |
+| Platform | A public Microsoft Power BI report with one table |
+| Coverage | About 900 places, and inspections since September 2025. The county adds results once a month |
+| Status | Not on Klybite yet. The reader is built and the county stays hidden until its data is loaded and checked |
+| License | None stated. Attribute the health district and link back |
+| Terms | Unclear. A maintainer decided on December 31, 2026 to use it, see below |
+| Adapter | `backend/klybite/ingest/yakima/`, field notes in `SCHEMA.md` there |
+
+What to know:
+
+- **Why the terms are unclear.** The county's site says all rights reserved, and the page itself only says the results may not reflect current conditions. The report runs on Microsoft Power BI, and Microsoft's general terms limit its services to personal, non-commercial use and bar copying. On the other hand, the health district published these results for the public with a feature that lets anyone see the data behind the report. If the county asks us to stop, we stop.
+- It takes about four requests, once a week, 2 seconds apart. Microsoft doesn't document the addresses we use, so they can change without notice. Then the pull fails and nothing changes on Klybite.
+- Points and violations are typed by hand into one comment. We show the points as published, and points for each violation only when they add up to both numbers.
+- There are no place IDs, so we tell places apart by name and address. A person decides which look-alikes are the same place.
+- It publishes no closures as a field and no rating of its own.
+- We leave out the street of food trucks, since it's often somebody's home.
+- With no license stated, there's no bulk export for this county.
+
 ## Coordinates
 
 | Provider | Used for | License |
@@ -200,12 +224,12 @@ An area is kept if at least 2% of it falls inside the county. A run loads the bo
 
 ## Violation codes
 
-The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston, Pierce, Kitsap and Mason counties use the same state form, and we match their violations by the 2-digit item number and its points. Kitsap doesn't print the number, so we match its wording to the item first. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
+The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston, Pierce, Kitsap, Mason and Yakima counties use the same state form, and we match their violations by the 2-digit item number and its points. Kitsap doesn't print the number, so we match its wording to the item first. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
 
 ## What we publish
 
 - The **API** returns attribution for every source behind a response in `meta.sources`.
-- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston, Pierce, Kitsap or Mason.
+- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston, Pierce, Kitsap, Mason or Yakima.
 
 ## How we pull from a source
 
@@ -230,14 +254,13 @@ A paused county stays on the site with what we already have. After a few days th
 
 ## Next jurisdictions in Washington
 
-After King, Snohomish, Thurston, Pierce, Kitsap and Mason, checked in December 2026. We grow outward from the counties we have.
+After King, Snohomish, Thurston, Pierce, Kitsap, Mason and Yakima, checked in December 2026. We grow outward from the counties we have.
 
 **Possible**
 
-1. **Yakima.** A public dashboard with violations and points. Its terms are unclear, so it waits for a maintainer's decision: the county's site says all rights reserved, and the dashboard runs on Microsoft Power BI, whose maker's general terms limit copying.
-2. **Cowlitz.** Public, but scanned pages, so it needs text recognition.
-3. **Whitman and Asotin.** Small. Whitman has few street addresses, and Asotin has no points or addresses.
-4. **Spokane.** Large, but one long PDF with no points, and it stopped in January 2026.
+1. **Cowlitz.** Public, but scanned pages, so it needs text recognition.
+2. **Whitman and Asotin.** Small. Whitman has few street addresses, and Asotin has no points or addresses.
+3. **Spokane.** Large, but one long PDF with no points, and it stopped in January 2026.
 
 **Turned us away.** We don't work around that.
 
