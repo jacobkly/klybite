@@ -49,9 +49,11 @@ from klybite.ingest.mason import crawl as mason_crawl
 from klybite.ingest.mason.client import MasonClient
 from klybite.ingest.normalize import normalize
 from klybite.ingest.polite import PoliteClient, refused
+from klybite.ingest.small import SmallSource
 from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
 from klybite.ingest.thurston import adapter as thurston_adapter
 from klybite.ingest.thurston import matches as thurston_matches
+from klybite.ingest.whitman import adapter as whitman_adapter
 from klybite.ingest.yakima import adapter as yakima_adapter
 from klybite.ingest.yakima.client import YakimaClient
 from klybite.ratings.store import rate_jurisdiction
@@ -937,6 +939,93 @@ async def run_yakima(
     return await _finish_run(conn, run_id, status, watermark, counts, quality)
 
 
+async def run_small(
+    conn: asyncpg.Connection,
+    *,
+    source: SmallSource,
+    force: bool = False,
+    client: PoliteClient | None = None,
+    root: Path | None = None,
+    today: date | None = None,
+) -> dict:
+    """Any county whose whole list comes in a few requests. See small.py.
+
+    The answer is saved before it's read, so a pull that fails can still be looked at later.
+    If the site turns us away, the source is paused until a person starts it again.
+    """
+    src = await _source(conn, source.slug)
+    client = client or PoliteClient(delay=source.delay)
+    root = root or raw.raw_dir()
+    as_of = today or local_today(src["timezone"])
+    last = await _last_success(conn, src["id"])
+    last_rows = json.loads(last["counts"])["rows"] if last else 0
+
+    run_id = await _start_run(conn, src["id"], last)
+    counts: dict = {}
+    quality: dict = {}
+    watermark = last["watermark_to"] if last else None  # the day of the last pull
+    try:
+        recent = (
+            not force and last is not None and as_of < date.fromisoformat(watermark) + source.every
+        )
+        if recent:
+            counts["skipped"] = (
+                f"pulled on {watermark}, next pull is {source.every.days} days later"
+            )
+        else:
+            answer = source.fetch(client)
+            raw.write_page(root, f"{src['slug']}/{as_of}/{run_id}.json.gz", json.dumps(answer))
+            pull = source.parse(answer, as_of)
+            quality |= pull.quality
+            _check_drop(len(pull.raw_records), last_rows)
+
+        async with conn.transaction():
+            if not recent:
+                counts["rows"] = len(pull.raw_records)
+                counts["inspections"] = len(pull.raw_records)
+                counts["establishments"] = len(pull.staged)
+                raw_ids, counts["raw_new"] = await raw.store(
+                    conn,
+                    root=root,
+                    source_id=src["id"],
+                    source_slug=src["slug"],
+                    run_id=run_id,
+                    run_date=as_of.isoformat(),
+                    records=pull.raw_records,
+                )
+                counts |= await normalize(
+                    conn,
+                    source_id=src["id"],
+                    jurisdiction_id=src["jurisdiction_id"],
+                    jurisdiction_slug=src["jurisdiction_slug"],
+                    rating_system_id=src["native_rating_system_id"],
+                    as_of=as_of,
+                    staged=pull.staged,
+                    raw_ids=raw_ids,
+                )
+                if not force and "establishments_unlisted" in counts:
+                    _check_unlisted(counts)
+                watermark = as_of.isoformat()
+                newest = max(
+                    (i.inspection_date for e in pull.staged for i in e.inspections), default=None
+                )
+                await _mark_success(conn, src["id"], _epoch(newest, as_of, src["timezone"]))
+
+            status = await _rate(conn, src, as_of, counts, quality)
+            counts |= await chains.assign(conn, src["jurisdiction_id"])
+            quality["violation_codes"] = await violation_codes.load(conn)
+            if recent:
+                await conn.execute(
+                    "update source set last_success_at = now() where id = $1", src["id"]
+                )
+    except Exception as e:
+        await _fail_run(conn, run_id, e, counts, quality)
+        if refused(e):
+            await set_pause(conn, src["slug"], f"The site turned us away on {as_of}: {e}")
+        raise
+    return await _finish_run(conn, run_id, status, watermark, counts, quality)
+
+
 async def run_accela(
     conn: asyncpg.Connection,
     *,
@@ -1046,6 +1135,7 @@ ADAPTERS = {
     kitsap.SOURCE_SLUG: run_kitsap,
     mason.SOURCE_SLUG: run_mason,
     yakima.SOURCE_SLUG: run_yakima,
+    whitman_adapter.SOURCE.slug: partial(run_small, source=whitman_adapter.SOURCE),
     accela.SOURCE_SLUG: run_accela,
 }
 # Left out of `run --all`. Its first download takes days, and we don't show it until then.
