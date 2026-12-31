@@ -26,6 +26,7 @@ def test_content_files_are_valid():
         "us-wa-pierce-accela",
         "us-wa-snohomish-envision",
         "us-wa-thurston-lookup",
+        "us-wa-yakima-powerbi",
     )
     assert len(wa.codes) == 53
     assert {c.category for c in wa.codes} == keys  # every category is used

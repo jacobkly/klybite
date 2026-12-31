@@ -216,6 +216,6 @@ async def test_the_site_says_the_county_only_posts_its_latest_inspections(api, d
     pid = next(iter((await keys(db)).values()))
     place = (await api.get(f"/v1/places/{pid}")).json()["data"]
     assert place["source"]["short_history"] is True and place["klybite"]["tier"] == "NEW"
-    assert await db.fetchval("select count(*) from source where not full_list") == 1
+    assert await db.fetchval("select count(*) from source where not full_list") == 2
     done = await export.build_all(db, tmp_path / "out")
     assert "us-wa-thurston" not in [x["jurisdiction"] for x in done]

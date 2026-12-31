@@ -1,0 +1,39 @@
+# Which look-alike places in Yakima County are one place. Answered by a person.
+#
+# It works like Thurston's file, see thurston/matches.toml. Each pull prints `similar_names`,
+# and those stay two places until the pair is here.
+
+[[same]]
+keep = "red robin|2702|nobhill||"
+also = ["red robin gourmet burgers and brews|2702|nobhill||"]
+
+# Its first inspections say "Yakima", to tell it from the one in Sunnyside
+[[same]]
+keep = "el sol meat market|1010|nobhill||"
+also = ["el sol meat market yakima|1010|nobhill||"]
+
+[[different]]
+keys = ["felix mexican fruit|707|4th||", "felix mexican fruit 2|707|4th||"]
+
+[[different]]
+keys = ["la guadalupana|3990|harrah||", "la guadalupana express 2|3990|harrah||"]
+
+[[different]]
+keys = [
+  "loncheras mar y tierra 8 c31910w|110|holly||",
+  "loncheras mar y tierra 9 c91727t|110|holly||",
+  "loncheras mar y tierra catering|110|holly||",
+]
+
+# A new name, which can mean a new owner
+[[different]]
+keys = ["moxee market|105|iler||", "moxee warrior market|105|iler||"]
+
+[[different]]
+keys = ["richard icecream 1|514|toppenish||", "richard icecream 2|514|toppenish||"]
+
+[[different]]
+keys = ["safeway 1235|2204|nobhill||", "safeway fuel station 1235|2204|nobhill||"]
+
+[[different]]
+keys = ["walmart 2269|1600|chestnut||", "walmart fuel station 2269|1600|chestnut||"]

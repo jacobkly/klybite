@@ -20,6 +20,7 @@ item_sources = [
   "us-wa-pierce-accela",
   "us-wa-snohomish-envision",
   "us-wa-thurston-lookup",
+  "us-wa-yakima-powerbi",
 ]
 
 [[code]]

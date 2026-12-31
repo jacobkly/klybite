@@ -23,7 +23,17 @@ from zoneinfo import ZoneInfo
 import asyncpg
 
 from klybite import chains
-from klybite.ingest import accela, envision, king, kitsap, mason, raw, thurston, violation_codes
+from klybite.ingest import (
+    accela,
+    envision,
+    king,
+    kitsap,
+    mason,
+    raw,
+    thurston,
+    violation_codes,
+    yakima,
+)
 from klybite.ingest.accela import adapter as accela_adapter
 from klybite.ingest.accela import crawl as accela_crawl
 from klybite.ingest.accela.client import AccelaClient
@@ -42,6 +52,8 @@ from klybite.ingest.polite import PoliteClient, refused
 from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
 from klybite.ingest.thurston import adapter as thurston_adapter
 from klybite.ingest.thurston import matches as thurston_matches
+from klybite.ingest.yakima import adapter as yakima_adapter
+from klybite.ingest.yakima.client import YakimaClient
 from klybite.ratings.store import rate_jurisdiction
 
 log = logging.getLogger(__name__)
@@ -56,6 +68,7 @@ ENVISION_PULL_EVERY = timedelta(days=7)
 KITSAP_PULL_EVERY = timedelta(days=7)
 MASON_PULL_EVERY = timedelta(days=7)
 THURSTON_PULL_EVERY = timedelta(days=7)
+YAKIMA_PULL_EVERY = timedelta(days=7)
 
 
 class RunFailed(Exception):
@@ -824,6 +837,106 @@ async def run_thurston(
     return await _finish_run(conn, run_id, status, watermark, counts, quality)
 
 
+async def run_yakima(
+    conn: asyncpg.Connection,
+    *,
+    force: bool = False,
+    client: YakimaClient | None = None,
+    root: Path | None = None,
+    today: date | None = None,
+    matches: thurston_matches.Matches | None = None,
+) -> dict:
+    """Yakima County's Power BI report. See yakima/SCHEMA.md.
+
+    About four requests, once a week. The county gives places no ID, so look-alikes are joined
+    the way Thurston's are, and a missing place isn't treated as gone. The whole table is saved
+    before any check, so a pull that fails can still be read later.
+
+    If the site turns us away, the source is paused until a person starts it again.
+    """
+    src = await _source(conn, yakima.SOURCE_SLUG)
+    client = client or YakimaClient()
+    root = root or raw.raw_dir()
+    matches = thurston_matches.read(yakima.MATCHES) if matches is None else matches
+    as_of = today or local_today(src["timezone"])
+    last = await _last_success(conn, src["id"])
+    last_rows = json.loads(last["counts"])["rows"] if last else 0
+
+    run_id = await _start_run(conn, src["id"], last)
+    counts: dict = {}
+    quality: dict = {}
+    watermark = last["watermark_to"] if last else None  # the day of the last pull
+    try:
+        recent = (
+            not force
+            and last is not None
+            and as_of < date.fromisoformat(watermark) + YAKIMA_PULL_EVERY
+        )
+        if recent:
+            counts["skipped"] = f"pulled on {watermark}, next pull is a week later"
+        else:
+            table = client.rows()
+            raw.write_page(root, f"{src['slug']}/{as_of}/{run_id}.json.gz", json.dumps(table))
+            pull = yakima_adapter.parse(table, as_of, matches)
+            quality |= pull.quality.as_dict()
+            _check_drop(pull.quality.rows, last_rows)
+
+        async with conn.transaction():
+            if not recent:
+                counts["rows"] = pull.quality.rows
+                counts["establishments"] = len(pull.staged)
+                counts["inspections"] = len(pull.raw_records)
+                raw_ids, counts["raw_new"] = await raw.store(
+                    conn,
+                    root=root,
+                    source_id=src["id"],
+                    source_slug=src["slug"],
+                    run_id=run_id,
+                    run_date=as_of.isoformat(),
+                    records=pull.raw_records,
+                )
+                counts |= await normalize(
+                    conn,
+                    source_id=src["id"],
+                    jurisdiction_id=src["jurisdiction_id"],
+                    jurisdiction_slug=src["jurisdiction_slug"],
+                    rating_system_id=src["native_rating_system_id"],
+                    as_of=as_of,
+                    staged=pull.staged,
+                    raw_ids=raw_ids,
+                )
+                counts["establishments_joined"] = await thurston_matches.join(
+                    conn,
+                    source_id=src["id"],
+                    jurisdiction_slug=src["jurisdiction_slug"],
+                    matches=matches,
+                )
+                known = await conn.fetch(
+                    "select source_business_id from establishment_source_link where source_id = $1",
+                    src["id"],
+                )
+                quality["similar_names"] = thurston_matches.unanswered(
+                    (r["source_business_id"] for r in known), pull.keys, matches
+                )
+                watermark = as_of.isoformat()
+                newest = max(i.inspection_date for e in pull.staged for i in e.inspections)
+                await _mark_success(conn, src["id"], _epoch(newest, as_of, src["timezone"]))
+
+            status = await _rate(conn, src, as_of, counts, quality)
+            counts |= await chains.assign(conn, src["jurisdiction_id"])
+            quality["violation_codes"] = await violation_codes.load(conn)
+            if recent:
+                await conn.execute(
+                    "update source set last_success_at = now() where id = $1", src["id"]
+                )
+    except Exception as e:
+        await _fail_run(conn, run_id, e, counts, quality)
+        if refused(e):
+            await set_pause(conn, src["slug"], f"The site turned us away on {as_of}: {e}")
+        raise
+    return await _finish_run(conn, run_id, status, watermark, counts, quality)
+
+
 async def run_accela(
     conn: asyncpg.Connection,
     *,
@@ -932,6 +1045,7 @@ ADAPTERS = {
     thurston.SOURCE_SLUG: run_thurston,
     kitsap.SOURCE_SLUG: run_kitsap,
     mason.SOURCE_SLUG: run_mason,
+    yakima.SOURCE_SLUG: run_yakima,
     accela.SOURCE_SLUG: run_accela,
 }
 # Left out of `run --all`. Its first download takes days, and we don't show it until then.
