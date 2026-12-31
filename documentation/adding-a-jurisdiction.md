@@ -4,7 +4,7 @@ A repeatable checklist for bringing a new county or city into Klybite. A model c
 
 Target: a jurisdiction on a platform we already support in under a day. A brand-new platform in a few days.
 
-King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`. For a source with no download, look at Snohomish County in `backend/klybite/ingest/envision/`. When the details are only in PDF reports, look at Pierce County in `backend/klybite/ingest/accela/`.
+King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`. For a source with no download, look at Snohomish County in `backend/klybite/ingest/envision/`. When the details are only in PDF reports, look at Pierce County in `backend/klybite/ingest/accela/`. For a list on one page, look at Whitman County in `backend/klybite/ingest/whitman/`.
 
 ## 1. Discover
 
@@ -19,10 +19,20 @@ Use an official API if there is one. Follow [how we pull from a source](data-sou
 
 ## 2. Reuse first
 
-If an adapter for the platform already exists, add a config entry for the new jurisdiction instead of writing new code. Adapters are built per platform and take the jurisdiction as a parameter. Two platforms are covered so far:
+Most counties buy the same few systems, so work by platform and not by county. Find out what's behind the site first, then check [the list by platform](data-sources.md#by-platform). If there's a reader, add settings for the new county instead of new code. If the reader only knows one county so far, move what's different into settings and keep one reader.
 
-- **Socrata.** `backend/klybite/ingest/socrata.py` is the shared client, with paging, retries and the app token. Every dataset has its own columns, so each one still needs a mapper.
-- **EnvisionConnect.** `backend/klybite/ingest/envision/` handles the whole site, from the search to the mapping. A new county is a new `Portal` in `__init__.py` with its address, its search id and the code set it uses. Check its permit types and services against `SCHEMA.md` there, since each county names its own.
+Everything here is in `backend/klybite/ingest/`:
+
+| You have | Start from |
+| --- | --- |
+| A Socrata dataset | `socrata.py` has paging, retries and the app token. Write a mapper for the columns |
+| An EnvisionConnect site | `envision/`. Add a `Portal` in `__init__.py` with its address, search id and code set. Check its permit types against `SCHEMA.md` there |
+| An Accela site | `accela/`. It only knows Pierce County so far |
+| A whole list in a few requests, on a page or in a file | `small.py`. Write a `fetch` and a `parse`, and `run_small` does the schedule, the raw copy, the checks, the ratings and the pause. `whitman/` is the example |
+| Reports in PDF | `pdf.py` reads the text, tables and typed scans. Never use it on handwriting |
+| Any other site | `polite.py` for every request. It names Klybite, waits between requests and listens to the site |
+
+Washington counties also share the state form, so its items and points are already there: `items("us-wa-2024")`.
 
 ## 3. Register
 

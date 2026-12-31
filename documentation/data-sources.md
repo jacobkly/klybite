@@ -203,6 +203,30 @@ What to know:
 - We leave out the street of food trucks, since it's often somebody's home.
 - With no license stated, there's no bulk export for this county.
 
+### Whitman County, Washington
+
+Whitman County Public Health, [food inspection scores](https://whitmancountypublichealth.org/environmental-health/food-safety/inspections-inspection-scores/whitman-county-food-inspection-scores).
+
+| | |
+| --- | --- |
+| Source slug | `us-wa-whitman-page` |
+| Platform | One page on the health department's website |
+| Coverage | 190 places, and inspections since 2008 |
+| Status | Not on Klybite yet. The reader is built and the county stays hidden until its data is loaded and checked |
+| License | None stated. Attribute Whitman County Public Health and link back |
+| Terms | The site has no rule about automated requests or reuse, and its footer says all rights reserved. `robots.txt` allows the page. Checked December 2026 |
+| Adapter | `backend/klybite/ingest/whitman/`, field notes in `SCHEMA.md` there |
+
+What to know:
+
+- It's one request a week for one page.
+- **Most places have no letter yet.** A letter needs two routine inspections in the last two years, and about 20 places have them.
+- **Almost no places are on the map.** The county gives a town and no street for nearly all of them. They still show in search and lists.
+- It publishes red, blue and total points, and points for each violation. We show them as they are.
+- It has no field for results or closures. Some notes hold one in a fixed sentence, like "This is a failed inspection", and we only read those sentences. The rest of a note can name people, so we keep it in the raw store and don't publish it.
+- We leave out the street of food trucks, since it's often somebody's home.
+- With no license stated, there's no bulk export for this county.
+
 ## Coordinates
 
 | Provider | Used for | License |
@@ -224,12 +248,12 @@ An area is kept if at least 2% of it falls inside the county. A run loads the bo
 
 ## Violation codes
 
-The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston, Pierce, Kitsap, Mason and Yakima counties use the same state form, and we match their violations by the 2-digit item number and its points. Kitsap doesn't print the number, so we match its wording to the item first. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
+The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston, Pierce, Kitsap, Mason, Yakima and Whitman counties use the same state form, and we match their violations by the 2-digit item number and its points. Kitsap doesn't print the number, so we match its wording to the item first. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
 
 ## What we publish
 
 - The **API** returns attribution for every source behind a response in `meta.sources`.
-- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston, Pierce, Kitsap, Mason or Yakima.
+- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston, Pierce, Kitsap, Mason, Yakima or Whitman.
 
 ## How we pull from a source
 
@@ -254,20 +278,46 @@ A paused county stays on the site with what we already have. After a few days th
 
 ## Next jurisdictions in Washington
 
-After King, Snohomish, Thurston, Pierce, Kitsap, Mason and Yakima, checked in December 2026. We grow outward from the counties we have.
+We checked all 39 counties in December 2026. Eight have a reader: King, Snohomish, Thurston, Pierce, Kitsap, Mason, Yakima and Whitman. This is where the other 31 stand.
 
 **Possible**
 
-1. **Cowlitz.** Public, but scanned pages, so it needs text recognition.
-2. **Whitman and Asotin.** Small. Whitman has few street addresses, and Asotin has no points or addresses.
-3. **Spokane.** Large, but one long PDF with no points, and it stopped in January 2026.
+- **Spokane.** Large. The [yearly list](https://assets.srhd.org/assets/media/documents/FoodReportWebsite.pdf) is one PDF of real text with addresses and violations, clean inspections too. It prints no points, so they'd have to come from the state form with no total to check them against. It also stopped in January 2026. A maintainer has to decide if that's good enough.
+- **Asotin.** Small. Its [database](https://ac-hd.org/food-inspection-database/) has the same fields as Whitman's page, so it can share that reader. The page was broken for everyone when we checked.
 
-**Turned us away.** We don't work around that.
+**Public, but handwritten.** The reports are scans of forms filled in with a pen. Computers misread handwriting, and a wrong digit is a wrong rating, so we don't guess.
 
-- Clark, Benton-Franklin, Clallam, Grant, Island, Grays Harbor and Walla Walla share one platform, MyHealthDepartment, which refused our requests.
-- Whatcom has a public results page, but its site refuses automated requests. So do Jefferson and Skamania.
-- Pacific's `robots.txt` disallows everything.
+- **Ferry, Stevens and Pend Oreille** share one health district, on Accela.
+- **Cowlitz** keeps its reports in Laserfiche. It also has an open map layer of its food places, with coordinates.
 
-**Nothing online that we found.** Skagit says its reports aren't online right now. Kittitas links to a results page that's missing, so it's worth another look. San Juan, Lewis, Chelan-Douglas, Wahkiakum, Klickitat, Okanogan, Adams, Lincoln, Columbia and Garfield have none.
+**The rules don't allow it.** We leave these out.
+
+- **Kittitas.** The county's website terms only allow use for official county business. Its food inspection page is also missing.
+- **Pacific.** `robots.txt` disallows the whole site.
+- **Chelan and Douglas** share one health district. `robots.txt` on its portal disallows the search.
+
+**Turned our program away.** We don't work around that. A person can still look at these sites in a browser.
+
+- **Clark, Benton, Franklin, Clallam, Columbia, Grant, Grays Harbor, Island, Okanogan and Walla Walla** use one platform, MyHealthDepartment, which refuses our requests.
+- **Whatcom, Jefferson and Skamania** have their own pages, which refuse them too.
+- **Garfield.** The site refused us, so we don't know if it has inspections.
+
+**Nothing online that we found.** Adams, Klickitat, Lewis, Lincoln, San Juan, Skagit and Wahkiakum. Skagit says its reports aren't online right now.
+
+### By platform
+
+Counties buy the same few systems, so one reader can cover many. Look here before you write a new one.
+
+| Platform | Reader | Washington counties |
+| --- | --- | --- |
+| Socrata | `socrata.py` is shared, each dataset needs a mapper | King |
+| EnvisionConnect | `envision/`, a new county is a few settings | Snohomish |
+| Accela | `accela/`, built for Pierce so far | Pierce. The northeast three are on it with scans |
+| Inspect2GO | `mason/`, built for Mason so far | Mason |
+| Power BI | `yakima/`, built for Yakima so far | Yakima |
+| The county's own site | `kitsap/`, a map layer plus a page for each place | Kitsap |
+| A list on one page | `small.py` runs it, each page needs a `parse` | Whitman, later Asotin. Thurston has its own run |
+| PDF reports | `pdf.py` reads text and tables | Pierce and Mason use it, Spokane would |
+| MyHealthDepartment | None. It refuses programs | Ten counties, see above |
 
 See [adding a jurisdiction](adding-a-jurisdiction.md) for the steps.
