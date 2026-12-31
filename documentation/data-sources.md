@@ -330,20 +330,61 @@ We checked all 39 counties in December 2026. Nine have a reader: King, Snohomish
 
 **Nothing online that we found.** Adams, Klickitat, Lewis, Lincoln, San Juan, Skagit and Wahkiakum. Skagit says its reports aren't online right now.
 
-### By platform
+## Next jurisdictions in Idaho
+
+We checked all 44 counties in December 2026. Seven public health districts do the inspections, so there are seven sources, not 44. None has a reader yet. Idaho also needs its own rating method, because it doesn't score inspections the way Washington does.
+
+**Possible**
+
+- **Southeastern (Pocatello)** covers Bannock, Bear Lake, Bingham, Butte, Caribou, Franklin, Oneida and Power. **Eastern (Idaho Falls)** covers Bonneville, Clark, Custer, Fremont, Jefferson, Lemhi, Madison and Teton. Both use Paragon's [Inspections Online](https://www.inspectionsonline.us/id/bannockpocatello/inspect.nsf/), so one reader covers both. It has the full text of each violation, its food code number, and counts of risk factor and good retail practice violations. The Pocatello places we opened go back to 2011. One search listed 992 food places for Pocatello and exactly 1,000 for Idaho Falls, which looks like a cap, so split that search up.
+- **Central (Boise)** covers Ada, Boise, Elmore and Valley. It's on [Accela](https://aca-prod.accela.com/CDH/), which says no account is needed to search public records. We opened one permit. It listed eight finished inspections with a date and a result such as "Compliant", but no documents, and the one inspection we opened had no violations listed. The records look like they were moved into Accela in August 2026. Look at places inspected since then before building. Without violations there's nothing to rate.
+
+**Needs a decision**
+
+- **Southwest (Caldwell)** covers Adams, Canyon, Gem, Owyhee, Payette and Washington. Its Hedgerow [portal](https://swdh3.hedgerowsoftware.com/#/740ffdbb-3436-43c6-ace5-eb107c5061e7/disclosure) is public and needs no sign in, but it opens with a box to accept. We stopped there and haven't seen the data.
+
+**The rules don't allow it**
+
+- **South Central (Twin Falls)** covers Blaine, Camas, Cassia, Gooding, Jerome, Lincoln, Minidoka and Twin Falls. `robots.txt` on its portal disallows the whole site.
+
+**Turned our program away**
+
+- **Panhandle (Coeur d'Alene)** covers Benewah, Bonner, Boundary, Kootenai and Shoshone. It answers with a captcha.
+
+**Not online right now**
+
+- **North Central (Lewiston)** covers Clearwater, Idaho, Latah, Lewis and Nez Perce. Its page said food inspections were under maintenance. Check again.
+
+## Next jurisdictions in Oregon
+
+We checked in December 2026 and found nothing we can load. The state puts inspections from its counties on [one portal](https://inspections.myhealthdepartment.com/oregon) run by MyHealthDepartment, which refuses our requests. We don't work around that. A person can still look places up there in a browser.
+
+We also tried the website of each of the 36 counties, looking for a separate list.
+
+- **Clackamas, Clatsop, Coos, Deschutes, Hood River, Josephine, Lane, Marion, Multnomah, Sherman, Wasco, Washington and Yamhill** send people to that same portal.
+- **Lane** also has an open [map layer](https://lcmaps.lanecounty.org/arcgis/rest/services/Health/Restaurants/MapServer/0) of about 1,200 places. It has no inspections. Its `Score` field is how well the address matched, not a health score.
+- **Jackson** links to an older HealthSpace page for its scores. That site's security certificate has expired, so it looks abandoned.
+- **Douglas, Jefferson and Malheur** refused our program. We couldn't open the sites for **Benton, Harney and Union**.
+- We found no separate list for the rest.
+
+If the portal ever allows programs, one reader would cover the whole state.
+
+## By platform
 
 Counties buy the same few systems, so one reader can cover many. Look here before you write a new one.
 
-| Platform | Reader | Washington counties |
+| Platform | Reader | Where |
 | --- | --- | --- |
 | Socrata | `socrata.py` is shared, each dataset needs a mapper | King |
 | EnvisionConnect | `envision/`, a new county is a few settings | Snohomish |
-| Accela | `accela/`, built for Pierce so far | Pierce. The northeast three are on it with scans |
+| Accela | `accela/`, built for Pierce so far | Pierce. The northeast three are on it with scans. Boise is on it too |
 | Inspect2GO | `mason/`, built for Mason so far | Mason |
 | Power BI | `yakima/`, built for Yakima so far | Yakima |
 | The county's own site | `kitsap/`, a map layer plus a page for each place | Kitsap |
 | A list on one page or in one file | `small.py` runs it, each list needs a `parse` | Whitman, Spokane, later Asotin. Thurston has its own run |
 | PDF reports | `pdf.py` reads text and tables | Pierce, Mason and Spokane use it |
-| MyHealthDepartment | None. It refuses programs | Ten counties, see above |
+| Paragon Inspections Online | None yet | Pocatello and Idaho Falls |
+| Hedgerow | None yet | Caldwell and Twin Falls, see above |
+| MyHealthDepartment | None. It refuses programs | Ten Washington counties and all of Oregon, see above |
 
 See [adding a jurisdiction](adding-a-jurisdiction.md) for the steps.
