@@ -122,9 +122,13 @@ class KlybiteRating(BaseModel):
     metric_label: str
     inspections_used: int
     confidence: Literal["high", "medium", "low"]
-    override_reason: Literal["recent_closure", "repeat_followups", "missing_points"] | None = Field(
+    override_reason: (
+        Literal["recent_closure", "repeat_followups", "missing_points", "unclear_points"] | None
+    ) = Field(
         description="Why the tier isn't just the average. `missing_points` means the place "
-        "failed a recent inspection and we don't have its points, so the tier is UNRATED."
+        "failed a recent inspection and we don't have its points, so the tier is UNRATED. "
+        "`unclear_points` means the county publishes no points, and the ones we work out from "
+        "the state form could give two different letters, so the tier is UNRATED too."
     )
     percentile: int | None
     percentile_scope: str

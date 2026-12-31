@@ -47,6 +47,9 @@ describe("copy", () => {
     expect(copy.whyLine({ ...r, tier: "UNRATED", metric: null, overrideReason: "missing_points" })).toBe(
       `${KING} failed this place at a recent inspection, and we don't have the points from it. We don't give a letter without them.`,
     );
+    expect(copy.whyLine({ ...r, tier: "UNRATED", metric: null, overrideReason: "unclear_points" })).toBe(
+      `${KING} lists the violations here but not how many points they cost. They could add up to two different letters, so we don't give one.`,
+    );
   });
 
   it("names the trend with a word, never just a color", () => {

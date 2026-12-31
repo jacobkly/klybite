@@ -36,6 +36,10 @@ class StagedInspection:
     closed_business: bool | None  # None when the source doesn't publish closures
     record_ids: tuple[str, ...]
     violations: tuple[StagedViolation, ...] = ()
+    # Red points worked out from the state form, for a county that publishes no points at all.
+    # Both are the same when the form leaves no doubt. The county's own fields above stay None.
+    red_points_low: Decimal | None = None
+    red_points_high: Decimal | None = None
 
 
 @dataclass(frozen=True)

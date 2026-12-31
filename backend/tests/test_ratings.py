@@ -216,6 +216,61 @@ def test_a_recent_closure_is_a_d_even_without_points():
     assert (later.tier, later.override_reason) == ("UNRATED", "missing_points")
 
 
+def worked_out(d: str, low: int, high: int | None = None, type="routine") -> Insp:
+    """An inspection whose red points we worked out, since the county publishes none."""
+    high = low if high is None else high
+    bounds = {"red_low": Decimal(low), "red_high": Decimal(high)}
+    return Insp(uuid4(), date.fromisoformat(d), type, None, None, False, **bounds)
+
+
+def test_worked_out_points_count_like_published_ones():
+    history = [worked_out("2026-06-01", 20), worked_out("2026-01-01", 0)]
+    t = kly_wa.rate(history, "unknown", AS_OF, params())
+    assert (t.tier, t.metric, t.override_reason) == ("B", Decimal("10.00"), None)
+    assert t.used == [i.id for i in history]
+
+
+@pytest.mark.parametrize(
+    ("low", "high", "tier", "reason"),
+    [
+        (0, 10, "A", None),  # averages 0 or 5
+        (5, 25, "UNRATED", "unclear_points"),  # 2.5 or 12.5
+        (15, 30, "B", None),  # 7.5 or 15
+        (30, 31, "UNRATED", "unclear_points"),  # 15 or 15.5
+        (80, 100, "D", None),
+    ],
+)
+def test_unclear_points_give_a_letter_only_when_it_is_sure(low, high, tier, reason):
+    history = [worked_out("2026-06-01", low, high), worked_out("2026-01-01", 0)]
+    t = kly_wa.rate(history, "unknown", AS_OF, params())
+    # The average isn't known either way, so there's no number to show or compare
+    assert (t.tier, t.metric, t.override_reason) == (tier, None, reason)
+
+
+def test_unclear_points_that_no_longer_count_change_nothing():
+    newer = [worked_out(f"2026-0{m}-01", 0) for m in (7, 6, 5)]
+    t = kly_wa.rate([worked_out("2026-01-01", 5, 90), *newer], "unknown", AS_OF, params())
+    assert (t.tier, t.metric) == ("A", Decimal("0.00"))
+
+
+def test_unclear_points_are_still_an_inspection():
+    one = worked_out("2026-01-01", 5, 90)
+    t = kly_wa.rate([one], "unknown", AS_OF, params())
+    assert (t.tier, t.override_reason) == ("NEW", None)
+    # A follow-up's points never count
+    after = worked_out("2026-02-01", 5, 90, type="follow_up")
+    clean = [worked_out("2026-03-01", 0), worked_out("2026-04-01", 0)]
+    assert kly_wa.rate([after, *clean], "unknown", AS_OF, params()).metric == 0
+
+
+def test_no_trend_while_the_points_are_unclear():
+    history = [worked_out(d, 0) for d in ("2024-12-01", "2025-06-01")]
+    history.append(worked_out("2026-06-01", 5, 10))
+    now = kly_wa.rate(history, "unknown", AS_OF, params())
+    assert now.tier == "A" and now.metric is None
+    assert kly_wa.trend(history, "unknown", now, AS_OF, params())[2] == "not_enough_data"
+
+
 def test_recent_closure_forces_d():
     history = [ins("2026-01-01"), ins("2026-02-01"), ins("2026-10-01", closed=True)]
     t = kly_wa.rate(history, "low", AS_OF, params())

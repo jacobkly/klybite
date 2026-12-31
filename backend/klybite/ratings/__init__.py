@@ -18,12 +18,18 @@ class Insp:
     red_points: Decimal | None
     closed: bool
     failed: bool = False  # the health department's own result was a fail
+    # Red points we worked out, where the county publishes none. See the methodology doc.
+    red_low: Decimal | None = None
+    red_high: Decimal | None = None
 
 
 # What to select from `inspection i` for an Insp, in the order of its fields
 INSP_COLUMNS = """i.id, i.inspection_date, i.inspection_type, i.score, i.red_points,
   coalesce(i.closed_business, false),
-  coalesce(i.result_normalized in ('fail', 'closed'), false)"""
+  coalesce(i.result_normalized in ('fail', 'closed'), false),
+  i.red_points_low, i.red_points_high"""
+# Which inspections have points, from the county or worked out by us
+SCORED = "(i.score is not null or i.red_points_low is not null)"
 
 
 def routine(history: list[Insp]) -> list[Insp]:

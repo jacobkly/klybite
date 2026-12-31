@@ -67,6 +67,17 @@ Yakima County types the red points and the total into a comment, like "25/30", f
 
 Whitman County publishes red, blue and total points. We use them as published. A blank red or blue score counts as 0 only when the other one is the whole total.
 
+### Red points where a county publishes none
+
+Some counties list the violations but no points and no score. The state form sets what every item costs, so we add the red points up ourselves. Two items, hot holding and cold holding, are worth more or fewer points depending on how far off the temperature was, and without a score nothing tells us which.
+
+So we work out the lowest and the highest red points an inspection can have, and rate the place both ways:
+
+- Both give the same letter: that's the letter. The average only shows when both averages are the same too.
+- They give different letters: the place gets no letter (`UNRATED`, with `unclear_points` as the reason).
+
+These points are ours and not the county's. The API leaves the county's own score and points empty, and nothing can check our sum the way a published score does. A county we do this for gets no average red points in its strictness profile, unless every inspection's points are certain.
+
 ### Overrides
 
 - **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`), even when we don't have the points from that inspection. Snohomish, Thurston, Mason and Yakima counties don't publish closures, so this can't apply there. Whitman County only mentions one in its notes, and we read it when it's in the county's usual sentence.
@@ -157,7 +168,7 @@ Food trucks have no fixed location and are never put on the map. Every answer is
 
 ## Hide, don't guess
 
-If something is missing we show nothing rather than filling it in. A place with no usable inspections is NEW. A place that failed an inspection we have no points for gets no letter. An area with too few rated places shows no average. A violation code we don't know yet still shows its official text, just without a category.
+If something is missing we show nothing rather than filling it in. A place with no usable inspections is NEW. A place that failed an inspection we have no points for gets no letter, and neither does one whose points could add up to two different letters. An area with too few rated places shows no average. A violation code we don't know yet still shows its official text, just without a category.
 
 ## Changing the method
 
@@ -165,6 +176,7 @@ Any change to the rules or cutoffs is a new method version (for example `kly-wa-
 
 ### Changelog
 
+- `kly-wa-v3`, added December 31, 2026: how to rate a county that publishes no points. It kept its version because it only covers counties that weren't rated before. No existing rating changed.
 - `kly-wa-v3` (December 2026): no letter while a recent failed inspection has no points. Before, that inspection was left out and the place was rated on its other ones. No letter in King or Snohomish County changed.
 - `kly-wa-v2` (December 2026): when a place has two or more routine inspections on the same day, only the worst one counts. Before, all of them counted, and which came first was up to chance.
 - `kly-wa-v1` (November 2026): first version.

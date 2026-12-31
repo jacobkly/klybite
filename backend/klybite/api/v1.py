@@ -18,7 +18,7 @@ from klybite.api import words
 from klybite.api.db import get_conn
 from klybite.ingest.geocode import RESALE_LIMITED
 from klybite.ingest.text import display_name
-from klybite.ratings import INSP_COLUMNS, Insp, kly_wa, routine
+from klybite.ratings import INSP_COLUMNS, SCORED, Insp, kly_wa, routine
 
 router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"model": m.Problem}})
 Conn = Annotated[asyncpg.Connection, Depends(get_conn)]
@@ -267,9 +267,12 @@ async def jurisdictions(conn: Conn, response: Response) -> dict:
             METHOD,
         )
         strict = await conn.fetchrow(
-            """
+            f"""
             select count(*) as n, avg(v.n) as avg_v, avg(v.crit) as avg_c,
-              avg(i.red_points) as avg_red, avg((i.red_points = 0)::int) as zero_red
+              -- Leaving out the ones with unclear points would make the average look better
+              case when not coalesce(bool_or(i.red_points_low <> i.red_points_high), false)
+                then avg(coalesce(i.red_points, i.red_points_low)) end as avg_red,
+              avg((coalesce(i.red_points, i.red_points_low) = 0)::int) as zero_red
             from inspection i
             join establishment e on e.id = i.establishment_id
             left join lateral (
@@ -277,7 +280,7 @@ async def jurisdictions(conn: Conn, response: Response) -> dict:
               from violation where inspection_id = i.id
             ) v on true
             where e.jurisdiction_id = $1 and i.inspection_type = 'routine'
-              and i.score is not null
+              and {SCORED}
               and i.inspection_date >= (now() at time zone $2)::date - interval '24 months'
             """,
             j["id"],
@@ -652,6 +655,7 @@ def _trend(history: list[Insp], risk: str, as_of: date, p: kly_wa.Params) -> dic
     then, _, direction = kly_wa.trend(history, risk, current, as_of, p)
     start = kly_wa.months_ago(as_of, 36)
     changed = {i.date for i in routine(history)} | kly_wa.missing_points(history)
+    changed |= {i.date for i in history if i.type == "routine" and i.red_low is not None}
     days = sorted({d for d in changed if start <= d < as_of} | {as_of})
     points = []
     for d in days:

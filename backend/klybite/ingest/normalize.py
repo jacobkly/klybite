@@ -57,7 +57,7 @@ _INSP_COLS = """
   business_id text, source_inspection_id text, inspection_date date, inspection_type text,
   native_inspection_type text, score numeric, score_direction text, red_points numeric,
   blue_points numeric, native_result text, result_normalized text, closed_business boolean,
-  raw_record_ids bigint[]
+  raw_record_ids bigint[], red_points_low numeric, red_points_high numeric
 """
 _VIOL_COLS = """
   source_inspection_id text, source_violation_id text, native_code text, severity text,
@@ -163,6 +163,7 @@ async def normalize(
                     i.inspection_type, i.native_inspection_type, i.score, i.score_direction,
                     i.red_points, i.blue_points, i.native_result, i.result_normalized,
                     i.closed_business, sorted(raw_ids[r] for r in i.record_ids),
+                    i.red_points_low, i.red_points_high,
                 )
             )  # fmt: skip
             for v in i.violations:
@@ -219,11 +220,11 @@ async def normalize(
         insert into inspection as i (establishment_id, source_id, source_inspection_id,
           inspection_date, inspection_type, native_inspection_type, score, score_direction,
           red_points, blue_points, native_result, result_normalized, closed_business,
-          raw_record_ids)
+          raw_record_ids, red_points_low, red_points_high)
         select l.establishment_id, $1, s.source_inspection_id, s.inspection_date,
           s.inspection_type, s.native_inspection_type, s.score, s.score_direction, s.red_points,
           s.blue_points, s.native_result, s.result_normalized, s.closed_business,
-          s.raw_record_ids
+          s.raw_record_ids, s.red_points_low, s.red_points_high
         from stg_insp s
         join establishment_source_link l
           on l.source_id = $1 and l.source_business_id = s.business_id
@@ -237,16 +238,18 @@ async def normalize(
           native_result = excluded.native_result,
           result_normalized = excluded.result_normalized,
           closed_business = excluded.closed_business,
-          raw_record_ids = excluded.raw_record_ids
+          raw_record_ids = excluded.raw_record_ids,
+          red_points_low = excluded.red_points_low, red_points_high = excluded.red_points_high
         where (i.establishment_id, i.inspection_date, i.inspection_type,
                i.native_inspection_type, i.score, i.score_direction, i.red_points,
                i.blue_points, i.native_result, i.result_normalized, i.closed_business,
-               i.raw_record_ids)
+               i.raw_record_ids, i.red_points_low, i.red_points_high)
           is distinct from
               (excluded.establishment_id, excluded.inspection_date, excluded.inspection_type,
                excluded.native_inspection_type, excluded.score, excluded.score_direction,
                excluded.red_points, excluded.blue_points, excluded.native_result,
-               excluded.result_normalized, excluded.closed_business, excluded.raw_record_ids)
+               excluded.result_normalized, excluded.closed_business, excluded.raw_record_ids,
+               excluded.red_points_low, excluded.red_points_high)
         returning (xmax = 0) as inserted
         """,
         source_id,

@@ -182,6 +182,9 @@ export function whyLine(r: {
   if (r.overrideReason === "missing_points") {
     return `${r.county} failed this place at a recent inspection, and we don't have the points from it. We don't give a letter without them.`;
   }
+  if (r.overrideReason === "unclear_points") {
+    return `${r.county} lists the violations here but not how many points they cost. They could add up to two different letters, so we don't give one.`;
+  }
   if (!isLetter(r.tier)) return unratedLine(r.county);
   if (r.overrideReason === "recent_closure") {
     return "The health department closed it in the last 90 days. That makes it a D, whatever its other inspections say.";

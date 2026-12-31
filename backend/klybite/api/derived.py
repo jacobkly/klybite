@@ -36,6 +36,7 @@ from klybite.api.v1 import (
     store_summaries,
     summary,
 )
+from klybite.ratings import SCORED
 
 router = APIRouter(prefix="/v1", responses={404: {"model": m.Problem}, 422: {"model": m.Problem}})
 
@@ -252,7 +253,7 @@ async def area(
     counts = await conn.fetchrow(
         f"""
         select
-          count(*) filter (where i.inspection_type = 'routine' and i.score is not null
+          count(*) filter (where i.inspection_type = 'routine' and {SCORED}
             and i.inspection_date >= (now() at time zone $2)::date - interval '24 months')
             as routine_24m,
           count(*) filter (where i.closed_business
@@ -283,7 +284,7 @@ async def area(
         join inspection i on i.id = v.inspection_id
         left join violation_code c on c.id = v.violation_code_id
         where i.establishment_id in ({area_ids}) and i.inspection_type = 'routine'
-          and i.score is not null
+          and {SCORED}
           and i.inspection_date >= (now() at time zone $2)::date - interval '24 months'
         group by 1, 2
         order by n desc, v.native_code

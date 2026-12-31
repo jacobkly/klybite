@@ -8,6 +8,9 @@ the rule lives here and in the methodology doc.
 - Fewer than 2 gives NEW.
 - If a failed one without red points would be among those used, there's no letter
   (UNRATED, missing_points) until we have its points or newer ones push it out.
+- Where the county publishes no points, we work them out from the state form. Some items
+  can be worth two amounts. Then the rule runs with the lowest and with the highest points,
+  and there's only a letter when both agree (UNRATED, unclear_points when they don't).
 - Use the newest N (by risk: high 4, medium 2, low 2, unknown 3). The metric is
   their average red (critical) points.
 - A up to 5, B up to 15, C up to 35, D above.
@@ -21,7 +24,7 @@ the rule lives here and in the methodology doc.
 from __future__ import annotations
 
 import bisect
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from uuid import UUID
@@ -93,6 +96,24 @@ def missing_points(history: list[Insp]) -> set[date]:
 
 
 def rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
+    if all(i.red_low is None for i in history):
+        return _rate(history, risk_level, as_of, p)
+    low, high = (
+        _rate([_with_points(i, side) for i in history], risk_level, as_of, p)
+        for side in ("red_low", "red_high")
+    )
+    if low.tier != high.tier:
+        return Tier("UNRATED", None, high.used, "low", "unclear_points")
+    # The letter is sure, but the average behind it is only known when both are the same
+    return high if low.metric == high.metric else replace(high, metric=None)
+
+
+def _with_points(i: Insp, side: str) -> Insp:
+    points = getattr(i, side)
+    return i if points is None else replace(i, score=points, red_points=points)
+
+
+def _rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
     history = [i for i in history if i.date <= as_of]
     start = months_ago(as_of, p.window_months)
     recent = worst_per_day(

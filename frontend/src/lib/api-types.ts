@@ -1585,9 +1585,9 @@ export interface components {
             confidence: "high" | "medium" | "low";
             /**
              * Override Reason
-             * @description Why the tier isn't just the average. `missing_points` means the place failed a recent inspection and we don't have its points, so the tier is UNRATED.
+             * @description Why the tier isn't just the average. `missing_points` means the place failed a recent inspection and we don't have its points, so the tier is UNRATED. `unclear_points` means the county publishes no points, and the ones we work out from the state form could give two different letters, so the tier is UNRATED too.
              */
-            override_reason: ("recent_closure" | "repeat_followups" | "missing_points") | null;
+            override_reason: ("recent_closure" | "repeat_followups" | "missing_points" | "unclear_points") | null;
             /** Percentile */
             percentile: number | null;
             /** Percentile Scope */
