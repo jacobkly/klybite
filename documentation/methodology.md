@@ -34,6 +34,8 @@ Pierce County isn't on Klybite yet, but its rules are set. It names a risk level
 
 Kitsap County doesn't publish a risk level, so its places use the Unknown row. Its "probation" inspections are extra visits after a bad one, so we count them as follow-ups.
 
+Mason County isn't on Klybite yet, but its rules are set. It publishes a risk level of High, Moderate or Low, and Moderate uses the Medium row.
+
 ### The metric
 
 The metric is the **average red (critical) points** over those inspections. Red items are the ones most likely to make someone sick. Blue (minor) items don't count toward the tier, but they're always shown on the place page.
@@ -57,9 +59,11 @@ Pierce County prints the points in a PDF report. We only use a report when its v
 
 Kitsap County publishes a score out of 100 and describes each violation in its own short wording. We match each wording to its item on the state form, where four points take one off the score. The points count only when they add up to the published score. We show the score as published.
 
+Mason County prints the points, and a red and a blue total, in a PDF report. We use them only when the violations add up to both totals and the report agrees with the county's website.
+
 ### Overrides
 
-- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`), even when we don't have the points from that inspection. Snohomish and Thurston counties don't publish closures, so this can't apply there.
+- **Recent closure.** If the health department closed the place in the last 90 days, the tier is **D** (`recent_closure`), even when we don't have the points from that inspection. Snohomish, Thurston and Mason counties don't publish closures, so this can't apply there.
 - **Repeat follow-ups.** If a counted inspection was followed by **2 or more follow-up inspections within 90 days**, the tier is capped at **C** (`repeat_followups`). Needing several return visits to fix a problem is a signal on its own. Thurston County doesn't list follow-ups, so this can't apply there either.
 
 The override that applied is stored with the rating and returned by the API.

@@ -156,6 +156,29 @@ What to know:
 - A new inspection with the same score as the last one can take up to a month to show up.
 - With no license stated, there's no bulk export for this county.
 
+### Mason County, Washington
+
+Mason County Public Health and Human Services, [food safety inspections](https://masoncountywa.gov/departments/public_health/environmental_health/food_safety/food_safety_inspections.php).
+
+| | |
+| --- | --- |
+| Source slug | `us-wa-mason-inspect2go` |
+| Platform | Inspect2GO, a public portal with a search, the inspections of each place, and a PDF report for each inspection |
+| Coverage | About 320 places, and inspections since August 2024 |
+| Status | Not on Klybite yet. The reader is built and the county stays hidden until its data is loaded and checked |
+| License | None stated. Attribute the county and link back |
+| Terms | None found, and neither the portal nor the county's site has a `robots.txt`. Checked December 2026 |
+| Adapter | `backend/klybite/ingest/mason/`, field notes in `SCHEMA.md` there |
+
+What to know:
+
+- We wait 2 seconds between requests.
+- The violations are only in the PDF reports. We use a report's red and blue points only when its violations add up to the totals it prints.
+- The county publishes no closures, no pass or fail and no rating of its own.
+- The portal's answers and reports name people. We never save those parts, and we never save the PDFs.
+- We leave out the street of food trucks, since it's often somebody's home.
+- With no license stated, there's no bulk export for this county.
+
 ## Coordinates
 
 | Provider | Used for | License |
@@ -177,12 +200,12 @@ An area is kept if at least 2% of it falls inside the county. A run loads the bo
 
 ## Violation codes
 
-The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston, Pierce and Kitsap counties use the same state form, and we match their violations by the 2-digit item number and its points. Kitsap doesn't print the number, so we match its wording to the item first. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
+The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston, Pierce, Kitsap and Mason counties use the same state form, and we match their violations by the 2-digit item number and its points. Kitsap doesn't print the number, so we match its wording to the item first. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
 
 ## What we publish
 
 - The **API** returns attribution for every source behind a response in `meta.sources`.
-- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston, Pierce or Kitsap.
+- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston, Pierce, Kitsap or Mason.
 
 ## How we pull from a source
 
@@ -207,13 +230,21 @@ A paused county stays on the site with what we already have. After a few days th
 
 ## Next jurisdictions in Washington
 
-After King, Snohomish, Thurston, Pierce and Kitsap, checked in December 2026:
+After King, Snohomish, Thurston, Pierce, Kitsap and Mason, checked in December 2026. We grow outward from the counties we have.
 
-1. **Yakima.** A public table of inspections with violations and points. Its terms still need a look.
-2. **Spokane.** Large, but one long PDF with no points, and it stopped in January 2026.
-3. **Mason, Whitman and Asotin.** Small counties with their results online in some form.
-4. **Cowlitz.** Scanned pages, so it needs text recognition.
+**Possible**
 
-On hold: Clark, Benton-Franklin, Clallam, Grant, Island, Grays Harbor and Walla Walla share one platform, MyHealthDepartment. It refused our requests in December 2026, and we don't work around that. We didn't find any results online for Skagit, Chelan-Douglas, Lewis or Kittitas.
+1. **Yakima.** A public dashboard with violations and points. Its terms are unclear, so it waits for a maintainer's decision: the county's site says all rights reserved, and the dashboard runs on Microsoft Power BI, whose maker's general terms limit copying.
+2. **Cowlitz.** Public, but scanned pages, so it needs text recognition.
+3. **Whitman and Asotin.** Small. Whitman has few street addresses, and Asotin has no points or addresses.
+4. **Spokane.** Large, but one long PDF with no points, and it stopped in January 2026.
+
+**Turned us away.** We don't work around that.
+
+- Clark, Benton-Franklin, Clallam, Grant, Island, Grays Harbor and Walla Walla share one platform, MyHealthDepartment, which refused our requests.
+- Whatcom has a public results page, but its site refuses automated requests. So do Jefferson and Skamania.
+- Pacific's `robots.txt` disallows everything.
+
+**Nothing online that we found.** Skagit says its reports aren't online right now. Kittitas links to a results page that's missing, so it's worth another look. San Juan, Lewis, Chelan-Douglas, Wahkiakum, Klickitat, Okanogan, Adams, Lincoln, Columbia and Garfield have none.
 
 See [adding a jurisdiction](adding-a-jurisdiction.md) for the steps.
