@@ -610,6 +610,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/boundaries/in-progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * In Progress
+         * @description The outline of every county we're working on and don't show yet, as a GeoJSON
+         *     FeatureCollection. Only the outline: its places aren't checked, so nothing here counts
+         *     them. A county leaves this list by itself when it goes live.
+         */
+        get: operations["in_progress_v1_boundaries_in_progress_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/grid": {
         parameters: {
             query?: never;
@@ -1375,6 +1397,54 @@ export interface components {
             /** Distance M */
             distance_m?: number | null;
             was: components["schemas"]["Was"];
+        };
+        /** InProgressCollection */
+        InProgressCollection: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "FeatureCollection";
+            /** Features */
+            features: components["schemas"]["InProgressFeature"][];
+            meta: components["schemas"]["Meta"];
+        };
+        /** InProgressFeature */
+        InProgressFeature: {
+            /**
+             * Type
+             * @constant
+             */
+            type: "Feature";
+            /**
+             * Id
+             * @example county:pierce
+             */
+            id: string;
+            geometry: components["schemas"]["Geometry"];
+            properties: components["schemas"]["InProgressProperties"];
+        };
+        /** InProgressProperties */
+        InProgressProperties: {
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "county";
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Jurisdiction */
+            jurisdiction: string;
+            /** Source */
+            source: string;
+            /** Source Url */
+            source_url: string;
+            /** Source Id */
+            source_id: string;
+            /** Vintage */
+            vintage: string;
         };
         /** Inspection */
         Inspection: {
@@ -3320,6 +3390,45 @@ export interface operations {
                 content: {
                     "application/geo+json": unknown;
                     "application/json": components["schemas"]["BoundaryCollection"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    in_progress_v1_boundaries_in_progress_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GeoJSON */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/geo+json": unknown;
+                    "application/json": components["schemas"]["InProgressCollection"];
                 };
             };
             /** @description Not Found */

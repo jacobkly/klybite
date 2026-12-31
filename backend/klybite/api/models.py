@@ -617,6 +617,30 @@ class BoundaryCollection(BaseModel):
     meta: Meta
 
 
+class InProgressProperties(BaseModel):
+    kind: Literal["county"]
+    key: str
+    name: str
+    jurisdiction: str
+    source: str
+    source_url: str
+    source_id: str
+    vintage: str
+
+
+class InProgressFeature(BaseModel):
+    type: Literal["Feature"]
+    id: str = Field(examples=["county:pierce"])
+    geometry: Geometry
+    properties: InProgressProperties
+
+
+class InProgressCollection(BaseModel):
+    type: Literal["FeatureCollection"]
+    features: list[InProgressFeature]
+    meta: Meta
+
+
 class GridProperties(BaseModel):
     places: int
     rated: int

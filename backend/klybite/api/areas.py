@@ -265,6 +265,42 @@ async def boundaries(
     )
 
 
+@router.get(
+    "/boundaries/in-progress",
+    response_class=Response,
+    responses={200: {**_GEO_RESPONSE[200], "model": m.InProgressCollection}},
+    tags=["map"],
+)
+async def in_progress(conn: Conn) -> Response:
+    """The outline of every county we're working on and don't show yet, as a GeoJSON
+    FeatureCollection. Only the outline: its places aren't checked, so nothing here counts
+    them. A county leaves this list by itself when it goes live."""
+    rows = await conn.fetch(
+        f"""
+        select b.attribution_text, json_build_object(
+          'type', 'Feature',
+          'id', b.kind || ':' || b.key,
+          'geometry', st_asgeojson(b.geom, 6)::json,
+          'properties', json_build_object(
+            'kind', b.kind, 'key', b.key, 'name', b.name, 'jurisdiction', j.slug,
+            'source', b.source, 'source_url', b.source_url, 'source_id', b.source_id,
+            'vintage', b.vintage)) as feature
+        from area_boundary b
+        join jurisdiction j on j.id = b.jurisdiction_id
+        where b.kind = 'county' and not {SHOWN.format("j.id")}
+          and exists (select 1 from source s where s.jurisdiction_id = j.id)
+        order by b.name, j.slug
+        """
+    )
+    return _geo(
+        {
+            "type": "FeatureCollection",
+            "features": [json.loads(r["feature"]) for r in rows],
+            "meta": _attribution([r["attribution_text"] for r in rows], []),
+        }
+    )
+
+
 GRID_CELLS = (250, 500, 1000, 2000, 5000)
 
 

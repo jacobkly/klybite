@@ -1812,6 +1812,49 @@
         }
       }
     },
+    "/v1/boundaries/in-progress": {
+      "get": {
+        "tags": [
+          "map"
+        ],
+        "summary": "In Progress",
+        "description": "The outline of every county we're working on and don't show yet, as a GeoJSON\nFeatureCollection. Only the outline: its places aren't checked, so nothing here counts\nthem. A county leaves this list by itself when it goes live.",
+        "operationId": "in_progress_v1_boundaries_in_progress_get",
+        "responses": {
+          "200": {
+            "description": "GeoJSON",
+            "content": {
+              "application/geo+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InProgressCollection"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/grid": {
       "get": {
         "tags": [
@@ -3735,6 +3778,111 @@
           "was"
         ],
         "title": "ImprovedSummary"
+      },
+      "InProgressCollection": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection",
+            "title": "Type"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/InProgressFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "features",
+          "meta"
+        ],
+        "title": "InProgressCollection"
+      },
+      "InProgressFeature": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Feature",
+            "title": "Type"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "examples": [
+              "county:pierce"
+            ]
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/Geometry"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/InProgressProperties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "geometry",
+          "properties"
+        ],
+        "title": "InProgressFeature"
+      },
+      "InProgressProperties": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "county",
+            "title": "Kind"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "vintage": {
+            "type": "string",
+            "title": "Vintage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "key",
+          "name",
+          "jurisdiction",
+          "source",
+          "source_url",
+          "source_id",
+          "vintage"
+        ],
+        "title": "InProgressProperties"
       },
       "Inspection": {
         "properties": {

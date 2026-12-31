@@ -265,6 +265,22 @@ async def test_a_new_border_shows_right_after_it_loads(mapped, db):
 
 
 @pytest.mark.anyio
+async def test_a_county_in_progress_is_only_an_outline(mapped, db):
+    """The map can say a county is coming. Its places and counts stay hidden until it's live."""
+    url = "/v1/boundaries/in-progress"
+    assert (await mapped.get(url)).json()["features"] == []  # King is live
+
+    await db.execute("update source set active = false")
+    r = await mapped.get(url)
+    assert r.headers["content-type"] == "application/geo+json"
+    (county,) = r.json()["features"]  # and none of its cities
+    assert county["id"] == "county:king" and county["geometry"]["type"] == "MultiPolygon"
+    assert county["properties"]["jurisdiction"] == "us-wa-king"
+    assert not {"places", "rated", "avg_metric", "tier_counts"} & county["properties"].keys()
+    assert "U.S. Census Bureau" in r.json()["meta"]["attribution"]
+
+
+@pytest.mark.anyio
 async def test_area_stats_use_the_outline(mapped):
     a = (await mapped.get("/v1/areas/neighborhood/ballard")).json()["data"]
     assert (a["kind"], a["key"], a["name"], a["basis"]) == (
