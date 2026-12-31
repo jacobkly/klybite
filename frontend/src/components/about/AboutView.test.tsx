@@ -79,6 +79,16 @@ describe("AboutView", () => {
     expect(fact("Snohomish County", "Red points per inspection")).toBe("7.4");
   });
 
+  it("says how it treats each county's rules, even when the API is down", () => {
+    for (const bundle of [BOTH, DOWN]) {
+      const { unmount } = show(bundle);
+      const respect = screen.getByRole("region", { name: "Respecting each county's rules" });
+      expect(within(respect).getByText(/don't show, process or keep that county's records/)).toBeInTheDocument();
+      expect(within(respect).getByText(/asks us to stop, we stop/)).toBeInTheDocument();
+      unmount();
+    }
+  });
+
   it("lists each source with its dates on the local calendar", () => {
     show();
     const sources = screen.getByRole("region", { name: "Where the data comes from" });

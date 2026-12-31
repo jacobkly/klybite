@@ -540,6 +540,28 @@ export const ABOUT = {
     behind: "This source is behind. Some recent inspections may be missing.",
     failed: "Couldn't load the sources right now. Try again in a moment.",
   },
+  /** Only what's true of every county. Some sites never say if reuse is fine, so this can't claim they all allow it. */
+  respect: {
+    title: "Respecting each county's rules",
+    parts: [
+      {
+        title: "What we use",
+        body: "Records that health departments put online for anyone to see. We read each site's rules before we add a county.",
+      },
+      {
+        title: "What we leave out",
+        body: "If a site's rules clearly don't allow this, or it turns our program away, we don't look for a way around it. We don't show, process or keep that county's records.",
+      },
+      {
+        title: "When the rules aren't clear",
+        body: "Some sites don't say, or it's hard to tell if their rules cover us. Then we load the records slowly to go easy on the site. If a health department asks us to stop, we stop.",
+      },
+      {
+        title: "Why a county is missing",
+        body: "It may not put inspections online, its rules may not allow it, or we just haven't gotten to it yet.",
+      },
+    ],
+  },
   device: {
     title: "On this device",
     none: "Klybite hasn't saved a maps app on this device.",

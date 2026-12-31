@@ -84,6 +84,10 @@ export function AboutView({ bundle }: { bundle: AboutBundle }) {
         </Section>
       )}
 
+      <Section title={ABOUT.respect.title}>
+        <Parts parts={ABOUT.respect.parts} />
+      </Section>
+
       <Section title={ABOUT.device.title}>
         <p>{ABOUT.device.location}</p>
         <ForgetSearches />
