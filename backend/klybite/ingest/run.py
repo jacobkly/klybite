@@ -12,11 +12,12 @@ import logging
 import os
 import subprocess
 from collections import Counter
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from datetime import date, datetime, time, timedelta
 from functools import partial
 from pathlib import Path
+from typing import Any
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
@@ -48,8 +49,9 @@ from klybite.ingest.mason import adapter as mason_adapter
 from klybite.ingest.mason import crawl as mason_crawl
 from klybite.ingest.mason.client import MasonClient
 from klybite.ingest.normalize import normalize
+from klybite.ingest.paragon import source as paragon_source
 from klybite.ingest.polite import PoliteClient, refused
-from klybite.ingest.small import SmallSource
+from klybite.ingest.small import CrawledSource, SmallSource
 from klybite.ingest.socrata import SocrataClient, SourceChanged, diff_columns
 from klybite.ingest.spokane import adapter as spokane_adapter
 from klybite.ingest.thurston import adapter as thurston_adapter
@@ -952,10 +954,51 @@ async def run_small(
     """Any county whose whole list comes in a few requests. See small.py.
 
     The answer is saved before it's read, so a pull that fails can still be looked at later.
-    If the site turns us away, the source is paused until a person starts it again.
+    """
+
+    def get(root: Path, as_of: date, run_id: UUID) -> tuple[Any, dict]:
+        answer = source.fetch(client or PoliteClient(delay=source.delay))
+        raw.write_page(root, f"{source.slug}/{as_of}/{run_id}.json.gz", json.dumps(answer))
+        return answer, {}
+
+    return await _run(conn, source=source, get=get, force=force, root=root, today=today)
+
+
+async def run_crawled(
+    conn: asyncpg.Connection,
+    *,
+    source: CrawledSource,
+    force: bool = False,
+    client: PoliteClient | None = None,
+    root: Path | None = None,
+    today: date | None = None,
+) -> dict:
+    """Any source that needs a page for each place. See small.py.
+
+    Each place is saved as it's fetched. A pull that stops partway picks up where it left off,
+    and nothing reaches the database until the whole area is in.
+    """
+
+    def get(root: Path, as_of: date, run_id: UUID) -> tuple[Any, dict]:
+        return source.crawl(client or source.client(), root / source.slug, as_of, force)
+
+    return await _run(conn, source=source, get=get, force=force, root=root, today=today)
+
+
+async def _run(
+    conn: asyncpg.Connection,
+    *,
+    source: SmallSource | CrawledSource,
+    get: Callable[[Path, date, UUID], tuple[Any, dict]],
+    force: bool,
+    root: Path | None,
+    today: date | None,
+) -> dict:
+    """What `run_small` and `run_crawled` share. `get` does all the requests, before the
+    transaction opens. If the site turns us away, the source is paused until a person starts it
+    again.
     """
     src = await _source(conn, source.slug)
-    client = client or PoliteClient(delay=source.delay)
     root = root or raw.raw_dir()
     as_of = today or local_today(src["timezone"])
     last = await _last_success(conn, src["id"])
@@ -974,8 +1017,8 @@ async def run_small(
                 f"pulled on {watermark}, next pull is {source.every.days} days later"
             )
         else:
-            answer = source.fetch(client)
-            raw.write_page(root, f"{src['slug']}/{as_of}/{run_id}.json.gz", json.dumps(answer))
+            answer, found = get(root, as_of, run_id)
+            counts |= found
             pull = source.parse(answer, as_of)
             quality |= pull.quality
             _check_drop(len(pull.raw_records), last_rows)
@@ -983,7 +1026,7 @@ async def run_small(
         async with conn.transaction():
             if not recent:
                 counts["rows"] = len(pull.raw_records)
-                counts["inspections"] = len(pull.raw_records)
+                counts["inspections"] = sum(len(e.inspections) for e in pull.staged)
                 counts["establishments"] = len(pull.staged)
                 raw_ids, counts["raw_new"] = await raw.store(
                     conn,
@@ -1126,6 +1169,8 @@ def _epoch(day: date | None, today: date, tz: str) -> str | None:
     return str(int(datetime.combine(min(day, today), time(), ZoneInfo(tz)).timestamp()))
 
 
+CRAWLED = paragon_source.SOURCES
+
 # Order matters for `run --all`: the legacy history attaches to the current source's places,
 # and a first load from an EnvisionConnect site takes hours, so those go last.
 ADAPTERS = {
@@ -1139,6 +1184,8 @@ ADAPTERS = {
     whitman_adapter.SOURCE.slug: partial(run_small, source=whitman_adapter.SOURCE),
     spokane_adapter.SOURCE.slug: partial(run_small, source=spokane_adapter.SOURCE),
     accela.SOURCE_SLUG: run_accela,
+    **{s.slug: partial(run_crawled, source=s) for s in CRAWLED},
 }
-# Left out of `run --all`. Its first download takes days, and we don't show it until then.
-BY_NAME_ONLY = {accela.SOURCE_SLUG}
+# Left out of `run --all`. Their first download takes hours or days, and we don't show them
+# until then.
+BY_NAME_ONLY = {accela.SOURCE_SLUG, *(s.slug for s in CRAWLED)}

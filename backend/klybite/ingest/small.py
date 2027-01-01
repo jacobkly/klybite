@@ -1,8 +1,8 @@
-"""Counties whose whole list comes in a few requests.
+"""Sources that only need their own way to get the data and to read it. run.py does the rest:
+the weekly schedule, the checks, the ratings, and pausing when a site turns us away.
 
-Such a county only needs a `fetch` and a `parse`. `run_small` in run.py does the rest: the
-weekly schedule, saving the raw answer, the checks, the ratings, and pausing when a site turns
-us away. Bigger sites save each place as it arrives, so they have their own runs.
+A `SmallSource` comes in a few requests. A `CrawledSource` needs a page for each place, which
+takes hours, so it saves each one as it arrives.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Any
 
 from klybite.ingest.polite import PoliteClient
@@ -23,7 +24,7 @@ class SourceShapeChanged(ValueError):
 @dataclass(frozen=True)
 class Pull:
     staged: list[StagedEstablishment]
-    raw_records: list[tuple[str, dict]]  # one per inspection, with its record id
+    raw_records: list[tuple[str, dict]]  # each with its record id
     quality: dict
 
 
@@ -33,4 +34,14 @@ class SmallSource:
     fetch: Callable[[PoliteClient], Any]  # anything JSON can hold. It's saved before `parse`
     parse: Callable[[Any, date], Pull]  # raises SourceShapeChanged rather than guess
     delay: float = 2.0  # seconds between requests
+    every: timedelta = timedelta(days=7)
+
+
+@dataclass(frozen=True)
+class CrawledSource:
+    slug: str
+    client: Callable[[], PoliteClient]
+    # (client, the source's folder, today, force) -> (what `parse` reads, counts for the run log)
+    crawl: Callable[[PoliteClient, Path, date, bool], tuple[Any, dict]]
+    parse: Callable[[Any, date], Pull]
     every: timedelta = timedelta(days=7)
