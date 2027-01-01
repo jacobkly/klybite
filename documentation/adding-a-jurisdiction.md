@@ -4,7 +4,7 @@ A repeatable checklist for bringing a new county or city into Klybite. A model c
 
 Target: a jurisdiction on a platform we already support in under a day. A brand-new platform in a few days.
 
-King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`. For a source with no download, look at Snohomish County in `backend/klybite/ingest/envision/`. When the details are only in PDF reports, look at Pierce County in `backend/klybite/ingest/accela/`. For a list on one page, look at Whitman County in `backend/klybite/ingest/whitman/`. For a list in one PDF, look at Spokane County in `backend/klybite/ingest/spokane/`.
+King County is the worked example throughout. Its adapter is in `backend/klybite/ingest/king/`. For a source with no download, look at Snohomish County in `backend/klybite/ingest/envision/`. When the details are only in PDF reports, look at Pierce County in `backend/klybite/ingest/accela/`. For a list on one page, look at Whitman County in `backend/klybite/ingest/whitman/`. For a list in one PDF, look at Spokane County in `backend/klybite/ingest/spokane/`. For a page per place, look at Idaho in `backend/klybite/ingest/paragon/`.
 
 ## 1. Discover
 
@@ -15,7 +15,9 @@ Find the official source and write down:
 - Its terms of use and `robots.txt`
 - Whether it has coordinates, points, violation detail and its own grade
 
-Use an official API if there is one. Follow [how we pull from a source](data-sources.md#how-we-pull-from-a-source). Government sources only, unless a maintainer approves otherwise. [Data sources](data-sources.md) lists what we know about the rest of Washington.
+Use an official API if there is one. Follow [how we pull from a source](data-sources.md#how-we-pull-from-a-source). Government sources only, unless a maintainer approves otherwise. [Data sources](data-sources.md) lists what we know about the rest of Washington, Idaho and Oregon.
+
+Find out who inspects. It's usually the county, and then the county is the jurisdiction. In Idaho it's a health district that covers several counties, and its site doesn't say which county a place is in. So the district is the jurisdiction, and all of its counties go in `JURISDICTIONS` so each one gets a border.
 
 ## 2. Reuse first
 
@@ -27,8 +29,11 @@ Everything here is in `backend/klybite/ingest/`:
 | --- | --- |
 | A Socrata dataset | `socrata.py` has paging, retries and the app token. Write a mapper for the columns |
 | An EnvisionConnect site | `envision/`. Add a `Portal` in `__init__.py` with its address, search id and code set. Check its permit types against `SCHEMA.md` there |
-| An Accela site | `accela/`. It only knows Pierce County so far |
+| An Accela site with the standard permit search | `accela_permits/`. Add a `Portal`. If its report is another form, `report.py` needs to learn it |
+| An Accela site with its own food lookup | `accela/`. It only knows Pierce County so far |
+| A Paragon Inspections Online site | `paragon/`. Add a `Portal` and check its words against `SCHEMA.md` there |
 | A whole list in a few requests, on a page or in a file | `small.py`. Write a `fetch` and a `parse`, and `run_small` does the schedule, the raw copy, the checks, the ratings and the pause. `whitman/` is the example for a page and `spokane/` for a PDF |
+| A page for every place | `small.py` again. Write a `crawl` and a `parse`, and `run_crawled` does the rest. `paragon/` is the example |
 | Places with no ID | `places.py` makes a steady key out of the name and address |
 | Reports in PDF | `pdf.py` reads the text, tables and typed scans. Never use it on handwriting |
 | Any other site | `polite.py` for every request. It names Klybite, waits between requests and listens to the site |
@@ -79,7 +84,7 @@ Run `klybite-ingest violation-codes` and check `violation_codes_unknown` in the 
 
 If the source publishes a grade, store it as is. If its rules are written down, reproduce the grade from the inspections as a data check (King's is `backend/klybite/ratings/king_placard.py`) and measure agreement. Aim for 95% or better before trusting the data.
 
-The Klybite tier needs a method for the jurisdiction's scoring family. Washington's red and blue points use `kly-wa-v3`. A different family (100-point scores, letter grades, pass or fail) gets its own method, documented in [methodology](methodology.md).
+The Klybite tier needs a method for the jurisdiction's scoring family. Washington's red and blue points use `kly-wa-v3`. Idaho's two violation counts use `kly-id-v1`. `backend/klybite/ratings/methods.py` says which state gets which. A different family (100-point scores, letter grades, pass or fail) gets its own method, documented in [methodology](methodology.md).
 
 ## 9. Test
 

@@ -254,6 +254,55 @@ What to know:
 - We leave out the street of food trucks, since it's often somebody's home.
 - With no license stated, there's no bulk export for this county.
 
+### Southeastern and Eastern Idaho
+
+[Southeastern Idaho Public Health](https://www.inspectionsonline.us/id/bannockpocatello/inspect.nsf/) in Pocatello and [Eastern Idaho Public Health](https://www.inspectionsonline.us/id/bonnevilleidahofalls/inspect.nsf/) in Idaho Falls.
+
+| | |
+| --- | --- |
+| Source slugs | `us-id-southeastern-paragon`, `us-id-eastern-paragon` |
+| Platform | Paragon Inspections Online |
+| Coverage | 16 counties. Southeastern has Bannock, Bear Lake, Bingham, Butte, Caribou, Franklin, Oneida and Power, with about 990 places. Eastern has Bonneville, Clark, Custer, Fremont, Jefferson, Lemhi, Madison and Teton, with about 1,420 places. Inspections go back to 2010 |
+| Status | Not on Klybite yet. The reader is built and both areas stay hidden until their data is loaded and checked |
+| License | None stated. Attribute the health district and link back |
+| Terms | No `robots.txt`, and no terms on the search pages. Checked December 2026 |
+| Adapter | `backend/klybite/ingest/paragon/`, field notes in `SCHEMA.md` there |
+
+What to know:
+
+- **One area per health district.** In Idaho the district inspects, not the county, and its site never says which county a place is in. So each district is one area on Klybite. Every county in it still has its own border.
+- There's no download, so we read a page for each place and each report, 3 seconds apart. The first load takes 4 to 6 hours for each site. After that it's once a week.
+- It publishes two scores, one for risk factors and one for good retail practices. We show them as they are. The [methodology](methodology.md#idaho-method-kly-id-v1) says how they become a letter.
+- We read violations for the last three years. Older inspections keep their scores.
+- It publishes no pass or fail, no closures and no rating of its own.
+- Inspectors' comments are on the page. We never save them.
+- We leave out the street of food trucks, since it's often somebody's home.
+- With no license stated, there's no bulk export for these areas.
+
+### Central Idaho
+
+Central District Health in Boise, [permit search](https://aca-prod.accela.com/CDH/Cap/CapHome.aspx?module=EnvHealth&TabName=EnvHealth).
+
+| | |
+| --- | --- |
+| Source slug | `us-id-central-accela` |
+| Platform | Accela permit pages, with the reports attached as PDFs |
+| Coverage | Ada, Boise, Elmore and Valley counties, about 3,050 places. Every inspection's date and result. Violations only since about August 2026 |
+| Status | Not on Klybite yet. The reader is built and the area stays hidden until its data is loaded and checked |
+| License | None stated. Attribute Central District Health and link back |
+| Terms | No `robots.txt`, and no terms shown. The search is open without an account. Checked December 2026 |
+| Adapter | `backend/klybite/ingest/accela_permits/`, field notes in `SCHEMA.md` there |
+
+What to know:
+
+- It's one request every 10 seconds, so the first load takes 1.5 to 2 days. After that it's once a week.
+- **The counts are ours.** The report has no score, so we add up its ticked items the way the state rule does. We never show them as the district's own.
+- **Most places have no letter yet.** A letter needs two routine inspections with counts. Reports from before about August 2026 are scans of handwriting, and we don't read those.
+- The reports name people. We save which boxes are ticked and nothing else.
+- Every permit has the same type, so we can't tell a restaurant from a store. Food trucks and temporary stands have their own permits, and we don't load them.
+- It publishes no closures and no rating of its own.
+- With no license stated, there's no bulk export for this area.
+
 ## Coordinates
 
 | Provider | Used for | License |
@@ -271,16 +320,18 @@ Because King County GIS data can't be resold, those coordinates are left out of 
 | [Census TIGERweb](https://tigerweb.geo.census.gov/), 1:500,000 cartographic layers | County, cities, census designated places, ZIP code areas (ZCTAs) | Public domain |
 | [Seattle Neighborhood Map Atlas](https://data.seattle.gov/) | Seattle neighborhoods | Public domain (PDDL) |
 
-An area is kept if at least 2% of it falls inside the county. A run loads the boundaries of any county that has none yet. They change once a year at most, so after that they're refreshed by hand with `klybite-ingest boundaries us-wa-king` or another county's slug.
+An area is kept if at least 2% of it falls inside the county. A run loads the boundaries of any county that has none yet. An Idaho health district gets the border of each of its counties. They change once a year at most, so after that they're refreshed by hand with `klybite-ingest boundaries us-wa-king` or another county's slug.
 
 ## Violation codes
 
 The Washington State 4-digit report items (code set `us-wa-2024`) are copied exactly as they appear in King County's data, with their severity and default points. Snohomish, Thurston, Pierce, Kitsap, Mason, Yakima, Whitman and Spokane counties use the same state form, and we match their violations by the 2-digit item number and its points. Kitsap doesn't print the number, so we match its wording to the item first. Klybite adds the category and plain-language text. See [methodology](methodology.md#violations-and-plain-language).
 
+Idaho has two code sets. `us-id-food-code` has the sections of the food code that Southeastern and Eastern Idaho cite, like 3-501.16. `us-id-inspection-report` has the 56 items on Central District Health's report.
+
 ## What we publish
 
 - The **API** returns attribution for every source behind a response in `meta.sources`.
-- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston, Pierce, Kitsap, Mason, Yakima, Whitman or Spokane.
+- The **bulk export** (`/v1/export/us-wa-king.zip`) is a zip of LIVES-style CSVs (businesses, inspections, violations, feed info) plus a README. Official results are copied as published. Klybite's derived data in the export is CC BY 4.0. The underlying records keep their source's own terms. A county only gets an export when every source it uses allows reuse, so there's none for Snohomish, Thurston, Pierce, Kitsap, Mason, Yakima, Whitman, Spokane or Idaho.
 
 ## How we pull from a source
 
@@ -332,12 +383,7 @@ We checked all 39 counties in December 2026. Nine have a reader: King, Snohomish
 
 ## Next jurisdictions in Idaho
 
-We checked all 44 counties in December 2026. Seven public health districts do the inspections, so there are seven sources, not 44. None has a reader yet. Idaho also needs its own rating method, because it doesn't score inspections the way Washington does.
-
-**Possible**
-
-- **Southeastern (Pocatello)** covers Bannock, Bear Lake, Bingham, Butte, Caribou, Franklin, Oneida and Power. **Eastern (Idaho Falls)** covers Bonneville, Clark, Custer, Fremont, Jefferson, Lemhi, Madison and Teton. Both use Paragon's [Inspections Online](https://www.inspectionsonline.us/id/bannockpocatello/inspect.nsf/), so one reader covers both. It has the full text of each violation, its food code number, and counts of risk factor and good retail practice violations. The Pocatello places we opened go back to 2011. One search listed 992 food places for Pocatello and exactly 1,000 for Idaho Falls, which looks like a cap, so split that search up.
-- **Central (Boise)** covers Ada, Boise, Elmore and Valley. It's on [Accela](https://aca-prod.accela.com/CDH/), like Pierce, and says no account is needed to search public records. Each permit lists its inspections with a date and a result such as "Compliant" or "Follow-Up Required". The violations aren't on the page. A place inspected in November and December 2026 had a PDF report for each visit. A place last inspected before the records moved to Accela, around August 2026, had none. So expect reports only from about fall 2026 on. We haven't opened a report yet, so check that `pdf.py` can read one before building.
+We checked all 44 counties in December 2026. Seven public health districts do the inspections, so there are seven sources, not 44. Three of them have a reader: Southeastern, Eastern and Central, which cover 20 counties. This is where the other 24 stand.
 
 **Needs a decision**
 
@@ -377,13 +423,14 @@ Counties buy the same few systems, so one reader can cover many. Look here befor
 | --- | --- | --- |
 | Socrata | `socrata.py` is shared, each dataset needs a mapper | King |
 | EnvisionConnect | `envision/`, a new county is a few settings | Snohomish |
-| Accela | `accela/`, built for Pierce so far | Pierce. The northeast three are on it with scans. Boise is on it too |
+| Accela, standard permit pages | `accela_permits/`, a new area is a few settings and its report form | Central Idaho (Boise) |
+| Accela, its own food lookup | `accela/`, built for Pierce so far | Pierce. Washington's northeast three are on Accela with scans |
 | Inspect2GO | `mason/`, built for Mason so far | Mason |
 | Power BI | `yakima/`, built for Yakima so far | Yakima |
 | The county's own site | `kitsap/`, a map layer plus a page for each place | Kitsap |
 | A list on one page or in one file | `small.py` runs it, each list needs a `parse` | Whitman, Spokane, later Asotin. Thurston has its own run |
-| PDF reports | `pdf.py` reads text and tables | Pierce, Mason and Spokane use it |
-| Paragon Inspections Online | None yet | Pocatello and Idaho Falls |
+| PDF reports | `pdf.py` reads text and tables | Pierce, Mason, Spokane and Central Idaho use it |
+| Paragon Inspections Online | `paragon/`, a new area is a few settings | Southeastern and Eastern Idaho |
 | Hedgerow | None yet | Caldwell and Twin Falls, see above |
 | MyHealthDepartment | None. It refuses programs | Ten Washington counties and all of Oregon, see above |
 
