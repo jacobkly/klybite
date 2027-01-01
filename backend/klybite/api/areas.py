@@ -6,7 +6,8 @@ FeatureCollection carries a `meta` member with the attribution, which GeoJSON al
 Which places belong to an area:
 - city, cdp, neighborhood: places whose pin is inside the outline
 - zip: the ZIP code in the address (a ZCTA outline only approximates a ZIP code)
-- county: every place in the jurisdiction
+- county: every place in the jurisdiction. A health district covers several counties, and
+  there it's the places whose pin is inside the county
 Without an outline, a city falls back to the city in the address.
 """
 
@@ -39,6 +40,10 @@ def members(b: str = "b") -> str:
     return f"""(case {b}.kind
       when 'zip' then left(e.postal_code, 5) = {b}.key
       when 'county' then e.jurisdiction_id = {b}.jurisdiction_id
+        and ({b}.jurisdiction_id not in (
+               select jurisdiction_id from area_boundary where kind = 'county'
+               group by jurisdiction_id having count(*) > 1)
+             or st_covers({b}.geom, e.geom::geometry))
       else st_covers({b}.geom, e.geom::geometry) end)"""
 
 

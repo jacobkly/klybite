@@ -4,6 +4,7 @@ import httpx
 import pytest
 from conftest import pid
 
+from klybite.api import areas
 from klybite.ingest import boundaries
 from klybite.ingest.boundaries import ArcGis, bbox, slug
 
@@ -84,6 +85,41 @@ def test_fetch_asks_near_the_county_and_reads_every_layer():
     assert (hood.name, hood.district) == ("Mid-Beacon Hill", "Beacon Hill")
 
 
+WEST, EAST = square(-113.0, 42.0, -112.0, 43.0), square(-112.0, 42.0, -111.0, 43.0)
+DISTRICT = {  # two counties side by side, looked after by one health district
+    "State_County": [
+        feature(WEST, GEOID="16005", BASENAME="Bannock", NAME="Bannock County"),
+        feature(EAST, GEOID="16007", BASENAME="Bear Lake", NAME="Bear Lake County"),
+    ],
+    "MapServer/10": [
+        # Half in each county, so it's inside neither one alone as much as in both
+        feature(square(-112.1, 42.4, -111.9, 42.5), GEOID="1600001", BASENAME="Middleton")
+    ],
+    "MapServer/11": [
+        feature(square(-111.5, 42.1, -111.4, 42.2), GEOID="1600002", BASENAME="Fish Haven")
+    ],
+    "MapServer/3": [feature(square(-112.9, 42.1, -112.8, 42.2), GEOID="83201", ZCTA5="83201")],
+}
+
+
+@pytest.fixture
+def district(monkeypatch):
+    monkeypatch.setitem(boundaries.JURISDICTIONS, "us-id-southeastern", ("16", ("005", "007"), ()))
+    return "us-id-southeastern"
+
+
+def test_a_district_asks_for_each_county_and_needs_them_all(district):
+    calls = []
+    found = boundaries.fetch(district, fake(DISTRICT, calls))
+    assert [f.name for f in found if f.kind == "county"] == ["Bannock County", "Bear Lake County"]
+    assert calls[0].params["where"] == "GEOID in ('16005', '16007')"
+    city_call = next(u for u in calls if "MapServer/10" in str(u))
+    assert city_call.params["geometry"] == "-113.000000,42.000000,-111.000000,43.000000"
+    one = DISTRICT | {"State_County": DISTRICT["State_County"][:1]}
+    with pytest.raises(ValueError, match="expected 2 county outlines, got 1"):
+        boundaries.fetch(district, fake(one))
+
+
 def test_fetch_refuses_empty_or_geometryless_layers():
     with pytest.raises(ValueError, match="no features"):
         boundaries.fetch("us-wa-king", fake(LAYERS | {"MapServer/3": []}))
@@ -145,6 +181,46 @@ async def test_store_keeps_overlapping_areas_and_is_idempotent(loaded, db):
     assert gone["area_rows_written"] == 1 and gone["area_rows_removed"] == 1
     cdps = await db.fetch("select key from area_boundary where kind = 'cdp'")
     assert [r["key"] for r in cdps] == ["fairwood"]
+
+
+@pytest.mark.anyio
+async def test_a_district_keeps_every_county_and_its_boundary_is_all_of_them(district, db):
+    first = await boundaries.load(db, district, fake(DISTRICT))
+    assert first["areas"] == {"cdp": 1, "city": 1, "county": 2, "zip": 1}
+    box = await db.fetchval(
+        "select box2d(boundary::geometry)::text from jurisdiction where slug = $1", district
+    )
+    assert box == "BOX(-113 42,-111 43)"
+    again = await boundaries.load(db, district, fake(DISTRICT))
+    assert again["area_rows_written"] == 0 and again["area_rows_removed"] == 0
+
+
+@pytest.mark.anyio
+async def test_a_county_of_a_district_only_has_the_places_inside_it(district, db):
+    await boundaries.load(db, district, fake(DISTRICT))
+    await db.execute(
+        """
+        insert into establishment (public_id, jurisdiction_id, name, name_normalized,
+          country_code, geom)
+        select p.name, j.id, p.name, p.name, 'US',
+          st_setsrid(st_makepoint(p.lng, 42.5), 4326)::geography
+        from jurisdiction j, (values ('West Diner', -112.5), ('East Diner', -111.5),
+                                     ('No Pin Diner', null)) as p(name, lng)
+        where j.slug = $1
+        """,
+        district,
+    )
+    rows = await db.fetch(
+        f"""
+        select b.key, array_agg(e.name order by e.name) as places
+        from area_boundary b join establishment e on {areas.members("b")}
+        where b.kind = 'county' group by b.key order by b.key
+        """
+    )
+    assert [tuple(r) for r in rows] == [
+        ("bannock", ["West Diner"]),
+        ("bear-lake", ["East Diner"]),
+    ]
 
 
 @pytest.mark.anyio

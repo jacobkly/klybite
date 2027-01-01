@@ -1,5 +1,6 @@
 """Area boundaries: the outlines of a jurisdiction's county, cities, census designated
-places, ZIP codes and neighborhoods.
+places, ZIP codes and neighborhoods. A health district covers several counties and gets the
+outline of each one.
 
 Census TIGERweb (public domain, from the U.S. Census Bureau) gives county, city, CDP
 and ZIP code (ZCTA) outlines for the whole country. We use its 1:500,000 cartographic
@@ -69,14 +70,14 @@ def _place(p: dict) -> tuple[str, str, str | None, str]:
     return slug(p["BASENAME"]), p["BASENAME"], None, p["GEOID"]
 
 
-def tiger_layers(state: str, county: str) -> list[Layer]:
+def tiger_layers(state: str, counties: tuple[str, ...]) -> list[Layer]:
     geo = f"{TIGER}/Generalized_ACS2025/Places_CouSub_ConCity_SubMCD/MapServer"
     census = {"source": CENSUS, "attribution": CENSUS_ATTRIBUTION}
     return [
         Layer(
             "county",
             f"{TIGER}/Generalized_ACS2025/State_County/MapServer/11",
-            f"GEOID = '{state}{county}'",
+            "GEOID in ({})".format(", ".join(f"'{state}{c}'" for c in counties)),
             "GEOID,BASENAME,NAME",
             vintage="ACS2025",
             parse=lambda p: (slug(p["BASENAME"]), p["NAME"], None, p["GEOID"]),
@@ -115,23 +116,29 @@ SEATTLE_NEIGHBORHOODS = Layer(
     near_county=False,
 )
 
-# jurisdiction slug -> (state FIPS, county FIPS, extra layers)
-JURISDICTIONS: dict[str, tuple[str, str, tuple[Layer, ...]]] = {
-    "us-wa-king": ("53", "033", (SEATTLE_NEIGHBORHOODS,)),
-    "us-wa-kitsap": ("53", "035", ()),
-    "us-wa-mason": ("53", "045", ()),
-    "us-wa-pierce": ("53", "053", ()),
-    "us-wa-snohomish": ("53", "061", ()),
-    "us-wa-spokane": ("53", "063", ()),
-    "us-wa-thurston": ("53", "067", ()),
-    "us-wa-whitman": ("53", "075", ()),
-    "us-wa-yakima": ("53", "077", ()),
+# jurisdiction slug -> (state FIPS, FIPS of each county it covers, extra layers)
+JURISDICTIONS: dict[str, tuple[str, tuple[str, ...], tuple[Layer, ...]]] = {
+    # Ada, Boise, Elmore, Valley
+    "us-id-central": ("16", ("001", "015", "039", "085"), ()),
+    # Bonneville, Clark, Custer, Fremont, Jefferson, Lemhi, Madison, Teton
+    "us-id-eastern": ("16", ("019", "033", "037", "043", "051", "059", "065", "081"), ()),
+    # Bannock, Bear Lake, Bingham, Butte, Caribou, Franklin, Oneida, Power
+    "us-id-southeastern": ("16", ("005", "007", "011", "023", "029", "041", "071", "077"), ()),
+    "us-wa-king": ("53", ("033",), (SEATTLE_NEIGHBORHOODS,)),
+    "us-wa-kitsap": ("53", ("035",), ()),
+    "us-wa-mason": ("53", ("045",), ()),
+    "us-wa-pierce": ("53", ("053",), ()),
+    "us-wa-snohomish": ("53", ("061",), ()),
+    "us-wa-spokane": ("53", ("063",), ()),
+    "us-wa-thurston": ("53", ("067",), ()),
+    "us-wa-whitman": ("53", ("075",), ()),
+    "us-wa-yakima": ("53", ("077",), ()),
 }
 
 
 def layers_for(jurisdiction: str) -> list[Layer]:
-    state, county, extra = JURISDICTIONS[jurisdiction]
-    return [*tiger_layers(state, county), *extra]
+    state, counties, extra = JURISDICTIONS[jurisdiction]
+    return [*tiger_layers(state, counties), *extra]
 
 
 class ArcGis:
@@ -205,14 +212,16 @@ def bbox(geometry: dict) -> tuple[float, float, float, float]:
 
 
 def fetch(jurisdiction: str, client: ArcGis | None = None) -> list[Feature]:
-    """Every boundary for a jurisdiction, the county first."""
+    """Every boundary for a jurisdiction, its counties first."""
     client = client or ArcGis()
     county_layer, *rest = layers_for(jurisdiction)
-    county = client.features(county_layer)
-    if len(county) != 1:
-        raise ValueError(f"expected one county outline, got {len(county)}")
-    box = bbox(county[0].geometry)
-    out = list(county)
+    counties = client.features(county_layer)
+    expected = len(JURISDICTIONS[jurisdiction][1])
+    if len(counties) != expected:
+        raise ValueError(f"expected {expected} county outlines, got {len(counties)}")
+    west, south, east, north = zip(*(bbox(c.geometry) for c in counties), strict=True)
+    box = min(west), min(south), max(east), max(north)
+    out = list(counties)
     for layer in rest:
         found = client.features(layer, box)
         log.info("%s: %d %s outlines", jurisdiction, len(found), layer.kind)
@@ -257,7 +266,8 @@ async def store(conn: asyncpg.Connection, jurisdiction: str, features: list[Feat
         await conn.execute(f"update incoming_boundary set geom = {_GEOM}")
         await conn.execute(
             """
-            with county as (select geom from incoming_boundary where kind = 'county')
+            with county as (
+              select st_union(geom) as geom from incoming_boundary where kind = 'county')
             update incoming_boundary i set keep = i.kind in ('county', 'neighborhood')
               or (st_intersects(i.geom, c.geom) and st_area(st_intersection(i.geom, c.geom))
                   >= $1 * st_area(i.geom))
@@ -298,10 +308,11 @@ async def store(conn: asyncpg.Connection, jurisdiction: str, features: list[Feat
         removed = int(status.rsplit(" ", 1)[-1])
         status = await conn.execute(
             """
-            update jurisdiction j set boundary = b.geom::geography
-            from area_boundary b
-            where j.id = $1 and b.jurisdiction_id = j.id and b.kind = 'county'
-              and j.boundary is distinct from b.geom::geography
+            update jurisdiction j set boundary = b.whole
+            from (
+              select st_multi(st_union(geom order by key))::geography as whole
+              from area_boundary where jurisdiction_id = $1 and kind = 'county') b
+            where j.id = $1 and j.boundary is distinct from b.whole
             """,
             jid,
         )

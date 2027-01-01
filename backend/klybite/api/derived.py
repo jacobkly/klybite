@@ -185,7 +185,10 @@ async def area(
     elif b is not None:
         basis, value = "boundary", b["id"]
         if kind == "county":
-            cond = "e.jurisdiction_id = (select jurisdiction_id from area_boundary where id = ${})"
+            cond = (
+                "exists (select 1 from area_boundary b where b.id = ${} and "
+                f"{areas.members('b')})"
+            )
         else:
             cond = "st_covers((select geom from area_boundary where id = ${}), e.geom::geometry)"
     elif kind == "city":
