@@ -52,7 +52,7 @@ async def test_a_run_then_a_forced_rerun_changes_nothing(db, tmp_path):
 async def test_idaho_places_get_idahos_method(db, tmp_path):
     await run(db, FakeSite(), tmp_path)
     assert await letters(db) == {
-        CAFE: ("A", 1.0, "kly-id-v1"),  # 2 and 0. The one from 2014 is too old
+        CAFE: ("B", 1.0, "kly-id-v1"),  # 2 and 0. The one from 2014 is too old
         TRUCK: ("A", 0.5, "kly-id-v1"),
         SCHOOL: ("NEW", None, "kly-id-v1"),  # one routine inspection
     }

@@ -114,35 +114,30 @@ Each stored rating lists the inspection IDs it used, the method version, the met
 
 Idaho isn't on Klybite yet, but its rules are set. Code: `backend/klybite/ratings/kly_id.py`.
 
-Idaho doesn't use red and blue points. Its inspections get two scores instead, and both only count violations:
+It's the same standard as Washington, in Idaho's units. Idaho doesn't use red and blue points. Its inspections get two scores instead, and both only count violations:
 
-- **Risk factors.** The ones most likely to make someone sick.
-- **Good retail practices.** Cleaning, repairs, storage and so on.
+- **Risk factors.** The ones most likely to make someone sick, like Washington's red items.
+- **Good retail practices.** Cleaning, repairs, storage and so on, like Washington's blue items.
 
-A repeat violation counts once more. [State rules](https://adminrules.idaho.gov/rules/current/16/160219.pdf) (IDAPA 16.02.19, section 841) set a limit for each. Above it, the health district has to come back:
+The metric is the **average risk factor score**. Good retail practices don't count toward the tier, but they're always shown on the place page.
 
-| Kind of place | Risk factors | Good retail practices |
+In Washington one red violation is typically 10 points, and about 11 on average across some 90,000 of them. So one risk factor weighs as much as 10 red points, and the limits are Washington's divided by 10:
+
+| Tier | Average risk factors | The same in Washington's red points |
 | --- | --- | --- |
-| Medium risk | more than 3 | more than 6 |
-| High risk | more than 5 | more than 8 |
-
-For a medium risk place, one risk factor weighs as much as two good retail practices. We use the same balance, so an inspection's number is its **risk factor score or half its good retail practice score, whichever is higher**. The metric is the average of those numbers.
-
-| Tier | Average | Why there |
-| --- | --- | --- |
-| A | 0 to 1 | About one violation that matters, or less |
-| B | over 1, up to 3 | Within the limit for a medium risk place |
-| C | over 3, up to 5 | Within the limit for a high risk place |
-| D | over 5 | Over every limit |
+| A | 0 to 0.5 | 0 to 5 |
+| B | over 0.5, up to 1.5 | over 5, up to 15 |
+| C | over 1.5, up to 3.5 | over 15, up to 35 |
+| D | over 3.5 | over 35 |
 
 The rest works like in Washington, with these differences:
 
 - **36 months instead of 24.** Idaho only asks for one inspection a year.
-- **The newest 3 inspections for every place.** None of the districts publishes a risk level.
-- **Follow-ups only cap a place at C after an inspection above 3.** Under that, coming back is up to the district. Eastern Idaho does it for a single violation and Southeastern Idaho rarely does, and the same kitchen should get the same letter in both.
-- **The trend changes at 1 instead of 5**, because the numbers are smaller.
+- **The newest 3 inspections for every place.** None of the districts publishes a risk level, so every place uses the Unknown row.
+- **Follow-ups only cap a place at C after an inspection above 3.** That's where [state rules](https://adminrules.idaho.gov/rules/current/16/160219.pdf) (IDAPA 16.02.19, section 841) make the district come back to a medium risk place. Under that, coming back is up to the district. Eastern Idaho does it for a single violation and Southeastern Idaho rarely does, and the same kitchen should get the same letter in both.
+- **The trend changes at 0.5**, which is Washington's 5 points.
 
-Letters in Idaho and Washington come from different forms. They mean roughly the same, but a B in one state isn't exactly a B in the other.
+The two states still use different forms. A hot food problem can cost 25 points in Washington and a small one 5, while in Idaho each one counts as 1. Idaho also counts a repeat violation once more, and Washington doesn't. So a B in both states means about the same, not exactly the same.
 
 **Southeastern and Eastern Idaho** publish both scores, and we use them as they are. **Central District Health** in Boise publishes its reports without scores. We count the violations on the report the way the state does. Those counts are ours, and the API leaves the district's own scores empty. Only reports from about August 2026 on can be read, so most places there start without a letter.
 

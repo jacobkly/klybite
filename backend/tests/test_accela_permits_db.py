@@ -33,7 +33,7 @@ async def test_a_run_then_a_forced_rerun_changes_nothing(db, tmp_path):
 async def test_our_counts_give_the_letter(db, tmp_path):
     await run(db, FakeSite(), tmp_path)
     # 3 and 1. The diner has one inspection and no report
-    assert await letters(db) == {CAFE: ("B", 2.0, "kly-id-v1"), DINER: ("NEW", None, "kly-id-v1")}
+    assert await letters(db) == {CAFE: ("C", 2.0, "kly-id-v1"), DINER: ("NEW", None, "kly-id-v1")}
     row = await db.fetchrow(
         "select red_points, blue_points, red_points_low, blue_points_worked_out from inspection "
         "where result_normalized = 'fail' and red_points_low is not null"

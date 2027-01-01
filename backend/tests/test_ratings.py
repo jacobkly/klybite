@@ -344,64 +344,75 @@ def test_trend_needs_a_rating_a_year_ago():
 
 
 def id_params() -> kly_wa.Params:
-    sql = (MIGRATIONS / "20261231050000_kly_id_v1.sql").read_text()
-    start = sql.index("'{", sql.index("insert into rating_method")) + 1
-    end = sql.index("}'::jsonb", start) + 1
-    return kly_wa.Params.from_json(json.loads(sql[start:end]))
+    """The first version with the cuts migration on top, as the database has it."""
+
+    def params(name: str, before: str) -> dict:
+        sql = (MIGRATIONS / name).read_text()
+        start = sql.index("'{", sql.index(before)) + 1
+        return json.loads(sql[start : sql.index("}'::jsonb", start) + 1])
+
+    first = params("20261231050000_kly_id_v1.sql", "insert into rating_method")
+    return kly_wa.Params.from_json(
+        first | params("20261231070000_kly_id_v1_cuts.sql", "params = params")
+    )
 
 
-def idaho(d: str, rf, grp=0, type="routine", ours=False, closed=False) -> Insp:
-    day, rf, grp = date.fromisoformat(d), Decimal(rf), Decimal(grp)
+def idaho(d: str, rf, type="routine", ours=False) -> Insp:
+    day, rf = date.fromisoformat(d), Decimal(rf)
     if ours:  # counted from the report by us
-        i = Insp(uuid4(), day, type, None, None, closed)
-        return replace(i, red_low=rf, red_high=rf, blue_worked_out=grp)
-    return replace(Insp(uuid4(), day, type, rf, rf, closed), blue_points=grp)
+        return Insp(uuid4(), day, type, None, None, False, red_low=rf, red_high=rf)
+    return Insp(uuid4(), day, type, rf, rf, False)
 
 
 @pytest.mark.parametrize("ours", [False, True])
 @pytest.mark.parametrize(
     ("scores", "tier", "metric"),
     [
-        ([(0, 0), (2, 1)], "A", "1.00"),
-        ([(0, 2), (1, 4)], "B", "1.50"),  # the good practices weigh more in both
-        ([(3, 0), (3, 6)], "B", "3.00"),
-        ([(3, 0), (4, 0)], "C", "3.50"),
-        ([(5, 0), (5, 10)], "C", "5.00"),
-        ([(5, 0), (6, 0)], "D", "5.50"),
+        ([0, 1], "A", "0.50"),
+        ([1, 1], "B", "1.00"),
+        ([1, 2], "B", "1.50"),
+        ([2, 2], "C", "2.00"),
+        ([3, 4], "C", "3.50"),
+        ([4, 4], "D", "4.00"),
     ],
 )
 def test_idaho_thresholds(scores, tier, metric, ours):
-    history = [idaho(f"2026-0{i + 1}-01", *s, ours=ours) for i, s in enumerate(scores)]
+    history = [idaho(f"2026-0{i + 1}-01", rf, ours=ours) for i, rf in enumerate(scores)]
     t = kly_id.rate(history, "unknown", AS_OF, id_params())
     assert (t.tier, t.metric) == (tier, Decimal(metric))
 
 
+def test_idaho_cuts_are_washingtons_in_violations():
+    cuts = {t: Decimal(str(c)) * kly_id.RED_POINTS for t, c in id_params().tier_max_metric.items()}
+    assert cuts == {"A": 5, "B": 15, "C": 35}
+
+
 def test_idaho_looks_back_three_years_at_the_newest_three():
-    history = [idaho(f"{y}-01-01", rf) for y, rf in ((2024, 1), (2025, 1), (2026, 1))]
+    history = [idaho(f"{y}-01-01", rf) for y, rf in ((2024, 1), (2025, 0), (2026, 0))]
     t = kly_id.rate([*history, idaho("2023-12-01", 9)], "unknown", AS_OF, id_params())
-    assert (t.tier, t.metric, len(t.used)) == ("A", Decimal("1.00"), 3)
+    assert (t.tier, t.metric, len(t.used)) == ("A", Decimal("0.33"), 3)
     two = [idaho("2024-01-01", 0), idaho("2026-01-01", 0)]  # NEW under a 24 month window
     assert kly_id.rate(two, "unknown", AS_OF, id_params()).tier == "A"
 
 
 def test_idaho_never_guesses_a_missing_score():
-    half = replace(idaho("2026-06-01", 0), blue_points=None)
-    t = kly_id.rate([half, idaho("2026-01-01", 0)], "unknown", AS_OF, id_params())
+    empty = replace(idaho("2026-06-01", 0), score=None, red_points=None)
+    t = kly_id.rate([empty, idaho("2026-01-01", 0)], "unknown", AS_OF, id_params())
     assert (t.tier, t.metric) == ("NEW", None)
 
 
 def test_idaho_follow_ups_only_cap_after_a_bad_inspection():
     again = [idaho(d, 0, type="follow_up") for d in ("2026-10-15", "2026-10-25")]
-    older = idaho("2025-10-10", 0)
-    small = kly_id.rate([idaho("2026-10-10", 3), older, *again], "unknown", AS_OF, id_params())
+    clean = [idaho("2025-10-10", 0), idaho("2024-10-10", 0)]
+    small = kly_id.rate([idaho("2026-10-10", 3), *clean, *again], "unknown", AS_OF, id_params())
     assert (small.tier, small.override_reason) == ("B", None)
-    big = kly_id.rate([idaho("2026-10-10", 4), older, *again], "unknown", AS_OF, id_params())
-    assert (big.tier, big.metric, big.override_reason) == ("C", Decimal("2.00"), "repeat_followups")
+    big = kly_id.rate([idaho("2026-10-10", 4), *clean, *again], "unknown", AS_OF, id_params())
+    assert (big.tier, big.metric, big.override_reason) == ("C", Decimal("1.33"), "repeat_followups")
 
 
-def test_idaho_trend_needs_one_violation_of_change():
+def test_idaho_trend_needs_half_a_violation_of_change():
     p = id_params()
-    better = [idaho("2026-10-01", 0), idaho("2025-10-01", 4), idaho("2024-10-01", 4)]
+    better = [idaho("2026-10-01", 0), idaho("2025-10-01", 2), idaho("2024-10-01", 2)]
     now = kly_id.rate(better, "unknown", AS_OF, p)
     assert kly_id.trend(better, "unknown", now, AS_OF, p)[2] == "improving"
     same = [idaho("2026-10-01", 1), idaho("2025-10-01", 1), idaho("2024-10-01", 2)]
