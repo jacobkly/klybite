@@ -1,0 +1,3092 @@
+# The food code sections that Idaho's health districts cite on their inspection reports, like
+# "3-501.16". Idaho uses the FDA's 2013 Food Code with a few changes (IDAPA 16.02.19).
+#
+# `official` is the section's name in the code. Severity is how the section is usually marked.
+# Each violation keeps the severity from its own report, since a section can have parts of both
+# kinds. Categories, titles and explanations are written by Klybite.
+#
+# Text drafted with a model has status = "llm_draft". A maintainer reviews it and changes the
+# status to "approved". Only approved text is served as final.
+#
+# Loaded by `klybite-ingest violation-codes` and by every `run`.
+
+code_set = "us-id-food-code"
+sources = ["us-id-eastern-paragon", "us-id-southeastern-paragon"]
+
+[[code]]
+code = "2-101.11"
+severity = "critical"
+category = "training"
+official = "Assignment"
+title = "Person in charge on site"
+explanation = "Someone who is responsible for food safety has to be there whenever the place is open."
+status = "llm_draft"
+
+[[code]]
+code = "2-102.11"
+severity = "critical"
+category = "training"
+official = "Demonstration"
+title = "Food safety knowledge"
+explanation = "The person in charge has to know how germs get into food and how to stop them."
+status = "llm_draft"
+
+[[code]]
+code = "2-102.12"
+severity = "non_critical"
+category = "training"
+official = "Certified Food Protection Manager"
+title = "Certified food manager"
+explanation = "At least one person in charge has to have passed an approved food safety manager test."
+status = "llm_draft"
+
+[[code]]
+code = "2-103.11"
+severity = "critical"
+category = "training"
+official = "Person in Charge"
+title = "Duties of the person in charge"
+explanation = "The person in charge has to check that staff follow the food safety rules every day."
+status = "llm_draft"
+
+[[code]]
+code = "2-201.11"
+severity = "critical"
+category = "staff_hygiene"
+official = "Responsibility of Permit Holder, Person in Charge, and Conditional Employees"
+title = "Reporting illness"
+explanation = "Staff have to tell the person in charge when they have symptoms or an illness that can spread through food."
+status = "llm_draft"
+
+[[code]]
+code = "2-201.12"
+severity = "critical"
+category = "staff_hygiene"
+official = "Exclusions and Restrictions"
+title = "Keeping sick workers away from food"
+explanation = "Workers with certain symptoms or illnesses can't work with food, or can't be at work at all."
+status = "llm_draft"
+
+[[code]]
+code = "2-201.13"
+severity = "critical"
+category = "staff_hygiene"
+official = "Removal, Adjustment, or Retention of Exclusions and Restrictions"
+title = "When a sick worker can return"
+explanation = "A worker who was sent home sick can only go back to handling food once it's safe."
+status = "llm_draft"
+
+[[code]]
+code = "2-301.11"
+severity = "critical"
+category = "staff_hygiene"
+official = "Clean Condition"
+title = "Clean hands and arms"
+explanation = "Food workers have to keep their hands and arms clean."
+status = "llm_draft"
+
+[[code]]
+code = "2-301.12"
+severity = "critical"
+category = "staff_hygiene"
+official = "Cleaning Procedure"
+title = "How to wash hands"
+explanation = "Hands need soap, warm water, about 20 seconds of washing and a clean way to dry them."
+status = "llm_draft"
+
+[[code]]
+code = "2-301.14"
+severity = "critical"
+category = "staff_hygiene"
+official = "When to Wash"
+title = "When to wash hands"
+explanation = "Workers have to wash their hands before handling food and after anything that gets them dirty, like raw meat or the restroom."
+status = "llm_draft"
+
+[[code]]
+code = "2-301.15"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Where to Wash"
+title = "Where to wash hands"
+explanation = "Hands are washed in a handwashing sink, never in one used for food, dishes or mop water."
+status = "llm_draft"
+
+[[code]]
+code = "2-301.16"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Hand Antiseptics"
+title = "Hand sanitizer"
+explanation = "Hand sanitizer has to be an approved kind and only goes on after washing. It doesn't replace washing."
+status = "llm_draft"
+
+[[code]]
+code = "2-302.11"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Maintenance"
+title = "Fingernails"
+explanation = "Food workers keep their nails short and clean. Polish or fake nails need gloves."
+status = "llm_draft"
+
+[[code]]
+code = "2-303.11"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Prohibition"
+title = "Jewelry"
+explanation = "Food workers can't wear jewelry on their hands and arms, other than a plain ring like a wedding band."
+status = "llm_draft"
+
+[[code]]
+code = "2-304.11"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Clean Condition"
+title = "Clean clothing"
+explanation = "Food workers wear clean clothes so dirt doesn't get onto food or equipment."
+status = "llm_draft"
+
+[[code]]
+code = "2-401.11"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Eating, Drinking, or Using Tobacco"
+title = "Eating, drinking or tobacco around food"
+explanation = "Staff can only eat, drink or use tobacco away from food and clean equipment. A covered drink can be fine."
+status = "llm_draft"
+
+[[code]]
+code = "2-401.12"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Discharges from the Eyes, Nose, and Mouth"
+title = "Coughing and sneezing"
+explanation = "Workers who keep sneezing, coughing or have a runny nose can't work with open food or clean dishes."
+status = "llm_draft"
+
+[[code]]
+code = "2-402.11"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Effectiveness"
+title = "Hair restraints"
+explanation = "Food workers keep their hair covered or tied back so it stays out of food."
+status = "llm_draft"
+
+[[code]]
+code = "2-403.11"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Handling Prohibition"
+title = "Touching animals"
+explanation = "Food workers can't handle animals while working."
+status = "llm_draft"
+
+[[code]]
+code = "2-501.11"
+severity = "non_critical"
+category = "cleaning"
+official = "Clean-up of Vomiting and Diarrheal Events"
+title = "Plan for cleaning up vomit and diarrhea"
+explanation = "The place needs a written plan for cleaning up safely, because these messes can spread illness fast."
+status = "llm_draft"
+
+[[code]]
+code = "3-101.11"
+severity = "critical"
+category = "food_source"
+official = "Safe, Unadulterated, and Honestly Presented"
+title = "Food in good condition"
+explanation = "Food has to be safe to eat, not spoiled or contaminated, and sold as what it is."
+status = "llm_draft"
+
+[[code]]
+code = "3-201.11"
+severity = "critical"
+category = "food_source"
+official = "Compliance with Food Law"
+title = "Approved food sources"
+explanation = "Food has to come from suppliers that are inspected. Food made in a home kitchen usually doesn't count."
+status = "llm_draft"
+
+[[code]]
+code = "3-201.12"
+severity = "critical"
+category = "food_source"
+official = "Food in a Hermetically Sealed Container"
+title = "Canned food sources"
+explanation = "Canned and sealed food has to come from a licensed food plant."
+status = "llm_draft"
+
+[[code]]
+code = "3-201.13"
+severity = "critical"
+category = "food_source"
+official = "Fluid Milk and Milk Products"
+title = "Milk sources"
+explanation = "Milk and milk products have to come from approved dairies."
+status = "llm_draft"
+
+[[code]]
+code = "3-201.14"
+severity = "critical"
+category = "food_source"
+official = "Fish"
+title = "Fish sources"
+explanation = "Fish has to be caught or raised and sold legally."
+status = "llm_draft"
+
+[[code]]
+code = "3-201.15"
+severity = "critical"
+category = "food_source"
+official = "Molluscan Shellfish"
+title = "Shellfish sources"
+explanation = "Oysters, clams and mussels have to come from certified dealers."
+status = "llm_draft"
+
+[[code]]
+code = "3-201.16"
+severity = "critical"
+category = "food_source"
+official = "Wild Mushrooms"
+title = "Wild mushroom sources"
+explanation = "Wild mushrooms have to be checked by someone who can tell the safe ones apart."
+status = "llm_draft"
+
+[[code]]
+code = "3-201.17"
+severity = "critical"
+category = "food_source"
+official = "Game Animals"
+title = "Game meat sources"
+explanation = "Game meat has to come from animals raised or inspected for food."
+status = "llm_draft"
+
+[[code]]
+code = "3-202.11"
+severity = "critical"
+category = "temperature"
+official = "Temperature"
+title = "Food delivered at a safe temperature"
+explanation = "Cold food has to arrive cold, and hot food has to arrive hot."
+status = "llm_draft"
+
+[[code]]
+code = "3-202.12"
+severity = "critical"
+category = "food_source"
+official = "Additives"
+title = "Approved additives"
+explanation = "Food can only have additives that are allowed, in allowed amounts."
+status = "llm_draft"
+
+[[code]]
+code = "3-202.13"
+severity = "critical"
+category = "food_source"
+official = "Eggs"
+title = "Eggs in good condition"
+explanation = "Eggs have to arrive clean and uncracked."
+status = "llm_draft"
+
+[[code]]
+code = "3-202.14"
+severity = "critical"
+category = "food_source"
+official = "Eggs and Milk Products, Pasteurized"
+title = "Pasteurized eggs and milk"
+explanation = "Liquid eggs, milk and most cheese have to arrive pasteurized."
+status = "llm_draft"
+
+[[code]]
+code = "3-202.15"
+severity = "non_critical"
+category = "food_source"
+official = "Package Integrity"
+title = "Undamaged packages"
+explanation = "Food packages have to be whole. A badly dented can or torn bag can let germs in."
+status = "llm_draft"
+
+[[code]]
+code = "3-202.16"
+severity = "critical"
+category = "food_source"
+official = "Ice"
+title = "Ice from safe water"
+explanation = "Ice used as food or to cool food has to be made from drinking water."
+status = "llm_draft"
+
+[[code]]
+code = "3-202.17"
+severity = "non_critical"
+category = "food_source"
+official = "Shucked Shellfish, Packaging and Identification"
+title = "Labels on shucked shellfish"
+explanation = "Packages of shucked shellfish need a label that shows who packed them and when."
+status = "llm_draft"
+
+[[code]]
+code = "3-202.18"
+severity = "non_critical"
+category = "food_source"
+official = "Shellstock Identification"
+title = "Shellfish tags"
+explanation = "Shellfish in the shell need a tag that shows where and when they were harvested."
+status = "llm_draft"
+
+[[code]]
+code = "3-202.110"
+severity = "critical"
+category = "food_source"
+official = "Juice Treated"
+title = "Treated juice"
+explanation = "Packaged juice has to come from a place that treats it to kill germs."
+status = "llm_draft"
+
+[[code]]
+code = "3-203.11"
+severity = "non_critical"
+category = "food_source"
+official = "Molluscan Shellfish, Original Container"
+title = "Shellfish in its own container"
+explanation = "Shellfish stays in the container it came in until it's used."
+status = "llm_draft"
+
+[[code]]
+code = "3-203.12"
+severity = "non_critical"
+category = "food_source"
+official = "Shellstock, Maintaining Identification"
+title = "Keeping shellfish tags"
+explanation = "Shellfish tags are kept for 90 days, so an illness can be traced back."
+status = "llm_draft"
+
+[[code]]
+code = "3-301.11"
+severity = "critical"
+category = "staff_hygiene"
+official = "Preventing Contamination from Hands"
+title = "No bare hands on ready-to-eat food"
+explanation = "Food that won't be cooked again is handled with gloves, tongs or other utensils and not with bare hands."
+status = "llm_draft"
+
+[[code]]
+code = "3-301.12"
+severity = "critical"
+category = "contamination"
+official = "Preventing Contamination When Tasting"
+title = "Tasting food"
+explanation = "A utensil used for tasting can't go back into the food."
+status = "llm_draft"
+
+[[code]]
+code = "3-302.11"
+severity = "critical"
+category = "contamination"
+official = "Packaged and Unpackaged Food - Separation, Packaging, and Segregation"
+title = "Keeping raw and ready-to-eat food apart"
+explanation = "Raw meat, fish and eggs are kept away from food that's ready to eat, and food is covered."
+status = "llm_draft"
+
+[[code]]
+code = "3-302.12"
+severity = "non_critical"
+category = "contamination"
+official = "Food Storage Containers, Identified with Common Name of Food"
+title = "Labeled food containers"
+explanation = "Containers of things like flour, salt or oil need a label when it's not obvious what's inside."
+status = "llm_draft"
+
+[[code]]
+code = "3-302.13"
+severity = "critical"
+category = "temperature"
+official = "Pasteurized Eggs, Substitute for Raw Eggs for Certain Recipes"
+title = "Pasteurized eggs in raw recipes"
+explanation = "Dishes with uncooked egg, like some dressings, have to use pasteurized eggs."
+status = "llm_draft"
+
+[[code]]
+code = "3-302.14"
+severity = "critical"
+category = "contamination"
+official = "Protection from Unapproved Additives"
+title = "No unapproved additives"
+explanation = "Food is kept clear of additives that aren't allowed in it, like sulfites on fresh produce."
+status = "llm_draft"
+
+[[code]]
+code = "3-302.15"
+severity = "non_critical"
+category = "contamination"
+official = "Washing Fruits and Vegetables"
+title = "Washing fruits and vegetables"
+explanation = "Raw produce is washed before it's cut, cooked or served."
+status = "llm_draft"
+
+[[code]]
+code = "3-303.11"
+severity = "critical"
+category = "contamination"
+official = "Ice Used as Exterior Coolant, Prohibited as Ingredient"
+title = "Cooling ice isn't food"
+explanation = "Ice that kept food or drinks cold can't be served."
+status = "llm_draft"
+
+[[code]]
+code = "3-303.12"
+severity = "non_critical"
+category = "contamination"
+official = "Storage or Display of Food in Contact with Water or Ice"
+title = "Food sitting in ice or water"
+explanation = "Food can't be stored where melting ice or water could get into it."
+status = "llm_draft"
+
+[[code]]
+code = "3-304.11"
+severity = "critical"
+category = "contamination"
+official = "Food Contact with Equipment and Utensils"
+title = "Food only touches clean surfaces"
+explanation = "Food can only touch surfaces and utensils that were cleaned and sanitized."
+status = "llm_draft"
+
+[[code]]
+code = "3-304.12"
+severity = "non_critical"
+category = "equipment"
+official = "In-Use Utensils, Between-Use Storage"
+title = "Storing utensils between uses"
+explanation = "Scoops, tongs and knives in use are stored so their handles and food ends stay clean."
+status = "llm_draft"
+
+[[code]]
+code = "3-304.13"
+severity = "non_critical"
+category = "contamination"
+official = "Linens and Napkins, Use Limitation"
+title = "Linens touching food"
+explanation = "Cloth can't touch food, other than a clean napkin lining a bread basket."
+status = "llm_draft"
+
+[[code]]
+code = "3-304.14"
+severity = "non_critical"
+category = "cleaning"
+official = "Wiping Cloths, Use Limitation"
+title = "Wiping cloths"
+explanation = "Cloths for wiping counters stay in sanitizer between uses, so they don't spread germs."
+status = "llm_draft"
+
+[[code]]
+code = "3-304.15"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Gloves, Use Limitation"
+title = "Using gloves the right way"
+explanation = "Gloves are used for one task and thrown out when they're dirty or torn."
+status = "llm_draft"
+
+[[code]]
+code = "3-304.16"
+severity = "non_critical"
+category = "contamination"
+official = "Using Clean Tableware for Second Portions and Refills"
+title = "Clean plates for seconds"
+explanation = "Customers need a clean plate for each trip to a buffet."
+status = "llm_draft"
+
+[[code]]
+code = "3-304.17"
+severity = "non_critical"
+category = "contamination"
+official = "Refilling Returnables"
+title = "Refilling containers"
+explanation = "Containers people bring back can only be refilled when it's done without spreading germs."
+status = "llm_draft"
+
+[[code]]
+code = "3-305.11"
+severity = "non_critical"
+category = "contamination"
+official = "Food Storage"
+title = "Food storage"
+explanation = "Food is stored in a clean, dry place, off the floor and away from splashes."
+status = "llm_draft"
+
+[[code]]
+code = "3-305.12"
+severity = "non_critical"
+category = "contamination"
+official = "Food Storage, Prohibited Areas"
+title = "Where food can't be stored"
+explanation = "Food can't be kept in places like restrooms, locker rooms or under sewer lines."
+status = "llm_draft"
+
+[[code]]
+code = "3-305.13"
+severity = "non_critical"
+category = "contamination"
+official = "Vended Time/Temperature Control for Safety Food, Original Container"
+title = "Vending machine food packages"
+explanation = "Food that needs to stay cold or hot is sold from a machine in the package it came in."
+status = "llm_draft"
+
+[[code]]
+code = "3-305.14"
+severity = "non_critical"
+category = "contamination"
+official = "Food Preparation"
+title = "Protecting food during prep"
+explanation = "Open food is kept away from dust, splashes and other dirt while it's prepared."
+status = "llm_draft"
+
+[[code]]
+code = "3-306.11"
+severity = "non_critical"
+category = "contamination"
+official = "Food Display"
+title = "Protecting food on display"
+explanation = "Food on display is packaged, covered or behind a guard."
+status = "llm_draft"
+
+[[code]]
+code = "3-306.12"
+severity = "non_critical"
+category = "contamination"
+official = "Condiments, Protection"
+title = "Protecting condiments"
+explanation = "Condiments come in dispensers, packets or covered containers."
+status = "llm_draft"
+
+[[code]]
+code = "3-306.13"
+severity = "non_critical"
+category = "contamination"
+official = "Consumer Self-Service Operations"
+title = "Self-service food"
+explanation = "Buffets and salad bars need the right utensils and staff who keep an eye on them."
+status = "llm_draft"
+
+[[code]]
+code = "3-306.14"
+severity = "critical"
+category = "contamination"
+official = "Returned Food and Re-Service of Food"
+title = "No serving food again"
+explanation = "Food that was served to a customer can't be served to someone else."
+status = "llm_draft"
+
+[[code]]
+code = "3-307.11"
+severity = "non_critical"
+category = "contamination"
+official = "Miscellaneous Sources of Contamination"
+title = "Other ways food gets dirty"
+explanation = "Food is protected from anything else that could contaminate it."
+status = "llm_draft"
+
+[[code]]
+code = "3-401.11"
+severity = "critical"
+category = "temperature"
+official = "Raw Animal Foods"
+title = "Cooking temperatures"
+explanation = "Meat, poultry, fish and eggs are cooked hot enough to kill germs."
+status = "llm_draft"
+
+[[code]]
+code = "3-401.12"
+severity = "critical"
+category = "temperature"
+official = "Microwave Cooking"
+title = "Microwave cooking"
+explanation = "Raw meat cooked in a microwave has to reach a higher temperature and be turned, because it heats unevenly."
+status = "llm_draft"
+
+[[code]]
+code = "3-401.13"
+severity = "non_critical"
+category = "temperature"
+official = "Plant Food Cooking for Hot Holding"
+title = "Cooking vegetables for hot holding"
+explanation = "Vegetables and grains that will be kept hot are cooked to 135°F first."
+status = "llm_draft"
+
+[[code]]
+code = "3-401.14"
+severity = "critical"
+category = "temperature"
+official = "Non-Continuous Cooking of Raw Animal Foods"
+title = "Cooking in two steps"
+explanation = "Meat that's partly cooked now and finished later needs a written plan that keeps it safe."
+status = "llm_draft"
+
+[[code]]
+code = "3-402.11"
+severity = "critical"
+category = "temperature"
+official = "Parasite Destruction"
+title = "Freezing fish served raw"
+explanation = "Most fish served raw has to be frozen first to kill parasites."
+status = "llm_draft"
+
+[[code]]
+code = "3-402.12"
+severity = "non_critical"
+category = "temperature"
+official = "Records, Creation and Retention"
+title = "Records for frozen fish"
+explanation = "The place keeps records that show its raw fish was frozen or raised the right way."
+status = "llm_draft"
+
+[[code]]
+code = "3-403.10"
+severity = "non_critical"
+category = "temperature"
+official = "Preparation for Immediate Service"
+title = "Food reheated to serve right away"
+explanation = "Cooked and cooled food that's served right away can be any temperature."
+status = "llm_draft"
+
+[[code]]
+code = "3-403.11"
+severity = "critical"
+category = "temperature"
+official = "Reheating for Hot Holding"
+title = "Reheating food"
+explanation = "Food that's reheated to be kept hot has to reach 165°F quickly."
+status = "llm_draft"
+
+[[code]]
+code = "3-404.11"
+severity = "critical"
+category = "food_source"
+official = "Treating Juice"
+title = "Juice packed on site"
+explanation = "Juice packaged on site has to be treated to kill germs or carry a warning."
+status = "llm_draft"
+
+[[code]]
+code = "3-501.11"
+severity = "non_critical"
+category = "temperature"
+official = "Frozen Food"
+title = "Keeping frozen food frozen"
+explanation = "Food stored as frozen has to stay frozen."
+status = "llm_draft"
+
+[[code]]
+code = "3-501.12"
+severity = "non_critical"
+category = "temperature"
+official = "Time/Temperature Control for Safety Food, Slacking"
+title = "Warming up frozen food"
+explanation = "Frozen food that's warmed a little before cooking can't get too warm."
+status = "llm_draft"
+
+[[code]]
+code = "3-501.13"
+severity = "non_critical"
+category = "temperature"
+official = "Thawing"
+title = "Thawing food"
+explanation = "Food is thawed in a fridge, under cold running water or while cooking, and not on a counter."
+status = "llm_draft"
+
+[[code]]
+code = "3-501.14"
+severity = "critical"
+category = "temperature"
+official = "Cooling"
+title = "Cooling food fast enough"
+explanation = "Hot food has to cool to 70°F within 2 hours and to 41°F within 6, before germs can grow."
+status = "llm_draft"
+
+[[code]]
+code = "3-501.15"
+severity = "non_critical"
+category = "temperature"
+official = "Cooling Methods"
+title = "How food is cooled"
+explanation = "Hot food is cooled in shallow pans, small portions or an ice bath so it cools quickly."
+status = "llm_draft"
+
+[[code]]
+code = "3-501.16"
+severity = "critical"
+category = "temperature"
+official = "Time/Temperature Control for Safety Food, Hot and Cold Holding"
+title = "Keeping food hot or cold"
+explanation = "Food that can grow germs is kept at 41°F or colder, or at 135°F or hotter."
+status = "llm_draft"
+
+[[code]]
+code = "3-501.17"
+severity = "critical"
+category = "temperature"
+official = "Ready-to-Eat, Time/Temperature Control for Safety Food, Date Marking"
+title = "Date marks on food"
+explanation = "Ready-to-eat food kept in the fridge more than a day needs a date, so it's used within 7 days."
+status = "llm_draft"
+
+[[code]]
+code = "3-501.18"
+severity = "critical"
+category = "temperature"
+official = "Ready-to-Eat, Time/Temperature Control for Safety Food, Disposition"
+title = "Throwing out old food"
+explanation = "Ready-to-eat food that's past its date or has no date has to be thrown out."
+status = "llm_draft"
+
+[[code]]
+code = "3-501.19"
+severity = "critical"
+category = "temperature"
+official = "Time as a Public Health Control"
+title = "Using time instead of temperature"
+explanation = "Food can sit out for a few hours only if there's a written plan, a time mark and it's thrown out on time."
+status = "llm_draft"
+
+[[code]]
+code = "3-502.11"
+severity = "critical"
+category = "permits"
+official = "Variance Requirement"
+title = "Approval for special processes"
+explanation = "Things like smoking meat to preserve it or curing food need special approval first."
+status = "llm_draft"
+
+[[code]]
+code = "3-502.12"
+severity = "critical"
+category = "permits"
+official = "Reduced Oxygen Packaging Without a Variance, Criteria"
+title = "Vacuum packing"
+explanation = "Vacuum packed food needs a safety plan, because some dangerous germs grow without air."
+status = "llm_draft"
+
+[[code]]
+code = "3-601.11"
+severity = "non_critical"
+category = "food_source"
+official = "Standards of Identity"
+title = "Packaged food matches its name"
+explanation = "Packaged food has to be what the law says that kind of food is."
+status = "llm_draft"
+
+[[code]]
+code = "3-601.12"
+severity = "non_critical"
+category = "food_source"
+official = "Honestly Presented"
+title = "Food shown honestly"
+explanation = "Food can't be presented in a way that misleads people about what it is."
+status = "llm_draft"
+
+[[code]]
+code = "3-602.11"
+severity = "non_critical"
+category = "food_source"
+official = "Food Labels"
+title = "Labels on packaged food"
+explanation = "Food packaged on site needs a label with its name, ingredients and major allergens."
+status = "llm_draft"
+
+[[code]]
+code = "3-602.12"
+severity = "non_critical"
+category = "food_source"
+official = "Other Forms of Information"
+title = "Food information for customers"
+explanation = "Required notices for customers have to be posted, and package dates can't be changed."
+status = "llm_draft"
+
+[[code]]
+code = "3-603.11"
+severity = "non_critical"
+category = "food_source"
+official = "Consumption of Animal Foods That Are Raw, Undercooked, or Not Otherwise Processed to Eliminate Pathogens"
+title = "Warning about raw or undercooked food"
+explanation = "Menus have to warn people when meat, fish, shellfish or eggs are served raw or undercooked."
+status = "llm_draft"
+
+[[code]]
+code = "3-701.11"
+severity = "critical"
+category = "food_source"
+official = "Discarding or Reconditioning Unsafe, Adulterated, or Contaminated Food"
+title = "Throwing out unsafe food"
+explanation = "Food that's unsafe or may be contaminated has to be thrown out."
+status = "llm_draft"
+
+[[code]]
+code = "3-801.11"
+severity = "critical"
+category = "food_source"
+official = "Pasteurized Foods, Prohibited Re-Service, and Prohibited Food"
+title = "Extra care for people at high risk"
+explanation = "Places that feed young children, older adults or sick people can't serve certain risky foods."
+status = "llm_draft"
+
+[[code]]
+code = "4-101.11"
+severity = "critical"
+category = "equipment"
+official = "Characteristics"
+title = "Safe materials for equipment"
+explanation = "Surfaces that touch food have to be safe, smooth and strong enough to keep cleaning."
+status = "llm_draft"
+
+[[code]]
+code = "4-101.12"
+severity = "non_critical"
+category = "equipment"
+official = "Cast Iron, Use Limitation"
+title = "Cast iron"
+explanation = "Cast iron can only be used for cooking and serving right away."
+status = "llm_draft"
+
+[[code]]
+code = "4-101.13"
+severity = "critical"
+category = "equipment"
+official = "Lead, Use Limitation"
+title = "No lead in dishes"
+explanation = "Dishes, glasses and pots can't have unsafe amounts of lead."
+status = "llm_draft"
+
+[[code]]
+code = "4-101.14"
+severity = "critical"
+category = "equipment"
+official = "Copper, Use Limitation"
+title = "Copper and acidic food"
+explanation = "Copper and brass can't touch acidic food like vinegar or juice."
+status = "llm_draft"
+
+[[code]]
+code = "4-101.15"
+severity = "critical"
+category = "equipment"
+official = "Galvanized Metal, Use Limitation"
+title = "Galvanized metal and acidic food"
+explanation = "Galvanized metal can't touch acidic food."
+status = "llm_draft"
+
+[[code]]
+code = "4-101.16"
+severity = "non_critical"
+category = "cleaning"
+official = "Sponges, Use Limitation"
+title = "Sponges"
+explanation = "Sponges can't be used on clean surfaces that touch food, because they hold germs."
+status = "llm_draft"
+
+[[code]]
+code = "4-101.17"
+severity = "non_critical"
+category = "equipment"
+official = "Wood, Use Limitation"
+title = "Wood surfaces"
+explanation = "Only hard wood, like a maple cutting board, can touch food."
+status = "llm_draft"
+
+[[code]]
+code = "4-101.18"
+severity = "non_critical"
+category = "equipment"
+official = "Nonstick Coatings, Use Limitation"
+title = "Nonstick pans"
+explanation = "Nonstick pans are used with tools that don't scratch them."
+status = "llm_draft"
+
+[[code]]
+code = "4-101.19"
+severity = "non_critical"
+category = "equipment"
+official = "Nonfood-Contact Surfaces"
+title = "Materials for other surfaces"
+explanation = "Surfaces that get splashed or spilled on have to be smooth and easy to clean."
+status = "llm_draft"
+
+[[code]]
+code = "4-102.11"
+severity = "non_critical"
+category = "equipment"
+official = "Characteristics"
+title = "Safe single-use items"
+explanation = "Takeout boxes, cups and wraps have to be clean and safe for food."
+status = "llm_draft"
+
+[[code]]
+code = "4-201.11"
+severity = "non_critical"
+category = "equipment"
+official = "Equipment and Utensils"
+title = "Durable equipment"
+explanation = "Equipment and utensils have to hold up to normal use."
+status = "llm_draft"
+
+[[code]]
+code = "4-201.12"
+severity = "non_critical"
+category = "equipment"
+official = "Food Temperature Measuring Devices"
+title = "Glass thermometers"
+explanation = "Food thermometers can't have glass that could break into food."
+status = "llm_draft"
+
+[[code]]
+code = "4-202.11"
+severity = "non_critical"
+category = "equipment"
+official = "Food-Contact Surfaces"
+title = "Surfaces that clean easily"
+explanation = "Surfaces that touch food are smooth, with no cracks or chips that hold germs."
+status = "llm_draft"
+
+[[code]]
+code = "4-202.12"
+severity = "non_critical"
+category = "equipment"
+official = "CIP Equipment"
+title = "Equipment cleaned in place"
+explanation = "Equipment that's cleaned without taking it apart has to drain and be easy to check."
+status = "llm_draft"
+
+[[code]]
+code = "4-202.13"
+severity = "non_critical"
+category = "equipment"
+official = "\"V\" Threads, Use Limitation"
+title = "Screw threads near food"
+explanation = "Surfaces that touch food can't have open screw threads that trap food."
+status = "llm_draft"
+
+[[code]]
+code = "4-202.14"
+severity = "non_critical"
+category = "equipment"
+official = "Hot Oil Filtering Equipment"
+title = "Fryer oil filters"
+explanation = "Filters for fryer oil have to be easy to replace or clean."
+status = "llm_draft"
+
+[[code]]
+code = "4-202.15"
+severity = "non_critical"
+category = "equipment"
+official = "Can Openers"
+title = "Can openers"
+explanation = "The cutting part of a can opener has to come off for cleaning and replacing."
+status = "llm_draft"
+
+[[code]]
+code = "4-202.16"
+severity = "non_critical"
+category = "equipment"
+official = "Nonfood-Contact Surfaces"
+title = "Other surfaces that clean easily"
+explanation = "Surfaces that don't touch food still can't have ledges and gaps that are hard to clean."
+status = "llm_draft"
+
+[[code]]
+code = "4-202.17"
+severity = "non_critical"
+category = "equipment"
+official = "Kick Plates, Removable"
+title = "Removable kick plates"
+explanation = "Panels at the bottom of equipment have to come off for cleaning."
+status = "llm_draft"
+
+[[code]]
+code = "4-202.18"
+severity = "non_critical"
+category = "equipment"
+official = "Ventilation Hood Systems, Filters"
+title = "Hood filters"
+explanation = "Kitchen hood filters have to come out easily for cleaning."
+status = "llm_draft"
+
+[[code]]
+code = "4-203.11"
+severity = "non_critical"
+category = "temperature"
+official = "Temperature Measuring Devices, Food"
+title = "Accurate food thermometers"
+explanation = "Food thermometers have to be accurate to within 2°F."
+status = "llm_draft"
+
+[[code]]
+code = "4-203.12"
+severity = "non_critical"
+category = "temperature"
+official = "Temperature Measuring Devices, Ambient Air and Water"
+title = "Accurate fridge and water thermometers"
+explanation = "Thermometers for fridges and water have to be accurate to within 3°F."
+status = "llm_draft"
+
+[[code]]
+code = "4-203.13"
+severity = "non_critical"
+category = "equipment"
+official = "Pressure Measuring Devices, Mechanical Warewashing Equipment"
+title = "Dishwasher pressure gauge"
+explanation = "The gauge on a dishwasher's rinse line has to be accurate."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.11"
+severity = "non_critical"
+category = "equipment"
+official = "Ventilation Hood Systems, Drip Prevention"
+title = "Hoods that don't drip"
+explanation = "Kitchen hoods can't let grease or water drip onto food."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.12"
+severity = "non_critical"
+category = "equipment"
+official = "Equipment Openings, Closures and Deflectors"
+title = "Covers on equipment"
+explanation = "Lids and openings on equipment keep dirt and spills out of the food inside."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.13"
+severity = "non_critical"
+category = "equipment"
+official = "Dispensing Equipment, Protection of Equipment and Food"
+title = "Protected dispensers"
+explanation = "Drink and food dispensers are built so nothing drips or falls into what's served."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.14"
+severity = "non_critical"
+category = "equipment"
+official = "Vending Machine, Vending Stage Closure"
+title = "Vending machine doors"
+explanation = "The opening where a vending machine gives out open food needs a door that closes itself."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.15"
+severity = "non_critical"
+category = "equipment"
+official = "Bearings and Gear Boxes, Leakproof"
+title = "Leaking machine parts"
+explanation = "Equipment can't leak grease or oil into food."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.16"
+severity = "non_critical"
+category = "equipment"
+official = "Beverage Tubing, Separation"
+title = "Drink lines in ice"
+explanation = "Drink lines can't run through ice that people will eat or drink."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.17"
+severity = "non_critical"
+category = "equipment"
+official = "Ice Units, Separation of Drains"
+title = "Drains in ice bins"
+explanation = "Waste water lines can't run through an ice machine or ice bin."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.18"
+severity = "non_critical"
+category = "equipment"
+official = "Condenser Unit, Separation"
+title = "Separate condenser unit"
+explanation = "The cooling motor on equipment has to be closed off from the food."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.19"
+severity = "non_critical"
+category = "equipment"
+official = "Can Openers on Vending Machines"
+title = "Can openers on vending machines"
+explanation = "A can opener on a vending machine has to be protected from dirt and spills."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.110"
+severity = "critical"
+category = "food_source"
+official = "Molluscan Shellfish Tanks"
+title = "Shellfish tanks"
+explanation = "Shellfish kept in a display tank can't be eaten unless there's an approved safety plan."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.111"
+severity = "critical"
+category = "temperature"
+official = "Vending Machines, Automatic Shutoff"
+title = "Vending machines that shut off"
+explanation = "A vending machine stops selling food that got too warm."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.112"
+severity = "non_critical"
+category = "temperature"
+official = "Temperature Measuring Devices"
+title = "Thermometers in fridges"
+explanation = "Fridges and hot cabinets need a thermometer that's easy to read."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.113"
+severity = "non_critical"
+category = "equipment"
+official = "Warewashing Machine, Data Plate Operating Specifications"
+title = "Dishwasher instructions"
+explanation = "A dishwasher needs a plate that shows the right temperatures and settings."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.114"
+severity = "non_critical"
+category = "equipment"
+official = "Warewashing Machines, Internal Baffles"
+title = "Dishwasher curtains"
+explanation = "Wash and rinse water in a dishwasher can't mix."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.115"
+severity = "non_critical"
+category = "equipment"
+official = "Warewashing Machines, Temperature Measuring Devices"
+title = "Dishwasher thermometer"
+explanation = "A dishwasher needs a thermometer for its wash and rinse water."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.116"
+severity = "non_critical"
+category = "equipment"
+official = "Manual Warewashing Equipment, Heaters and Baskets"
+title = "Sink heater for sanitizing"
+explanation = "A sink that sanitizes with hot water needs a heater and a basket."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.117"
+severity = "non_critical"
+category = "cleaning"
+official = "Warewashing Machines, Automatic Dispensing of Detergents and Sanitizers"
+title = "Dishwasher soap and sanitizer feed"
+explanation = "A dishwasher adds soap and sanitizer on its own and shows when it runs out."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.118"
+severity = "non_critical"
+category = "equipment"
+official = "Warewashing Machines, Flow Pressure Device"
+title = "Dishwasher rinse pressure"
+explanation = "A dishwasher that uses fresh hot rinse water needs a pressure gauge."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.119"
+severity = "non_critical"
+category = "equipment"
+official = "Warewashing Sinks and Drainboards, Self-Draining"
+title = "Sinks that drain"
+explanation = "Dish sinks and drainboards have to drain on their own."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.120"
+severity = "non_critical"
+category = "equipment"
+official = "Equipment Compartments, Drainage"
+title = "Equipment that drains"
+explanation = "Equipment that collects water has to drain completely."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.121"
+severity = "non_critical"
+category = "equipment"
+official = "Vending Machines, Liquid Waste Products"
+title = "Vending machine waste"
+explanation = "A drink vending machine needs a container for spills and a way to stop it overflowing."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.122"
+severity = "non_critical"
+category = "equipment"
+official = "Case Lot Handling Apparatuses, Moveability"
+title = "Movable pallets and racks"
+explanation = "Pallets and racks for cases of food have to be easy to move for cleaning."
+status = "llm_draft"
+
+[[code]]
+code = "4-204.123"
+severity = "non_critical"
+category = "equipment"
+official = "Vending Machine Doors and Openings"
+title = "Closed vending machines"
+explanation = "Vending machine doors and openings have to fit tight enough to keep pests out."
+status = "llm_draft"
+
+[[code]]
+code = "4-205.10"
+severity = "non_critical"
+category = "equipment"
+official = "Food Equipment, Certification and Classification"
+title = "Equipment made for food service"
+explanation = "Equipment has to be made for commercial food use. Certified equipment counts."
+status = "llm_draft"
+
+[[code]]
+code = "4-301.11"
+severity = "critical"
+category = "temperature"
+official = "Cooling, Heating, and Holding Capacities"
+title = "Enough fridges and hot holding"
+explanation = "The place needs enough equipment to keep all its food hot or cold."
+status = "llm_draft"
+
+[[code]]
+code = "4-301.12"
+severity = "non_critical"
+category = "cleaning"
+official = "Manual Warewashing, Sink Compartment Requirements"
+title = "Three-compartment sink"
+explanation = "Washing dishes by hand takes a sink with three parts to wash, rinse and sanitize."
+status = "llm_draft"
+
+[[code]]
+code = "4-301.13"
+severity = "non_critical"
+category = "cleaning"
+official = "Drainboards"
+title = "Space for dirty and clean dishes"
+explanation = "There has to be room for dirty and clean dishes before and after washing."
+status = "llm_draft"
+
+[[code]]
+code = "4-301.14"
+severity = "non_critical"
+category = "facilities"
+official = "Ventilation Hood Systems, Adequacy"
+title = "Kitchen hoods that work"
+explanation = "Hoods have to be strong enough to keep grease and steam off walls and ceilings."
+status = "llm_draft"
+
+[[code]]
+code = "4-301.15"
+severity = "non_critical"
+category = "facilities"
+official = "Clothes Washers and Dryers"
+title = "Washer and dryer"
+explanation = "A place that washes its own work clothes or linens needs a washer and dryer."
+status = "llm_draft"
+
+[[code]]
+code = "4-302.11"
+severity = "non_critical"
+category = "contamination"
+official = "Utensils, Consumer Self-Service"
+title = "Serving utensils for customers"
+explanation = "Each open container at a self-service counter needs its own serving utensil."
+status = "llm_draft"
+
+[[code]]
+code = "4-302.12"
+severity = "non_critical"
+category = "temperature"
+official = "Food Temperature Measuring Devices"
+title = "Having a food thermometer"
+explanation = "The place needs a food thermometer, and a thin one for thin foods."
+status = "llm_draft"
+
+[[code]]
+code = "4-302.13"
+severity = "non_critical"
+category = "cleaning"
+official = "Temperature Measuring Devices, Manual and Mechanical Warewashing"
+title = "Checking dishwashing temperature"
+explanation = "The place needs a way to check that hot water gets dishes hot enough."
+status = "llm_draft"
+
+[[code]]
+code = "4-302.14"
+severity = "non_critical"
+category = "cleaning"
+official = "Sanitizing Solutions, Testing Devices"
+title = "Sanitizer test strips"
+explanation = "The place needs test strips to check that its sanitizer is the right strength."
+status = "llm_draft"
+
+[[code]]
+code = "4-401.11"
+severity = "non_critical"
+category = "equipment"
+official = "Equipment, Clothes Washers and Dryers, and Storage Cabinets, Contamination Prevention"
+title = "Where equipment is kept"
+explanation = "Equipment and cabinets can't be in places like restrooms or under leaking pipes."
+status = "llm_draft"
+
+[[code]]
+code = "4-402.11"
+severity = "non_critical"
+category = "equipment"
+official = "Fixed Equipment, Spacing or Sealing"
+title = "Space around fixed equipment"
+explanation = "Equipment that doesn't move needs room to clean around it, or it's sealed to the wall."
+status = "llm_draft"
+
+[[code]]
+code = "4-402.12"
+severity = "non_critical"
+category = "equipment"
+official = "Fixed Equipment, Elevation or Sealing"
+title = "Space under fixed equipment"
+explanation = "Equipment that doesn't move is raised so the floor can be cleaned, or it's sealed down."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.11"
+severity = "non_critical"
+category = "equipment"
+official = "Good Repair and Proper Adjustment"
+title = "Equipment in good repair"
+explanation = "Equipment has to work, with its doors, seals and blades in good shape."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.12"
+severity = "non_critical"
+category = "equipment"
+official = "Cutting Surfaces"
+title = "Worn cutting boards"
+explanation = "Cutting boards with deep scratches have to be smoothed or replaced."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.13"
+severity = "non_critical"
+category = "equipment"
+official = "Microwave Ovens"
+title = "Safe microwaves"
+explanation = "Microwaves have to meet safety standards and be in good shape."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.14"
+severity = "non_critical"
+category = "cleaning"
+official = "Warewashing Equipment, Cleaning Frequency"
+title = "Cleaning the dishwasher and sinks"
+explanation = "Dishwashers and dish sinks are cleaned before use and at least once a day."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.15"
+severity = "non_critical"
+category = "cleaning"
+official = "Warewashing Machines, Manufacturers' Operating Instructions"
+title = "Running the dishwasher right"
+explanation = "The dishwasher is run the way its maker says."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.16"
+severity = "non_critical"
+category = "cleaning"
+official = "Warewashing Sinks, Use Limitation"
+title = "What dish sinks are for"
+explanation = "Dish sinks can't be used for washing hands, and they're cleaned before they're used for food."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.17"
+severity = "non_critical"
+category = "cleaning"
+official = "Warewashing Equipment, Cleaning Agents"
+title = "Dish soap"
+explanation = "Dishes are washed with the right soap or cleaner."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.18"
+severity = "non_critical"
+category = "cleaning"
+official = "Warewashing Equipment, Clean Solutions"
+title = "Clean dishwater"
+explanation = "Wash, rinse and sanitizer water is changed before it gets dirty."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.19"
+severity = "non_critical"
+category = "cleaning"
+official = "Manual Warewashing Equipment, Wash Solution Temperature"
+title = "Hot water for washing by hand"
+explanation = "Dishes washed by hand need water of at least 110°F."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.110"
+severity = "non_critical"
+category = "cleaning"
+official = "Mechanical Warewashing Equipment, Wash Solution Temperature"
+title = "Dishwasher wash temperature"
+explanation = "The dishwasher's wash water has to be hot enough."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.111"
+severity = "critical"
+category = "cleaning"
+official = "Manual Warewashing Equipment, Hot Water Sanitization Temperatures"
+title = "Hot water sanitizing by hand"
+explanation = "Water used to sanitize dishes by hand has to be at least 171°F."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.112"
+severity = "critical"
+category = "cleaning"
+official = "Mechanical Warewashing Equipment, Hot Water Sanitization Temperatures"
+title = "Dishwasher rinse temperature"
+explanation = "A dishwasher that sanitizes with heat needs a hot enough final rinse."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.113"
+severity = "non_critical"
+category = "cleaning"
+official = "Mechanical Warewashing Equipment, Sanitization Pressure"
+title = "Dishwasher rinse pressure"
+explanation = "The dishwasher's final rinse needs the right water pressure to reach every dish."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.114"
+severity = "critical"
+category = "cleaning"
+official = "Manual and Mechanical Warewashing Equipment, Chemical Sanitization - Temperature, pH, Concentration, and Hardness"
+title = "Sanitizer strength"
+explanation = "Sanitizer has to be strong enough to kill germs and not so strong that it's unsafe."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.115"
+severity = "non_critical"
+category = "cleaning"
+official = "Manual Warewashing Equipment, Chemical Sanitization Using Detergent-Sanitizers"
+title = "Soap and sanitizer in one"
+explanation = "When one product washes and sanitizes, the same product is used for both steps."
+status = "llm_draft"
+
+[[code]]
+code = "4-501.116"
+severity = "non_critical"
+category = "cleaning"
+official = "Warewashing Equipment, Determining Chemical Sanitizer Concentration"
+title = "Checking sanitizer strength"
+explanation = "Staff check the sanitizer with a test strip or meter."
+status = "llm_draft"
+
+[[code]]
+code = "4-502.11"
+severity = "non_critical"
+category = "equipment"
+official = "Good Repair and Calibration"
+title = "Utensils and thermometers in good repair"
+explanation = "Utensils can't be broken or worn, and thermometers are adjusted so they read right."
+status = "llm_draft"
+
+[[code]]
+code = "4-502.12"
+severity = "critical"
+category = "equipment"
+official = "Single-Service and Single-Use Articles, Required Use"
+title = "When single-use items are needed"
+explanation = "A place that can't wash dishes has to use disposable ones."
+status = "llm_draft"
+
+[[code]]
+code = "4-502.13"
+severity = "non_critical"
+category = "equipment"
+official = "Single-Service and Single-Use Articles, Use Limitation"
+title = "No reusing single-use items"
+explanation = "Disposable cups, containers and utensils can't be used again."
+status = "llm_draft"
+
+[[code]]
+code = "4-502.14"
+severity = "non_critical"
+category = "equipment"
+official = "Shells, Use Limitation"
+title = "No reusing shells"
+explanation = "Clam, oyster or other shells can only be used to serve food once."
+status = "llm_draft"
+
+[[code]]
+code = "4-601.11"
+severity = "critical"
+category = "cleaning"
+official = "Equipment, Food-Contact Surfaces, Nonfood-Contact Surfaces, and Utensils"
+title = "Clean equipment and surfaces"
+explanation = "Surfaces and utensils that touch food have to be clean to sight and touch, and other surfaces can't build up dirt."
+status = "llm_draft"
+
+[[code]]
+code = "4-602.11"
+severity = "critical"
+category = "cleaning"
+official = "Equipment Food-Contact Surfaces and Utensils"
+title = "How often surfaces are cleaned"
+explanation = "Surfaces that touch food are cleaned between raw and ready-to-eat food, and at least every 4 hours in use."
+status = "llm_draft"
+
+[[code]]
+code = "4-602.12"
+severity = "non_critical"
+category = "cleaning"
+official = "Cooking and Baking Equipment"
+title = "Cleaning ovens and grills"
+explanation = "Cooking equipment is cleaned at least once a day."
+status = "llm_draft"
+
+[[code]]
+code = "4-602.13"
+severity = "non_critical"
+category = "cleaning"
+official = "Nonfood-Contact Surfaces"
+title = "Cleaning other surfaces"
+explanation = "Surfaces that don't touch food are cleaned often enough that dirt doesn't build up."
+status = "llm_draft"
+
+[[code]]
+code = "4-603.11"
+severity = "non_critical"
+category = "cleaning"
+official = "Dry Cleaning"
+title = "Cleaning without water"
+explanation = "Brushing or scraping only works on surfaces with dry food that isn't risky."
+status = "llm_draft"
+
+[[code]]
+code = "4-603.12"
+severity = "non_critical"
+category = "cleaning"
+official = "Precleaning"
+title = "Scraping dishes first"
+explanation = "Food is scraped off dishes before they're washed."
+status = "llm_draft"
+
+[[code]]
+code = "4-603.13"
+severity = "non_critical"
+category = "cleaning"
+official = "Loading of Soiled Items, Warewashing Machines"
+title = "Loading the dishwasher"
+explanation = "Dishes are loaded so the spray reaches every side."
+status = "llm_draft"
+
+[[code]]
+code = "4-603.14"
+severity = "non_critical"
+category = "cleaning"
+official = "Wet Cleaning"
+title = "Washing off food"
+explanation = "Equipment and utensils are washed until all the food is off."
+status = "llm_draft"
+
+[[code]]
+code = "4-603.15"
+severity = "non_critical"
+category = "cleaning"
+official = "Washing, Procedures for Alternative Manual Warewashing Equipment"
+title = "Washing things that don't fit the sink"
+explanation = "Large equipment that doesn't fit in the sink is still taken apart, scraped and washed."
+status = "llm_draft"
+
+[[code]]
+code = "4-603.16"
+severity = "non_critical"
+category = "cleaning"
+official = "Rinsing Procedures"
+title = "Rinsing dishes"
+explanation = "Soap is rinsed off before dishes are sanitized."
+status = "llm_draft"
+
+[[code]]
+code = "4-603.17"
+severity = "non_critical"
+category = "cleaning"
+official = "Returnables, Cleaning for Refilling"
+title = "Cleaning containers before a refill"
+explanation = "Containers people bring back are cleaned before they're refilled."
+status = "llm_draft"
+
+[[code]]
+code = "4-702.11"
+severity = "critical"
+category = "cleaning"
+official = "Before Use After Cleaning"
+title = "Sanitizing before use"
+explanation = "Anything that touches food is sanitized after it's washed and before it's used."
+status = "llm_draft"
+
+[[code]]
+code = "4-703.11"
+severity = "critical"
+category = "cleaning"
+official = "Hot Water and Chemical"
+title = "How sanitizing is done"
+explanation = "Dishes need enough time in hot water or sanitizer to kill germs."
+status = "llm_draft"
+
+[[code]]
+code = "4-801.11"
+severity = "non_critical"
+category = "cleaning"
+official = "Clean Linens"
+title = "Clean linens"
+explanation = "Linens have to be free of food and dirt."
+status = "llm_draft"
+
+[[code]]
+code = "4-802.11"
+severity = "non_critical"
+category = "cleaning"
+official = "Specifications"
+title = "How often linens are washed"
+explanation = "Napkins, cloths and aprons are washed often enough to stay clean."
+status = "llm_draft"
+
+[[code]]
+code = "4-803.11"
+severity = "non_critical"
+category = "cleaning"
+official = "Storage of Soiled Linens"
+title = "Storing dirty linens"
+explanation = "Dirty linens are kept in their own bags or bins, away from food."
+status = "llm_draft"
+
+[[code]]
+code = "4-803.12"
+severity = "non_critical"
+category = "cleaning"
+official = "Mechanical Washing"
+title = "Machine washing linens"
+explanation = "Linens are washed in a machine, other than wiping cloths washed in a clean sink."
+status = "llm_draft"
+
+[[code]]
+code = "4-803.13"
+severity = "non_critical"
+category = "cleaning"
+official = "Use of Laundry Facilities"
+title = "What the laundry is for"
+explanation = "Laundry machines on site are only for the food business's own items."
+status = "llm_draft"
+
+[[code]]
+code = "4-901.11"
+severity = "non_critical"
+category = "cleaning"
+official = "Equipment and Utensils, Air-Drying Required"
+title = "Air-drying dishes"
+explanation = "Clean dishes dry in the air. A towel can put germs back on them."
+status = "llm_draft"
+
+[[code]]
+code = "4-901.12"
+severity = "non_critical"
+category = "cleaning"
+official = "Wiping Cloths, Air-Drying Locations"
+title = "Drying wiping cloths"
+explanation = "Washed cloths dry where they can't drip on food or clean dishes."
+status = "llm_draft"
+
+[[code]]
+code = "4-902.11"
+severity = "non_critical"
+category = "equipment"
+official = "Food-Contact Surfaces"
+title = "Oiling equipment"
+explanation = "Oil used on equipment can't get into food."
+status = "llm_draft"
+
+[[code]]
+code = "4-902.12"
+severity = "non_critical"
+category = "equipment"
+official = "Equipment"
+title = "Putting equipment back together"
+explanation = "Equipment is put back together so the clean parts that touch food stay clean."
+status = "llm_draft"
+
+[[code]]
+code = "4-903.11"
+severity = "non_critical"
+category = "equipment"
+official = "Equipment, Utensils, Linens, and Single-Service and Single-Use Articles"
+title = "Storing clean items"
+explanation = "Clean dishes, linens and disposable items are stored dry, covered and off the floor."
+status = "llm_draft"
+
+[[code]]
+code = "4-903.12"
+severity = "non_critical"
+category = "equipment"
+official = "Prohibitions"
+title = "Where clean items can't be stored"
+explanation = "Clean items can't be stored in places like restrooms or under sewer lines."
+status = "llm_draft"
+
+[[code]]
+code = "4-904.11"
+severity = "non_critical"
+category = "equipment"
+official = "Kitchenware and Tableware"
+title = "Handling clean utensils"
+explanation = "Forks, cups and straws are handed out without touching the part that goes in your mouth."
+status = "llm_draft"
+
+[[code]]
+code = "4-904.12"
+severity = "non_critical"
+category = "equipment"
+official = "Soiled and Clean Tableware"
+title = "Keeping dirty and clean dishes apart"
+explanation = "Dirty dishes are cleared without touching the clean ones."
+status = "llm_draft"
+
+[[code]]
+code = "4-904.13"
+severity = "non_critical"
+category = "equipment"
+official = "Preset Tableware"
+title = "Tables set ahead of time"
+explanation = "Forks and glasses set out before people arrive are covered or taken away when they aren't used."
+status = "llm_draft"
+
+[[code]]
+code = "4-904.14"
+severity = "non_critical"
+category = "cleaning"
+official = "Rinsing Equipment and Utensils after Cleaning and Sanitizing"
+title = "Rinsing after sanitizing"
+explanation = "Dishes usually aren't rinsed after they're sanitized."
+status = "llm_draft"
+
+[[code]]
+code = "5-101.11"
+severity = "critical"
+category = "food_source"
+official = "Approved System"
+title = "Safe water supply"
+explanation = "Water has to come from a public system or an approved well."
+status = "llm_draft"
+
+[[code]]
+code = "5-101.12"
+severity = "critical"
+category = "food_source"
+official = "System Flushing and Disinfection"
+title = "Flushing new water pipes"
+explanation = "Water pipes are flushed and disinfected after repairs or a flood."
+status = "llm_draft"
+
+[[code]]
+code = "5-101.13"
+severity = "critical"
+category = "food_source"
+official = "Bottled Drinking Water"
+title = "Bottled water sources"
+explanation = "Bottled water has to come from an approved source."
+status = "llm_draft"
+
+[[code]]
+code = "5-102.11"
+severity = "critical"
+category = "food_source"
+official = "Standards"
+title = "Water quality"
+explanation = "Water from a well has to meet drinking water standards."
+status = "llm_draft"
+
+[[code]]
+code = "5-102.12"
+severity = "critical"
+category = "food_source"
+official = "Nondrinking Water"
+title = "Water that isn't for drinking"
+explanation = "Water that isn't safe to drink can only be used for things like cooling equipment."
+status = "llm_draft"
+
+[[code]]
+code = "5-102.13"
+severity = "non_critical"
+category = "food_source"
+official = "Sampling"
+title = "Testing well water"
+explanation = "Water from a private well has to be tested regularly."
+status = "llm_draft"
+
+[[code]]
+code = "5-102.14"
+severity = "non_critical"
+category = "food_source"
+official = "Sample Report"
+title = "Well water test results"
+explanation = "The place keeps its newest water test results on file."
+status = "llm_draft"
+
+[[code]]
+code = "5-103.11"
+severity = "non_critical"
+category = "facilities"
+official = "Capacity"
+title = "Enough hot and cold water"
+explanation = "There has to be enough water, and enough hot water, for busy times."
+status = "llm_draft"
+
+[[code]]
+code = "5-103.12"
+severity = "non_critical"
+category = "facilities"
+official = "Pressure"
+title = "Water pressure"
+explanation = "Sinks and equipment need enough water pressure."
+status = "llm_draft"
+
+[[code]]
+code = "5-104.11"
+severity = "non_critical"
+category = "facilities"
+official = "System"
+title = "How water is delivered"
+explanation = "Water comes through approved pipes, tanks or containers."
+status = "llm_draft"
+
+[[code]]
+code = "5-104.12"
+severity = "non_critical"
+category = "facilities"
+official = "Alternative Water Supply"
+title = "Backup water supply"
+explanation = "Mobile or temporary places can use approved bottled water or tanks."
+status = "llm_draft"
+
+[[code]]
+code = "5-201.11"
+severity = "non_critical"
+category = "facilities"
+official = "Approved"
+title = "Approved plumbing materials"
+explanation = "Water pipes and hoses have to be made of approved materials."
+status = "llm_draft"
+
+[[code]]
+code = "5-202.11"
+severity = "non_critical"
+category = "facilities"
+official = "Approved System and Cleanable Fixtures"
+title = "Plumbing installed right"
+explanation = "Plumbing has to meet the plumbing code and be easy to clean."
+status = "llm_draft"
+
+[[code]]
+code = "5-202.12"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Handwashing Sink, Installation"
+title = "Warm water at hand sinks"
+explanation = "Handwashing sinks need water of at least 100°F."
+status = "llm_draft"
+
+[[code]]
+code = "5-202.13"
+severity = "critical"
+category = "facilities"
+official = "Backflow Prevention, Air Gap"
+title = "Air gap at faucets"
+explanation = "There has to be a gap between a faucet and the rim of its sink, so dirty water can't flow back."
+status = "llm_draft"
+
+[[code]]
+code = "5-202.14"
+severity = "non_critical"
+category = "facilities"
+official = "Backflow Prevention Device, Design Standard"
+title = "Backflow devices"
+explanation = "Devices that stop dirty water from flowing back have to meet the plumbing standard."
+status = "llm_draft"
+
+[[code]]
+code = "5-202.15"
+severity = "non_critical"
+category = "facilities"
+official = "Conditioning Device, Design"
+title = "Water filters"
+explanation = "Water filters and softeners have to come apart for cleaning."
+status = "llm_draft"
+
+[[code]]
+code = "5-203.11"
+severity = "critical"
+category = "staff_hygiene"
+official = "Handwashing Sinks"
+title = "Enough hand sinks"
+explanation = "The place needs enough handwashing sinks."
+status = "llm_draft"
+
+[[code]]
+code = "5-203.12"
+severity = "non_critical"
+category = "facilities"
+official = "Toilets and Urinals"
+title = "Enough toilets"
+explanation = "The place needs at least one toilet."
+status = "llm_draft"
+
+[[code]]
+code = "5-203.13"
+severity = "non_critical"
+category = "facilities"
+official = "Service Sink"
+title = "Mop sink"
+explanation = "Mop water needs its own sink or floor drain."
+status = "llm_draft"
+
+[[code]]
+code = "5-203.14"
+severity = "critical"
+category = "facilities"
+official = "Backflow Prevention Device, When Required"
+title = "Stopping backflow"
+explanation = "The water system needs protection wherever dirty water could flow back into clean water."
+status = "llm_draft"
+
+[[code]]
+code = "5-203.15"
+severity = "non_critical"
+category = "facilities"
+official = "Backflow Prevention Device, Carbonator"
+title = "Backflow device on soda machines"
+explanation = "Soda machines need a device that keeps fizzy water out of copper pipes."
+status = "llm_draft"
+
+[[code]]
+code = "5-204.11"
+severity = "critical"
+category = "staff_hygiene"
+official = "Handwashing Sinks"
+title = "Where hand sinks are"
+explanation = "Hand sinks have to be close to where food is made and dishes are washed."
+status = "llm_draft"
+
+[[code]]
+code = "5-204.12"
+severity = "non_critical"
+category = "facilities"
+official = "Backflow Prevention Device, Location"
+title = "Where backflow devices go"
+explanation = "Backflow devices go where they can be checked and fixed."
+status = "llm_draft"
+
+[[code]]
+code = "5-204.13"
+severity = "non_critical"
+category = "facilities"
+official = "Conditioning Device, Location"
+title = "Where water filters go"
+explanation = "Water filters go where they can be cleaned."
+status = "llm_draft"
+
+[[code]]
+code = "5-205.11"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Using a Handwashing Sink"
+title = "Hand sinks kept clear"
+explanation = "Hand sinks are always easy to reach and only used for washing hands."
+status = "llm_draft"
+
+[[code]]
+code = "5-205.12"
+severity = "critical"
+category = "facilities"
+official = "Prohibiting a Cross Connection"
+title = "No cross connections"
+explanation = "Clean water pipes can't be connected to anything that could make the water unsafe."
+status = "llm_draft"
+
+[[code]]
+code = "5-205.13"
+severity = "non_critical"
+category = "facilities"
+official = "Scheduling Inspection and Service for a Water System Device"
+title = "Servicing water devices"
+explanation = "Filters and backflow devices are checked on schedule."
+status = "llm_draft"
+
+[[code]]
+code = "5-205.14"
+severity = "critical"
+category = "facilities"
+official = "Water Reservoir of Fogging Devices, Cleaning"
+title = "Cleaning produce misters"
+explanation = "Machines that mist produce are cleaned at least once a week."
+status = "llm_draft"
+
+[[code]]
+code = "5-205.15"
+severity = "non_critical"
+category = "facilities"
+official = "System Maintained in Good Repair"
+title = "Plumbing in good repair"
+explanation = "Pipes, faucets and drains have to work and not leak."
+status = "llm_draft"
+
+[[code]]
+code = "5-301.11"
+severity = "non_critical"
+category = "facilities"
+official = "Approved"
+title = "Approved water tank materials"
+explanation = "Water tanks on food trucks have to be made of safe materials."
+status = "llm_draft"
+
+[[code]]
+code = "5-302.16"
+severity = "non_critical"
+category = "facilities"
+official = "Hose, Construction and Identification"
+title = "Drinking water hoses"
+explanation = "Hoses for drinking water have to be safe and marked for that use."
+status = "llm_draft"
+
+[[code]]
+code = "5-303.12"
+severity = "non_critical"
+category = "facilities"
+official = "Protective Cover or Device"
+title = "Covered water tank openings"
+explanation = "Water tank openings and hoses stay covered when they aren't in use."
+status = "llm_draft"
+
+[[code]]
+code = "5-304.11"
+severity = "critical"
+category = "facilities"
+official = "System Flushing and Disinfection"
+title = "Flushing water tanks"
+explanation = "Water tanks are flushed and disinfected before they're used."
+status = "llm_draft"
+
+[[code]]
+code = "5-304.14"
+severity = "critical"
+category = "facilities"
+official = "Tank, Pump, and Hoses, Dedication"
+title = "Water tanks only for drinking water"
+explanation = "Tanks, pumps and hoses for drinking water can't be used for anything else."
+status = "llm_draft"
+
+[[code]]
+code = "5-401.11"
+severity = "non_critical"
+category = "facilities"
+official = "Capacity and Drainage"
+title = "Waste water tanks"
+explanation = "A food truck's waste water tank has to be bigger than its water tank and drain fully."
+status = "llm_draft"
+
+[[code]]
+code = "5-402.11"
+severity = "critical"
+category = "facilities"
+official = "Backflow Prevention"
+title = "Drains that can't back up"
+explanation = "Sinks and equipment for food can't connect straight to the sewer, so sewage can't back up into them."
+status = "llm_draft"
+
+[[code]]
+code = "5-402.12"
+severity = "non_critical"
+category = "facilities"
+official = "Grease Trap"
+title = "Grease trap"
+explanation = "A grease trap has to be easy to reach for cleaning."
+status = "llm_draft"
+
+[[code]]
+code = "5-402.13"
+severity = "critical"
+category = "facilities"
+official = "Conveying Sewage"
+title = "Carrying sewage away"
+explanation = "Sewage goes out through approved pipes."
+status = "llm_draft"
+
+[[code]]
+code = "5-402.14"
+severity = "non_critical"
+category = "facilities"
+official = "Removing Mobile Food Establishment Wastes"
+title = "Emptying food truck waste"
+explanation = "Food trucks empty waste water at an approved place."
+status = "llm_draft"
+
+[[code]]
+code = "5-402.15"
+severity = "non_critical"
+category = "facilities"
+official = "Flushing a Waste Retention Tank"
+title = "Rinsing waste tanks"
+explanation = "Waste water tanks are rinsed clean when they're emptied."
+status = "llm_draft"
+
+[[code]]
+code = "5-403.11"
+severity = "critical"
+category = "facilities"
+official = "Approved Sewage Disposal System"
+title = "Approved sewage system"
+explanation = "Sewage goes to a public sewer or an approved septic system."
+status = "llm_draft"
+
+[[code]]
+code = "5-403.12"
+severity = "non_critical"
+category = "facilities"
+official = "Other Liquid Wastes and Rainwater"
+title = "Other waste water"
+explanation = "Water from ice, condensation and rain has to drain away properly."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.10"
+severity = "non_critical"
+category = "facilities"
+official = "Indoor Storage Area"
+title = "Indoor trash area"
+explanation = "Rooms where trash is kept need surfaces that clean easily."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.11"
+severity = "non_critical"
+category = "facilities"
+official = "Outdoor Storage Surface"
+title = "Ground under dumpsters"
+explanation = "Dumpsters sit on concrete or asphalt that's smooth and drains."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.12"
+severity = "non_critical"
+category = "facilities"
+official = "Outdoor Enclosure"
+title = "Dumpster enclosure"
+explanation = "A fence or wall around a dumpster has to be strong and easy to clean."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.13"
+severity = "non_critical"
+category = "facilities"
+official = "Receptacles"
+title = "Trash cans"
+explanation = "Trash cans have to be sturdy, leakproof and easy to clean."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.14"
+severity = "non_critical"
+category = "facilities"
+official = "Receptacles in Vending Machines"
+title = "Trash in vending machines"
+explanation = "Trash can't be kept inside a vending machine, other than bottle caps."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.15"
+severity = "non_critical"
+category = "facilities"
+official = "Outside Receptacles"
+title = "Dumpster lids"
+explanation = "Outdoor trash bins need tight lids."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.16"
+severity = "non_critical"
+category = "facilities"
+official = "Storage Areas, Rooms, and Receptacles, Capacity and Availability"
+title = "Enough trash cans"
+explanation = "There have to be enough trash cans, where they're needed."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.17"
+severity = "non_critical"
+category = "facilities"
+official = "Toilet Room Receptacle, Covered"
+title = "Covered bin in the restroom"
+explanation = "Restrooms used by women need a covered trash bin."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.18"
+severity = "non_critical"
+category = "facilities"
+official = "Cleaning Implements and Supplies"
+title = "Supplies for cleaning trash cans"
+explanation = "The place needs what it takes to clean its trash cans."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.19"
+severity = "non_critical"
+category = "facilities"
+official = "Storage Areas, Redeeming Machines, Equipment, and Receptacles, Location"
+title = "Where trash is kept"
+explanation = "Trash and recycling are kept away from food and clean dishes."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.110"
+severity = "non_critical"
+category = "facilities"
+official = "Storing Refuse, Recyclables, and Returnables"
+title = "Storing trash"
+explanation = "Trash is stored where pests can't get to it."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.111"
+severity = "non_critical"
+category = "facilities"
+official = "Areas, Enclosures, and Receptacles, Good Repair"
+title = "Trash areas in good repair"
+explanation = "Trash cans and trash areas have to be in good shape."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.112"
+severity = "non_critical"
+category = "facilities"
+official = "Outside Storage Prohibitions"
+title = "No loose trash bags outside"
+explanation = "Trash bags with food can't sit outside without a bin."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.113"
+severity = "non_critical"
+category = "facilities"
+official = "Covering Receptacles"
+title = "Trash kept covered"
+explanation = "Trash cans with food waste stay covered when they aren't in use."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.114"
+severity = "non_critical"
+category = "facilities"
+official = "Using Drain Plugs"
+title = "Dumpster drain plugs"
+explanation = "Drain plugs on dumpsters stay in place."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.115"
+severity = "non_critical"
+category = "facilities"
+official = "Maintaining Refuse Areas and Enclosures"
+title = "Clean trash areas"
+explanation = "Trash areas are kept clean and free of extra junk."
+status = "llm_draft"
+
+[[code]]
+code = "5-501.116"
+severity = "non_critical"
+category = "facilities"
+official = "Cleaning Receptacles"
+title = "Cleaning trash cans"
+explanation = "Trash cans are cleaned often, away from food."
+status = "llm_draft"
+
+[[code]]
+code = "5-502.11"
+severity = "non_critical"
+category = "facilities"
+official = "Frequency"
+title = "How often trash is removed"
+explanation = "Trash goes out often enough that it doesn't smell or draw pests."
+status = "llm_draft"
+
+[[code]]
+code = "5-502.12"
+severity = "non_critical"
+category = "facilities"
+official = "Receptacles or Vehicles"
+title = "How trash is taken away"
+explanation = "Trash is taken away in bins or trucks that don't leak or spill."
+status = "llm_draft"
+
+[[code]]
+code = "5-503.11"
+severity = "non_critical"
+category = "facilities"
+official = "Community or Individual Facility"
+title = "Where trash goes"
+explanation = "Trash goes to an approved landfill, recycler or other facility."
+status = "llm_draft"
+
+[[code]]
+code = "6-101.11"
+severity = "non_critical"
+category = "facilities"
+official = "Surface Characteristics"
+title = "Floors, walls and ceilings that clean easily"
+explanation = "Floors, walls and ceilings have to be smooth and able to handle water where it's needed."
+status = "llm_draft"
+
+[[code]]
+code = "6-102.11"
+severity = "non_critical"
+category = "facilities"
+official = "Surface Characteristics"
+title = "Outdoor surfaces"
+explanation = "Outdoor walking and driving areas are paved or treated to keep dust and mud down."
+status = "llm_draft"
+
+[[code]]
+code = "6-201.11"
+severity = "non_critical"
+category = "facilities"
+official = "Floors, Walls, and Ceilings"
+title = "Cleanable floors, walls and ceilings"
+explanation = "Floors, walls and ceilings are built so they're smooth and easy to clean."
+status = "llm_draft"
+
+[[code]]
+code = "6-201.12"
+severity = "non_critical"
+category = "facilities"
+official = "Floors, Walls, and Ceilings, Utility Lines"
+title = "Pipes and wires"
+explanation = "Pipes and wires can't get in the way of cleaning."
+status = "llm_draft"
+
+[[code]]
+code = "6-201.13"
+severity = "non_critical"
+category = "facilities"
+official = "Floor and Wall Junctures, Coved, and Enclosed or Sealed"
+title = "Where floors meet walls"
+explanation = "The edge between floor and wall is sealed so dirt doesn't collect."
+status = "llm_draft"
+
+[[code]]
+code = "6-201.14"
+severity = "non_critical"
+category = "facilities"
+official = "Floor Carpeting, Restrictions and Installation"
+title = "Carpet"
+explanation = "Carpet can't be used where food is made or dishes are washed."
+status = "llm_draft"
+
+[[code]]
+code = "6-201.15"
+severity = "non_critical"
+category = "facilities"
+official = "Floor Covering, Mats and Duckboards"
+title = "Floor mats"
+explanation = "Floor mats have to come up easily for cleaning."
+status = "llm_draft"
+
+[[code]]
+code = "6-201.16"
+severity = "non_critical"
+category = "facilities"
+official = "Wall and Ceiling Coverings and Coatings"
+title = "Wall and ceiling coverings"
+explanation = "Coverings on walls and ceilings are attached so they can be cleaned."
+status = "llm_draft"
+
+[[code]]
+code = "6-201.17"
+severity = "non_critical"
+category = "facilities"
+official = "Walls and Ceilings, Attachments"
+title = "Things attached to walls and ceilings"
+explanation = "Lights, vents and decorations on walls and ceilings have to be easy to clean."
+status = "llm_draft"
+
+[[code]]
+code = "6-201.18"
+severity = "non_critical"
+category = "facilities"
+official = "Walls and Ceilings, Studs, Joists, and Rafters"
+title = "Open studs and beams"
+explanation = "Studs and beams can't be left open where food is made."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.11"
+severity = "non_critical"
+category = "facilities"
+official = "Light Bulbs, Protective Shielding"
+title = "Shields on light bulbs"
+explanation = "Light bulbs over food and clean dishes are covered or can't shatter."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.12"
+severity = "non_critical"
+category = "facilities"
+official = "Heating, Ventilating, Air Conditioning System Vents"
+title = "Air vents"
+explanation = "Air vents can't blow dust onto food or clean dishes."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.13"
+severity = "non_critical"
+category = "pests"
+official = "Insect Control Devices, Design and Installation"
+title = "Bug zappers"
+explanation = "Insect traps are placed so dead bugs can't fall onto food."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.14"
+severity = "non_critical"
+category = "facilities"
+official = "Toilet Rooms, Enclosed"
+title = "Closed restrooms"
+explanation = "Restrooms are closed off, with a door that shuts on its own."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.15"
+severity = "non_critical"
+category = "pests"
+official = "Outer Openings, Protected"
+title = "Gaps that let pests in"
+explanation = "Doors, windows and gaps are sealed or screened to keep insects and rodents out."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.16"
+severity = "non_critical"
+category = "pests"
+official = "Exterior Walls and Roofs, Protective Barrier"
+title = "Solid outside walls and roof"
+explanation = "Outside walls and the roof have to keep weather and pests out."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.17"
+severity = "non_critical"
+category = "facilities"
+official = "Outdoor Food Vending Areas, Overhead Protection"
+title = "Roof over outdoor vending machines"
+explanation = "Outdoor vending machines with open food need something overhead."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.18"
+severity = "non_critical"
+category = "facilities"
+official = "Outdoor Servicing Areas, Overhead Protection"
+title = "Roof over service areas"
+explanation = "The area where food trucks are serviced needs something overhead."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.19"
+severity = "non_critical"
+category = "facilities"
+official = "Outdoor Walking and Driving Surfaces, Graded to Drain"
+title = "Outdoor drainage"
+explanation = "Outdoor walking and driving areas have to drain."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.110"
+severity = "non_critical"
+category = "facilities"
+official = "Outdoor Refuse Areas, Curbed and Graded to Drain"
+title = "Drainage at the trash area"
+explanation = "Outdoor trash areas have to drain so dirty water is collected."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.111"
+severity = "non_critical"
+category = "facilities"
+official = "Private Homes and Living or Sleeping Quarters, Use Prohibition"
+title = "No food business in living areas"
+explanation = "Food for the public can't be made in a room where people live or sleep."
+status = "llm_draft"
+
+[[code]]
+code = "6-202.112"
+severity = "non_critical"
+category = "facilities"
+official = "Living or Sleeping Quarters, Separation"
+title = "Living areas kept apart"
+explanation = "Living areas on site are fully closed off from where food is made."
+status = "llm_draft"
+
+[[code]]
+code = "6-301.10"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Minimum Number"
+title = "Enough hand sinks"
+explanation = "The place needs enough handwashing sinks."
+status = "llm_draft"
+
+[[code]]
+code = "6-301.11"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Handwashing Cleanser, Availability"
+title = "Soap at hand sinks"
+explanation = "Every handwashing sink needs soap."
+status = "llm_draft"
+
+[[code]]
+code = "6-301.12"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Hand Drying Provision"
+title = "Towels at hand sinks"
+explanation = "Every handwashing sink needs paper towels or another clean way to dry hands."
+status = "llm_draft"
+
+[[code]]
+code = "6-301.13"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Handwashing Aids and Devices, Use Restrictions"
+title = "Soap and towels only at hand sinks"
+explanation = "Dish and food sinks can't be set up for washing hands."
+status = "llm_draft"
+
+[[code]]
+code = "6-301.14"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Handwashing Signage"
+title = "Handwashing signs"
+explanation = "Hand sinks used by staff need a sign that reminds them to wash."
+status = "llm_draft"
+
+[[code]]
+code = "6-301.20"
+severity = "non_critical"
+category = "facilities"
+official = "Disposable Towels, Waste Receptacle"
+title = "Trash can at hand sinks"
+explanation = "A hand sink with paper towels needs a trash can."
+status = "llm_draft"
+
+[[code]]
+code = "6-302.10"
+severity = "non_critical"
+category = "facilities"
+official = "Minimum Number"
+title = "Enough toilets"
+explanation = "The place needs at least one toilet."
+status = "llm_draft"
+
+[[code]]
+code = "6-302.11"
+severity = "non_critical"
+category = "facilities"
+official = "Toilet Tissue, Availability"
+title = "Toilet paper"
+explanation = "Every toilet needs toilet paper."
+status = "llm_draft"
+
+[[code]]
+code = "6-303.11"
+severity = "non_critical"
+category = "facilities"
+official = "Intensity"
+title = "Enough light"
+explanation = "There has to be enough light to work safely and see dirt."
+status = "llm_draft"
+
+[[code]]
+code = "6-304.11"
+severity = "non_critical"
+category = "facilities"
+official = "Mechanical"
+title = "Ventilation"
+explanation = "Rooms need enough fresh air to clear steam, smoke and smells."
+status = "llm_draft"
+
+[[code]]
+code = "6-305.11"
+severity = "non_critical"
+category = "facilities"
+official = "Designation"
+title = "Places for staff belongings"
+explanation = "Staff need a place for their clothes and personal things."
+status = "llm_draft"
+
+[[code]]
+code = "6-306.10"
+severity = "non_critical"
+category = "facilities"
+official = "Availability"
+title = "Having a mop sink"
+explanation = "The place needs a sink or drain for mop water."
+status = "llm_draft"
+
+[[code]]
+code = "6-401.10"
+severity = "non_critical"
+category = "staff_hygiene"
+official = "Conveniently Located"
+title = "Hand sinks close by"
+explanation = "Hand sinks have to be easy to get to."
+status = "llm_draft"
+
+[[code]]
+code = "6-402.11"
+severity = "non_critical"
+category = "facilities"
+official = "Convenience and Accessibility"
+title = "Restrooms easy to reach"
+explanation = "Staff need a restroom that's easy to get to."
+status = "llm_draft"
+
+[[code]]
+code = "6-403.11"
+severity = "non_critical"
+category = "facilities"
+official = "Designated Areas"
+title = "Staff break areas"
+explanation = "Staff eat and keep their things away from food and clean dishes."
+status = "llm_draft"
+
+[[code]]
+code = "6-404.11"
+severity = "non_critical"
+category = "contamination"
+official = "Segregation and Location"
+title = "Keeping returned goods apart"
+explanation = "Damaged, spoiled or recalled items are kept away from food."
+status = "llm_draft"
+
+[[code]]
+code = "6-405.10"
+severity = "non_critical"
+category = "facilities"
+official = "Receptacles, Waste Handling Units, and Designated Storage Areas"
+title = "Place for trash and recycling"
+explanation = "The place needs space for its trash and recycling."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.11"
+severity = "non_critical"
+category = "facilities"
+official = "Repairing"
+title = "Building in good repair"
+explanation = "Floors, walls, ceilings and fixtures have to be in good shape."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.12"
+severity = "non_critical"
+category = "facilities"
+official = "Cleaning, Frequency and Restrictions"
+title = "Clean building"
+explanation = "Floors, walls and the rest of the building are cleaned often, when less food is out."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.13"
+severity = "non_critical"
+category = "facilities"
+official = "Cleaning Floors, Dustless Methods"
+title = "Cleaning floors without dust"
+explanation = "Floors are cleaned in ways that don't throw dust in the air."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.14"
+severity = "non_critical"
+category = "facilities"
+official = "Cleaning Ventilation Systems, Nuisance and Discharge Prohibition"
+title = "Clean vents"
+explanation = "Air vents and filters are cleaned so they don't spread dust."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.15"
+severity = "non_critical"
+category = "cleaning"
+official = "Cleaning Maintenance Tools, Preventing Contamination"
+title = "Where mops are washed"
+explanation = "Mops can't be washed in sinks used for hands, dishes or food."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.16"
+severity = "non_critical"
+category = "cleaning"
+official = "Drying Mops"
+title = "Drying mops"
+explanation = "Wet mops are hung so they dry without dirtying walls or supplies."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.17"
+severity = "non_critical"
+category = "facilities"
+official = "Absorbent Materials on Floors, Use Limitation"
+title = "Sawdust on floors"
+explanation = "Sawdust and similar materials can't be put on the floor, other than to clean a spill."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.18"
+severity = "non_critical"
+category = "facilities"
+official = "Cleaning of Plumbing Fixtures"
+title = "Clean sinks and toilets"
+explanation = "Sinks, toilets and urinals are kept clean."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.19"
+severity = "non_critical"
+category = "facilities"
+official = "Closing Toilet Room Doors"
+title = "Restroom doors closed"
+explanation = "Restroom doors stay closed when nobody is going through."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.110"
+severity = "non_critical"
+category = "facilities"
+official = "Using Dressing Rooms and Lockers"
+title = "Using lockers"
+explanation = "Staff change and keep their things in the places set aside for it."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.111"
+severity = "non_critical"
+category = "pests"
+official = "Controlling Pests"
+title = "Insects and rodents"
+explanation = "The place has to stay free of insects, rodents and other pests."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.112"
+severity = "non_critical"
+category = "pests"
+official = "Removing Dead or Trapped Birds, Insects, Rodents, and Other Pests"
+title = "Clearing out dead pests"
+explanation = "Dead or trapped pests are removed quickly."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.113"
+severity = "non_critical"
+category = "facilities"
+official = "Storing Maintenance Tools"
+title = "Storing mops and tools"
+explanation = "Brooms, mops and tools are stored neatly, away from food."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.114"
+severity = "non_critical"
+category = "facilities"
+official = "Maintaining Premises, Unnecessary Items and Litter"
+title = "Clutter and litter"
+explanation = "Broken equipment and litter are cleared away, because pests can hide there."
+status = "llm_draft"
+
+[[code]]
+code = "6-501.115"
+severity = "non_critical"
+category = "pests"
+official = "Prohibiting Animals"
+title = "No live animals"
+explanation = "Animals can't be inside. Service animals in customer areas are fine."
+status = "llm_draft"
+
+[[code]]
+code = "7-101.11"
+severity = "non_critical"
+category = "chemicals"
+official = "Identifying Information, Prominence"
+title = "Labels on chemicals"
+explanation = "Chemicals need the label they came with."
+status = "llm_draft"
+
+[[code]]
+code = "7-102.11"
+severity = "non_critical"
+category = "chemicals"
+official = "Common Name"
+title = "Labels on spray bottles"
+explanation = "Spray bottles and buckets filled from a bigger container need the name of what's inside."
+status = "llm_draft"
+
+[[code]]
+code = "7-201.11"
+severity = "critical"
+category = "chemicals"
+official = "Separation"
+title = "Chemicals kept away from food"
+explanation = "Chemicals are stored away from and below food, dishes and utensils."
+status = "llm_draft"
+
+[[code]]
+code = "7-202.11"
+severity = "non_critical"
+category = "chemicals"
+official = "Restriction"
+title = "Only the chemicals that are needed"
+explanation = "The place can only keep chemicals it needs to run and clean."
+status = "llm_draft"
+
+[[code]]
+code = "7-202.12"
+severity = "critical"
+category = "chemicals"
+official = "Conditions of Use"
+title = "Using chemicals safely"
+explanation = "Chemicals are used the way the law and the label say."
+status = "llm_draft"
+
+[[code]]
+code = "7-203.11"
+severity = "critical"
+category = "chemicals"
+official = "Poisonous or Toxic Material Containers"
+title = "No food in chemical containers"
+explanation = "A container that held chemicals can't be used for food."
+status = "llm_draft"
+
+[[code]]
+code = "7-204.11"
+severity = "critical"
+category = "chemicals"
+official = "Sanitizers, Criteria"
+title = "Approved sanitizers"
+explanation = "Sanitizer has to be a kind and strength that's approved for food surfaces."
+status = "llm_draft"
+
+[[code]]
+code = "7-204.12"
+severity = "critical"
+category = "chemicals"
+official = "Chemicals for Washing, Treatment, Storage and Processing Fruits and Vegetables, Criteria"
+title = "Produce washes"
+explanation = "Chemicals used to wash produce have to be approved for food."
+status = "llm_draft"
+
+[[code]]
+code = "7-204.13"
+severity = "critical"
+category = "chemicals"
+official = "Boiler Water Additives, Criteria"
+title = "Steam additives"
+explanation = "Chemicals in water that makes steam for food have to be approved."
+status = "llm_draft"
+
+[[code]]
+code = "7-204.14"
+severity = "critical"
+category = "chemicals"
+official = "Drying Agents, Criteria"
+title = "Dish drying agents"
+explanation = "Rinse aids for dishes have to be safe for food surfaces."
+status = "llm_draft"
+
+[[code]]
+code = "7-205.11"
+severity = "critical"
+category = "chemicals"
+official = "Incidental Food Contact, Criteria"
+title = "Food-safe oil for machines"
+explanation = "Oil on equipment that could touch food has to be food safe."
+status = "llm_draft"
+
+[[code]]
+code = "7-206.11"
+severity = "critical"
+category = "chemicals"
+official = "Restricted Use Pesticides, Criteria"
+title = "Strong pesticides"
+explanation = "Certain pesticides can only be used by a licensed applicator."
+status = "llm_draft"
+
+[[code]]
+code = "7-206.12"
+severity = "critical"
+category = "chemicals"
+official = "Rodent Bait Stations"
+title = "Rodent bait"
+explanation = "Rodent bait has to be in a covered station that can't be tampered with."
+status = "llm_draft"
+
+[[code]]
+code = "7-206.13"
+severity = "critical"
+category = "chemicals"
+official = "Tracking Powders, Pest Control and Monitoring"
+title = "Pest tracking powder"
+explanation = "Poison powder can't be used, and other powders can't get near food."
+status = "llm_draft"
+
+[[code]]
+code = "7-207.11"
+severity = "critical"
+category = "chemicals"
+official = "Restriction and Storage"
+title = "Staff medicines"
+explanation = "Medicines are labeled and kept away from food."
+status = "llm_draft"
+
+[[code]]
+code = "7-207.12"
+severity = "critical"
+category = "chemicals"
+official = "Refrigerated Medicines, Storage"
+title = "Medicines in the fridge"
+explanation = "Medicines in a food fridge are in a covered, leakproof box with a label."
+status = "llm_draft"
+
+[[code]]
+code = "7-208.11"
+severity = "non_critical"
+category = "chemicals"
+official = "Storage"
+title = "First aid supplies"
+explanation = "First aid supplies are in a labeled kit, away from food."
+status = "llm_draft"
+
+[[code]]
+code = "7-209.11"
+severity = "non_critical"
+category = "chemicals"
+official = "Storage"
+title = "Staff personal items"
+explanation = "Things like lotion and toothpaste are kept away from food and dishes."
+status = "llm_draft"
+
+[[code]]
+code = "7-301.11"
+severity = "critical"
+category = "chemicals"
+official = "Separation"
+title = "Chemicals for sale"
+explanation = "Chemicals on store shelves are kept apart from and below food."
+status = "llm_draft"
+
+[[code]]
+code = "8-103.11"
+severity = "non_critical"
+category = "permits"
+official = "Documentation of Proposed Variance and Justification"
+title = "Asking for special approval"
+explanation = "A place that wants to do something differently has to show in writing that it's safe."
+status = "llm_draft"
+
+[[code]]
+code = "8-103.12"
+severity = "critical"
+category = "permits"
+official = "Conformance with Approved Procedures"
+title = "Following an approved plan"
+explanation = "A place with special approval has to follow its plan and keep the records."
+status = "llm_draft"
+
+[[code]]
+code = "8-201.11"
+severity = "non_critical"
+category = "permits"
+official = "When Plans Are Required"
+title = "Building plans"
+explanation = "Plans go to the health department before building or remodeling."
+status = "llm_draft"
+
+[[code]]
+code = "8-201.13"
+severity = "non_critical"
+category = "permits"
+official = "When a HACCP Plan is Required"
+title = "When a written safety plan is needed"
+explanation = "Some riskier ways of making food need a detailed written safety plan."
+status = "llm_draft"
+
+[[code]]
+code = "8-201.14"
+severity = "non_critical"
+category = "permits"
+official = "Contents of a HACCP Plan"
+title = "What the safety plan covers"
+explanation = "The written plan shows each step where food could become unsafe and how it's checked."
+status = "llm_draft"
+
+[[code]]
+code = "8-301.11"
+severity = "non_critical"
+category = "permits"
+official = "Prerequisite for Operation"
+title = "Food permit"
+explanation = "A food business needs a valid permit to be open."
+status = "llm_draft"
+
+[[code]]
+code = "8-304.11"
+severity = "non_critical"
+category = "permits"
+official = "Responsibilities of the Permit Holder"
+title = "Permit holder duties"
+explanation = "The permit holder posts the permit and follows the health department's rules."
+status = "llm_draft"
+
+[[code]]
+code = "8-404.11"
+severity = "critical"
+category = "permits"
+official = "Ceasing Operations and Reporting"
+title = "Closing in an emergency"
+explanation = "A place has to close and call the health department after things like a fire, a flood or a sewage backup."
+status = "llm_draft"

@@ -15,7 +15,7 @@ def test_content_files_are_valid():
     cat = vc.read()
     keys = {c.key for c in cat.categories}
     assert len(keys) == 11
-    (wa,) = cat.code_sets
+    id_code, id_items, wa = cat.code_sets
     assert wa.code_set == "us-wa-2024" and wa.sources == (
         "us-wa-king-socrata-r878",
         "us-wa-king-socrata-vbyt",
@@ -35,12 +35,15 @@ def test_content_files_are_valid():
     by_code = {c.code: c for c in wa.codes}
     assert (by_code["0400"].severity, by_code["0400"].points) == ("critical", 25)
     assert by_code["4800"].severity == "non_critical"
+    assert (id_code.code_set, len(id_code.codes)) == ("us-id-food-code", 342)
+    assert [c.code for c in id_items.codes] == [f"{n:03d}" for n in range(1, 57)]
+    assert {c.category for s in (id_code, id_items) for c in s.codes} <= keys
 
 
 def test_copy_follows_the_style_rules():
     cat = vc.read()
     texts = [t for c in cat.categories for t in (c.label, c.blurb)]
-    texts += [t for c in cat.code_sets[0].codes for t in (c.title, c.explanation)]
+    texts += [t for s in cat.code_sets for c in s.codes for t in (c.title, c.explanation)]
     for t in texts:
         assert t and "—" not in t and "–" not in t and ";" not in t, t
 
@@ -68,7 +71,7 @@ async def test_run_links_every_violation_and_reruns_change_nothing(api, db):
         "select count(*) from violation where native_code is not null and violation_code_id is null"
     )
     assert missing == 0
-    assert await db.fetchval("select count(*) from violation_code") == 53
+    assert await db.fetchval("select count(*) from violation_code") == 53 + 342 + 56
     again = await vc.load(db)
     assert again["violation_catalog_rows_written"] == 0 and again["violations_linked"] == 0
     assert again["violation_unknown_code_rate"] == 0.0
