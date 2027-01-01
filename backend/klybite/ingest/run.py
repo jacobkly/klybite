@@ -38,6 +38,7 @@ from klybite.ingest import (
 from klybite.ingest.accela import adapter as accela_adapter
 from klybite.ingest.accela import crawl as accela_crawl
 from klybite.ingest.accela.client import AccelaClient
+from klybite.ingest.accela_permits import source as permits_source
 from klybite.ingest.envision import adapter as envision_adapter
 from klybite.ingest.envision import crawl
 from klybite.ingest.envision.client import EnvisionClient
@@ -1169,7 +1170,7 @@ def _epoch(day: date | None, today: date, tz: str) -> str | None:
     return str(int(datetime.combine(min(day, today), time(), ZoneInfo(tz)).timestamp()))
 
 
-CRAWLED = paragon_source.SOURCES
+CRAWLED = (*paragon_source.SOURCES, *permits_source.SOURCES)
 
 # Order matters for `run --all`: the legacy history attaches to the current source's places,
 # and a first load from an EnvisionConnect site takes hours, so those go last.

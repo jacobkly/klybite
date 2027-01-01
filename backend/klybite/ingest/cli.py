@@ -5,6 +5,7 @@ klybite-ingest run us-wa-snohomish-envision
 klybite-ingest run us-wa-thurston-lookup
 klybite-ingest run us-wa-kitsap-foodscores
 klybite-ingest run us-wa-pierce-accela
+klybite-ingest run us-id-southeastern-paragon us-id-eastern-paragon us-id-central-accela
 klybite-ingest run --all
 klybite-ingest pause us-wa-snohomish-envision "the county asked us to stop"
 klybite-ingest resume us-wa-snohomish-envision
