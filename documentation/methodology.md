@@ -110,6 +110,44 @@ Ties share a percentile. Since many places have 0 red points, all of them get th
 
 Each stored rating lists the inspection IDs it used, the method version, the metric, the override and the confidence. Re-running the pipeline on the same data gives the same ratings.
 
+## Idaho (method `kly-id-v1`)
+
+Idaho isn't on Klybite yet, but its rules are set. Code: `backend/klybite/ratings/kly_id.py`.
+
+Idaho doesn't use red and blue points. Its inspections get two scores instead, and both only count violations:
+
+- **Risk factors.** The ones most likely to make someone sick.
+- **Good retail practices.** Cleaning, repairs, storage and so on.
+
+A repeat violation counts once more. [State rules](https://adminrules.idaho.gov/rules/current/16/160219.pdf) (IDAPA 16.02.19, section 841) set a limit for each. Above it, the health district has to come back:
+
+| Kind of place | Risk factors | Good retail practices |
+| --- | --- | --- |
+| Medium risk | more than 3 | more than 6 |
+| High risk | more than 5 | more than 8 |
+
+For a medium risk place, one risk factor weighs as much as two good retail practices. We use the same balance, so an inspection's number is its **risk factor score or half its good retail practice score, whichever is higher**. The metric is the average of those numbers.
+
+| Tier | Average | Why there |
+| --- | --- | --- |
+| A | 0 to 1 | About one violation that matters, or less |
+| B | over 1, up to 3 | Within the limit for a medium risk place |
+| C | over 3, up to 5 | Within the limit for a high risk place |
+| D | over 5 | Over every limit |
+
+The rest works like in Washington, with these differences:
+
+- **36 months instead of 24.** Idaho only asks for one inspection a year.
+- **The newest 3 inspections for every place.** None of the districts publishes a risk level.
+- **Follow-ups only cap a place at C after an inspection above 3.** Under that, coming back is up to the district. Eastern Idaho does it for a single violation and Southeastern Idaho rarely does, and the same kitchen should get the same letter in both.
+- **The trend changes at 1 instead of 5**, because the numbers are smaller.
+
+Letters in Idaho and Washington come from different forms. They mean roughly the same, but a B in one state isn't exactly a B in the other.
+
+**Southeastern and Eastern Idaho** publish both scores, and we use them as they are. **Central District Health** in Boise publishes its reports without scores. We count the violations on the report the way the state does. Those counts are ours, and the API leaves the district's own scores empty. Only reports from about August 2026 on can be read, so most places there start without a letter.
+
+None of them publishes closures, so the closure rule can't apply.
+
 ## How the tier compares to King County's placard
 
 King County posts its own placard (Excellent, Good, Okay, Needs To Improve). We show it exactly as published. We also reproduce it from the inspections to check our data (`backend/klybite/ratings/king_placard.py`):
@@ -176,6 +214,7 @@ Any change to the rules or cutoffs is a new method version (for example `kly-wa-
 
 ### Changelog
 
+- `kly-id-v1` (December 2026): first version for Idaho.
 - `kly-wa-v3`, added December 31, 2026: how to rate a county that publishes no points. It kept its version because it only covers counties that weren't rated before. No existing rating changed.
 - `kly-wa-v3` (December 2026): no letter while a recent failed inspection has no points. Before, that inspection was left out and the place was rated on its other ones. No letter in King or Snohomish County changed.
 - `kly-wa-v2` (December 2026): when a place has two or more routine inspections on the same day, only the worst one counts. Before, all of them counted, and which came first was up to chance.

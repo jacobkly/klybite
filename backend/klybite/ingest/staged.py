@@ -40,6 +40,8 @@ class StagedInspection:
     # Both are the same when the form leaves no doubt. The county's own fields above stay None.
     red_points_low: Decimal | None = None
     red_points_high: Decimal | None = None
+    # The same for the second score, which Idaho's rules count apart.
+    blue_points_worked_out: Decimal | None = None
 
 
 @dataclass(frozen=True)

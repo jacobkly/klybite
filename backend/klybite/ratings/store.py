@@ -14,6 +14,7 @@ from uuid import UUID
 import asyncpg
 
 from klybite.ratings import INSP_COLUMNS, Insp, king_placard, kly_wa
+from klybite.ratings.methods import BY_STATE
 
 AGREEMENT_GATE = 0.90  # below this the run is marked partial (T17)
 
@@ -161,9 +162,13 @@ async def rate_jurisdiction(
     jurisdiction_id: UUID,
     rating_system_id: UUID | None,
     as_of: date,
-    method: str = kly_wa.VERSION,
 ) -> tuple[dict, dict]:
     """Recompute every rating for a jurisdiction. Returns (counts, quality)."""
+    state = await conn.fetchval(
+        "select subdivision_code from jurisdiction where id = $1", jurisdiction_id
+    )
+    rules = BY_STATE[state]
+    method = rules.VERSION
     params = kly_wa.Params.from_json(
         json.loads(
             await conn.fetchval("select params from rating_method where version = $1", method)
@@ -172,7 +177,7 @@ async def rate_jurisdiction(
     risk, listed, histories = await load_histories(conn, jurisdiction_id)
 
     tiers = {
-        eid: kly_wa.rate(histories.get(eid, []), lvl, as_of, params) for eid, lvl in risk.items()
+        eid: rules.rate(histories.get(eid, []), lvl, as_of, params) for eid, lvl in risk.items()
     }
     # Places the source no longer lists keep their tier but aren't compared with the rest.
     # Neither is one with no average, closed at an inspection we have no points for.
@@ -189,7 +194,7 @@ async def rate_jurisdiction(
     counts = {"klybite_ratings_written": await write_klybite(conn, method, as_of, results)}
     trends = {}
     for eid, t in tiers.items():
-        then, past, direction = kly_wa.trend(histories.get(eid, []), risk[eid], t, as_of, params)
+        then, past, direction = rules.trend(histories.get(eid, []), risk[eid], t, as_of, params)
         trends[eid] = (then, past.tier, past.metric, direction)
     counts["trends_written"] = await write_trends(conn, method, trends)
     tier_counts: dict[str, int] = defaultdict(int)

@@ -34,7 +34,7 @@ from klybite.ratings import Insp, routine
 VERSION = "kly-wa-v3"
 TIER_ORDER = ["A", "B", "C", "D"]
 TREND_MONTHS = 12
-TREND_POINTS = 5  # change in avg red points that counts as improving or declining
+TREND_POINTS = Decimal(5)  # change in avg red points that counts as improving or declining
 
 
 @dataclass(frozen=True)
@@ -48,10 +48,14 @@ class Params:
     followup_window_days: int
     followup_min_count: int
     followup_cap_tier: str
+    # Only follow-ups after an inspection with more points than this count. None is all of them
+    followup_over: float | None = None
 
     @classmethod
     def from_json(cls, p: dict) -> Params:
-        return cls(**{k: p[k] for k in cls.__dataclass_fields__})
+        fields = cls.__dataclass_fields__.keys()
+        optional = {"followup_over"} - p.keys()
+        return cls(**{k: p[k] for k in fields - optional})
 
 
 @dataclass(frozen=True)
@@ -146,18 +150,28 @@ def _rate(history: list[Insp], risk_level: str, as_of: date, p: Params) -> Tier:
         followups = [i.date for i in history if i.type == "follow_up"]
         window = timedelta(days=p.followup_window_days)
         for u in used:
+            if p.followup_over is not None and u.red_points <= Decimal(str(p.followup_over)):
+                continue
             if sum(u.date < f <= u.date + window for f in followups) >= p.followup_min_count:
                 if TIER_ORDER.index(tier) < TIER_ORDER.index(p.followup_cap_tier):
                     tier, override = p.followup_cap_tier, "repeat_followups"
                 break
 
-    known = risk_level in ("high", "medium", "low")
+    # The risk level doesn't matter where every place uses the same number
+    same = len(set(p.inspections_by_risk.values())) == 1
+    known = same or risk_level in ("high", "medium", "low")
     confidence = "high" if len(used) == n and known else "medium"
     return Tier(tier, metric, [i.id for i in used], confidence, override)
 
 
 def trend(
-    history: list[Insp], risk_level: str, current: Tier, as_of: date, p: Params
+    history: list[Insp],
+    risk_level: str,
+    current: Tier,
+    as_of: date,
+    p: Params,
+    *,
+    points: Decimal = TREND_POINTS,
 ) -> tuple[date, Tier, str]:
     """The tier 12 months before as_of, and whether the place is improving, steady or
     declining. Compares the average red points now and then."""
@@ -166,9 +180,9 @@ def trend(
     if current.metric is None or past.metric is None:
         return then, past, "not_enough_data"
     diff = current.metric - past.metric
-    if diff <= -TREND_POINTS:
+    if diff <= -points:
         return then, past, "improving"
-    if diff >= TREND_POINTS:
+    if diff >= points:
         return then, past, "declining"
     return then, past, "steady"
 
